@@ -1,73 +1,23 @@
-MACINTOSH 128K FPGA STARTER FILES
+Macintosh 128K — start with README.md
 
-Project moved to /home/jonathan/Macintosh.
-Read README.md, system_architecture.md and docs/mouse-wiring.md for current plans.
-Private repository: https://github.com/jmrothberg/Macintosh
-Local archival assets remain Git-ignored.
+Working: original-ROM RTL boot, Finder, writable MacPaint startup and GUI drawing.
+Not ready: board .bit build, physical FPGA operation, save/reopen acceptance,
+and the required multi-week simulation period.
 
-Target: original Macintosh 128K (128 KiB RAM, 64 KiB ROM, 400K MFS floppies)
-Board: XC7A100T-1CSG324C plug-in card on JMR C3 carrier.
+Run here: python3 GUI.py --macpaint
+Cold startup is very slow (roughly twenty minutes in the current RTL build).
 
-DOWNLOADED AND PREPARED
-roms/Macintosh-128K-28BA61CE.rom
-  Original 64 KiB ROM; internal checksum 28BA61CE verified.
-disks/System-1984-01.dsk
-  January 1984 System/Finder disk, raw 409,600-byte MFS image.
-disks/MacWrite-1.0-MacPaint-1.0.dsk
-  January 1984 Write/Paint disk; directory confirms MacPaint and MacWrite.
-  Both raw disks were converted from preserved Disk Copy 4.2 originals.
-  Data and tag checksums verified before conversion. Resource forks remain
-  inside each complete filesystem image. These have not been boot-tested.
-downloads/System-1.1.sit, MacWrite-2.2.sit, MacPaint-1.4.sit
-  Later 1984 updates; retained as original StuffIt archives, not extracted.
-downloads/Dark_Castle_Complete_Archive.zip
-  Archive hash matches the publisher listing. Extracted under
-  disks/dark-castle-requires-more-ram, with disk archive and original manuals.
-  DARK CASTLE DOES NOT RUN ON A 128K MAC. Original 400K release needs 512K;
-  other versions need more. The supplied outer disk archive is not a 400K
-  boot disk; its internal original floppy images still need extracting.
+Documentation:
+  docs/IMPLEMENTATION.md — how the integration was built
+  docs/CODE_ORIGINS.md — upstream, JMR reuse, and new project work
+  docs/MICROSD.md — program installation, staging and future card transfer
+  docs/FPGA_READINESS.md — exact remaining work before a bitstream
+  system_architecture.md — system design and memory budget
 
-FPGA SOURCE
-source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/
-  Complete pinned upstream source archive, including fx68k 68000 CPU,
-  microcode memory files, Macintosh logic and MiSTer platform files.
-  Upstream supports 128K, 512K, 512Ke, Plus and SE configurations.
-  Existing .rbf binaries are for MiSTer/Cyclone V, NOT this Artix-7 card.
-  DO NOT program the card with those files.
+Copying a PC folder onto FAT32 is not supported by the current controller.
+Use scripts/prepare_microsd.py to stage a complete raw MFS disk image;
+this tool never writes a physical card. Read docs/MICROSD.md first.
 
-BOARD REFERENCES AND BUILD TOOLS
-board-reference/ contains copies of the existing card XDC, top-level RTL,
-  pin map, bring-up notes and carrier keyboard documentation.
-Original BASIC files and installed FPGA programming have not been changed.
-Vivado launcher is already installed at:
-  /tools/Xilinx/2026.1/Vivado/bin/vivado
-Installation found; license/device support and a Macintosh build not tested.
-
-SIMULATION-FIRST REQUIREMENT
-Reuse the JMR GUI and simulator. See docs/simulation-first.md.
-Exercise the actual RTL Macintosh for weeks before synthesis or a .bit.
-Current work is simulation only; no synthesis, JTAG or flash programming.
-
-PORTING WORK STILL REQUIRED
-This download package is not a completed or buildable Artix-7 port.
-Replace MiSTer host/HPS services with standalone SD image loading, disk
-selection and block I/O. Implement 128 KiB RAM and 64 KiB ROM in FPGA memory;
-replace Intel-specific PLL/memory primitives with Xilinx equivalents.
-Adapt video to carrier VGA timing, audio to carrier outputs, and input to
-carrier keyboard UART and the separately engineered mouse adapter.
-Keyboard games need suitable key press/release/modifier reporting; the
-existing character UART bridge must be checked rather than assumed adequate.
-Create an Artix-7 top, Vivado project, constraints and reset/clock handling;
-then simulate, synthesize, check timing/resources and test on actual hardware.
-No Macintosh bitstream has been created or loaded in this task.
-
-SOURCES AND RIGHTS
-https://github.com/MiSTer-devel/MacPlus_MiSTer
-https://www.earlymacintosh.org/disk_images.html
-https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-
-https://www.macintoshrepository.org/3868-dark-castle
-https://deltatao.com/darkcastle/darkcastlefaq.html
-Preserve source licenses and copyright notices. Apple ROM/system/application
-and Dark Castle downloads are archival copies; no redistribution license has
-been verified. Do not treat their availability as an open-source license.
-See download-manifest.json, image-checks.json and SHA256SUMS for provenance.
+ROMs/disks/card images are local assets and excluded from GitHub.
+Existing BASIC .bit and upstream MiSTer .rbf files are not Macintosh builds
+for this Artix-7 board.

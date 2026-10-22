@@ -30,3 +30,6 @@ __pycache__/
 
 /.tools/
 *.state
+
+# Generated local microSD image packages
+/software/microsd*/

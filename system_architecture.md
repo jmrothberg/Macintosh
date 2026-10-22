@@ -52,6 +52,8 @@ Do not cache a whole 400 KB floppy alongside 128 KiB RAM and 64 KiB ROM in BRAM:
 
 ## SD and original software
 
+Current operational instructions: [software and microSD](docs/MICROSD.md). The implemented path is raw LBA 0, not a FAT32 folder loader. See [FPGA readiness](docs/FPGA_READINESS.md) before attempting a board build.
+
 The physical SD card connects over `SD_SCK`, `SD_MOSI`, `SD_MISO` and `SD_CS_N`. A new standalone FPGA service must initialize the card, locate disk-image files, read blocks and supply the floppy model. MiSTer's Linux/HPS currently supplies host services; the JMR card does not have that HPS.
 
 The current simulator uses a raw 400 KB MFS image at SD LBA 0, an 8 KiB track cache and a 512-byte sector write buffer. Validated GCR sectors are written through SD CMD24; the GUI maintains a separate writable working image. FAT file selection, a second drive, card removal and interrupted-write recovery remain future work. The desktop and applications reside inside the Macintosh disk images, not as loose FAT files.

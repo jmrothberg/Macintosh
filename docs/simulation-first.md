@@ -62,4 +62,4 @@ Dark Castle stays downloaded for a later 512K configuration; it is not a pass/fa
 
 ## Current status
 
-The Tkinter GUI and persistent Verilator server now run the integrated Mac RTL. Original ROM startup screens have been captured from raster output through an SD-SPI-backed track cache. Finder/application acceptance is in progress. No weeks of simulation, FPGA synthesis or programming are claimed. See [current simulator status](simulator.md).
+The Tkinter GUI and persistent Verilator server now run the integrated Mac RTL. Original ROM startup screens have been captured from raster output through an SD-SPI-backed track cache. Finder boot, writable MacPaint initialization and a GUI mouse brush stroke are verified. Save/cold-boot/reopen and MacWrite editing acceptance remain outstanding. No weeks of simulation, FPGA synthesis or programming are claimed. See [current simulator status](simulator.md).

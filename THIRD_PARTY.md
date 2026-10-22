@@ -4,7 +4,7 @@
 
 The source snapshot is from [MiSTer-devel/MacPlus_MiSTer](https://github.com/MiSTer-devel/MacPlus_MiSTer), commit `e5e54c7f77b1502019e51690ffa9c38725a9072a`. Download archive URL and SHA-256 are recorded in `download-manifest.json`. The source descends from Plus Too and MiST and contains contributions with their own notices.
 
-The `rtl/fx68k/LICENSE` and all file-level notices are preserved. No blanket license is asserted over the mixed upstream tree. Review applicable licenses before distributing a derivative. The imported source is unmodified in this initial repository. MiSTer-specific host/platform logic is reference material for the Artix port, not proof that the project builds in Vivado.
+The `rtl/fx68k/LICENSE` and all file-level notices are preserved. No blanket license is asserted over the mixed upstream tree. Review applicable licenses before distributing a derivative. The preserved source snapshot is unmodified; adapted modules live separately in `rtl/`, with hashes in `docs/rtl-provenance.json`. MiSTer-specific host/platform logic is reference material for the Artix port, not proof that the project builds in Vivado.
 
 The upstream `releases/` directory remains local but is excluded from Git because it includes packaged ROMs, disk images and unrelated FPGA bitstreams. CPU microcode `.mem` files are source dependencies and remain tracked.
 
@@ -18,8 +18,12 @@ The upstream `releases/` directory remains local but is excluded from Git becaus
 
 Sources include [Early Macintosh disk images](https://www.earlymacintosh.org/disk_images.html) and Macintosh Repository's [ROM archive](https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-) and [Dark Castle archive](https://www.macintoshrepository.org/3868-dark-castle). No redistribution license for these commercial assets has been verified.
 
-A new clone therefore needs separately supplied compatible ROM/disk files to run a future implementation. There is no automatic commercial-software downloader in this repository. Generated bitstreams that embed ROM bytes must also stay local.
+A new clone therefore needs separately supplied compatible ROM/disk files to run the current simulator. There is no automatic commercial-software downloader in this repository. Generated bitstreams that embed ROM bytes must also stay local.
 
 ## JMR simulation reuse references
 
 `reference/jmr-simulation/` contains selected unchanged working-tree sources from the owner's JMR BASIC computer. The provenance manifest records their source revision and individual hashes. These files retain existing notices and are a reference subset, not a self-contained program or a completed Macintosh integration. BASIC-machine architectural rules are not imported as Macintosh CPU requirements.
+
+## Detailed attribution
+
+See [Code origins](docs/CODE_ORIGINS.md) for the distinction between unchanged upstream code, adapted upstream/JMR components and newly written integration, tests and tooling.

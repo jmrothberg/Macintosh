@@ -1,0 +1,54 @@
+# Code origins and project-specific work
+
+This document describes engineering provenance. “New” means written for this integration; it is not a claim of patent novelty, exclusive ownership, or a blanket license over upstream material.
+
+## Original Macintosh software: Apple and original authors
+
+The Macintosh ROM, System software, Finder, MacPaint and MacWrite are original software executed by the simulated CPU. They were not rewritten for this project. MacPaint is Bill Atkinson's application; the project did not implement its painting tools in Python.
+
+ROMs, disk images and archives are local assets in ignored directories. Their download URLs and checksums are recorded separately. Online availability and a private repository do not establish redistribution rights. No commercial applications or ROMs are included in the new microSD preparation tool or committed card package.
+
+## Upstream Macintosh RTL and fx68k
+
+Pinned source: [MiSTer-devel/MacPlus_MiSTer](https://github.com/MiSTer-devel/MacPlus_MiSTer/tree/e5e54c7f77b1502019e51690ffa9c38725a9072a), with Plus Too/MiST ancestry and file-level contributor notices.
+
+The unchanged `source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/` tree is the source reference. `build.py` selects the required modules; it does not compile every upstream platform file.
+
+Reused directly from upstream:
+
+- Address controller/decoder, video timing and shifting.
+- VIA 6522 VHDL, SCC, RTC and UART helpers.
+- Mouse quadrature bridge.
+- Floppy GCR encoder, decoder, registered write committer and disk PWM helper.
+- fx68k ALU, microaddress logic and CPU microcode memory files.
+
+Adapted upstream files under `rtl/`:
+
+- `fx68k.sv`: packed control structures and separation of registered nanodecoder fields from combinational output assembly for Verilator. The CPU design and microcode remain upstream work.
+- `ps2_kbd.sv`: immutable table changed to a localparam for tool compatibility; the keyboard mapping/bridge is upstream work.
+- `dataController_top.sv`, `iwm.v`, `floppy.v`: fixed original-128K interfaces, absent-device tie-offs/removal, and track-cache ready/track plumbing. Macintosh peripheral and GCR behavior is predominantly upstream.
+
+`docs/rtl-provenance.json` records each local RTL file's hash and original counterpart. The fx68k directory contains a GPL v3 license text; preserve its notices and examine the applicable module licenses when distributing derivatives. No single new project license is asserted over the mixed imported tree. See [THIRD_PARTY.md](../THIRD_PARTY.md).
+
+## Existing JMR BASIC project reuse
+
+Source: `/home/jonathan/JMR-BASIC-FPGA-COMPUTER`. The preserved reference snapshot identifies HEAD `ee20a00c08c27bb07a5841fa23b05fa06e28ab0d`, but the **working-tree file hashes** are authoritative because the snapshot could include local changes. See [the reference manifest](../reference/jmr-simulation/provenance.json).
+
+- `rtl/sd_spi_master.sv`: copied JMR synthesizable SPI controller. Its source and local hashes match in the RTL manifest. SD initialization, CMD17/CMD24 and timeout logic were not invented for this Macintosh project.
+- `sim/sd_card.h`: extracted/adapted JMR external SD card simulation model; local additions include write-rejection fault injection. This is host C++, not synthesizable RTL.
+- `GUI.py`: adapted Tkinter canvas/PhotoImage scanout and subprocess-worker patterns. Mac raster dimensions, input routing, controls, working-image selection and startup-application option are local integration work. It is not the unchanged JMR GUI.
+- `sim/main.cpp`: adapted persistent command-server, stepping, SPI environment and frame-capture approach for the Macintosh hierarchy. Added Macintosh observation/input commands and working-image persistence. It is not a new software 68000 emulator.
+- `board-reference/`: existing JMR pin/constraint/top-level/board/bring-up references. They describe existing hardware/BASIC work and do not certify Macintosh operation.
+
+The remaining `reference/jmr-simulation/` Python hardware models and runtime files are design references, not the active Mac runtime. The BASIC functional model and its guest-memory shortcuts were not used to manufacture the demonstrated Mac desktop.
+
+## Newly written project integration
+
+- `rtl/mac128_top.sv`: standalone original-128K integration, RAM/ROM, peripheral connections, SD cache integration and simulation observation signals. Its instantiated CPU/peripherals are credited above.
+- `rtl/track_cache.sv`: one 8 KiB track cache, 400K zone geometry, refill/validity logic, 512-byte sector-write staging, SD request sequencing and final-acknowledgment/error handling. It uses the existing JMR SPI master and upstream decoded floppy requests.
+- `build.py` and `scripts/bootstrap_ghdl.sh`: local simulator source/build orchestration and tool bootstrap. GHDL, Verilator, compiler, Python, Tkinter and Pillow remain third-party tools/libraries.
+- `sim/test_cache.cpp`, `sim/gcr_test.sv`, `sim/test_gcr.cpp`, `sim/gcr_write_test.sv`, `sim/test_gcr_write.cpp`: integration test harnesses, payload checks and fault scenarios, using the credited RTL and SD model.
+- `scripts/prepare_microsd.py`: local image validation/staging and checksum/manifest generation. It neither imports Mac application files nor writes physical devices.
+- Project README, architecture, hardware-readiness/storage guides, manifests and acceptance records.
+
+The distinguishing work is making the existing Mac RTL run as a standalone, small-memory, SD-backed original-128K system in the reused GUI environment, then proving boot and drawing. FPGA board support is the next integration phase; it is not already hidden in the reference directories.
