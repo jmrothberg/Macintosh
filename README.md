@@ -50,6 +50,8 @@ python3 build.py --test-cache
 python3 GUI.py --macpaint
 ```
 
+Additional module tests: `python3 build.py --test-fat32 --test-video --test-mouse --test-audio` checks the card-file mapper, standard VGA bridge, physical PS/2 host and digital audio output. These are component tests; the board top and physical interfaces are not yet accepted.
+
 `build.py` creates a **Verilator executable**, not an FPGA bitstream. GHDL translates the original VIA VHDL into Verilog as a simulation frontend; its `--synth` option does not invoke Vivado, target the Artix-7, or produce a `.bit`. Logs remain under `build/`.
 
 ROMs, commercial disks, downloaded archives, local tools, generated binaries and card images are excluded from Git. A clone does not contain runnable Apple software. See [THIRD_PARTY.md](THIRD_PARTY.md) for source and asset notices.
@@ -66,19 +68,17 @@ Application **save → cold boot → reopen**, MacWrite editing, full keyboard/a
 
 ## Put software on microSD
 
-**Today, copying a folder of applications onto a FAT32 card will not work.** The implemented SD controller reads a single raw Macintosh floppy image at physical sector zero. Programs and their resource forks must already be inside that MFS image. The ROM is currently initialized by the build, not loaded from the SD card.
-
-Prepare a local staging folder without touching a physical card:
+The simplest transfer is now **one `BOOT.DSK` file copied to the root of a normal MBR/FAT32 microSD card**, as a normal file copy. Programs, resource forks, System and Finder live inside that image. Double-clicking the Mac's disk in Finder displays the icons inside it; loose PC files are not automatically imported.
 
 ```bash
 python3 scripts/prepare_microsd.py \
   --image disks/MacWrite-1.0-MacPaint-1.0.dsk \
-  --output software/microsd
+  --output software/microsd-fat32
 ```
 
-This creates `macintosh-card.img`, its checksum, a manifest and instructions. The output directory must be new. It is an image package for a future raw-card test, **not a folder that the current FPGA can browse**. Do not export a disk while a simulator is writing to it.
+Copy the generated `BOOT.DSK` to the card root and safely eject it. **This prepares software; no Macintosh board bitstream is ready yet.** The full core now boots Finder from BOOT.DSK on a FAT32 card-image model ([screenshot](docs/evidence/fat32-finder-2026-10-22.png), [test record](docs/evidence/port-components-2026-10-22.json)). The new FAT32 mapper has RTL/SPI tests covering fragmented files, writes, remounts and malformed-card rejection. Build its separate simulator with `python3 build.py --fat32 --test-fat32`; the normal GUI continues to use its raw working image.
 
-[Software and microSD instructions](docs/MICROSD.md) explain adding programs to MFS images, staging, the deferred physical-card procedure, reading a card back, and what must be built for ordinary FAT32 drag-and-drop. No physical card has been written by this preparation tool. Run its validation tests with `python3 -m unittest discover -s tests -p 'test_prepare_microsd.py'`.
+See [microSD instructions](docs/MICROSD.md) for the supported layout, simulation commands and image-authoring limits. No physical card is written by the staging tool. Legacy raw-sector staging is explicit with `--raw`.
 
 ## Why there is no `.bit` build yet
 

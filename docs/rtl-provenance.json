@@ -25,7 +25,7 @@
   },
   {
     "file": "rtl/mac128_top.sv",
-    "sha256": "89f8ac0241b3ea0037db18fe00a17f791b3a3cbdffdae21eda6187d8edc321f2",
+    "sha256": "5188e496186e7b0e8f973d7b80b7cdd202ff4c7c8b59b97d7fa458551e25b052",
     "original": "new Macintosh integration",
     "original_sha256": null
   },
@@ -43,8 +43,32 @@
   },
   {
     "file": "rtl/track_cache.sv",
-    "sha256": "fa18cdc54f1e99658ba450f2601847cd33cef3e1f6b96a3e4f589ce4af1750cd",
+    "sha256": "97cd81f97182ebd14619971283a7358de38ada4f0860acb20ea39932cbe61f04",
     "original": "new Macintosh integration",
     "original_sha256": null
+  },
+  {
+    "file": "rtl/fat32_image.sv",
+    "original": "new Macintosh integration",
+    "original_sha256": null,
+    "sha256": "0317eb49669d2e54e0078e1f7cfb3eb1e4527d2ec01cddd8518a7534c617ab40"
+  },
+  {
+    "file": "rtl/board/mac_vga.sv",
+    "original": "new Macintosh integration; BASIC VGA timing constants",
+    "original_sha256": null,
+    "sha256": "48adb40c7578aec8a26ff4187bfd234a6cb2a54b4a7050f5867ec1f53322b782"
+  },
+  {
+    "file": "rtl/board/ps2_mouse_host.sv",
+    "original": "new Macintosh integration; PS/2 protocol references in mouse-wiring.md",
+    "original_sha256": null,
+    "sha256": "82ab9cc266e15cf076615c536c930bd2d0ec609e5ad21995b8f3270434199920"
+  },
+  {
+    "file": "rtl/board/mac_audio.sv",
+    "original": "new Macintosh integration",
+    "original_sha256": null,
+    "sha256": "b127ca800f46a9650af8b64ed567b7f6848ebcd4fb983e1631d8621eabdbf4cf"
   }
 ]

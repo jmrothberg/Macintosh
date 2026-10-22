@@ -1,0 +1,33 @@
+{
+  "date": "2026-10-22",
+  "configuration": "Original 128K, 64KiB ROM, FAT32_CARD=1, MBR/FAT32 BOOT.DSK, read-only full-core boot",
+  "boot_status": "STATUS cycles=700001024 frames=1293 addr=404b7c halted_n=1 track=24 ready=1 sd=9 reads=2875 writes=0 fills=46 motor=1",
+  "boot_observed": [
+    "Happy Mac",
+    "Welcome to Macintosh",
+    "Finder menus",
+    "Write/Paint disk icon",
+    "Trash"
+  ],
+  "screenshot": "docs/evidence/fat32-finder-2026-10-22.png",
+  "tests": {
+    "fat32": "Fragmented BOOT.DSK with cluster sizes 1/8/128; mapped reads, writes, metadata preservation, remount; 11 invalid/read-only cases",
+    "fat32_cycles": 136184475,
+    "cache": "Five SD writes, immediate resident-track update without refill, neighbouring-byte preservation, reset/readback; bad R7/OCR/token/write-response rejection",
+    "gcr": "All 12 track-zero sectors; encoder -> decoder -> committer -> SD writeback",
+    "video": "420000 raster positions, all source pixels, sync/blanking/reset",
+    "mouse": "PS/2 wire-level FF/FA/AA/00/F4/FA; signed motion, buttons, overflow, parity/frame/packet/device timeouts; scaled delays",
+    "audio": "Signed polarity and exact pulse-density counts for seven levels; reset/amp-disable",
+    "staging": "Five Python tests; exact source-byte preservation and SHA256"
+  },
+  "boot_disk_sha256": "3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0",
+  "source_manifest": "docs/rtl-provenance.json",
+  "not_verified": [
+    "FAT32 MacPaint save/quit/cold-boot/reopen",
+    "new mouse/VGA/audio blocks connected to Mac core in a board top",
+    "physical card or peripherals",
+    "keyboard adapter",
+    "target synthesis/fit/timing",
+    "multi-week simulation"
+  ]
+}

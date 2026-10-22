@@ -1,0 +1,74 @@
+#include <iostream>
+#include <stdexcept>
+#include <algorithm>
+#include "Vfat32_image.h"
+#include "verilated.h"
+#include "sd_card.h"
+static Vfat32_image t; static SdCard sd; static uint64_t cycles;
+static std::vector<uint8_t> readback(512),payload(512);
+static void tick(){t.clk=0;t.eval();t.buf_rdata=payload[t.buf_addr];t.eval();t.clk=1;t.eval();uint8_t b=1;sd.step(t.spi_cs_n,t.spi_sck,t.spi_mosi,&b);t.spi_miso=b;t.eval();if(t.buf_we)readback[t.buf_addr]=t.buf_wdata;cycles++;}
+static void require(bool b,const char*s){if(!b)throw std::runtime_error(s);}
+static void put16(size_t p,unsigned v){sd.image[p]=v;sd.image[p+1]=v>>8;}
+static void put32(size_t p,unsigned v){put16(p,v);put16(p+2,v>>16);}
+static unsigned partition=2048,fats=512,reserved=32,data_base,spc;
+static void fat(unsigned c,unsigned n){put32(size_t(partition+reserved)*512+c*4,n);put32(size_t(partition+reserved+fats)*512+c*4,n);}
+static unsigned filecluster(unsigned n){return 10+n*3;}
+static unsigned mapped(unsigned s){return data_base+(filecluster(s/spc)-2)*spc+s%spc;}
+static unsigned root_lba(unsigned c){return data_base+(c-2)*spc;}
+static void fixture(unsigned cluster_size){
+ sd=SdCard();sd.present=true;spc=cluster_size;data_base=partition+reserved+2*fats;
+ unsigned total=reserved+2*fats+65525*spc;
+ // Sparse physical model extent: BPB describes a valid volume; fixture only
+ // allocates the prefix that contains our deliberately fragmented file.
+ sd.image.resize(size_t(data_base+(filecluster((799/spc))+2)*spc)*512);
+ put16(510,0xaa55);sd.image[450]=0x0c;put32(454,partition);put32(458,total);
+ size_t b=size_t(partition)*512;put16(b+11,512);sd.image[b+13]=spc;put16(b+14,reserved);sd.image[b+16]=2;
+ put32(b+32,total);put32(b+36,fats);put32(b+44,2);put16(b+510,0xaa55);
+ fat(0,0x0ffffff8);fat(1,0x0fffffff);fat(2,5);fat(5,0x0fffffff);
+ // Force a chained root search; entries in first cluster are deleted.
+ for(unsigned i=0;i<spc*512;i+=32)sd.image[size_t(root_lba(2))*512+i]=0xe5;
+ b=size_t(root_lba(5))*512;std::copy_n("BOOT    DSK",11,sd.image.begin()+b);sd.image[b+11]=0x20;
+ put16(b+26,filecluster(0));put32(b+28,409600);
+ for(unsigned n=0;n<(800+spc-1)/spc;n++)fat(filecluster(n),n+1<(800+spc-1)/spc?filecluster(n+1):0x0fffffff);
+ for(unsigned s=0;s<800;s++)for(unsigned j=0;j<512;j++)sd.image[size_t(mapped(s))*512+j]=uint8_t(s*13+j*37+(j>>8));
+ t.rst_n=0;t.cmd=0;t.spi_miso=1;for(int i=0;i<10;i++)tick();t.rst_n=1;tick();
+}
+static bool command(unsigned cmd,unsigned lba=0){t.cmd=cmd;t.lba=lba;tick();t.cmd=0;uint64_t start=cycles;while(!t.ack_done && cycles-start<150000000)tick();require(t.ack_done,"command timeout");bool ok=!(t.status&4);tick();return ok;}
+int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
+ for(unsigned size:{1u,8u,128u}){
+ fixture(size);require(command(1),"mount failed");require(t.status&8,"not mounted");
+ auto original=sd.image;
+ for(unsigned s:{0u,1u,7u,8u,127u,128u,399u,799u}){
+  require(command(2,s),"read failed");require(std::equal(readback.begin(),readback.end(),sd.image.begin()+size_t(mapped(s))*512),"mapped read mismatch");
+ }
+ for(unsigned s:{0u,400u,799u}){
+  for(unsigned j=0;j<512;j++)payload[j]=uint8_t(s+j*71);
+  require(command(3,s),"write failed");std::copy(payload.begin(),payload.end(),original.begin()+size_t(mapped(s))*512);
+  require(sd.image==original,"write corrupted metadata or neighbour");
+  require(command(2,s),"readback failed");require(readback==payload,"write/readback mismatch");
+ }
+ require(command(1),"remount failed");require(command(2,799)&&readback==payload,"remount persistence failed");
+ auto count=sd.writes;require(!command(3,800),"out-of-range write accepted");require(sd.writes==count,"bad write reached SD");
+ std::cout<<"PASS fragmented FAT32 spc="<<size<<" reads/writes/remount, metadata unchanged\n";
+ }
+ for(std::string fault:{"mbr","sector-size","spc","small-fat","short-file","cycle","short-chain","root-overlap","missing","overflow","readonly"}){
+ fixture(8);size_t b=size_t(partition)*512,r=size_t(root_lba(5))*512;
+ if(fault=="mbr")put16(510,0);
+ if(fault=="sector-size")put16(b+11,1024);
+ if(fault=="spc")sd.image[b+13]=3;
+ if(fault=="small-fat")put32(b+36,1);
+ if(fault=="short-file")put32(r+28,409599);
+ if(fault=="cycle")fat(filecluster(1),filecluster(0));
+ if(fault=="short-chain")fat(filecluster(1),0x0fffffff);
+ if(fault=="root-overlap")fat(filecluster(1),2);
+ if(fault=="missing")sd.image[r]='X';
+ if(fault=="overflow")put32(458,0xffffffff);
+ if(fault=="readonly")sd.image[r+11]|=1;
+ auto original=sd.image;bool ok=command(1);
+ if(fault=="readonly")require(ok&&!command(3,0),"readonly write accepted");
+ else require(!ok && !(t.status&8),"malformed card accepted");
+ require(sd.writes==0 && sd.image==original,"mount/failure wrote card");
+ std::cout<<"PASS reject "<<fault<<"\n";
+ }
+ std::cout<<"PASS FAT32 SPI suite cycles="<<cycles<<"\n";
+}

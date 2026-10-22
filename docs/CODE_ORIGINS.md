@@ -45,9 +45,15 @@ The remaining `reference/jmr-simulation/` Python hardware models and runtime fil
 ## Newly written project integration
 
 - `rtl/mac128_top.sv`: standalone original-128K integration, RAM/ROM, peripheral connections, SD cache integration and simulation observation signals. Its instantiated CPU/peripherals are credited above.
+- `rtl/board/mac_audio.sv` and `sim/test_audio.cpp`: new signed-sample pulse-density DAC and exact-density/reset tests. Analogue carrier validation is outstanding.
+- `rtl/board/ps2_mouse_host.sv` and `sim/test_mouse.cpp`: new native PS/2 host and device fixture based on the protocol references in the mouse wiring guide; no Altera controller source was imported.
+- `rtl/board/mac_vga.sv` and `sim/test_vga.cpp`: new monochrome framebuffer/scanout bridge and exhaustive synthetic-raster test. The 640x480 porch/sync constants follow the existing BASIC VGA implementation; source capture follows this project’s GUI raster convention.
+- `rtl/fat32_image.sv`: new fixed-size FAT32 BOOT.DSK sector mapper, using the existing JMR SPI controller. It follows the BASIC card workflow but does not copy its sequential text-file engine. Full file-chain mapping, fragmentation and bounds/error handling are local work.
 - `rtl/track_cache.sv`: one 8 KiB track cache, 400K zone geometry, refill/validity logic, 512-byte sector-write staging, SD request sequencing and final-acknowledgment/error handling. It uses the existing JMR SPI master and upstream decoded floppy requests.
 - `build.py` and `scripts/bootstrap_ghdl.sh`: local simulator source/build orchestration and tool bootstrap. GHDL, Verilator, compiler, Python, Tkinter and Pillow remain third-party tools/libraries.
 - `sim/test_cache.cpp`, `sim/gcr_test.sv`, `sim/test_gcr.cpp`, `sim/gcr_write_test.sv`, `sim/test_gcr_write.cpp`: integration test harnesses, payload checks and fault scenarios, using the credited RTL and SD model.
+- `scripts/make_sim_card.py`: simulation-only FAT32 image assembly using the third-party `mkfs.fat` formatter; does not access physical devices.
+- `sim/test_fat32.cpp`: independent fragmented-card fixtures, mapped read/write and rejection tests through SPI pins.
 - `scripts/prepare_microsd.py`: local image validation/staging and checksum/manifest generation. It neither imports Mac application files nor writes physical devices.
 - Project README, architecture, hardware-readiness/storage guides, manifests and acceptance records.
 

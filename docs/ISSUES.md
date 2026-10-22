@@ -21,3 +21,9 @@ Next investigation: reproduce with a separate working image and a recorded input
 ## Development phase
 
 Continue simulation and board-adapter development; no synthesis or `.bit` is claimed. Use raw 400 KiB MFS images for the initial SD workflow. FAT32 is optional and deferred, not a prerequisite.
+
+## October 22 storage follow-up
+
+The cache now patches a committed sector without reloading/resetting the complete track. Sector/GCR tests pass, including immediate cached readback. This is a targeted improvement, **not confirmation that MacPaint save/quit/reopen is fixed**. The user's existing live backend retains its earlier implementation until explicitly restarted.
+
+Closing a MacPaint drawing can leave the application's menus/tool palettes visible; File → Quit is the distinct application-exit operation. A screenshot of an empty document area alone does not establish a rendering fault.

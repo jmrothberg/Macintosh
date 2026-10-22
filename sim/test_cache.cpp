@@ -15,7 +15,7 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);sd.present=true;
  std::cout<<"track "<<track<<" refill_cycles="<<cycles-start<<" bytes="<<n*512<<"\n";
  }
  auto expected=sd.image;const auto original=sd.image;
- for(unsigned sec: {0u,31u,400u,799u}){
+ for(unsigned sec: {0u,31u,236u,400u,799u}){
   for(unsigned w=0;w<256;w++){
    unsigned value=(sec*173+w*71)^0xa55a;
    t.wr_addr=sec*512+w*2;t.wr_data=value;t.wr_req=1;
@@ -27,15 +27,21 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);sd.present=true;
    expected[sec*512+w*2]=value>>8;expected[sec*512+w*2+1]=value;
    t.wr_req=0;tick();tick();
   }
+  if(sec==236){
+   auto reads=sd.reads;
+   if(!t.ready)throw std::runtime_error("write unnecessarily invalidated loaded track");
+   for(unsigned i=0;i<512;i++){t.addr=sec*512+i;tick();tick();if(t.data!=expected[sec*512+i])throw std::runtime_error("cache patch mismatch");}
+   if(sd.reads!=reads)throw std::runtime_error("write caused track refill");
+  }
   if(sd.image!=expected)throw std::runtime_error("write payload or adjacent sector corruption");
  }
- if(t.writes!=4 || sd.writes!=4 || t.write_error)throw std::runtime_error("write count/error");
+ if(t.writes!=5 || sd.writes!=5 || t.write_error)throw std::runtime_error("write count/error");
  t.reset=1;for(int i=0;i<10;i++)tick();t.reset=0;t.track=79;
  auto start=cycles;while(!t.ready && cycles-start<15000000)tick();
  if(!t.ready)throw std::runtime_error("reload after reset");
  for(unsigned i=0;i<512;i++){t.addr=799*512+i;tick();tick();if(t.data!=expected[799*512+i])throw std::runtime_error("persisted read mismatch");}
  t.wr_addr=1;t.wr_req=1;tick();tick();if(!t.write_error || t.wr_ack || t.ready)throw std::runtime_error("bad write not rejected");
- std::cout<<"PASS four SD writes, all bytes and neighbours, reset/readback, invalid write rejected\n";
+ std::cout<<"PASS five SD writes, all bytes and neighbours, reset/readback, invalid write rejected\n";
  t.track=80;tick();if(t.ready)throw std::runtime_error("invalid track accepted");
  std::cout<<"PASS bytes="<<tested<<" SPI_reads="<<sd.reads<<" fills="<<t.fills<<" cycles="<<cycles<<"\n";
 }

@@ -1,6 +1,6 @@
 # Mouse through the joystick connector
 
-**Status: proposed adapter wiring, checked against carrier schematic/PCB net names; not assembled or electrically tested. The Macintosh PS/2 host logic does not exist yet.** This is not a plug-in mouse feature of the current BASIC bitstream.
+**Status: proposed adapter wiring, checked against carrier schematic/PCB net names; not assembled or electrically tested. The Macintosh PS/2 host RTL now exists with simulated device tests; it is not yet connected in a checked board top.** This is not a plug-in mouse feature of the current BASIC bitstream.
 
 Use a native **PS/2 mouse**, such as the PS/2 version of the Perixx PERIMICE-201 P. A USB mouse with a passive plug adapter is not a substitute unless the mouse itself explicitly supports PS/2.
 
@@ -46,7 +46,7 @@ Evidence: [mouse-port.json](evidence/mouse-port.json), the copied [card XDC](../
 
 Both Clock and Data must be **open drain**: drive low or release to high impedance. Never drive either signal high actively. Synchronize/filter inputs and use suitable reset states.
 
-The new host block must handle device startup/reset, replies, command acknowledgments, enable-data-reporting, packet synchronization, parity and timeouts. Decode signed X/Y movement and button state, then feed the upstream Macintosh mouse mapper. Start with left click as the Mac's single button; validate coordinate direction and motion scaling, including held-click dragging.
+`rtl/board/ps2_mouse_host.sv` implements power-up delay, FF reset, ACK/self-test/ID validation, F4 enable-reporting, three-byte packet assembly, parity checks, synchronized clock/data sampling, and frame/packet/command timeout recovery. Run `python3 build.py --test-mouse`. Its output is the existing 25-bit packet format; only left click maps to the Mac button, and overflow motion is dropped while preserving button state. The board top must still connect its open-drain low-enable ports and run it in the core clock domain. Decode signed X/Y movement and button state, then feed the upstream Macintosh mouse mapper. Start with left click as the Mac's single button; validate coordinate direction and motion scaling, including held-click dragging.
 
 Upstream `rtl/ps2_mouse.v` takes a 25-bit event bus containing status, X, Y and a toggle strobe. It generates the Mac's quadrature outputs and active-low button. Its name does not mean it already implements the electrical PS/2 host. Its current mapping merges all three buttons and its movement accumulation requires review before reuse.
 
@@ -55,7 +55,11 @@ Upstream `rtl/ps2_mouse.v` takes a 25-bit event bus containing status, X, Y and 
 1. With power removed, verify J8 pin numbers and end-to-end cable continuity. Check there is no connection from the 5 V positive wire to J8's 3.3 V rail.
 2. Verify module LV/HV/GND and PS/2 socket pin numbering using the exact module/socket documentation.
 3. With all intended supplies present and no FPGA driving the lines, confirm idle high is about 3.3 V on the LV side and about 5 V on the mouse side.
-4. Check waveform rise times and low levels with the actual mouse/cable, then test reset, reporting, movement and buttons with the future PS/2 host.
+4. Check waveform rise times and low levels with the actual mouse/cable, then test reset, reporting, movement and buttons with the new PS/2 host.
 5. Verify Mac desktop motion, single clicks, double clicks and dragging in MacPaint. Do not claim a working mouse until these pass.
 
 Manufacturer references: [Perixx PS/2 mouse option](https://perixx.com/products/perimice-201), [SparkFun BOB-12009](https://www.sparkfun.com/sparkfun-logic-level-converter-bi-directional.html), [SparkFun module source/schematic](https://github.com/sparkfun/Logic_Level_Bidirectional), [Digilent PS/2 reference manual](https://digilent.com/reference/pmod/pmodps2/reference-manual). Protocol electrical mapping: PS/2 pin 1 Data, pin 3 GND, pin 4 supply, pin 5 Clock; pin numbers are not a viewing-orientation drawing.
+
+## Protocol test scope
+
+The C++ device fixture supplies physical clock/data transitions and receives the host command bits. It checks FF/parity/ACK, AA/00, F4/FA, signed motion, left-button release, overflow, bad parity, truncated frames/packets and absent-device retry. Test delays are scaled; this is not analog signal-integrity, actual clock-frequency or physical-mouse qualification. The module is new project code; the Altera university controller was inspected but not copied or added. Protocol references: [Digilent manual](https://digilent.com/reference/_media/pmod:pmod:pmodPS2_rm.pdf) and [University of Toronto controller guide](https://www.eecg.toronto.edu/~pc/courses/241/DE1_SoC_cores/ps2/ps2.html).

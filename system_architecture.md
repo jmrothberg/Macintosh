@@ -38,25 +38,26 @@ Upstream reference blocks include `rtl/addrDecoder.v`, `addrController_top.v`, `
 
 ## Memory capacity
 
-A proposed initial allocation is:
+Current logical storage, before CPU microcode and tool-dependent implementation overhead:
 
 - Main Macintosh RAM: 128 KiB.
 - Macintosh ROM: 64 KiB.
-- Two independent monochrome VGA capture/display buffers: 43,776 bytes total.
-- Track and SD transfer buffers: provisionally 32 KiB, subject to controller design.
+- One monochrome VGA capture/display buffer: 21,888 bytes. A single buffer permits tearing.
+- Track buffer: 8 KiB; sector-write staging: 512 bytes.
+- FAT32 sector map, file/root-chain validation arrays and metadata buffer: 7,424 bytes.
 - CPU microcode, filesystem state, input FIFOs and other queues: additional implementation-dependent storage.
 
-The first four allocations total about 267 KiB, within roughly 540 KiB of conventional byte storage available in the 100T's block RAM. That is a feasibility budget, not a synthesis report. BRAM shape/port constraints, CPU microcode and generated IP must be included in the final utilization report.
+The specified allocations total about 229 KiB, within roughly 540 KiB of conventional byte storage available in the 100T's block RAM. That is a feasibility budget, not a synthesis report. BRAM shape/port constraints, CPU microcode and generated IP must be included in the final utilization report.
 
 Do not cache a whole 400 KB floppy alongside 128 KiB RAM and 64 KiB ROM in BRAM: that alone would exceed this conventional BRAM budget. Stream/cache tracks or sectors from SD instead. SD is storage and does not replace the main RAM.
 
 ## SD and original software
 
-Current operational instructions: [software and microSD](docs/MICROSD.md). The implemented path is raw LBA 0, not a FAT32 folder loader. See [FPGA readiness](docs/FPGA_READINESS.md) before attempting a board build.
+Current operational instructions: [software and microSD](docs/MICROSD.md). The default GUI path is raw LBA 0; the new FAT32_CARD=1 path locates BOOT.DSK in the FAT32 card root and maps its 800 sectors. See [FPGA readiness](docs/FPGA_READINESS.md) before attempting a board build.
 
-The physical SD card connects over `SD_SCK`, `SD_MOSI`, `SD_MISO` and `SD_CS_N`. A new standalone FPGA service must initialize the card, locate disk-image files, read blocks and supply the floppy model. MiSTer's Linux/HPS currently supplies host services; the JMR card does not have that HPS.
+The physical SD card connects over `SD_SCK`, `SD_MOSI`, `SD_MISO` and `SD_CS_N`. The standalone SPI master and FAT32 mapper initialize the card, locate BOOT.DSK and supply sectors to the cache/floppy model. Unlike the upstream MiSTer platform, this path does not require Linux/HPS services.
 
-The current simulator uses a raw 400 KB MFS image at SD LBA 0, an 8 KiB track cache and a 512-byte sector write buffer. Validated GCR sectors are written through SD CMD24; the GUI maintains a separate writable working image. FAT file selection, a second drive, card removal and interrupted-write recovery remain future work. The desktop and applications reside inside the Macintosh disk images, not as loose FAT files.
+The current simulator uses a raw 400 KB MFS image at SD LBA 0, an 8 KiB track cache and a 512-byte sector write buffer. Validated GCR sectors are written through SD CMD24; the GUI maintains a separate writable working image. A separate FAT32 backend now mounts the fixed root filename BOOT.DSK, including fragmented files. Multiple-image selection, a second drive, card removal and interrupted-write recovery remain future work. The desktop and applications reside inside the Macintosh disk images, not as loose FAT files.
 
 The prepared disks are:
 
@@ -67,7 +68,7 @@ Dark Castle is retained locally for a future 512K configuration. It cannot be ma
 
 ## Clock, reset and startup
 
-The carrier supplies 25 MHz on M.2 contact 49, FPGA ball T5. A new clock/enable plan must reproduce nominal 7.8336 MHz CPU behavior and Macintosh video timing while generating a monitor-compatible VGA clock. MMCM ratios and clock enables need explicit error/jitter and timing review; the current BASIC design's 30 MHz CPU clock is not the Macintosh CPU clock.
+The carrier supplies 25 MHz on M.2 contact 49, FPGA ball T5. A new clock/enable plan must preserve the functional CPU/peripheral relationships while generating monitor-compatible VGA output. Exact original clock rates are not required by the owner. MMCM ratios and clock enables need explicit error/jitter and timing review; the current BASIC design's 30 MHz CPU clock is not the Macintosh CPU clock.
 
 ![Configuration and boot sequence](docs/diagrams/configuration.svg)
 
@@ -85,7 +86,7 @@ The carrier U3 keyboard bridge currently sends ASCII-like characters at 115200 b
 
 The intended solution is a separately versioned carrier bridge mode that forwards physical key-down, key-up and modifiers over UART. The FPGA translates these into Mac key codes and inquiry responses. Preserve the existing BASIC keyboard firmware and recovery process before changing U3. The firmware work has not been done.
 
-For the mouse, [Mouse Wiring](docs/mouse-wiring.md) specifies a native PS/2 mouse and two translated open-drain signals on J8. The upstream `ps2_mouse.v` accepts **already decoded 25-bit packet events**. It is not a physical PS/2 clock/data receiver: the new Artix port must implement reset/ACK/enable-reporting and packet framing before feeding it.
+For the mouse, [Mouse Wiring](docs/mouse-wiring.md) specifies a native PS/2 mouse and two translated open-drain signals on J8. The upstream `ps2_mouse.v` accepts **already decoded 25-bit packet events**. It is not a physical PS/2 clock/data receiver: the new `rtl/board/ps2_mouse_host.sv` implements reset/ACK/enable-reporting, packet framing and fault recovery. Its physical-line fixture passes; connection to the Mac core and checked board pins is still pending.
 
 ## Implementation and verification milestones
 
@@ -106,7 +107,7 @@ Source basis: [MiSTer MacPlus](https://github.com/MiSTer-devel/MacPlus_MiSTer), 
 
 The pinned upstream `rtl/floppy_loader.v` loads the entire mounted image into external SDRAM before asserting completion. Its read side expects random access to that resident image. The planned track/sector cache is therefore a new memory/storage adapter, not an existing upstream feature that can simply be enabled.
 
-Main RAM (128 KiB), ROM (64 KiB) and one raw floppy (400 KiB) total 592 KiB before video buffers and CPU memories. The 100T has 135 RAMB36 blocks: about 540 KiB with conventional byte-wide data mappings. Parity-bit packing or distributed RAM changes the accounting but is not our baseline and would consume scarce resources. The proposed approximately 267 KiB RAM/ROM/video/cache budget avoids keeping a whole disk resident.
+Main RAM (128 KiB), ROM (64 KiB) and one raw floppy (400 KiB) total 592 KiB before video buffers and CPU memories. The 100T has 135 RAMB36 blocks: about 540 KiB with conventional byte-wide data mappings. Parity-bit packing or distributed RAM changes the accounting but is not our baseline and would consume scarce resources. The approximately 229 KiB logical RAM/ROM/video/cache/FAT budget avoids keeping a whole disk resident.
 
 The cache must handle track changes, SD latency, valid-data boundaries and continuous GCR delivery without pausing the Macintosh CPU to hide missed deadlines. Capacity and refill timing must be established from the actual controller accesses. SD SPI initialization, image lookup on the host FAT volume, mount/eject/write-protect and later persistent writeback all need implementation or adaptation. Reusing a Python SD model does not supply the synthesizable SD host controller.
 
@@ -119,7 +120,7 @@ The preferred user experience is automatic selection of a bootable image on SD a
 ### Remaining dependencies
 
 - CPU/peripherals: fx68k and a 128K model selection exist upstream. Adapt Intel memory/platform blocks, reset overlay, byte lanes, bus timing and interrupt routing; preserve VIA, SCC, RTC and IWM behavior needed by original software.
-- Video/clock: derive original machine timing from the carrier clock and provide independent VGA scanout. Screen DMA arbitration must remain correct. Exact clocks, memory ports and final FPGA utilization are unproven.
+- Video/clock: derive functional core clocks from the carrier clock and provide independent VGA scanout. Screen DMA arbitration must remain correct. Exact clocks, memory ports and final FPGA utilization are unproven.
 - Mouse: obtain/confirm a native PS/2 mouse, bidirectional level shifting, regulated 5 V power and the documented harness. Implement the physical PS/2 host; the upstream packet decoder is not that host. Electrical bench validation remains outstanding.
 - Keyboard: the existing character UART discards key releases and modifier state. Full Macintosh input needs a physical-event bridge mode and translation; firmware is not yet changed.
 - Simulation: the preserved Tkinter GUI/server are reuse references, not a working Mac simulator. Resolve the VHDL VIA simulation path alongside Verilog/SystemVerilog before integration.

@@ -30,10 +30,17 @@ class PrepareMicroSDTests(unittest.TestCase):
         digest = hashlib.sha256(self.data).hexdigest()
         manifest = json.loads((self.output / 'manifest.json').read_text())
         self.assertEqual(manifest['sha256'], digest)
-        self.assertEqual(manifest['start_lba'], 0)
+        self.assertIsNone(manifest['start_lba'])
+        self.assertEqual(result.name, 'BOOT.DSK')
+        self.assertEqual(manifest['card_format'], 'FAT32')
         self.assertEqual(manifest['sectors'], 800)
         self.assertFalse(manifest['hardware_ready'])
-        self.assertEqual((self.output / 'SHA256SUMS').read_text(), f'{digest}  macintosh-card.img\n')
+        self.assertEqual((self.output / 'SHA256SUMS').read_text(), f'{digest}  BOOT.DSK\n')
+
+    def test_raw_mode(self):
+        result = MODULE.prepare(self.source, self.output, raw=True)
+        self.assertEqual(result.name, 'macintosh-card.img')
+        self.assertEqual(result.read_bytes(), self.data)
 
     def test_refuses_existing_output(self):
         self.output.mkdir()

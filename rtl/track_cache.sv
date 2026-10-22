@@ -1,6 +1,6 @@
-// One 8 KiB track buffer. Standalone SDHC SPI; raw 400KiB image at LBA 0.
+// One 8 KiB track buffer. SDHC SPI; raw image at LBA 0 or FAT32 BOOT.DSK.
 // No CPU memory or host file callbacks. Out-of-range tracks never become ready.
-module track_cache(input clk,reset,input [6:0] track,input [21:0] addr,
+module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] track,input [21:0] addr,
  output reg [7:0] data, output ready, output [7:0] status,
  input [21:0] wr_addr,input [15:0] wr_data,input wr_req,output reg wr_ack,
  output reg [31:0] writes,output reg write_error,
@@ -21,8 +21,9 @@ module track_cache(input clk,reset,input [6:0] track,input [21:0] addr,
  wire [7:0] sd_status;
  assign status=sd_status | (write_error ? 8'h04 : 8'h00);
  wire done,we; wire [8:0] ba; wire [7:0] bd;
- reg [2:0] state;
- assign ready=valid && !collecting && !pending && !write_error && loaded_track==track && track<80;
+ reg [3:0] state;
+ reg [8:0] commit_byte;
+ assign ready=valid && !write_error && loaded_track==track && track<80;
  wire [21:0] offset=addr-{3'b0,base_sector,9'b0};
  always @(posedge clk) data<=ready && offset<8192 ? bytes[offset[12:0]] : 8'hff;
  function automatic [9:0] track_base(input [6:0] t);
@@ -32,12 +33,19 @@ module track_cache(input clk,reset,input [6:0] track,input [21:0] addr,
   else if(t<64) track_base=528+(t-48)*9;
   else track_base=672+(t-64)*8;
  endfunction
+ generate if(FAT32_CARD) begin : fat_card
+ fat32_image #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
+ .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
+ .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
+ .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we));
+ end else begin : raw_card
  sd_spi_master #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
  .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we));
+ end endgenerate
  always @(posedge clk) begin
-  if(reset) begin state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;write_seen<=0;collecting<=0;pending<=0;wr_ack<=0;writes<=0;write_error<=0;expected_word<=0;write_sector<=0;end
+  if(reset) begin state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;write_seen<=0;collecting<=0;pending<=0;wr_ack<=0;writes<=0;write_error<=0;expected_word<=0;write_sector<=0;commit_byte<=0;end
   else begin
    cmd<=0;wr_ack<=0;
    if(!wr_req) write_seen<=0;
@@ -46,7 +54,7 @@ module track_cache(input clk,reset,input [6:0] track,input [21:0] addr,
     if(wr_addr[0] || wr_addr>=409600 || wr_addr[8:1]!=expected_word[7:0] ||
        (collecting && wr_addr[18:9]!=write_sector)) begin write_error<=1;valid<=0;end
     else begin
-     write_buffer[wr_addr[8:1]]<=wr_data;write_seen<=1;collecting<=1;valid<=0;
+     write_buffer[wr_addr[8:1]]<=wr_data;write_seen<=1;collecting<=1;
      if(!collecting) write_sector<=wr_addr[18:9];
      if(wr_addr[8:1]==255) begin pending<=1;expected_word<=0;end
      else begin wr_ack<=1;expected_word<=expected_word+1;end
@@ -71,7 +79,17 @@ module track_cache(input clk,reset,input [6:0] track,input [21:0] addr,
     6:begin cmd<=3;state<=7;end
     7:if(done) begin
      if(status[2]) begin write_error<=1;state<=5;end
-     else begin pending<=0;collecting<=0;valid<=0;wr_ack<=1;writes<=writes+1;state<=2;end
+     else begin commit_byte<=0;state<=8;end
+    end
+    // Patch the already-loaded track after successful SD commit. Keeping the
+    // read stream alive during writes avoids resetting the GCR encoder once
+    // per sector. Last-word ACK follows the complete cache update.
+    8:begin
+     if(valid && write_sector>=base_sector && write_sector<base_sector+sectors)
+      bytes[{(write_sector-base_sector),9'b0}+commit_byte] <=
+       commit_byte[0]?write_buffer[commit_byte[8:1]][7:0]:write_buffer[commit_byte[8:1]][15:8];
+     if(commit_byte==511) begin pending<=0;collecting<=0;wr_ack<=1;writes<=writes+1;state<=2;end
+     else commit_byte<=commit_byte+1;
     end
     5:begin valid<=0;end // fail closed until explicit reset; never publish partial data
     default:state<=0;

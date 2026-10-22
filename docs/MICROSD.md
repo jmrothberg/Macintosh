@@ -1,27 +1,51 @@
-# Software installation and microSD preparation
+# Easy software transfer: one BOOT.DSK file
 
-**Current status: simulation works; the Macintosh board bitstream is not ready.** This guide distinguishes preparing an image now from writing/testing a physical card later. No physical card has been written by this project workflow.
+**The card-loader RTL is implemented and tested in simulation. There is no Macintosh FPGA bitstream yet.** No physical card has been written or tested.
 
-## Three different things
+Use the same host-card approach as BASIC: an ordinary **MBR-partitioned FAT32 microSD card**. Copy one file named `BOOT.DSK` to its top level, safely eject it, and eventually insert it into the carrier. No raw-card flashing is needed for this workflow. The FPGA build must select `FAT32_CARD=1`.
 
-1. A `.bit` file configures FPGA circuits. It is not a Macintosh application and is not produced by `build.py`.
-2. A Macintosh disk image contains System, Finder, applications, documents and filesystem metadata. Applications often have both data and resource forks.
-3. A PC staging folder holds an image and its checksum/instructions. Copying that folder to a FAT32 card is **not supported by the current RTL**.
+`BOOT.DSK` contains the Mac's System, Finder, applications and documents. Finder reads that internal Mac filesystem and displays its disk/application icons. FAT32 is just the PC-friendly container outside it. Copying loose MacPaint files or archives beside BOOT.DSK does not install them inside the Mac.
 
-The current controller maps raw Macintosh image byte zero to SD sector zero (LBA 0), with 512-byte sectors and 800 sectors per 400 KiB image. There is no partition parser, FAT32 file reader, filename lookup or multiple-image menu. ROM bytes are initialized from the build's `mac-rom.hex`; no SD ROM loader exists yet.
+## Prepare the file now
 
-```text
-Programs + System/Finder INSIDE a raw 400 KiB MFS image
-                |
-                +--> GUI.py --disk ...       [available now]
-                |
-                +--> prepare_microsd.py      [available now]
-                         |
-                         +--> software/microsd/macintosh-card.img
-                                      |
-                                      +--> raw card write at LBA 0
-                                           [future board test; no .bit yet]
+```bash
+python3 scripts/prepare_microsd.py \
+  --image disks/MacWrite-1.0-MacPaint-1.0.dsk \
+  --output software/microsd-fat32
 ```
+
+This creates a new folder containing `BOOT.DSK`, `SHA256SUMS`, `manifest.json` and instructions. Copy **BOOT.DSK itself** to the card root, not its containing folder. The tool refuses an existing output folder, checks the 400KiB length and boot/MFS signatures, and preserves all image bytes. These checks do not prove application compatibility or filesystem integrity.
+
+Keep an original backup. Export a working disk only after the guest application and simulator have stopped writing. The current GUI uses copies under `disks/working/`; unsaved guest RAM is not part of an exported image. MacPaint save/reopen acceptance remains incomplete.
+
+## What the hardware loader supports
+
+- First MBR partition, type 0B or 0C; FAT32 with 512-byte sectors and 1–128 sectors per cluster.
+- Root-level 8.3 name `BOOT.DSK`, exactly 409,600 bytes; one image/drive, no image chooser.
+- Fragmented files, a chained root directory (bounded to 128 clusters), one or two mirrored FATs. Active-FAT selection is not supported.
+- Reads and in-place sector writes within the existing image. No FAT allocation, resizing, directory creation, filesystem conversion or metadata writes.
+- Bounds checks, full image-chain validation, file-cycle/root-overlap rejection, read-only file attributes, fail-closed errors. Card filesystem ownership must remain exclusive while the FPGA is running.
+
+The loader uses the existing JMR SDHC SPI controller. Its new FAT-to-image block mapper is separate from BASIC's sequential text-file engine. A 3,200-byte sector map is built during initialization; the complete disk is not loaded into FPGA RAM. No exact historical floppy speed is a design goal. Existing Mac-compatible controller/GCR logic is retained because the unmodified ROM calls it.
+
+GPT, exFAT, FAT16, unpartitioned FAT volumes, long-name-only lookup, folders, card hot-swap and power-loss recovery are not supported. Use a normally formatted, healthy FAT32 card. The FPGA does not repair cross-linked files. Write tests prove sector routing, not crash-safe Macintosh application saves.
+
+## Test the card path without hardware
+
+The default GUI/backend remains the existing raw-image test path. It is not disturbed when the separate FAT32 backend is built:
+
+```bash
+python3 build.py --fat32 --test-fat32
+python3 scripts/make_sim_card.py \
+  --boot disks/MacWrite-1.0-MacPaint-1.0.dsk \
+  --output build/fat32-card.img
+cd build
+./core-fat32/Vmac128_top fat32-card.img
+```
+
+The server accepts `RUN 25000000`, `STATUS`, `FRAME /tmp/mac.pgm` and `QUIT`, like the GUI backend. Add `--writable` only to work on a disposable card-image file. `make_sim_card.py` uses the installed `mkfs.fat` utility to create a standard FAT32 **file** for simulation and inserts BOOT.DSK; it never formats a physical card. It requires a new output path.
+
+The legacy raw-LBA backend and `prepare_microsd.py --raw` remain available for regression. Raw mode is not the recommended card-transfer workflow. Do not use raw-image write commands on the FAT32 card.
 
 ## Put programs into the Macintosh image
 
@@ -40,82 +64,8 @@ For adding software from another disk, a practical **external image-authoring wo
 
 This external authoring recipe is documented from the emulator's own instructions; it has not been end-to-end tested here. The Write/Paint disk already used in the GUI is verified. This repository does not yet provide an MFS file-injection/conversion utility. Back up valuable images before editing them.
 
-## Prepare the folder on this computer
+## Remaining hardware gates
 
-From the repository root:
+Board clock/reset, VGA/audio, physical keyboard/mouse, checked constraints and target-device build/implementation remain unfinished. Reliable MacPaint save/cold-boot/reopen and the requested multi-week simulation period also remain release gates. See [FPGA readiness](FPGA_READINESS.md).
 
-```bash
-python3 scripts/prepare_microsd.py \
-  --image disks/MacWrite-1.0-MacPaint-1.0.dsk \
-  --output software/microsd
-```
-
-The command requires a regular file, exactly 409,600 bytes, an MFS volume signature and a Macintosh boot-block signature. Those are structural checks; they do not prove complete filesystem integrity, bootability or application compatibility.
-
-It creates a **new** directory containing:
-
-- `macintosh-card.img`: byte-for-byte copy of the selected image.
-- `SHA256SUMS`: checksum to verify the staged image and eventual card readback.
-- `manifest.json`: source identity, size, format, sector mapping and limitations.
-- `README.txt`: storage-mode reminder.
-
-An existing output directory is refused, so use a new destination for each revision, for example `--output software/microsd-paint-v2`. Generated folders and software binaries are ignored by Git. The tool opens no block device and requires no administrator privileges. Tests cover byte preservation, checksum/manifest fields, refusal to overwrite an existing package, and rejection of wrong sizes, non-MFS/non-boot images and non-file inputs:
-
-```bash
-python3 -m unittest discover -s tests -p 'test_prepare_microsd.py' -v
-```
-
-To export a **working disk containing changes**, save and close the guest application, shut down/close the simulator, then select its working image:
-
-```bash
-python3 scripts/prepare_microsd.py \
-  --image disks/working/MyBootDisk.dsk \
-  --output software/microsd-my-work
-```
-
-Do not export while the GUI writes the same image. A staged copy cannot include unsaved guest RAM. MacPaint save/cold-boot/reopen acceptance is still pending.
-
-## Physical microSD writing — deferred until board support exists
-
-The following is the manual procedure for the **current raw-sector design**, once the matching FPGA build is validated. It is not a claim that a card prepared today will run on the board.
-
-Use a dedicated backed-up card. A raw write overwrites its partition table/filesystem; it cannot also be treated as an ordinary FAT32 program folder. Identify the exact card with `lsblk`, check its capacity/model, and unmount its mounted partitions. Never substitute the computer's system disk. `/dev/sdX` below is a placeholder for the **whole card**, not `/dev/sdX1`.
-
-```bash
-# Inspect devices; no write:
-lsblk -o NAME,SIZE,MODEL,MOUNTPOINTS
-
-# Once the exact removable card is identified and unmounted:
-cd software/microsd
-sha256sum -c SHA256SUMS
-sudo dd if=macintosh-card.img of=/dev/sdX bs=1M conv=fsync status=progress
-sync
-
-# Verify the first 800 sectors; compare with SHA256SUMS:
-sudo dd if=/dev/sdX bs=512 count=800 status=none | sha256sum
-```
-
-These write commands are instructions only and have not been executed. The SDHC addressing/initialization logic is simulated; physical card compatibility is untested. The host may offer to format the raw card afterward—do not format it or expect a browsable folder. Unused space outside the first 400 KiB is not used by the core.
-
-After hardware use, stop the Macintosh cleanly and power down before removing the card. Back up the current raw image using an explicit new output filename:
-
-```bash
-sudo dd if=/dev/sdX of=macintosh-card-backup.dsk bs=512 count=800 status=progress
-```
-
-That image can later be selected in the simulator. A disk snapshot is not a guarantee against interrupted filesystem writes; power-loss recovery is not yet validated. Card-image files do not program the FPGA. JTAG/flash programming remains a separate, future board procedure.
-
-## Optional future folder-based workflow — deferred
-
-The owner selected the simpler raw-image approach on October 22, 2026. FAT32 is not a requirement and will not block the initial hardware port. If ordinary folder copying becomes a later requirement, an optional loader could support a FAT32 card with a folder such as:
-
-```text
-Macintosh/
-    disks/
-        System-and-MacPaint.dsk
-        MyPrograms.dsk
-```
-
-A future loader would locate/select those image files, translate their file sectors to physical SD addresses, and route writes back to the selected image. It needs partition/FAT support, bounds and fragmentation handling, mount/eject/write-protect behavior, and tests for removal/interrupted writes. A second virtual drive would make program/document transfer easier. ROM loading from a file would be an additional feature.
-
-Do not create this folder and expect the present design to use it. Even in that future design, applications belong **inside Macintosh images** unless a separate application-import feature is implemented. A PC folder of loose programs is not automatically a Macintosh disk.
+The ROM is initialized by the build; it is not loaded from BOOT.DSK. No ROM or proprietary application is committed in these preparation scripts.

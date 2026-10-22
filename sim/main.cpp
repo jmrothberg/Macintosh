@@ -28,7 +28,13 @@ void reset(){t.reset(new Vmac128_top);t->write_protect=!writable;t->sd_miso=1;t-
 void save(const std::string&p){std::ofstream f(p,std::ios::binary);f<<"P5\n512 342\n255\n";f.write((char*)fb,sizeof(fb));}
 int main(int argc,char**argv){Verilated::commandArgs(argc,argv);if(argc<2){std::cerr<<"usage: mac_sim disk.dsk\n";return 2;}
  disk_path=argv[1];writable=argc>2 && std::string(argv[2])=="--writable";
- std::ifstream f(argv[1],std::ios::binary);sd.image.assign(std::istreambuf_iterator<char>(f),{});if(sd.image.size()!=409600){std::cerr<<"Expected raw 400KiB floppy\n";return 2;}sd.present=true;if(std::getenv("MAC_TRACE")){trace=fopen(std::getenv("MAC_TRACE"),"w");setvbuf(trace,nullptr,_IOLBF,0);}reset();
+ std::ifstream f(argv[1],std::ios::binary);sd.image.assign(std::istreambuf_iterator<char>(f),{});
+#ifdef MAC_FAT32_CARD
+ if(sd.image.size()<1024*1024 || sd.image.size()%512 || sd.image[510]!=0x55 || sd.image[511]!=0xaa){std::cerr<<"Expected MBR FAT32 card image\n";return 2;}
+#else
+ if(sd.image.size()!=409600){std::cerr<<"Expected raw 400KiB floppy\n";return 2;}
+#endif
+ sd.present=true;if(std::getenv("MAC_TRACE")){trace=fopen(std::getenv("MAC_TRACE"),"w");setvbuf(trace,nullptr,_IOLBF,0);}reset();
  std::string line;while(std::getline(std::cin,line)){std::istringstream in(line);std::string cmd;in>>cmd;
  if(cmd=="RUN"){uint64_t n;in>>n;run(n);
  if(writable && sd.writes!=flushed_writes && sd.rx_mode==0){
