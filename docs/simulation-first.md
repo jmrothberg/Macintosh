@@ -2,6 +2,8 @@
 
 ## Development requirement
 
+Update, 2026-10-22: the owner prioritizes running Macintosh programs over original timing accuracy. Functional CPU/peripheral timing remains necessary, but exact original frequency/cycle matching is not an acceptance gate. PC mouse input is explicitly authorized for the initial GUI tests. Physical UART/PS2 adapters remain later hardware work.
+
 The owner's direction is to spend **weeks developing and exercising the simulated Macintosh before FPGA synthesis or generating a `.bit` file**. Current work is simulation only. Do not run FPGA synthesis, implementation, bitstream generation, JTAG programming, or flash programming as a shortcut to debugging this phase.
 
 The weeks refer to an actual period of interactive use and repeatable test runs once the Macintosh simulator works, not a claim that a few automated tests represent weeks of use. Record dates, source revisions, scenarios, failures and fixes. Passing time alone is not acceptance. This instruction does not schedule an automation or claim a simulator already exists.
@@ -60,4 +62,4 @@ Dark Castle stays downloaded for a later 512K configuration; it is not a pass/fa
 
 ## Current status
 
-The reuse sources have been inspected and copied as reference material. This requirement and its gates are documented. A runnable Macintosh GUI/backend integration has **not** been implemented, the ROM has not booted in RTL simulation here, and no weeks of simulation are claimed. No synthesis or programming was run for this change.
+The Tkinter GUI and persistent Verilator server now run the integrated Mac RTL. Original ROM startup screens have been captured from raster output through an SD-SPI-backed track cache. Finder/application acceptance is in progress. No weeks of simulation, FPGA synthesis or programming are claimed. See [current simulator status](simulator.md).

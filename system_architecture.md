@@ -4,7 +4,7 @@
 
 This project targets the original Macintosh 128K: a Motorola 68000 CPU, 128 KiB main RAM, 64 KiB ROM, 512 × 342 one-bit display, keyboard, one-button mouse, sound and 400 KB floppy storage. The host hardware is the JMR C3 carrier with an XC7A100T-1CSG324C plug card.
 
-The design below is the intended Artix-7 implementation. The downloaded MiSTer core already contains much of the Macintosh logic, but the board adaptation is not implemented. No claim of complete machine compatibility is made yet. Physical serial-port/AppleTalk connectivity is outside initial bring-up; the internal register/interrupt behavior needed by the ROM must still be respected. The original 128K has no ADB or SCSI: do not substitute later-model interfaces.
+The design below is the intended Artix-7 implementation. The downloaded MiSTer core already contains much of the Macintosh logic, and a standalone PC RTL simulation integration now exists. The physical board adaptation is unfinished; see [simulator status](docs/simulator.md). No claim of complete machine compatibility is made yet. Physical serial-port/AppleTalk connectivity is outside initial bring-up; the internal register/interrupt behavior needed by the ROM must still be respected. The original 128K has no ADB or SCSI: do not substitute later-model interfaces.
 
 ## Simulation-first development gate
 
@@ -95,3 +95,41 @@ For the mouse, [Mouse Wiring](docs/mouse-wiring.md) specifies a native PS/2 mous
 6. Complete and document weeks of simulated use plus deterministic regression coverage. Only then produce an exact-part Vivado timing/utilization report and bitstream; later record hardware tests before persistent flash programming. No current milestone is claimed complete beyond collecting sources/assets, checking connector nets/images and documenting the simulation/reuse plan.
 
 Source basis: [MiSTer MacPlus](https://github.com/MiSTer-devel/MacPlus_MiSTer), pinned commit `e5e54c7f77b1502019e51690ffa9c38725a9072a`; board references and evidence in this repository. Upstream source licensing and local asset exclusions are documented in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+## Pre-implementation review — 2026-10-22
+
+**Assessment:** the original 128K target appears feasible on the 100T with SD-backed storage. No demonstrated fundamental hardware blocker has been found. This is a source/design review, not proof of fit, timing closure or a successful boot. This review preceded implementation; the owner subsequently authorized RTL simulation and prioritized functional Mac software compatibility over matching original timing. See [current simulator status](docs/simulator.md).
+
+### Highest-priority gap: standalone floppy storage
+
+The pinned upstream `rtl/floppy_loader.v` loads the entire mounted image into external SDRAM before asserting completion. Its read side expects random access to that resident image. The planned track/sector cache is therefore a new memory/storage adapter, not an existing upstream feature that can simply be enabled.
+
+Main RAM (128 KiB), ROM (64 KiB) and one raw floppy (400 KiB) total 592 KiB before video buffers and CPU memories. The 100T has 135 RAMB36 blocks: about 540 KiB with conventional byte-wide data mappings. Parity-bit packing or distributed RAM changes the accounting but is not our baseline and would consume scarce resources. The proposed approximately 267 KiB RAM/ROM/video/cache budget avoids keeping a whole disk resident.
+
+The cache must handle track changes, SD latency, valid-data boundaries and continuous GCR delivery without pausing the Macintosh CPU to hide missed deadlines. Capacity and refill timing must be established from the actual controller accesses. SD SPI initialization, image lookup on the host FAT volume, mount/eject/write-protect and later persistent writeback all need implementation or adaptation. Reusing a Python SD model does not supply the synthesizable SD host controller.
+
+### Why boot still reads a disk
+
+The 64 KiB ROM supplies startup code and substantial Toolbox/OS routines. The System file supplies additional system resources/code, and Finder is the desktop/file-launching application. Disk software is loaded into volatile Mac RAM at startup; Finder can be loaded again when returning from an application. Putting bytes in FPGA memory would not, by itself, make the unchanged ROM boot them: a compatible virtual disk or a different boot mechanism is still needed.
+
+The preferred user experience is automatic selection of a bootable image on SD at power-on. No physical floppy or repeated manual image selection is necessary. The prepared Write/Paint image contains System, Finder, MacPaint and MacWrite according to directory inspection; it is the first single-disk candidate, pending actual boot testing. Keep the separate System image as a diagnostic baseline. Flash-backed or compressed/sparse ROM disks are possible later designs, not prerequisites for this project.
+
+### Remaining dependencies
+
+- CPU/peripherals: fx68k and a 128K model selection exist upstream. Adapt Intel memory/platform blocks, reset overlay, byte lanes, bus timing and interrupt routing; preserve VIA, SCC, RTC and IWM behavior needed by original software.
+- Video/clock: derive original machine timing from the carrier clock and provide independent VGA scanout. Screen DMA arbitration must remain correct. Exact clocks, memory ports and final FPGA utilization are unproven.
+- Mouse: obtain/confirm a native PS/2 mouse, bidirectional level shifting, regulated 5 V power and the documented harness. Implement the physical PS/2 host; the upstream packet decoder is not that host. Electrical bench validation remains outstanding.
+- Keyboard: the existing character UART discards key releases and modifier state. Full Macintosh input needs a physical-event bridge mode and translation; firmware is not yet changed.
+- Simulation: the preserved Tkinter GUI/server are reuse references, not a working Mac simulator. Resolve the VHDL VIA simulation path alongside Verilog/SystemVerilog before integration.
+- Software: ROM and original MFS images are collected and structurally checked, not boot-tested. January 1984 software has historical bugs; retain it as the original baseline and prepare the already-downloaded later 128K-compatible releases as a comparison before diagnosing every failure as RTL. Dark Castle is excluded from 128K acceptance.
+- Persistence: read-only boot/drawing is the first milestone. Saving requires tested writeback, disk integrity checks and an untouched original plus working copy. A second virtual floppy may improve document workflow later.
+
+### Proposed order after review
+
+1. Specify the standalone memory/floppy contract, cache budget and worst-case refill behavior; select the mixed-language simulation toolchain.
+2. Reuse the JMR GUI/server and integrate the unchanged ROM, 128K CPU/memory/peripheral model, real pixel capture and SD-backed read-only disk path.
+3. Demonstrate cold boot to Finder, launch MacPaint, draw and quit back to Finder. Use simulated input first for isolation, then the intended PS/2/UART paths for acceptance.
+4. Complete keyboard, mouse, audio and safe disk writeback; save a drawing, cold boot and reopen it.
+5. Exercise and log weeks of simulation before synthesis or any bitstream. Hardware-only timing/electrical checks follow that gate.
+
+Reference: [AMD memory resources, UG473](https://docs.amd.com/api/khub/documents/9gZGbqBxtlKXxBfkBt~lAg/content). Original disk provenance and version guidance: [Early Macintosh disk images](https://earlymacintosh.org/disk_images.html).

@@ -27,3 +27,6 @@ __pycache__/
 # Full checksums are local because they include the ignored asset tree
 /SHA256SUMS
 /INITIAL-DOWNLOAD-SHA256SUMS
+
+/.tools/
+*.state

@@ -1,0 +1,38 @@
+# Macintosh RTL simulator
+
+The initial integration is an original 128K configuration with fx68k, original 64K ROM, 128 KiB RAM, VIA, SCC, RTC, IWM, original keyboard protocol and mouse quadrature. It reuses the JMR Tkinter canvas/PhotoImage display pattern, persistent subprocess command protocol and pin-level SD card model. It does not import the BASIC functional model or patch Mac RAM to fabricate a desktop.
+
+## What runs
+
+`GUI.py` starts `build/core/Vmac128_top`, polls raster frames without advancing time on observation commands, and routes host input to the RTL. The CPU executes the original ROM and disk machine code. Screens are captured from video pixels/blanking, with upstream VGA vertical doubling removed.
+
+The original RAM and ROM are inferred word memories with byte writes. `track_cache.sv` holds one track in an 8 KiB buffer and uses the reused synthesizable `sd_spi_master.sv`. Its external environment is the JMR bit-level SPI card model. The image begins at SD LBA 0; this first version uses raw media, not host FAT filename lookup. The Mac still sees a 400K MFS floppy and knows nothing of SD.
+
+While a new track is fetched, the encoder restarts and no disk bytes are published. The CPU keeps running and may retry reads. This prioritizes compatibility over reproducing rotational phase, as requested. The image is read-only: disk persistence, safe writeback and FAT image selection are not yet implemented.
+
+The original MiSTer display/clock ratio is retained for functional bring-up; this is not a timing-accurate original Mac. No board PLL, constraints validation, physical PS/2 host, carrier keyboard firmware, audio playback in the GUI or bitstream is claimed. Audio RTL still runs. The GUI uses decoded PS/2 packets as explicitly requested for computer-mouse testing.
+
+## Adaptations and provenance
+
+Original inputs remain in `source/` and `reference/jmr-simulation/`. Local adapted RTL lives in `rtl/`, with hashes in `rtl-provenance.json`.
+
+- `mac128_top.sv`: standalone top, local RAM/ROM, constant original-128K configuration, track cache and simulation observations.
+- `dataController_top.sv`, `iwm.v`, `floppy.v`: thread cache ready/track through the drive; remove absent SCSI/CD, ADB and HD20 hardware in this fixed configuration.
+- `fx68k.sv`: simulator portability only: packed control structs and separate registered nanodecoder fields from combinational output assembly. No instruction/microcode changes.
+- `ps2_kbd.sv`: immutable key table declared as a localparam for Verilator compatibility.
+- `sd_spi_master.sv`: copied from JMR BASIC; preserved SPI initialization/timeout logic.
+- VIA: GHDL frontend converts original VHDL to build-local Verilog; no stub replaces the chip.
+
+`build.py` retains full compiler diagnostics in `build/core-build.log`. Warnings are recorded rather than fatal because the upstream core has pre-existing width/unused-port warnings; application success does not establish a warning-free hardware release.
+
+## Evidence so far
+
+The cache test checked 73,216 payload bytes across track changes and all five density zones, using 143 real simulated SPI sector reads and 14 completed track fills. Bad R7, bad OCR and a missing read token each kept the cache unavailable. A second test passed all 12 track-zero sectors through SD SPI, the cache, the actual floppy/GCR encoder and the GCR decoder: all payload bytes matched and no checksum rejects occurred.
+
+Cold-ROM execution has reached Happy Mac and Welcome to Macintosh on the actual raster display. Desktop, MacPaint interaction and save/reload acceptance must be recorded separately as each is demonstrated. The multi-week simulation requirement remains outstanding.
+
+## Controls and limits
+
+Run/Pause and Cold reset control the simulator. Click the display to give it focus; move the PC mouse and use the left button for Mac mouse input. Simulation runs slower than real time, so allow the displayed Mac cursor to catch up. The keyboard mapping covers letters, digits, common punctuation and basic control keys. Alt maps to Mac Command; the Windows/Super key maps to Option. Full keyboard acceptance remains work in progress.
+
+A read-only working image protects the collected originals. Saving a drawing is intentionally not an acceptance claim in this version.
