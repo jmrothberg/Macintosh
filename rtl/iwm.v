@@ -1,7 +1,7 @@
-/* IWM 
+/* IWM
 
    Mapped to $DFE1FF - $DFFFFF
-	
+
 	The 16 IWM one-bit registers are {8'hDF, 8'b111xxxx1, 8'hFF}:
 		0	$0		ca0L		CA0 off (0)
 		1	$200	ca0H		CA0 on (1)
@@ -19,15 +19,15 @@
 		13	$1A00	q6H		Q6 on
 		14	$1C00	q7L		Q7 off, read register
 		15	$1E00	q7H		Q7 on, write register
-	
+
 	Notes from IWM manual:
 	Serial data is shifted in/out MSB first, with a bit transferred every 2 microseconds.
 	When writing data, a 1 is written as a transition on writeData at a bit cell boundary time, and a 0 is written as no transition.
 	When reading data, a falling transition within a bit cell window is considered to be a 1, and no falling transition is considered a 0.
 	When reading data, the read data register will latch the shift register when a 1 is shifted into the MSB.
-	The read data register will be cleared 14 fclk periods (about 2 microseconds) after a valid data read takes place-- a valid data read 
+	The read data register will be cleared 14 fclk periods (about 2 microseconds) after a valid data read takes place-- a valid data read
 	   being defined as both /DEV being low and D7 (the MSB) outputting a one from the read data register for at least one fclk period.
-*/		
+*/
 
 module iwm
 (
@@ -44,7 +44,7 @@ module iwm
 	input _reset,
 	input selectIWM,
 	input _cpuRW,
-	input _cpuLDS,	
+	input _cpuLDS,
 	input [15:0] dataIn,
 	input [3:0] cpuAddrRegHi,
 	input SEL, // from VIA
@@ -56,10 +56,10 @@ module iwm
 	input drive800k,        // drive mechanism: see floppy.v's port comment
 	input [1:0] mediaSides, // what the medium said at mount: see floppy.v
 	input [8:0] disk_pwm,   // spindle duty index 0..399: see floppy.v's tachometer
-	
+
 	output [1:0] diskMotor,
 	output [1:0] diskAct,
-	
+
 	// interface to fetch data for internal drive
 	output [21:0] dskReadAddrInt,
 	input dskReadAckInt,
@@ -102,7 +102,7 @@ module iwm
 	wire [7:0] dataInLo = dataIn[7:0];
 	reg [7:0] dataOutLo;
 	assign dataOut = { 8'hBE, dataOutLo };
-	
+
 	// IWM state
 	reg ca0, ca1, ca2, lstrb, selectExternalDrive, q6, q7;
 	reg ca0Next, ca1Next, ca2Next, lstrbNext, selectExternalDriveNext, q6Next, q7Next;
@@ -113,7 +113,7 @@ module iwm
 	assign _iwmBusy       = ~(selectExternalDrive ? writeBusyExt : writeBusyInt);
 	assign _writeUnderrun = ~(selectExternalDrive ? writeUnderrunExt : writeUnderrunInt);
 
-	// floppy disk drives 
+	// floppy disk drives
 	reg diskEnableExt, diskEnableInt;
 	reg diskEnableExtNext, diskEnableIntNext;
 	wire newByteReadyInt;
@@ -276,7 +276,7 @@ module iwm
 
 	wire [7:0] readData = selectExternalDrive ? readDataExtSel : readDataInt;
 	wire newByteReady = selectExternalDrive ? newByteReadyExtSel : newByteReadyInt;
-	
+
 	// iwmMode is written and read back but no bit of it affects behaviour;
 	// latch mode is always L=1
 	reg [4:0] iwmMode;
@@ -333,9 +333,9 @@ module iwm
 						diskEnableIntNext <= cpuAddrRegHi[0];
 				3'h5: // external drive
 					selectExternalDriveNext <= cpuAddrRegHi[0];
-				3'h6: // Q6 
+				3'h6: // Q6
 					q6Next <= cpuAddrRegHi[0];
-				3'h7: // Q7 
+				3'h7: // Q7
 					q7Next <= cpuAddrRegHi[0];
 			endcase
 		end
@@ -366,17 +366,17 @@ module iwm
 			q7 <= q7Next;
 		end
 	end
-	
+
 	// read IWM state
 	always @(*) begin
 		dataOutLo = 8'hEF;
-		
+
 		// reading any IWM address returns state as selected by Q7 and Q6
-		case ({q7Next,q6Next}) 
+		case ({q7Next,q6Next})
 			2'b00: // data-in register (from disk drive) - MSB is 1 when data is valid
 				dataOutLo <= readDataLatch;
 			2'b01: // IWM status register - read only
-				dataOutLo <= { (selectExternalDriveNext ? senseExt : senseInt), 1'b0, diskEnableExt & diskEnableInt, iwmMode }; 
+				dataOutLo <= { (selectExternalDriveNext ? senseExt : senseInt), 1'b0, diskEnableExt & diskEnableInt, iwmMode };
 			2'b10: // handshake - read only
 				dataOutLo <= { _iwmBusy, _writeUnderrun, 6'b000000 };
 			2'b11: // IWM mode register when not enabled (write-only), or (write?) data register when enabled

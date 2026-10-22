@@ -178,4 +178,3 @@ struct SdCard {
         prev_cs_n = cs_n;
     }
 };
-

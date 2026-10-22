@@ -4,10 +4,10 @@
 	True interface has a writeReq control line, only 1-bit readData and writeData, and no clk.
 	True interface does not have newByteReady signal. Instead the IWM must watch the data in bit and synchronize with it to
 	   determine the timing and framing of bytes.
-	
+
 */
 
-/* Disk register (read):	
+/* Disk register (read):
 	    State-control lines       Register
   CA2    CA1    CA0    SEL    addressed    Information in register
 
@@ -20,13 +20,13 @@
   0		1		 1		  0		SWITCHED   	 Disk switched (1=yes?)
   0      1      1      1      TACH         Tachometer (produces 60 pulses for each rotation of the drive motor)
   1      0      0      0      RDDATA0      Read data, lower head, side 0
-  1      0      0      1      RDDATA1      Read data, upper head, side 1 
+  1      0      0      1      RDDATA1      Read data, upper head, side 1
   1      0      1      0      SUPERDR      Drive is a Superdrive (0=no, 1=yes)
   1      1      0      0      SIDES        Single- or double-sided drive (0=single side, 1=double side)
   1      1      0      1      READY        0 = yes
   1      1      1      0      INSTALLED	 0 = yes
   1      1      1      1      DRVIN        400K/800K: Drive installed (0=drive is present), Superdrive: Inserted disk capacity (0=HD, 1=DD)
-	
+
 	Disk registers (write):
     Control lines      Register
   CA1    CA0    SEL    addressed    Register function
@@ -36,7 +36,7 @@
   0      1      0      STEP         Step the drive head one track (setting to 0 performs a step, returns to 1 when step is complete)
   1      0      0      MOTORON      Turn on/off drive motor (0=on, 1=off)
   1      1      0      EJECT        Eject the disk (writing 1 ejects the disk)
-	
+
 */
 
 `define DRIVE_REG_DIRTN		0  /* R/W: step direction (0=toward track 79, 1=toward track 0) */
@@ -121,7 +121,7 @@ module floppy
  assign cache_track = driveTrack;
 	reg driveSide;
 	reg [7:0] diskDataIn; // incoming byte from the floppy disk
-	
+
 	// read drive registers
 	wire [15:0] driveRegsAsRead = {
 		1'b0, // DRVIN = yes
@@ -149,12 +149,12 @@ module floppy
 	// latch incoming data
 	reg [7:0] dskReadDataLatch;
 	always @(posedge clk) if(cep && dskReadAckD) dskReadDataLatch <= dskReadData;
-		
+
 	wire [7:0] dskReadDataEnc;
-	
+
 	reg old_newByteReady;
 	always @(posedge clk) old_newByteReady <= newByteReady;
-	
+
 	// format relay signals, driven by the write path below
 	wire        secAmark;
 	wire [3:0]  secAmarkSector;
@@ -170,7 +170,7 @@ module floppy
 		.ready	( ~old_newByteReady & newByteReady ),
 
 		.rst     ( !_reset || !cache_ready ),
-		
+
 		.side    ( driveSide ),
 		.sides   ( doubleSidedDisk ),
 		.track   ( driveTrack ),
@@ -343,23 +343,23 @@ module floppy
 		.done         ( dskCommitDone ),
 		.committed_addr ( dskCommitAddr )
 	);
-	
+
 	wire [3:0] driveReadAddr = {ca2,ca1,ca0,SEL};
-	
+
 	// a byte is read or written every 128 clocks (2 us per bit * 8 bits = 16 us, @ 8 MHz = 128 clocks)
 	// The CPU must poll for data at least this often, or else an overrun will occur.
-	reg [6:0] diskDataByteTimer; 
-	reg [7:0] diskImageData;	
+	reg [6:0] diskDataByteTimer;
+	reg [7:0] diskImageData;
 	reg readyToAdvanceHead;
 	always @(posedge clk or negedge _reset) begin
-		if (_reset == 0) begin		
+		if (_reset == 0) begin
 			driveSide <= 0;
 			diskImageData <= 8'h00;
 			diskDataIn <= 8'hFF;
 			diskDataByteTimer <= 0;
 			readyToAdvanceHead <= 1;
 			newByteReady <= 1'b0;
-		end 
+		end
 		else if (!cache_ready) begin
  newByteReady <= 0; diskImageData <= 0; diskDataIn <= 8'hFF; diskDataByteTimer <= 0;
  end else begin
@@ -370,7 +370,7 @@ module floppy
 				newByteReady <= 1;
 				diskDataByteTimer <= 1;  // make timer run again
 
-				// clear diskImageData after it's used, so we can tell when we get a new one from the disk	
+				// clear diskImageData after it's used, so we can tell when we get a new one from the disk
 				diskImageData <= 0;
 
 				// for debugging, don't advance the head until the IWM says it's ready
@@ -386,7 +386,7 @@ module floppy
 				newByteReady <= 1'b0;
 
 				if (dskReadAck) begin
-					// whenever ACK is received, store the data from the current diskImageAddr 
+					// whenever ACK is received, store the data from the current diskImageAddr
 					diskImageData <= dskReadDataEnc;  // xyz
  				end
 
@@ -396,12 +396,12 @@ module floppy
 			end
 
 			// switch drive sides if DRIVE_REG_RDDATA0 or DRIVE_REG_RDDATA1 are read
-			// TODO: we don't know if this is a true read, since we don't know if IWM is selected or 
+			// TODO: we don't know if this is a true read, since we don't know if IWM is selected or
 			// could be bad if we use this test to flush a cache of encoded disk data
 			if (driveReadAddr == `DRIVE_REG_RDDATA0 && lstrb == 1'b0)
 				driveSide <= 0;
 			if (driveReadAddr == `DRIVE_REG_RDDATA1 && lstrb == 1'b0)
-				driveSide <= 1;	
+				driveSide <= 1;
 		end
 	end
 	end
@@ -415,15 +415,15 @@ module floppy
 	assign readData = _enable ? 8'hFF :
 	                  (driveReadAddr == `DRIVE_REG_RDDATA0 || driveReadAddr == `DRIVE_REG_RDDATA1) ? diskDataIn :
 							{ driveRegsAsRead[driveReadAddr], 7'h00 };
-		
+
 	// write drive registers
 	wire [2:0] driveWriteAddr = {ca1,ca0,SEL};
-	
+
 	// DRIVE_REG_DIRTN		0  /* R/W: step direction (0=toward track 79, 1=toward track 0) */
 	always @(posedge clk or negedge _reset) begin
-		if (_reset == 1'b0) begin		
+		if (_reset == 1'b0) begin
 			driveRegs[`DRIVE_REG_DIRTN] <= 1'b0;
-		end 
+		end
 		else if(cep && _enable == 1'b0 && lstrbEdge == 1'b1 && driveWriteAddr == `DRIVE_REG_DIRTN) begin
 			driveRegs[`DRIVE_REG_DIRTN] <= ca2;
 		end
@@ -435,12 +435,12 @@ module floppy
 	// disk in drive indicators
 	reg [23:0] ejectIndicatorTimer;
 	assign diskEject = (ejectIndicatorTimer != 0);
-	
+
 	always @(posedge clk or negedge _reset) begin
-		if (_reset == 1'b0) begin		
+		if (_reset == 1'b0) begin
 			driveRegs[`DRIVE_REG_CSTIN] <= 1'b1;
 			ejectIndicatorTimer <= 24'd0;
-		end 
+		end
 		else if(cep) begin
 			if (_enable == 1'b0 && lstrbEdge == 1'b1 && driveWriteAddr == `DRIVE_REG_EJECT && ca2 == 1'b1) begin
 				// eject the disk
@@ -477,9 +477,9 @@ module floppy
 	//`define DRIVE_REG_STEP		2  /* R: drive head stepping (1 = complete) */
 												/* W: 0 = step drive head */
 	always @(posedge clk or negedge _reset) begin
-		if (_reset == 1'b0) begin	
-			driveTrack <= 0; 
-		end 
+		if (_reset == 1'b0) begin
+			driveTrack <= 0;
+		end
 		else if(cep && _enable == 1'b0 && lstrbEdge == 1'b1 && driveWriteAddr == `DRIVE_REG_STEP && ca2 == 1'b0) begin
 			if (driveRegs[`DRIVE_REG_DIRTN] == 1'b0 && driveTrack != 7'h4F) begin
 				driveTrack <= driveTrack + 1'b1;
@@ -489,12 +489,12 @@ module floppy
 			end
 		end
 	end
-	
+
 	// DRIVE_REG_MOTORON	4  /* R/W: 0 = motor on */
 	always @(posedge clk or negedge _reset) begin
-		if (_reset == 1'b0) begin		
+		if (_reset == 1'b0) begin
 			driveRegs[`DRIVE_REG_MOTORON] <= 1'b1;
-		end 
+		end
 		else if (cep && _enable == 1'b0 && lstrbEdge == 1'b1 && driveWriteAddr == `DRIVE_REG_MOTORON) begin
 			driveRegs[`DRIVE_REG_MOTORON] <= ca2;
 		end
@@ -511,7 +511,7 @@ module floppy
 
 	   RPM per Guide to the Macintosh Family Hardware; sonydriv.c labels the
 	   same rows 500/550/600/675/750.
-		
+
 		Experimentally determined toggle rates for Plus Too with 8.125 MHz CPU clock:
 		TACH Half Period Clocks		Resulting Timing Value
 					9996					$117B (4475)
@@ -520,10 +520,10 @@ module floppy
 					7463  				$176A (5994)
 					6634					$1A56 (6742)
 	*/
-	
-	reg [13:0] driveTachTimer; 
+
+	reg [13:0] driveTachTimer;
 	reg [13:0] driveTachBase;
-	
+
 	always @(*) begin
 		case (driveTrack[6:4])
 			0: // tracks 0-15
@@ -544,12 +544,12 @@ module floppy
 	wire [13:0] pwm_span   = {disk_pwm, 4'b0} + {5'b0, disk_pwm}; // index*17
 	wire [13:0] pwm_period = 14'd11686 - pwm_span;                // 11686..4903
 	wire [13:0] driveTachPeriod = drive800k ? driveTachBase : pwm_period;
-	
+
 	always @(posedge clk or negedge _reset) begin
-		if (_reset == 1'b0) begin		
+		if (_reset == 1'b0) begin
 			driveRegs[`DRIVE_REG_TACH] <= 1'b0;
 			driveTachTimer <= 0;
-		end 
+		end
 		else if(cep) begin
 			if (driveTachTimer == driveTachPeriod) begin
 				driveTachTimer <= 0;
@@ -559,5 +559,5 @@ module floppy
 				driveTachTimer <= driveTachTimer + 1'b1;
 			end
 		end
-	end	
+	end
 endmodule

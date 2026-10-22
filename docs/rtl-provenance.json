@@ -1,37 +1,37 @@
 [
   {
     "file": "rtl/dataController_top.sv",
-    "sha256": "6e83f6efc191f303366e6f866a9c0b4c2adbb3ff2a727bf50dbb03269e69e700",
+    "sha256": "ecb64161ce8dff6d7f0368b11f43fd1bc824fa237ea30e7880ef84ed2efd0233",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/dataController_top.sv",
     "original_sha256": "a7978312d01a7fa747adcc98d7c85376083a577710c8db28ccf27e95dd997a76"
   },
   {
     "file": "rtl/floppy.v",
-    "sha256": "e749195e2962df44b4cd1ae859ae363df0ccfa65edd8a52d239dc04d916bebb5",
+    "sha256": "968135aec0f9c5d64ae9c6bf07718e1edd441d205f7a6a46088a76e1bbbf09f1",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/floppy.v",
     "original_sha256": "e3c0f534c3413e315ff0cded4e58f1f32688a88facb9e6f6f2882d4b20bfafa4"
   },
   {
     "file": "rtl/fx68k.sv",
-    "sha256": "112cb4a5a798b9545f6fc56f3ee3390953b3e395eeed4711497e0403dc450e79",
+    "sha256": "c0a41e45886943c33ee5353a8d57c884f29ef4bfd62024ebe5efd8edb1d377f5",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/fx68k/fx68k.sv",
     "original_sha256": "c55fbd2767bc533f2120999353f30b44b03f85a184eecaefdec7eda372766663"
   },
   {
     "file": "rtl/iwm.v",
-    "sha256": "4b735971552090e1e9aa2b28fae37f7be304409034cad8221698c6fd81549c28",
+    "sha256": "fea53b17bf35cab757d630ec87ea9583be0e2d05b2089b400303684f6c78f3c8",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/iwm.v",
     "original_sha256": "4263cdffd972a5219bc111b2332fe7b29e0431d634ec41452ddc6d1a545a4f1c"
   },
   {
     "file": "rtl/mac128_top.sv",
-    "sha256": "77da29856dbfa87f57c5bbc9742bc8996b7c0e2b6ece2261f2caf015223184c4",
+    "sha256": "3d255e9d052af165365454df76ee52829d2e060457a07770968741d348f891b1",
     "original": "new Macintosh integration",
     "original_sha256": null
   },
   {
     "file": "rtl/ps2_kbd.sv",
-    "sha256": "6bfd0bb9af5622f6a1d9f99d7cae776e5dda1e49a495c1b93a3f6c456147c083",
+    "sha256": "8630855b2899541f1a60b1abf9ecbad279e3b65fd511e73fb5402dccfcdd67a1",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/ps2_kbd.sv",
     "original_sha256": "ae442f3dbfe80cd596a4b22291e6a4ab5bb4cd92fe180ed33259de9433b6c7ce"
   },

@@ -29,7 +29,7 @@ Original inputs remain in `source/` and `reference/jmr-simulation/`. Local adapt
 
 The cache test checked 73,216 payload bytes across track changes and all five density zones, using 143 real simulated SPI sector reads and 14 completed track fills. Bad R7, bad OCR and a missing read token each kept the cache unavailable. A second test passed all 12 track-zero sectors through SD SPI, the cache, the actual floppy/GCR encoder and the GCR decoder: all payload bytes matched and no checksum rejects occurred.
 
-Cold-ROM execution has reached Happy Mac and Welcome to Macintosh on the actual raster display. Desktop, MacPaint interaction and save/reload acceptance must be recorded separately as each is demonstrated. The multi-week simulation requirement remains outstanding.
+Cold-ROM execution has reached Happy Mac, Welcome to Macintosh and the Finder desktop with the Write/Paint disk and Trash on the actual raster display. MacPaint interaction and save/reload acceptance must be recorded separately as each is demonstrated. The multi-week simulation requirement remains outstanding.
 
 ## Controls and limits
 

@@ -12,7 +12,7 @@ module ps2_kbd
 
 	input [10:0] ps2_key,
 	output reg   capslock,
-	 
+
 	input  [7:0] data_out,
 	input			 strobe_out,
 
@@ -62,7 +62,7 @@ always@(posedge clk or posedge reset) begin
 	else if(ce) begin
 		/* reset counter on command from Mac */
 		if (strobe_out)
-			pacetimer <= 0;		  
+			pacetimer <= 0;
 		else if (!tick_long)
 			pacetimer <= pacetimer + 1'd1;
 	end
@@ -79,20 +79,20 @@ always@(posedge clk or posedge reset) begin
 		if (strobe_out | strobe_in)
 			inquiry_active <= 0;
 		else if (tick_short)
-			inquiry_active <= cmd_inquiry;		  
-	end	
+			inquiry_active <= cmd_inquiry;
+	end
 end
 
 wire pop_key = (cmd_instant & tick_short) | (inquiry_active & tick_long) | (inquiry_active & key_pending);
 
 /* Reply to Mac */
-assign strobe_in = ((cmd_model | cmd_test) & tick_short) | pop_key;	
+assign strobe_in = ((cmd_model | cmd_test) & tick_short) | pop_key;
 
 /* Data to Mac */
 assign data_in = cmd_test 	  ? 8'h7d :
 		           cmd_model	  ? 8'h0b :
-		           key_pending ? (keymac[9] ? {keymac[7],7'h71} : keymac[8] ? 8'h79 : keymac[7:0]) : 
-		                         8'h7b;	
+		           key_pending ? (keymac[9] ? {keymac[7],7'h71} : keymac[8] ? 8'h79 : keymac[7:0]) :
+		                         8'h7b;
 
 wire press        = ps2_key[9];
 wire capslock_key = (ps2_key[8:0] == 'h58);
@@ -106,20 +106,20 @@ always @(posedge clk) begin
 		if(old_stb != ps2_key[10]) begin
 			/* Capslock handling */
 			if(capslock_key && press) capslock <= ~capslock;
-			
+
 			if(!key_pending && !(capslock_key && capslock)) begin
 				key_pending <= 1;
 				keymac <= {key_code[9:8],~press,key_code[6:0]};
 			end
 		end
-		
+
 		if (pop_key) begin
 			if (keymac[9]) keymac[9] <= 0;
 			else if (keymac[8]) keymac[8] <= 0;
 			else key_pending <= 0;
 		end
 	end
-	
+
 	if (cmd_model | cmd_test | reset) key_pending <= 0;
 	if (reset) capslock <= 0;
 end
@@ -214,7 +214,7 @@ localparam [9:0] code[512] =
 	/* 052 */ 9'h04f,	//'"
 	/* 053 */ 9'h07b,
 	/* 054 */ 9'h043,	//[
-	/* 055 */ 9'h031,	// = 
+	/* 055 */ 9'h031,	// =
 	/* 056 */ 9'h07b,
 	/* 057 */ 9'h07b,
 	/* 058 */ 9'h073,	//CAPSLOCK
@@ -432,7 +432,7 @@ localparam [9:0] code[512] =
 	/* 12c */ 9'h07b,
 	/* 12d */ 9'h07b,
 	/* 12e */ 9'h07b,
-	/* 12f */ 9'h07b,	
+	/* 12f */ 9'h07b,
 	/* 130 */ 9'h07b,
 	/* 131 */ 9'h07b,
 	/* 132 */ 9'h07b,
