@@ -54,7 +54,7 @@ Do not cache a whole 400 KB floppy alongside 128 KiB RAM and 64 KiB ROM in BRAM:
 
 The physical SD card connects over `SD_SCK`, `SD_MOSI`, `SD_MISO` and `SD_CS_N`. A new standalone FPGA service must initialize the card, locate disk-image files, read blocks and supply the floppy model. MiSTer's Linux/HPS currently supplies host services; the JMR card does not have that HPS.
 
-A proposed first version selects a fixed named 400 KB MFS image and supports read-only boot. A later selector can mount an internal and external disk and implement safe writeback, eject, card removal and interrupted-write behavior. The desktop and applications reside inside the Macintosh disk images, not as loose FAT files.
+The current simulator uses a raw 400 KB MFS image at SD LBA 0, an 8 KiB track cache and a 512-byte sector write buffer. Validated GCR sectors are written through SD CMD24; the GUI maintains a separate writable working image. FAT file selection, a second drive, card removal and interrupted-write recovery remain future work. The desktop and applications reside inside the Macintosh disk images, not as loose FAT files.
 
 The prepared disks are:
 
@@ -121,8 +121,8 @@ The preferred user experience is automatic selection of a bootable image on SD a
 - Mouse: obtain/confirm a native PS/2 mouse, bidirectional level shifting, regulated 5 V power and the documented harness. Implement the physical PS/2 host; the upstream packet decoder is not that host. Electrical bench validation remains outstanding.
 - Keyboard: the existing character UART discards key releases and modifier state. Full Macintosh input needs a physical-event bridge mode and translation; firmware is not yet changed.
 - Simulation: the preserved Tkinter GUI/server are reuse references, not a working Mac simulator. Resolve the VHDL VIA simulation path alongside Verilog/SystemVerilog before integration.
-- Software: ROM and original MFS images are collected and structurally checked, not boot-tested. January 1984 software has historical bugs; retain it as the original baseline and prepare the already-downloaded later 128K-compatible releases as a comparison before diagnosing every failure as RTL. Dark Castle is excluded from 128K acceptance.
-- Persistence: read-only boot/drawing is the first milestone. Saving requires tested writeback, disk integrity checks and an untouched original plus working copy. A second virtual floppy may improve document workflow later.
+- Software: ROM and original MFS images are collected, structurally checked and now boot-tested through Finder and MacPaint launch. January 1984 software has historical bugs; retain it as the original baseline and prepare the already-downloaded later 128K-compatible releases as a comparison before diagnosing every failure as RTL. Dark Castle is excluded from 128K acceptance.
+- Persistence: MacPaint needs writable scratch space even before drawing. Sector writeback and reset/readback tests pass; application-level drawing and save/reload must also pass using an untouched original plus working copy. A second virtual floppy may improve document workflow later.
 
 ### Proposed order after review
 

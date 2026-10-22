@@ -139,11 +139,11 @@ struct SdCard {
         } else {
             if (--write_crc_left == 0) {
                 size_t off = (size_t)write_lba * SD_SECTOR;
-                if (off + SD_SECTOR <= image.size())
+                if (!std::getenv("MAC_SD_REJECT_WRITE") && off + SD_SECTOR <= image.size())
                     std::memcpy(&image[off], write_buf.data(), SD_SECTOR);
                 // NEW: data-response + multi-byte busy (old master that skips
                 // busy poll leaves the bus mid-busy / fails a strict card).
-                push(0x05);
+                push(std::getenv("MAC_SD_REJECT_WRITE") ? 0x0D : 0x05);
                 for (unsigned i = 0; i < SD_WRITE_BUSY_BYTES; i++)
                     push(0x00);
                 push(0xFF);

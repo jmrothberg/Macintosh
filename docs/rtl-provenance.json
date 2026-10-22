@@ -25,7 +25,7 @@
   },
   {
     "file": "rtl/mac128_top.sv",
-    "sha256": "3d255e9d052af165365454df76ee52829d2e060457a07770968741d348f891b1",
+    "sha256": "89f8ac0241b3ea0037db18fe00a17f791b3a3cbdffdae21eda6187d8edc321f2",
     "original": "new Macintosh integration",
     "original_sha256": null
   },
@@ -43,7 +43,7 @@
   },
   {
     "file": "rtl/track_cache.sv",
-    "sha256": "659f3904c965b0a2571e643991c5a3bd852cec2219fedea0d3c3134967e51a4f",
+    "sha256": "fa18cdc54f1e99658ba450f2601847cd33cef3e1f6b96a3e4f589ce4af1750cd",
     "original": "new Macintosh integration",
     "original_sha256": null
   }

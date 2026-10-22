@@ -2,17 +2,27 @@
 // No CPU memory or host file callbacks. Out-of-range tracks never become ready.
 module track_cache(input clk,reset,input [6:0] track,input [21:0] addr,
  output reg [7:0] data, output ready, output [7:0] status,
+ input [21:0] wr_addr,input [15:0] wr_data,input wr_req,output reg wr_ack,
+ output reg [31:0] writes,output reg write_error,
  output reg [31:0] fills, output sd_sck,sd_mosi,sd_cs_n,input sd_miso);
  reg [7:0] bytes[0:8191];
+ reg [15:0] write_buffer[0:255];
+ reg write_seen,collecting,pending;
+ reg [9:0] write_sector;
+ reg [8:0] expected_word;
+ wire [15:0] sd_write_word=write_buffer[ba[8:1]];
+ wire [7:0] sd_write_byte=ba[0]?sd_write_word[7:0]:sd_write_word[15:8];
  reg [6:0] loaded_track;
  reg valid;
  reg [9:0] base_sector;
  reg [3:0] sectors,sector;
  reg [7:0] cmd;
  reg [31:0] lba;
+ wire [7:0] sd_status;
+ assign status=sd_status | (write_error ? 8'h04 : 8'h00);
  wire done,we; wire [8:0] ba; wire [7:0] bd;
  reg [2:0] state;
- assign ready=valid && loaded_track==track && track<80;
+ assign ready=valid && !collecting && !pending && !write_error && loaded_track==track && track<80;
  wire [21:0] offset=addr-{3'b0,base_sector,9'b0};
  always @(posedge clk) data<=ready && offset<8192 ? bytes[offset[12:0]] : 8'hff;
  function automatic [9:0] track_base(input [6:0] t);
@@ -23,27 +33,45 @@ module track_cache(input clk,reset,input [6:0] track,input [21:0] addr,
   else track_base=672+(t-64)*8;
  endfunction
  sd_spi_master #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
- .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(status),.ack_done(done),
+ .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
- .buf_addr(ba),.buf_wdata(bd),.buf_rdata(8'hff),.buf_we(we));
+ .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we));
  always @(posedge clk) begin
-  if(reset) begin state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;end
+  if(reset) begin state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;write_seen<=0;collecting<=0;pending<=0;wr_ack<=0;writes<=0;write_error<=0;expected_word<=0;write_sector<=0;end
   else begin
-   cmd<=0;
+   cmd<=0;wr_ack<=0;
+   if(!wr_req) write_seen<=0;
+   // Drain one checksum-validated GCR sector. Last-word ACK waits for SD commit.
+   if(wr_req && !write_seen && !pending && !write_error) begin
+    if(wr_addr[0] || wr_addr>=409600 || wr_addr[8:1]!=expected_word[7:0] ||
+       (collecting && wr_addr[18:9]!=write_sector)) begin write_error<=1;valid<=0;end
+    else begin
+     write_buffer[wr_addr[8:1]]<=wr_data;write_seen<=1;collecting<=1;valid<=0;
+     if(!collecting) write_sector<=wr_addr[18:9];
+     if(wr_addr[8:1]==255) begin pending<=1;expected_word<=0;end
+     else begin wr_ack<=1;expected_word<=expected_word+1;end
+    end
+   end
    if(we && state==4) bytes[{sector,ba}]<=bd;
    case(state)
     0:begin cmd<=1;state<=1;end
     1:if(done) state<=status[2]?5:2;
-    2:if(!ready && track<80) begin
+    2:if(pending) begin lba<={22'b0,write_sector};state<=6;end
+      else if(!collecting && !write_error && !ready && track<80) begin
       valid<=0;loaded_track<=track;base_sector<=track_base(track);
       lba<={22'b0,track_base(track)};sector<=0;sectors<=12-(track>>4);state<=3;
     end
     3:begin cmd<=2;state<=4;end
     4:if(done) begin
       if(status[2]) state<=5;
-      else if(loaded_track!=track) state<=2;
+      else if(collecting || pending || loaded_track!=track) state<=2;
       else if(sector+1==sectors) begin valid<=1;fills<=fills+1;state<=2;end
       else begin sector<=sector+1;lba<=lba+1;state<=3;end
+    end
+    6:begin cmd<=3;state<=7;end
+    7:if(done) begin
+     if(status[2]) begin write_error<=1;state<=5;end
+     else begin pending<=0;collecting<=0;valid<=0;wr_ack<=1;writes<=writes+1;state<=2;end
     end
     5:begin valid<=0;end // fail closed until explicit reset; never publish partial data
     default:state<=0;

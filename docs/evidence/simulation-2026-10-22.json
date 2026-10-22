@@ -1,6 +1,6 @@
 {
   "date": "2026-10-22",
-  "configuration": "original 128K, ROM 28BA61CE, read-only SD SPI raw image, 8KiB track cache",
+  "configuration": "original 128K, ROM 28BA61CE, writable SD SPI raw working image, 8KiB track cache + 512B write buffer",
   "tests": {
     "cache_payload_bytes": 73216,
     "cache_spi_reads": 143,
@@ -12,16 +12,19 @@
     ],
     "gcr_track_zero_sectors": 12,
     "gcr_payload_bytes": 6144,
-    "gcr_checksum_rejects": 0
+    "gcr_checksum_rejects": 0,
+    "writeback": "Four sectors, complete image comparison, reset/readback, invalid address and rejected SD response"
   },
   "boot_observed": [
     "Happy Mac",
     "Welcome to Macintosh",
     "Finder menu bar",
-    "Finder desktop with Write/Paint disk and Trash"
+    "Finder desktop with Write/Paint disk and Trash",
+    "Finder Write/Paint window listing MacPaint and MacWrite",
+    "MacPaint application window and tool palette"
   ],
   "not_yet_verified": [
-    "MacPaint launch/drawing",
+    "MacPaint drawing",
     "save/reload",
     "physical board",
     "multi-week simulation"
@@ -29,5 +32,8 @@
   "assets": {
     "roms/Macintosh-128K-28BA61CE.rom": "13fe8312cf6167a2bb4351297b48cc1ee29c523b788e58270434742bfeda864c",
     "disks/MacWrite-1.0-MacPaint-1.0.dsk": "3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0"
-  }
+  },
+  "observed_issues": [
+    "First read-only MacPaint launch could not obtain working space; writable image retest pending"
+  ]
 }

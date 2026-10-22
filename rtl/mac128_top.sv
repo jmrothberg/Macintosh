@@ -1,6 +1,6 @@
 // Standalone 128K simulation integration. No MiSTer HPS or SDRAM.
 module mac128_top(input clk_sys, input reset, input [24:0] ps2_mouse,
- input [10:0] ps2_key, input sd_miso, output sd_sck,sd_mosi,sd_cs_n,
+ input [10:0] ps2_key, input write_protect, input sd_miso, output sd_sck,sd_mosi,sd_cs_n,
  output pixelOut,hsync,vsync, output _hblank,_vblank,
  output [23:0] cpuAddr, output [15:0] cpuDataOut,
  output [7:0] storage_status, output cache_ready, output [6:0] cache_track,
@@ -43,8 +43,11 @@ module mac128_top(input clk_sys, input reset, input [24:0] ps2_mouse,
    end
  end
  wire [7:0] disk_byte;
+ wire [21:0] disk_wr_addr;wire [15:0] disk_wr_data;wire disk_wr_req,disk_wr_ack;
+ wire [31:0] disk_writes;wire disk_write_error;
  wire [15:0] sdram_do = dskReadAckInt ? {disk_byte,disk_byte} : dskReadAckExt ? 16'hffff : mem_q;
  track_cache cache(.clk(clk_sys),.reset(reset),.track(cache_track),.addr(dskReadAddrInt),
+ .wr_addr(disk_wr_addr),.wr_data(disk_wr_data),.wr_req(disk_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
  .data(disk_byte),.ready(cache_ready),.status(storage_status),.fills(cache_fills),
  .sd_sck(sd_sck),.sd_mosi(sd_mosi),.sd_miso(sd_miso),.sd_cs_n(sd_cs_n));
 fx68k fx68k (
@@ -229,11 +232,11 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV)) dc0
 	.diskMotor(diskMotor),
 	.diskAct(diskAct),
 
-	.writeProtect(2'b11),
-	.dskWriteAddrInt(),
-	.dskWriteDataInt(),
-	.dskWriteReqInt(),
-	.dskWriteAckInt(1'b0),
+	.writeProtect({1'b1,write_protect}),
+	.dskWriteAddrInt(disk_wr_addr),
+	.dskWriteDataInt(disk_wr_data),
+	.dskWriteReqInt(disk_wr_req),
+	.dskWriteAckInt(disk_wr_ack),
 	.dskWriteAddrExt(),
 	.dskWriteDataExt(),
 	.dskWriteReqExt(),

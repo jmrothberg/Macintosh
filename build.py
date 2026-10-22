@@ -30,9 +30,13 @@ def main():
   with (BUILD/'cache-build.log').open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
   exe=str(BUILD/'cache/Vtrack_cache')
   subprocess.run([exe],check=True)
-  for fault in ['JMR_SD_BAD_R7','JMR_SD_BAD_OCR','JMR_SD_DROP_FIRST_READ_TOKEN']:subprocess.run([exe],env={**os.environ,fault:'1'},check=True)
+  for fault in ['JMR_SD_BAD_R7','JMR_SD_BAD_OCR','JMR_SD_DROP_FIRST_READ_TOKEN','MAC_SD_REJECT_WRITE']:subprocess.run([exe],env={**os.environ,fault:'1'},check=True)
   gcr_files=[ROOT/'sim/gcr_test.sv',ROOT/'rtl/track_cache.sv',ROOT/'rtl/sd_spi_master.sv',ROOT/'rtl/floppy.v']+[SRC/'rtl'/n for n in ['floppy_track_encoder.v','floppy_track_decoder.v','floppy_write_committer.v']]
   cmd=['verilator','--cc','--exe','--build','-j','4','--top-module','gcr_test','--Mdir',str(BUILD/'gcr'),'-Wno-fatal']+list(map(str,gcr_files))+[str(ROOT/'sim/test_gcr.cpp')]
   with (BUILD/'gcr-build.log').open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
   subprocess.run([str(BUILD/'gcr/Vgcr_test')],check=True)
+  write_files=[ROOT/'sim/gcr_write_test.sv']+gcr_files[1:]
+  cmd=['verilator','--cc','--exe','--build','-j','4','--top-module','gcr_write_test','--Mdir',str(BUILD/'gcr_write'),'-Wno-fatal']+list(map(str,write_files))+[str(ROOT/'sim/test_gcr_write.cpp')]
+  with (BUILD/'gcr-write-build.log').open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
+  subprocess.run([str(BUILD/'gcr_write/Vgcr_write_test')],check=True)
 if __name__=='__main__':main()

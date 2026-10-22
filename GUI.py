@@ -13,7 +13,7 @@ class Backend:
         self.thread=threading.Thread(target=self.worker,daemon=True);self.thread.start()
     def worker(self):
         try:
-            self.proc=subprocess.Popen([str(ROOT/'build/core/Vmac128_top'),str(self.disk)],cwd=ROOT/'build',stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=(ROOT/'build/gui-server.log').open('w'),text=True)
+            self.proc=subprocess.Popen([str(ROOT/'build/core/Vmac128_top'),str(self.disk),'--writable'],cwd=ROOT/'build',stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=(ROOT/'build/gui-server.log').open('w'),text=True)
             def q(cmd):
                 self.proc.stdin.write(cmd+'\n');self.proc.stdin.flush();s=self.proc.stdout.readline()
                 if not s:raise RuntimeError('RTL server exited; see build/gui-server.log')
@@ -30,15 +30,19 @@ class Backend:
                                 while dx or dy:
                                     sx=max(-32,min(32,dx));sy=max(-32,min(32,dy));q(f'MOUSE {sx} {sy} {button}');q('RUN 600000');dx-=sx;dy-=sy
                                 if b!=button:
-                                    button=b;q(f'MOUSE 0 0 {button}');q('RUN 1100000')
+                                    button=b;q(f'MOUSE 0 0 {button}');q('RUN 3000000')
                             elif cmd[0]=='key':q(f'KEY {cmd[1]} {cmd[2]}');q('RUN 1000000')
                             elif cmd[0]=='reset':q('RESET')
                     except queue.Empty:pass
                     if self.running:q('RUN 500000')
                     else:time.sleep(.05)
                     status=q('STATUS');(ROOT/'build/gui-status.txt').write_text(status+'\n');q(f'FRAME {frame}');im=Image.open(frame).copy()
-                    if self.frames.full():self.frames.get_nowait()
-                    self.frames.put((im,status))
+                    try:self.frames.put_nowait((im,status))
+                    except queue.Full:
+                        try:self.frames.get_nowait()
+                        except queue.Empty:pass
+                        try:self.frames.put_nowait((im,status))
+                        except queue.Full:pass
             q('QUIT');self.proc.wait(timeout=5)
         except Exception as e:self.error=str(e)
     def close(self):
@@ -56,7 +60,7 @@ class App:
         self.root=tk.Tk();self.root.title('Macintosh 128K — RTL simulation');self.backend=Backend(disk)
         bar=ttk.Frame(self.root);bar.pack(fill='x');self.pause=ttk.Button(bar,text='Pause',command=self.toggle);self.pause.pack(side='left',padx=8,pady=6)
         ttk.Button(bar,text='Cold reset',command=lambda:self.backend.commands.put(('reset',))).pack(side='left')
-        ttk.Label(bar,text='128K RAM · original ROM · SD SPI + 8K track cache · read-only disk').pack(side='left',padx=16)
+        ttk.Label(bar,text='128K RAM · original ROM · SD SPI + 8K track cache · writable working disk').pack(side='left',padx=16)
         self.screen=ScanoutScreen(self.root);self.status=tk.StringVar(value='Starting original ROM; RTL simulation runs slower than real hardware.');ttk.Label(self.root,textvariable=self.status).pack(fill='x',padx=8)
         ttk.Label(self.root,text='Click the Mac display to focus. Mouse movement and left button control the Mac. Initial boot takes several minutes.').pack(padx=8,pady=6)
         self.last=None;self.buttons=0;self.dx=0;self.dy=0;self.held=set()
@@ -101,4 +105,16 @@ class App:
     def close(self):self.backend.close();self.root.destroy()
     def run(self):self.root.mainloop()
 if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--disk',type=Path,default=ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk');args=p.parse_args();App(args.disk.resolve()).run()
+    p=argparse.ArgumentParser();p.add_argument('--disk',type=Path,default=ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk');p.add_argument('--macpaint',action='store_true',help='Create/use a separate working disk with MacPaint as the startup application');args=p.parse_args()
+    source=args.disk.resolve()
+    working=ROOT/'disks/working'/((source.stem+'-macpaint' if args.macpaint else source.stem)+'.dsk')
+    working.parent.mkdir(parents=True,exist_ok=True)
+    if not working.exists():
+        image=bytearray(source.read_bytes())
+        if len(image)!=409600:raise SystemExit('Expected a raw 400KiB disk image')
+        if args.macpaint:
+            if image[:2]!=b'LK':raise SystemExit('Boot block signature missing')
+            # Standard boot-block bbHelloName; System and Finder are unchanged.
+            image[90:106]=b'\x08MacPaint'+bytes(7)
+        working.write_bytes(image)
+    App(working).run()

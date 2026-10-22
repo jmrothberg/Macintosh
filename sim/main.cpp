@@ -4,12 +4,14 @@
 #include <sstream>
 #include <algorithm>
 #include <memory>
+#include <filesystem>
 #include "Vmac128_top.h"
 #include "Vmac128_top___024root.h"
 #include "verilated.h"
 #include "sd_card.h"
 #include "Vmac128_top_floppy.h"
 static std::unique_ptr<Vmac128_top> t;
+static bool writable=false;static std::string disk_path;static unsigned long flushed_writes=0;
 static SdCard sd; static uint64_t cycles=0,frames=0;
 static FILE *trace=nullptr; static bool prev_as=true; static unsigned trace_count=0;
 static unsigned char fb[512*342];static bool ph=false,pv=false;static int x=0,y=0;
@@ -22,15 +24,23 @@ void tick(){
  prev_as=t->debug_as;ph=t->_hblank;pv=t->_vblank;cycles++;
 }
 void run(uint64_t n){for(uint64_t i=0;i<n;i++)tick();}
-void reset(){t.reset(new Vmac128_top);t->sd_miso=1;t->reset=1;run(1024);t->reset=0;}
+void reset(){t.reset(new Vmac128_top);t->write_protect=!writable;t->sd_miso=1;t->reset=1;run(1024);t->reset=0;}
 void save(const std::string&p){std::ofstream f(p,std::ios::binary);f<<"P5\n512 342\n255\n";f.write((char*)fb,sizeof(fb));}
 int main(int argc,char**argv){Verilated::commandArgs(argc,argv);if(argc<2){std::cerr<<"usage: mac_sim disk.dsk\n";return 2;}
+ disk_path=argv[1];writable=argc>2 && std::string(argv[2])=="--writable";
  std::ifstream f(argv[1],std::ios::binary);sd.image.assign(std::istreambuf_iterator<char>(f),{});if(sd.image.size()!=409600){std::cerr<<"Expected raw 400KiB floppy\n";return 2;}sd.present=true;if(std::getenv("MAC_TRACE")){trace=fopen(std::getenv("MAC_TRACE"),"w");setvbuf(trace,nullptr,_IOLBF,0);}reset();
  std::string line;while(std::getline(std::cin,line)){std::istringstream in(line);std::string cmd;in>>cmd;
- if(cmd=="RUN"){uint64_t n;in>>n;run(n);std::cout<<"OK\n";}
+ if(cmd=="RUN"){uint64_t n;in>>n;run(n);
+ if(writable && sd.writes!=flushed_writes && sd.rx_mode==0){
+  std::string tmp=disk_path+".pending";std::ofstream out(tmp,std::ios::binary|std::ios::trunc);
+  out.write((char*)sd.image.data(),sd.image.size());out.close();
+  if(!out){std::cerr<<"Working image write failed\n";return 3;}
+  std::filesystem::rename(tmp,disk_path);flushed_writes=sd.writes;
+ }
+ std::cout<<"OK\n";}
  else if(cmd=="STATUS"){
  if(trace){FILE*f=fopen("debug-ram.bin","wb");for(unsigned i=0;i<65536;i++){unsigned w=t->rootp->mac128_top__DOT__ram[i];fputc(w>>8,f);fputc(w&255,f);}fclose(f);}
-std::cout<<"STATUS cycles="<<cycles<<" frames="<<frames<<" addr="<<std::hex<<t->cpuAddr<<std::dec<<" halted_n="<<unsigned(t->cpu_halted)<<" track="<<unsigned(t->cache_track)<<" ready="<<unsigned(t->cache_ready)<<" sd="<<unsigned(t->storage_status)<<" reads="<<sd.reads<<" fills="<<t->cache_fills<<" motor="<<unsigned(t->diskMotor)<<"\n";}
+std::cout<<"STATUS cycles="<<cycles<<" frames="<<frames<<" addr="<<std::hex<<t->cpuAddr<<std::dec<<" halted_n="<<unsigned(t->cpu_halted)<<" track="<<unsigned(t->cache_track)<<" ready="<<unsigned(t->cache_ready)<<" sd="<<unsigned(t->storage_status)<<" reads="<<sd.reads<<" writes="<<sd.writes<<" fills="<<t->cache_fills<<" motor="<<unsigned(t->diskMotor)<<"\n";}
  else if(cmd=="PEEK"){unsigned a,n;in>>std::hex>>a>>n;std::cout<<"DATA ";for(unsigned i=0;i<n;i++){unsigned addr=(a+i)&131071;unsigned w=t->rootp->mac128_top__DOT__ram[addr>>1];std::cout<<std::hex<<((w>>((addr&1)?0:8))&255)<<" ";}std::cout<<std::dec<<"\n";}
  else if(cmd=="FRAME"){std::string p;in>>p;save(p);std::cout<<"OK\n";}
  else if(cmd=="MOUSE"){int dx,dy,b;in>>dx>>dy>>b;dy=-dy;unsigned flags=8|(b?1:0)|(dx<0?16:0)|(dy<0?32:0);t->ps2_mouse=((t->ps2_mouse^(1<<24))&(1<<24))|flags|((dx&255)<<8)|((dy&255)<<16);std::cout<<"OK\n";}

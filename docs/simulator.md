@@ -8,7 +8,7 @@ The initial integration is an original 128K configuration with fx68k, original 6
 
 The original RAM and ROM are inferred word memories with byte writes. `track_cache.sv` holds one track in an 8 KiB buffer and uses the reused synthesizable `sd_spi_master.sv`. Its external environment is the JMR bit-level SPI card model. The image begins at SD LBA 0; this first version uses raw media, not host FAT filename lookup. The Mac still sees a 400K MFS floppy and knows nothing of SD.
 
-While a new track is fetched, the encoder restarts and no disk bytes are published. The CPU keeps running and may retry reads. This prioritizes compatibility over reproducing rotational phase, as requested. The image is read-only: disk persistence, safe writeback and FAT image selection are not yet implemented.
+While a new track is fetched, the encoder restarts and no disk bytes are published. The CPU keeps running and may retry reads. This prioritizes compatibility over reproducing rotational phase, as requested. Checksum-validated GCR writes drain into a 512-byte staging buffer, then issue SD CMD24. The final word is acknowledged only after the SD transaction succeeds. The track cache is invalidated and refetched after each write. Errors keep the cache unavailable until reset. The host SD model persists completed writes to the working image by atomic file replacement. FAT image selection is not yet implemented.
 
 The original MiSTer display/clock ratio is retained for functional bring-up; this is not a timing-accurate original Mac. No board PLL, constraints validation, physical PS/2 host, carrier keyboard firmware, audio playback in the GUI or bitstream is claimed. Audio RTL still runs. The GUI uses decoded PS/2 packets as explicitly requested for computer-mouse testing.
 
@@ -27,12 +27,14 @@ Original inputs remain in `source/` and `reference/jmr-simulation/`. Local adapt
 
 ## Evidence so far
 
-The cache test checked 73,216 payload bytes across track changes and all five density zones, using 143 real simulated SPI sector reads and 14 completed track fills. Bad R7, bad OCR and a missing read token each kept the cache unavailable. A second test passed all 12 track-zero sectors through SD SPI, the cache, the actual floppy/GCR encoder and the GCR decoder: all payload bytes matched and no checksum rejects occurred.
+The cache test checked 73,216 payload bytes across track changes and all five density zones, using 143 real simulated SPI sector reads and 14 completed track fills before write tests. Four sector writes then checked every byte and all neighboring sectors, followed by reset/readback. Malformed writes and rejected SD data responses failed closed. Bad R7, bad OCR and a missing read token each kept the cache unavailable. A second test passed all 12 track-zero sectors through SD SPI, the cache, the actual floppy/GCR encoder and the GCR decoder: all payload bytes matched and no checksum rejects occurred.
 
-Cold-ROM execution has reached Happy Mac, Welcome to Macintosh and the Finder desktop with the Write/Paint disk and Trash on the actual raster display. MacPaint interaction and save/reload acceptance must be recorded separately as each is demonstrated. The multi-week simulation requirement remains outstanding.
+Cold-ROM execution has reached Happy Mac, Welcome to Macintosh and the Finder desktop with the Write/Paint disk and Trash on the actual raster display. Mouse-driven Finder disk opening and File > Open launched MacPaint 1.0, whose application window and tool palette appeared. Drawing and save/reload acceptance must be recorded separately as each is demonstrated. The multi-week simulation requirement remains outstanding.
 
 ## Controls and limits
 
 Run/Pause and Cold reset control the simulator. Click the display to give it focus; move the PC mouse and use the left button for Mac mouse input. Simulation runs slower than real time, so allow the displayed Mac cursor to catch up. The keyboard mapping covers letters, digits, common punctuation and basic control keys. Alt maps to Mac Command; the Windows/Super key maps to Option. Full keyboard acceptance remains work in progress.
 
-A read-only working image protects the collected originals. Saving a drawing is intentionally not an acceptance claim in this version.
+The GUI automatically creates and reuses a writable image under `disks/working/`; downloaded originals are preserved. `--macpaint` selects a separate working copy with the standard boot-block `bbHelloName` field set to MacPaint; System and Finder remain on disk. This is ordinary startup-application configuration, not a ROM/RAM patch. See [Apple boot-block documentation](https://dev.os9.ca/techpubs/mac/Files/Files-101.html).
+
+The first MacPaint launch on the read-only image displayed “MacPaint can’t find work space on the default drive.” Writable scratch-space acceptance and save/reload are being tested separately; reaching the application window alone did not pass them.
