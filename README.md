@@ -8,6 +8,8 @@ An original Macintosh 128K RTL integration for the **XC7A100T-1CSG324C Artix-7 p
 
 This image is captured from the simulated video output. The fx68k processor executes the original 68000 ROM and application instructions; Python displays the raster and supplies input events. It does not draw a replacement Macintosh desktop.
 
+Keyboard/board preparation: [reuse of the BASIC programmer, full key reports and development-board requirements](docs/KEYBOARD_AND_BOARDS.md). The main-FPGA keyboard receiver and event queue remain to be integrated.
+
 ## Run on this computer
 
 ```bash

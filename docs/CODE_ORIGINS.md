@@ -58,3 +58,7 @@ The remaining `reference/jmr-simulation/` Python hardware models and runtime fil
 - Project README, architecture, hardware-readiness/storage guides, manifests and acceptance records.
 
 The distinguishing work is making the existing Mac RTL run as a standalone, small-memory, SD-backed original-128K system in the reused GUI environment, then proving boot and drawing. FPGA board support is the next integration phase; it is not already hidden in the reference directories.
+
+## Keyboard preparation snapshot
+
+`hardware/keyboard/c3-basic-reference/` preserves existing JMR BASIC programmer, HDL, constraints, build script and tests unchanged; `hardware/keyboard/provenance.json` records the newer source HEAD and working-tree hashes for this separate snapshot. Its existing BASIC image is local and ignored. `c3-mac-reports/keyboard_reports.sv` and its test are new Macintosh preparation; the LPF is copied from the BASIC bridge because the U3 pins are unchanged. This forwarding module is not a completed UART/HID-to-Mac decoder. See [keyboard preparation](KEYBOARD_AND_BOARDS.md).

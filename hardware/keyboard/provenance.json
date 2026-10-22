@@ -1,0 +1,17 @@
+{
+  "source": "/home/jonathan/JMR-BASIC-FPGA-COMPUTER/pcb/asic_carrier_m2_c3/programming",
+  "head": "d41570a286fd20b4351d210e9fbbdcdbd92d2da5",
+  "note": "Exact working-tree copies; hashes are authoritative. Existing BASIC image is local/ignored, not a Mac release. Source README historical claims are not Macintosh test evidence.",
+  "sha256": {
+    "README.md": "51033aa6aba8acbf14d44eac67114cb0b1b01327b60566bd3e559932c3087f3e",
+    "program_keyboard.py": "e21fd3acd1dc077dd27409f0a74a9295b52ddb3b6c9460a2331ee64000ed006e",
+    "test_program_keyboard.py": "39e647df79371ea425e29503f0f542a4a82e65bb5794665f941f2c4cbe8124dd",
+    "usb_keyboard/README.md": "c529375c5001600ea2c4d1d8e2430555cb2dc7448e2726742e5d6bce688ed38a",
+    "usb_keyboard/keyboard_bridge.sv": "b064217312ddcc5d082a486019e0feb8d291964f795ea6522db122d9879e05d4",
+    "usb_keyboard/keyboard_bridge.lpf": "034a88c500ce9cdd7182631f125af198b956f76e020e6ef35c9226cedda6cfd0",
+    "usb_keyboard/build.sh": "0293300fa03e948b35eb2241670edcdea1a02bf4fcf32afea0b132c0513ad540",
+    "usb_keyboard/tb_keyboard_bridge.sv": "dcd10aa8a92f50c7d8316f43706617ac211a6b6a05e90ac7f0f02132a2f50292",
+    "usb_keyboard/SHA256SUMS": "6cf1b0f6ea1c7b7c04fca4641daf5b32215583ed7df1a12fe0ff3e09cdec9f72",
+    "usb_keyboard/keyboard_bridge.bit": "0ba8623d4808f1a20703581c207cdb18aa74f0dfc50362b8f1cb2a101a345c12"
+  }
+}
