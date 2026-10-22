@@ -29,7 +29,7 @@ Original inputs remain in `source/` and `reference/jmr-simulation/`. Local adapt
 
 The cache test checked 73,216 payload bytes across track changes and all five density zones, using 143 real simulated SPI sector reads and 14 completed track fills before write tests. Four sector writes then checked every byte and all neighboring sectors, followed by reset/readback. Malformed writes and rejected SD data responses failed closed. Bad R7, bad OCR and a missing read token each kept the cache unavailable. A second test passed all 12 track-zero sectors through SD SPI, the cache, the actual floppy/GCR encoder and the GCR decoder: all payload bytes matched and no checksum rejects occurred.
 
-Cold-ROM execution has reached Happy Mac, Welcome to Macintosh and the Finder desktop with the Write/Paint disk and Trash on the actual raster display. Mouse-driven Finder disk opening and File > Open launched MacPaint 1.0, whose application window and tool palette appeared. Drawing and save/reload acceptance must be recorded separately as each is demonstrated. The multi-week simulation requirement remains outstanding.
+Cold-ROM execution has reached Happy Mac, Welcome to Macintosh and the Finder desktop with the Write/Paint disk and Trash on the actual raster display. Mouse-driven Finder disk opening and File > Open launched MacPaint 1.0, whose application window and tool palette appeared. On the writable working copy, MacPaint completed both temporary files, entered its event loop and rendered a brush stroke from GUI mouse events. The run had 16 SD writes at the drawing checkpoint (1,437,101,024 simulated system cycles). Save/reload acceptance remains unverified. The multi-week simulation requirement remains outstanding.
 
 ## Controls and limits
 
@@ -37,4 +37,6 @@ Run/Pause and Cold reset control the simulator. Click the display to give it foc
 
 The GUI automatically creates and reuses a writable image under `disks/working/`; downloaded originals are preserved. `--macpaint` selects a separate working copy with the standard boot-block `bbHelloName` field set to MacPaint; System and Finder remain on disk. This is ordinary startup-application configuration, not a ROM/RAM patch. See [Apple boot-block documentation](https://dev.os9.ca/techpubs/mac/Files/Files-101.html).
 
-The first MacPaint launch on the read-only image displayed “MacPaint can’t find work space on the default drive.” Writable scratch-space acceptance and save/reload are being tested separately; reaching the application window alone did not pass them.
+The first MacPaint launch on the read-only image displayed “MacPaint can’t find work space on the default drive.” Writable scratch-space and mouse drawing now pass. Save/reload remains unverified; reaching the application window alone did not establish these outcomes.
+
+![Actual MacPaint raster after the GUI mouse brush test](evidence/macpaint-drawing-2026-10-22.png)

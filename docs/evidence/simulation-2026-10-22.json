@@ -13,7 +13,8 @@
     "gcr_track_zero_sectors": 12,
     "gcr_payload_bytes": 6144,
     "gcr_checksum_rejects": 0,
-    "writeback": "Four sectors, complete image comparison, reset/readback, invalid address and rejected SD response"
+    "writeback": "Four sectors, complete image comparison, reset/readback, invalid address and rejected SD response",
+    "gcr_writeback": "Actual encoder -> decoder -> registered committer -> SD CMD24; payload and all adjacent bytes matched"
   },
   "boot_observed": [
     "Happy Mac",
@@ -21,10 +22,12 @@
     "Finder menu bar",
     "Finder desktop with Write/Paint disk and Trash",
     "Finder Write/Paint window listing MacPaint and MacWrite",
-    "MacPaint application window and tool palette"
+    "MacPaint application window and tool palette",
+    "Writable MacPaint initialized Paint1 and Paint2 (2048 bytes each)",
+    "MacPaint menus and untitled document active",
+    "GUI mouse brush stroke rendered on the page"
   ],
   "not_yet_verified": [
-    "MacPaint drawing",
     "save/reload",
     "physical board",
     "multi-week simulation"
@@ -34,6 +37,14 @@
     "disks/MacWrite-1.0-MacPaint-1.0.dsk": "3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0"
   },
   "observed_issues": [
-    "First read-only MacPaint launch could not obtain working space; writable image retest pending"
-  ]
+    "Initial read-only disk caused MacPaint workspace error; resolved using writable working image and RTL SD writeback",
+    "Cold MacPaint initialization is very slow in cycle-level RTL simulation"
+  ],
+  "gui_drawing": {
+    "cycles": 1437101024,
+    "sd_writes": 16,
+    "sd_reads": 6503,
+    "screenshot": "docs/evidence/macpaint-drawing-2026-10-22.png",
+    "input": "Tk canvas mouse press, motion and release -> decoded PS/2 -> original quadrature hardware; no framebuffer or guest RAM patch"
+  }
 }
