@@ -62,3 +62,7 @@ The distinguishing work is making the existing Mac RTL run as a standalone, smal
 ## Keyboard preparation snapshot
 
 `hardware/keyboard/c3-basic-reference/` preserves existing JMR BASIC programmer, HDL, constraints, build script and tests unchanged; `hardware/keyboard/provenance.json` records the newer source HEAD and working-tree hashes for this separate snapshot. Its existing BASIC image is local and ignored. `c3-mac-reports/keyboard_reports.sv` and its test are new Macintosh preparation; the LPF is copied from the BASIC bridge because the U3 pins are unchanged. This forwarding module is not a completed UART/HID-to-Mac decoder. See [keyboard preparation](KEYBOARD_AND_BOARDS.md).
+
+## Tested board programming reference
+
+`hardware/programming/reference/` preserves BASIC A100T bring-up and D4 programming instructions unchanged. `hardware/programming/provenance.json` records copied-file hashes and source HEAD; the local ignored BASIC recovery image is an exact copy, not a new Macintosh build. The updated programming README distinguishes the two FTDI paths and records the owner-confirmed repaired D3/C3 test status. No hardware was programmed during this documentation update.

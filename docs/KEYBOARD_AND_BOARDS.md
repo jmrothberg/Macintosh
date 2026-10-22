@@ -55,7 +55,7 @@ The core already takes an 11-bit decoded event: bit 10 changes per event, bit 9 
 
 Keep the Macintosh CPU, memory, disk mapper and guest software common. Change the outer board wrapper for oscillator/reset, pin assignments, VGA/audio, SD wiring and keyboard/mouse electrical interfaces.
 
-The copied C3 owner guide currently calls that carrier **ASIC-only**, whereas this project's FPGA references describe a separate A100T arrangement. Confirm the actual motherboard revision, card revision and nets before using a pinout or programmer. Do not treat the C3 programming procedure as universal. Earlier C2 hardware uses a different console interface and cannot use the same onboard FT2232 JTAG procedure.
+The owner has confirmed the intended board is the already-working BASIC FPGA hardware. The newer BASIC bring-up record identifies it as the **repaired A100T D3 on the C3 carrier**, tested with VGA, USB keyboard, JTAG and boot flash on October 21, 2026. This resolves the earlier uncertainty caused by the older ASIC-only owner guide. Use [the copied and updated setup/JTAG guide](../hardware/programming/README.md). Its external FT2232 channel B FPGA path is distinct from the carrier's onboard channel A U3 programmer. A manufactured D4 remains untested.
 
 For a standard FPGA development board, select its input front end after identifying the exact model:
 
@@ -64,7 +64,7 @@ For a standard FPGA development board, select its input front end after identify
 - For early bench testing, a PC may supply **key events** over a board's 3.3 V UART, with a defined framed protocol and buffering; ordinary terminal ASCII loses the same state as the BASIC bridge. This host tool is not yet implemented.
 - Alternatively, a compatible external keyboard host can supply full reports to the shared receiver. Check voltage and pinout before connection; do not feed RS-232 or 5 V logic into Artix I/O.
 
-No development-board pin file has been invented. The exact board model is still needed. Do not connect two UART transmitters to the same FPGA input.
+The primary board is now identified as the owner’s repaired A100T D3/C3 setup. Any additional commercial development board would need its own identified model and pin file. Do not connect two UART transmitters to the same FPGA input.
 
 ## Validation and remaining gates
 

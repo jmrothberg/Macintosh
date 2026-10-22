@@ -1,6 +1,6 @@
 # FPGA readiness: not ready for a Macintosh `.bit` yet
 
-Assessment date: October 22, 2026. Target: XC7A100T-1CSG324C Artix-7 plug card on the JMR C3 carrier. Verify the actual card revision before applying pins, power or programming instructions.
+Assessment date: October 22, 2026. Target: XC7A100T-1CSG324C Artix-7 plug card on the JMR C3 carrier. The owner confirms the working BASIC setup; the source bring-up record identifies the repaired D3 on C3. Its JTAG, flash, VGA and USB keyboard operation are proven with BASIC. See [the setup guide](../hardware/programming/README.md). Macintosh hardware operation remains untested.
 
 ## What the simulation proves
 
