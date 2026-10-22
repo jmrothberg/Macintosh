@@ -19,3 +19,7 @@ The upstream `releases/` directory remains local but is excluded from Git becaus
 Sources include [Early Macintosh disk images](https://www.earlymacintosh.org/disk_images.html) and Macintosh Repository's [ROM archive](https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-) and [Dark Castle archive](https://www.macintoshrepository.org/3868-dark-castle). No redistribution license for these commercial assets has been verified.
 
 A new clone therefore needs separately supplied compatible ROM/disk files to run a future implementation. There is no automatic commercial-software downloader in this repository. Generated bitstreams that embed ROM bytes must also stay local.
+
+## JMR simulation reuse references
+
+`reference/jmr-simulation/` contains selected unchanged working-tree sources from the owner's JMR BASIC computer. The provenance manifest records their source revision and individual hashes. These files retain existing notices and are a reference subset, not a self-contained program or a completed Macintosh integration. BASIC-machine architectural rules are not imported as Macintosh CPU requirements.

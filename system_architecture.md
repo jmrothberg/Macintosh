@@ -6,6 +6,12 @@ This project targets the original Macintosh 128K: a Motorola 68000 CPU, 128 KiB 
 
 The design below is the intended Artix-7 implementation. The downloaded MiSTer core already contains much of the Macintosh logic, but the board adaptation is not implemented. No claim of complete machine compatibility is made yet. Physical serial-port/AppleTalk connectivity is outside initial bring-up; the internal register/interrupt behavior needed by the ROM must still be respected. The original 128K has no ADB or SCSI: do not substitute later-model interfaces.
 
+## Simulation-first development gate
+
+Reuse the JMR BASIC project's GUI, runtime backend and simulator server. Selected reference sources are preserved locally and in this repository; the exact reuse plan is [docs/simulation-first.md](docs/simulation-first.md). Spend weeks exercising the simulated machine before FPGA synthesis, implementation or bitstream generation. Current work does not program the card or change carrier firmware.
+
+The simulation must execute the original ROM and applications on the same RTL CPU and peripheral logic intended for the board. Trace-derived GUI state, actual pixel output, physical-interface models, deterministic replay and persistent disk tests are required. A familiar GUI wrapped around a different software emulator does not establish FPGA correctness.
+
 ## Hardware recreation versus software simulation
 
 The selected fx68k HDL implements a 68000-compatible processor. Its registers, instruction decoder, ALU, bus-control logic and microcode become FPGA circuitry. The Macintosh instructions execute on that soft CPU. The original 68000 exposes a 16-bit data bus and 24-bit address space; the FPGA memory map must preserve byte lanes, big-endian ordering, bus acknowledgments and interrupt behavior.
@@ -63,7 +69,7 @@ The carrier supplies 25 MHz on M.2 contact 49, FPGA ball T5. A new clock/enable 
 
 ![Configuration and boot sequence](docs/diagrams/configuration.svg)
 
-1. On the PC, simulate the port, synthesize/place/route it in Vivado for **XC7A100T-1CSG324C**, and check all clocks, I/O standards, timing and utilization.
+1. Complete the multi-week GUI/RTL simulation phase and acceptance evidence first. After that gate, synthesize/place/route in Vivado for **XC7A100T-1CSG324C**, and check all clocks, I/O standards, timing and utilization.
 2. Temporarily load the matching `.bit` through JTAG. This configures the circuit, not the Macintosh operating system. Keep the working BASIC bitstream available for recovery.
 3. Wait for power/reset and clock lock. Initialize ROM and SD services, then release the 68000 reset.
 4. The CPU fetches its vectors through the reset overlay, executes the ROM, initializes hardware and looks for a boot disk.
@@ -81,11 +87,11 @@ For the mouse, [Mouse Wiring](docs/mouse-wiring.md) specifies a native PS/2 mous
 
 ## Implementation and verification milestones
 
-1. Establish Artix top-level ports, constraints, clock/reset and a VGA test pattern. Keep J8 outputs released until its mode is implemented.
+1. Adapt the existing Tkinter GUI and persistent simulation backend/server. Establish simulated Artix top-level ports, clock/reset, memory timing and raster capture. Keep J8 outputs released until its mode is implemented; do not build a hardware test-pattern bitstream in this phase.
 2. Integrate fx68k, RAM, ROM overlay and interrupt/peripheral decoding. Simulate reset vectors, byte lanes, RAM tests, interrupt handling and video/audio arbitration.
 3. Replace MiSTer memory/host dependencies with BRAM and a deterministic SD/floppy service. Test read-only ROM-to-desktop boot with the original System disk.
 4. Implement and test physical PS/2 host plus Mac mouse mapping. Implement full keyboard events; test modifiers, held keys and release behavior.
 5. Run MacPaint and MacWrite, verify image/document save and reload after writeback support is validated. Test disk eject/reinsert and failure cases.
-6. Produce an exact-part Vivado timing/utilization report and hardware test record, then consider persistent flash programming. No current milestone is claimed complete beyond collecting sources/assets and checking connector nets/images.
+6. Complete and document weeks of simulated use plus deterministic regression coverage. Only then produce an exact-part Vivado timing/utilization report and bitstream; later record hardware tests before persistent flash programming. No current milestone is claimed complete beyond collecting sources/assets, checking connector nets/images and documenting the simulation/reuse plan.
 
 Source basis: [MiSTer MacPlus](https://github.com/MiSTer-devel/MacPlus_MiSTer), pinned commit `e5e54c7f77b1502019e51690ffa9c38725a9072a`; board references and evidence in this repository. Upstream source licensing and local asset exclusions are documented in [THIRD_PARTY.md](THIRD_PARTY.md).

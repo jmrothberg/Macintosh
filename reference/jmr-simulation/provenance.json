@@ -1,0 +1,53 @@
+{
+  "source_directory": "/home/jonathan/JMR-BASIC-FPGA-COMPUTER",
+  "source_head": "ee20a00c08c27bb07a5841fa23b05fa06e28ab0d",
+  "snapshot_basis": "Working-tree files with per-file hashes; may differ from source HEAD.",
+  "status": "Reference subset only. Not a runnable Macintosh implementation or a complete BASIC project.",
+  "files": [
+    {
+      "path": "gui_jmr.py",
+      "sha256": "24580aeb02edb6ac53204e375e833fb71fafa0517418bd99df2d340185209845",
+      "bytes": 236931
+    },
+    {
+      "path": "runtime/backend.py",
+      "sha256": "42081102b417fff38c286fcb8020cdfa619d877ffc8c88c42376d8493ce1e1b5",
+      "bytes": 4041
+    },
+    {
+      "path": "runtime/sim_backend.py",
+      "sha256": "290f175d2b47158aa2e45721f86b17f9e16e6cf3d9b888a7658eddd9a3fef9ea",
+      "bytes": 86942
+    },
+    {
+      "path": "sim/sim_main.cpp",
+      "sha256": "06c50c76655f414f2521c1b7f7b259660ca4cc5259cd591a14f84e1ca6891e26",
+      "bytes": 58995
+    },
+    {
+      "path": "sim/Makefile",
+      "sha256": "33bdd0b2db13c3de712ca70f5b20f3503e7a3f8b9bf69cffebb40c08155e5106",
+      "bytes": 16391
+    },
+    {
+      "path": "hardware_model/sd_spi.py",
+      "sha256": "5222709cf0d2c723d1019c3d01cc5caa53637674d347f6ef3c88626f8cfdde01",
+      "bytes": 14250
+    },
+    {
+      "path": "hardware_model/fat32.py",
+      "sha256": "fc87fee26aedb6cad536ddeae275279e4311c9f4446d22bc388256bb8af26313",
+      "bytes": 17575
+    },
+    {
+      "path": "hardware_model/video_scanout.py",
+      "sha256": "83e9eb87a2978bf8bdea6fd530d2c6f3a1420ac07546a480aa3b608168962176",
+      "bytes": 11535
+    },
+    {
+      "path": "hardware_model/ps2_keyboard.py",
+      "sha256": "6e67e9968663618339a0e3240d7b5ce932ac32f929bab6b15f98ce432391bf9e",
+      "bytes": 6334
+    }
+  ]
+}

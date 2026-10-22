@@ -43,6 +43,11 @@ Vivado launcher is already installed at:
   /tools/Xilinx/2026.1/Vivado/bin/vivado
 Installation found; license/device support and a Macintosh build not tested.
 
+SIMULATION-FIRST REQUIREMENT
+Reuse the JMR GUI and simulator. See docs/simulation-first.md.
+Exercise the actual RTL Macintosh for weeks before synthesis or a .bit.
+Current work is simulation only; no synthesis, JTAG or flash programming.
+
 PORTING WORK STILL REQUIRED
 This download package is not a completed or buildable Artix-7 port.
 Replace MiSTer host/HPS services with standalone SD image loading, disk

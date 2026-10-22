@@ -4,6 +4,12 @@ An original **1984 Macintosh 128K implemented in an Artix-7 FPGA**, using the JM
 
 **Status: source and software collected; architecture documented; Artix-7 port not yet implemented or tested.** This repository does not contain a working Macintosh bitstream for the card.
 
+## Simulation comes first
+
+**Reuse the JMR BASIC GUI and simulator, and exercise the Macintosh for weeks before synthesis or a `.bit` build.** The current phase is simulation only: no FPGA synthesis, implementation, JTAG or flash programming. The [simulation-first plan](docs/simulation-first.md) identifies the reusable code and acceptance gates.
+
+Selected original GUI, backend, RTL-server and hardware-model files are preserved in `reference/jmr-simulation/` with hashes. They are reference inputs for adaptation, not a runnable Mac simulator. We must boot the actual ROM in RTL, use MacPaint/MacWrite, validate keyboard/mouse and save/reload disks through the intended hardware interfaces. Record a multi-week period of real simulation use before advancing to hardware builds.
+
 ## Does it run the original code?
 
 Yes, that is the design goal. The FPGA implements a Motorola 68000-compatible processor, memory and Macintosh peripheral logic as digital circuits. The CPU fetches and executes the original 68000 instructions in the ROM, System software, MacPaint, MacWrite and compatible games. Applications do not need to be rewritten or recompiled.
@@ -49,7 +55,7 @@ None of these checks establishes that the Macintosh boots on this FPGA. No timin
 
 Vivado is installed locally at `/tools/Xilinx/2026.1/Vivado/bin/vivado`. The upstream project is for **MiSTer/Cyclone V**, not Artix-7. Its `.qsf` and `.rbf` files are not a Vivado project or usable bitstreams for this card.
 
-The next work is to implement an Artix-7 top, BRAM memory system, clock/reset logic, standalone SD disk-image service, VGA adaptation, mouse host and keyboard event transport. Then create a reproducible Vivado build, run functional simulations and timing checks, and test through a temporary JTAG load before storing anything in configuration flash.
+The next work is to adapt the existing GUI and RTL-simulator infrastructure, integrate the Mac core and intended board adapters in simulation, and satisfy the multi-week simulation gates. Only afterward create a reproducible Vivado synthesis/bitstream build, check timing, and progress to temporary JTAG and hardware testing.
 
 There is deliberately no advertised `make bitstream` command yet: the board port does not exist. See the milestones in [system_architecture.md](system_architecture.md).
 
