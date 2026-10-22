@@ -1,0 +1,29 @@
+# Local copyrighted software and original downloaded archives
+/downloads/
+/roms/
+/disks/
+/previous-512k-research/
+# Vendor releases mix ROMs, disks and non-Artix bitstreams
+/source/**/releases/
+# Build outputs and local tools; retain HDL microcode .mem source files
+/build/
+/.Xil/
+*.bit
+*.bin
+*.rbf
+*.rom
+*.ROM
+*.dsk
+*.img
+*.image
+*.sit
+*.zip
+*.jou
+*.log
+*.wdb
+*.vcd
+__pycache__/
+.DS_Store
+# Full checksums are local because they include the ignored asset tree
+/SHA256SUMS
+/INITIAL-DOWNLOAD-SHA256SUMS

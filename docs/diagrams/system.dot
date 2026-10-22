@@ -1,0 +1,28 @@
+digraph Macintosh {
+ graph [rankdir=LR, bgcolor="white", pad="0.3", nodesep="0.4", ranksep="0.65", fontname="DejaVu Sans", label="MACINTOSH 128K — PLANNED ARTIX-7 IMPLEMENTATION\nOriginal software executes on a hardware 68000-compatible core", labelloc=t, fontsize=20];
+ node [shape=box, style="rounded,filled", fillcolor="#f4f5f6", color="#68717a", fontname="DejaVu Sans", fontsize=12, margin="0.18,0.12"];
+ edge [fontname="DejaVu Sans", fontsize=10, color="#54616c"];
+ subgraph cluster_fpga {
+ label="XC7A100T-1CSG324C FPGA — logic and memory"; color="#245b80"; fontsize=15;
+ cpu [label="68000-compatible CPU\nfx68k • original machine code"];
+ bus [label="Mac bus + address decode\nReset overlay • arbitration • interrupts"];
+ ram [label="128 KiB main RAM\nIncludes original screen + sound memory"];
+ rom [label="64 KiB Macintosh ROM\nBoot + Toolbox + OS routines"];
+ video [label="Mac video timing\n512 × 342 monochrome\nVGA retiming / frame buffers"];
+ io [label="Mac VIA + SCC + RTC\nKeyboard protocol\nMouse quadrature + button"];
+ floppy [label="Mac floppy controller + drive\n400 KB • single sided • GCR"];
+ sdhost [label="Standalone SD image service\nSPI • filesystem • track buffers\nReplaces MiSTer HPS services"];
+ inputs [label="Input adapters to implement\nUART key events + PS/2 host"];
+ audio [label="Mac sound playback\nPWM output adapter"];
+ cpu -> bus [dir=both]; bus -> ram [dir=both]; bus -> rom;
+ bus -> io [dir=both]; bus -> floppy [dir=both];
+ ram -> video [label="screen data"]; ram -> audio [label="sound data"];
+ floppy -> sdhost [dir=both]; inputs -> io;
+ }
+ sd [label="SD card\nSystem / application disk images",fillcolor="#e7f0f5"];
+ vga [label="C3 VGA output → monitor",fillcolor="#e7f0f5"];
+ keys [label="USB keyboard → C3 bridge\nFull event firmware still needed",fillcolor="#e7f0f5"];
+ mouse [label="PS/2 mouse → level shifter\nC3 J8 joystick connector",fillcolor="#e7f0f5"];
+ speaker [label="C3 audio circuitry",fillcolor="#e7f0f5"];
+ sdhost -> sd [dir=both];video -> vga;audio -> speaker;keys -> inputs;mouse -> inputs;
+}

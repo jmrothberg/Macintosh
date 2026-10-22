@@ -1,0 +1,16 @@
+digraph Boot {
+ graph [rankdir=TB,bgcolor="white",pad="0.25",ranksep="0.35",fontname="DejaVu Sans",label="CONFIGURE THE CIRCUIT, THEN BOOT THE MAC\nPlanned workflow — no Artix Macintosh bitstream exists yet",labelloc=t,fontsize=18];
+ node [shape=box,style="rounded,filled",fillcolor="#f4f5f6",color="#68717a",fontname="DejaVu Sans",fontsize=12,margin="0.2,0.12"];
+ edge [color="#54616c",fontname="DejaVu Sans",fontsize=10];
+ h [label="HDL: CPU + Mac peripherals + Artix board adapters\nPin constraints + ROM initialization policy"];
+ sim [label="Simulation + Vivado synthesis / place / route\nVerify behavior, resources, timing and I/O"];
+ bit [label="Matching Artix-7 .bit configuration"];
+ load [label="Temporary JTAG load\nFPGA becomes the designed digital circuit"];
+ reset [label="Clock lock + ROM / SD initialization\nRelease 68000 reset"];
+ rom [label="68000 executes Macintosh ROM\nInitializes hardware and finds a boot disk"];
+ os [label="SD-backed floppy → System + Finder → RAM\nMac desktop appears"];
+ app [label="Open MacPaint / MacWrite\n68000 executes application code from RAM"];
+ flash [label="After validation only:\noptional W25Q128 configuration-flash programming",fillcolor="#e7f0f5"];
+ h -> sim -> bit -> load -> reset -> rom -> os -> app;
+ bit -> flash [style=dashed];flash -> reset [style=dashed,label="next power-on"];
+}

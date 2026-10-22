@@ -1,0 +1,51 @@
+{
+  "status": "Schematic and PCB net mapping checked; adapter not built or bench tested; not a footprint/board release qualification.",
+  "carrier_files": {
+    "/home/jonathan/JMR-BASIC-FPGA-COMPUTER/pcb/asic_carrier_m2_c3/jmr_carrier_c3.kicad_sch": "d092cd96b17e09bcd5dc284bf8a630cf1918a0b5d0add8647117d77198f050df",
+    "/home/jonathan/JMR-BASIC-FPGA-COMPUTER/pcb/asic_carrier_m2_c3/07_gpio.kicad_sch": "35c37787e8b72709cb9245a5f487f934bfbb14295b77fc6015456ed074798237",
+    "/home/jonathan/JMR-BASIC-FPGA-COMPUTER/pcb/asic_carrier_m2_c3/jmr_carrier_c3.kicad_pcb": "80fa7bd4d85df54af205072612140eb4704bc492b81e4b366e89a3de00ec1da9"
+  },
+  "J8": {
+    "1": {
+      "net": "VDD_IO",
+      "voltage": "3.3 V"
+    },
+    "2": {
+      "net": "GND"
+    },
+    "3": {
+      "net": "I2C_SCL",
+      "m2_contact": 46,
+      "fpga_ball": "V12",
+      "shared_pmod": "J7 pin 7",
+      "pullup": "R45 4.7k to VDD_IO"
+    },
+    "4": {
+      "net": "I2C_SDA",
+      "m2_contact": 44,
+      "fpga_ball": "U12",
+      "shared_pmod": "J7 pin 8",
+      "pullup": "R46 4.7k to VDD_IO"
+    }
+  },
+  "pcb_pad_centers_mm": {
+    "1": [
+      177.75,
+      88.0
+    ],
+    "2": [
+      177.75,
+      86.0
+    ],
+    "3": [
+      177.75,
+      84.0
+    ],
+    "4": [
+      177.75,
+      82.0
+    ]
+  },
+  "evidence_method": "KiCad XML schematic export and pcbnew pad net inspection; FPGA mapping from card pins.csv and XDC",
+  "adapter": "Proposed BOB-12009 with native PS/2 mouse and regulated 5 V supply; no FPGA PS/2 host implemented"
+}

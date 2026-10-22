@@ -1,0 +1,16 @@
+[
+  {
+    "file": "disks/System-1984-01.dsk",
+    "bytes": 409600,
+    "format": "raw 400K MFS",
+    "dc42_data_and_tag_checksums": "passed",
+    "sha256": "3c7c39de0c830924657b075d666159e0df6513058de4a67bb6771a04e6eb31dc"
+  },
+  {
+    "file": "disks/MacWrite-1.0-MacPaint-1.0.dsk",
+    "bytes": 409600,
+    "format": "raw 400K MFS",
+    "dc42_data_and_tag_checksums": "passed",
+    "sha256": "3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0"
+  }
+]

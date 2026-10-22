@@ -1,0 +1,21 @@
+# Third-party material and local assets
+
+## FPGA source
+
+The source snapshot is from [MiSTer-devel/MacPlus_MiSTer](https://github.com/MiSTer-devel/MacPlus_MiSTer), commit `e5e54c7f77b1502019e51690ffa9c38725a9072a`. Download archive URL and SHA-256 are recorded in `download-manifest.json`. The source descends from Plus Too and MiST and contains contributions with their own notices.
+
+The `rtl/fx68k/LICENSE` and all file-level notices are preserved. No blanket license is asserted over the mixed upstream tree. Review applicable licenses before distributing a derivative. The imported source is unmodified in this initial repository. MiSTer-specific host/platform logic is reference material for the Artix port, not proof that the project builds in Vivado.
+
+The upstream `releases/` directory remains local but is excluded from Git because it includes packaged ROMs, disk images and unrelated FPGA bitstreams. CPU microcode `.mem` files are source dependencies and remain tracked.
+
+## Board reference copies
+
+`board-reference/` holds existing JMR design references copied from `JMR-BASIC-FPGA-COMPUTER`. These are not new manufacturing files and do not supersede the original project's release gates, ordered revisions or bring-up instructions.
+
+## Local archival software
+
+`roms/`, `disks/`, `downloads/` and `previous-512k-research/` are intentionally Git-ignored. The original source/software archives remain available on the user's computer. A private repository is not treated as permission to redistribute copyrighted ROMs or commercial applications.
+
+Sources include [Early Macintosh disk images](https://www.earlymacintosh.org/disk_images.html) and Macintosh Repository's [ROM archive](https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-) and [Dark Castle archive](https://www.macintoshrepository.org/3868-dark-castle). No redistribution license for these commercial assets has been verified.
+
+A new clone therefore needs separately supplied compatible ROM/disk files to run a future implementation. There is no automatic commercial-software downloader in this repository. Generated bitstreams that embed ROM bytes must also stay local.

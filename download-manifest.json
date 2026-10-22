@@ -1,0 +1,52 @@
+{
+  "core_commit": "e5e54c7f77b1502019e51690ffa9c38725a9072a",
+  "license_note": "Preserve upstream source licenses. Archival Apple/commercial software: no redistribution license verified.",
+  "downloads": [
+    {
+      "path": "downloads/MacPlus_MiSTer.zip",
+      "url": "https://codeload.github.com/MiSTer-devel/MacPlus_MiSTer/zip/e5e54c7f77b1502019e51690ffa9c38725a9072a",
+      "bytes": 15395008,
+      "sha256": "aa81fb464e95f066ddc25549bc7adce6479693b930e60a30f407f90840170fb7"
+    },
+    {
+      "path": "downloads/Finder-1.0-original-1984.zip",
+      "url": "https://www.earlymacintosh.org/disk_images/Finder%201.0.zip",
+      "bytes": 328113,
+      "sha256": "d5d12f27c57f39d0ac1722a7d59a06bceb43cc646405622ee89a1e3898918d21"
+    },
+    {
+      "path": "downloads/System-1.1.sit",
+      "url": "https://www.earlymacintosh.org/disk_images/1.1%20System%20Disk.sit",
+      "bytes": 168274,
+      "sha256": "7dfee14577a72f8a4c2ac837a3cc04d48102430d925bcae833523917bd8a02b2"
+    },
+    {
+      "path": "downloads/MacWrite-2.2.sit",
+      "url": "https://www.earlymacintosh.org/disk_images/1.1%20Write.sit",
+      "bytes": 211294,
+      "sha256": "659ee4c47d1ec7a4291f8c1ee7ec59814259224e8cf50a6665141d3fc58779ab"
+    },
+    {
+      "path": "downloads/MacPaint-1.4.sit",
+      "url": "https://www.earlymacintosh.org/disk_images/1.1%20Paint.sit",
+      "bytes": 188218,
+      "sha256": "2e106a8e268b638859b4dd1d1b6f6cde8a3dc8799f23ee8c58ae84971570097b"
+    },
+    {
+      "path": "downloads/Dark_Castle_Complete_Archive.zip",
+      "url": "https://www.macintoshrepository.org/download.php?id=11483",
+      "bytes": 8350848,
+      "sha256": "7b0a546da6f2920797f6bbc7b85e0904b24f1fae09d0e7a034b936df47e54083",
+      "published_sha1_verified": true,
+      "compatibility": "Not compatible with 128K Mac. Version-specific 512K or greater requirements."
+    },
+    {
+      "path": "roms/Macintosh-128K-28BA61CE.rom",
+      "url": "https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-",
+      "archive_member": "64KB ROMs/1984-01 - 28BA61CE - Macintosh 128.ROM",
+      "bytes": 65536,
+      "sha256": "13fe8312cf6167a2bb4351297b48cc1ee29c523b788e58270434742bfeda864c",
+      "internal_checksum_verified": "28BA61CE"
+    }
+  ]
+}
