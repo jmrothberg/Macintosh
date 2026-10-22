@@ -2,7 +2,7 @@
 
 An original Macintosh 128K RTL integration for the **XC7A100T-1CSG324C Artix-7 plug card and JMR C3 carrier**, developed first in a PC simulator.
 
-**Status — October 22, 2026: working RTL simulation; not ready to generate or load a board `.bit` file.** The original ROM boots Finder, launches MacPaint 1.0, and draws from GUI mouse input. Board integration, save/reload acceptance and the required multi-week simulation period remain unfinished. No Macintosh synthesis, timing closure or physical board test has been completed.
+**Status — October 22, 2026: working RTL simulation; not ready to generate or load a board `.bit` file.** The original ROM boots Finder, launches MacPaint 1.0, and draws from GUI mouse input. Continued interaction has exposed a MacPaint disk-write error; application use is experimental. Board integration, reliable write/save/reload acceptance and the required multi-week simulation period remain unfinished. No Macintosh synthesis, timing closure or physical board test has been completed. See [known issues](docs/ISSUES.md).
 
 ![MacPaint drawing from GUI mouse input](docs/evidence/macpaint-drawing-2026-10-22.png)
 
@@ -17,7 +17,7 @@ python3 GUI.py             # Boot Finder
 python3 GUI.py --macpaint  # Boot directly into MacPaint
 ```
 
-Run one GUI for a given working disk at a time. Click the display to focus it; use the mouse and left button to draw. Alt maps to Command and Super/Windows to Option. Run/Pause and Cold reset are in the toolbar. Cold reset discards unsaved guest RAM; save valuable work before resetting. Full keyboard acceptance is still pending.
+Run one GUI for a given working disk at a time. Click the display once to activate Mac mouse control; that first click does not click inside the Mac. The host pointer is hidden while active. Move within the display, then use the left button to select tools or draw. Escape or leaving the display releases control. Alt maps to Command and Super/Windows to Option. Escape is reserved for releasing host input. Run/Pause and Cold reset are in the toolbar. Cold reset discards unsaved guest RAM; save valuable work before resetting. Full keyboard acceptance is still pending.
 
 Cold MacPaint startup took roughly twenty minutes in this RTL build. Input also responds slowly; allow the displayed cursor to catch up. This wall-clock speed is a simulator limitation, not a measured FPGA speed.
 

@@ -105,9 +105,9 @@ sudo dd if=/dev/sdX of=macintosh-card-backup.dsk bs=512 count=800 status=progres
 
 That image can later be selected in the simulator. A disk snapshot is not a guarantee against interrupted filesystem writes; power-loss recovery is not yet validated. Card-image files do not program the FPGA. JTAG/flash programming remains a separate, future board procedure.
 
-## The convenient folder-based workflow — planned, not implemented
+## Optional future folder-based workflow — deferred
 
-The intended user experience would be a FAT32 card with a folder such as:
+The owner selected the simpler raw-image approach on October 22, 2026. FAT32 is not a requirement and will not block the initial hardware port. If ordinary folder copying becomes a later requirement, an optional loader could support a FAT32 card with a folder such as:
 
 ```text
 Macintosh/

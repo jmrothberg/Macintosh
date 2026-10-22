@@ -16,10 +16,12 @@ This is substantial functional evidence, but it is not an Artix utilization or t
 - **Video/audio:** connect the monochrome raster to the carrier's VGA output with supported monitor timing; map/validate audio output and any required buffering. GUI pixel capture is not a physical VGA test; sound playback is not yet accepted.
 - **Keyboard:** implement the carrier UART-to-Mac key bridge with press/release/modifier semantics and validate the required carrier firmware. A text-character stream alone does not provide all required key states.
 - **Mouse:** implement and test a physical PS/2 host, reset/ACK/reporting, serial framing, parity, timeouts and button/motion routing. Qualify the joystick-port adapter, power and voltage translation. Current GUI input starts after PS/2 decoding and does not prove that interface.
-- **SD/storage:** connect physical SPI and validate startup clocks, card types, read/write latency and timeout behavior. Decide whether the first hardware demonstration uses the existing raw-LBA image or waits for a FAT32 image loader. Normal file copying to FAT32 is not supported today. Validate eject/remount, write protection and interrupted I/O.
+- **SD/storage:** connect physical SPI and validate startup clocks, card types, read/write latency and timeout behavior. Use the existing raw-LBA image for the first hardware demonstration, as requested; FAT32 is deferred. Normal file copying to FAT32 is not supported today. Validate eject/remount, write protection and interrupted I/O.
 - **Build/release:** add a reproducible Vivado project/Tcl build for the exact device, mixed-language sources and initialization assets. Resolve warnings that affect correctness, run synthesis/implementation, inspect resource usage and verify timing/DRC. None of these target-board steps has been done.
 
 ## Simulation acceptance still required
+
+Continued MacPaint interaction produced a disk-write error after the initial successful drawing test. Resolve and regression-test this failure; see [known issues](ISSUES.md).
 
 - Save a MacPaint drawing, close/eject cleanly, cold boot and reopen the identical drawing.
 - Launch MacWrite and verify text entry, editing, saving and reopening.

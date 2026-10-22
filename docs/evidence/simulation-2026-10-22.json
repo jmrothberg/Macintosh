@@ -38,7 +38,8 @@
   },
   "observed_issues": [
     "Initial read-only disk caused MacPaint workspace error; resolved using writable working image and RTL SD writeback",
-    "Cold MacPaint initialization is very slow in cycle-level RTL simulation"
+    "Cold MacPaint initialization is very slow in cycle-level RTL simulation",
+    "Later interaction: MacPaint write-error dialog at 20 SD writes; ongoing write reliability unresolved. GUI input starvation fixed; physical user retest pending."
   ],
   "gui_drawing": {
     "cycles": 1437101024,

@@ -33,10 +33,16 @@ Cold-ROM execution has reached Happy Mac, Welcome to Macintosh and the Finder de
 
 ## Controls and limits
 
-Run/Pause and Cold reset control the simulator. Click the display to give it focus; move the PC mouse and use the left button for Mac mouse input. Simulation runs slower than real time, so allow the displayed Mac cursor to catch up. The keyboard mapping covers letters, digits, common punctuation and basic control keys. Alt maps to Mac Command; the Windows/Super key maps to Option. Full keyboard acceptance remains work in progress.
+Run/Pause and Cold reset control the simulator. Click the display once to activate Mac mouse input without forwarding that first click. Move within the display, then use the left button for Mac input. Escape or leaving the display releases control and any held buttons/keys. The host cursor is hidden while active; no pointer warping is required. Simulation runs slower than real time, so allow the displayed Mac cursor to catch up. The worker refreshes the raster between at most 250,000 simulated cycles, including while processing input. Adjacent motion is combined without crossing button or keyboard edges. The keyboard mapping covers letters, digits, common punctuation and basic control keys. Alt maps to Mac Command; the Windows/Super key maps to Option. Full keyboard acceptance remains work in progress.
 
 The GUI automatically creates and reuses a writable image under `disks/working/`; downloaded originals are preserved. `--macpaint` selects a separate working copy with the standard boot-block `bbHelloName` field set to MacPaint; System and Finder remain on disk. This is ordinary startup-application configuration, not a ROM/RAM patch. See [Apple boot-block documentation](https://dev.os9.ca/techpubs/mac/Files/Files-101.html).
 
 The first MacPaint launch on the read-only image displayed “MacPaint can’t find work space on the default drive.” Writable scratch-space and mouse drawing now pass. Save/reload remains unverified; reaching the application window alone did not establish these outcomes.
 
 ![Actual MacPaint raster after the GUI mouse brush test](evidence/macpaint-drawing-2026-10-22.png)
+
+## Later interactive findings
+
+Continuous input previously starved frame publication because the worker drained the entire command queue first. The GUI now processes bounded slices and publishes frames during input. A synthetic continuous-motion check observed 15 status/frame-loop updates over 20 movement events. Unit tests cover button-before-drag ordering, motion conservation and activation/release. Desktop XTest pointer injection was ignored in this environment, so physical-user confirmation remains necessary.
+
+Further interaction also produced a MacPaint “having trouble writing” alert at 20 simulated SD writes. Initial startup and a brush stroke passed, but ongoing disk-writing reliability has not. See [known issues](ISSUES.md).
