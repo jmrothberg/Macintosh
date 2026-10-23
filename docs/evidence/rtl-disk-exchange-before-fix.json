@@ -1,0 +1,301 @@
+{
+  "core_sha256": "970784c02a2d079f5a749f9b40182aa46634fc858997cc00f94cf74a3f1c51d3",
+  "result": "partial: native insert, Finder recognition, guest eject and native About passed; reinsertion blocked by unrelated startup motor guard",
+  "card_provenance": "Disposable card from interrupted earlier run. Finder repaired directory; no clean-boot or power-loss guarantee. Original media untouched.",
+  "preserved": {
+    "card-after-eject-before-fix.img": {
+      "sha256": "2b35af7964339de0e8b482b48098036589d0411916f29195410b65b9b260ee8e",
+      "bytes": 68157440
+    },
+    "Vmac128_top-before-insertion-fix": {
+      "sha256": "970784c02a2d079f5a749f9b40182aa46634fc858997cc00f94cf74a3f1c51d3",
+      "bytes": 598408
+    }
+  },
+  "screenshots": {
+    "repair-notice": {
+      "image": "/tmp/mac-final-exchange/finder-menu-check.png",
+      "cursor": [],
+      "status": {
+        "running": true,
+        "disks": [
+          {
+            "index": 0,
+            "name": "Write & Paint",
+            "filename": "BOOT    DSK",
+            "drive": 0
+          },
+          {
+            "index": 1,
+            "name": "Missile & Orion",
+            "filename": "DISK0001DSK",
+            "drive": null
+          },
+          {
+            "index": 2,
+            "name": "Daleks & StuntCopter",
+            "filename": "DISK0002DSK",
+            "drive": null
+          }
+        ],
+        "inserted": [
+          true,
+          false
+        ],
+        "busy": false,
+        "error": null,
+        "detail": "STATUS cycles=619001024 frames=1143 addr=40ee04 halted_n=1 track=17 ready=1 sd=9 reads=2870 writes=3 fills=41 core_menu=1 motor=1 drive0=0 drive1=255 cursor_x=15 cursor_y=15",
+        "cursor": {
+          "x": 15,
+          "y": 15
+        },
+        "core_menu": true,
+        "overflow": false,
+        "storageBusy": false,
+        "inputBusy": false
+      },
+      "errors": []
+    },
+    "game-recognized": {
+      "image": "/tmp/mac-final-exchange/game-recognition-check7.png",
+      "cursor": [
+        [
+          350,
+          49
+        ]
+      ],
+      "status": {
+        "running": true,
+        "disks": [
+          {
+            "index": 0,
+            "name": "Write & Paint",
+            "filename": "BOOT    DSK",
+            "drive": 0
+          },
+          {
+            "index": 1,
+            "name": "Missile & Orion",
+            "filename": "DISK0001DSK",
+            "drive": 1
+          },
+          {
+            "index": 2,
+            "name": "Daleks & StuntCopter",
+            "filename": "DISK0002DSK",
+            "drive": null
+          }
+        ],
+        "inserted": [
+          true,
+          true
+        ],
+        "busy": false,
+        "error": null,
+        "detail": "STATUS cycles=1846051024 frames=3409 addr=405fd6 halted_n=1 track=0 ready=1 sd=9 reads=11151 writes=24 fills=79 core_menu=1 motor=1 drive0=0 drive1=1 cursor_x=350 cursor_y=49",
+        "cursor": {
+          "x": 350,
+          "y": 49
+        },
+        "core_menu": true,
+        "overflow": false,
+        "storageBusy": false,
+        "inputBusy": false
+      },
+      "errors": []
+    },
+    "finder-eject-command": {
+      "image": "/tmp/mac-final-exchange/finder-file-eject-menu.png",
+      "cursor": [
+        [
+          54,
+          9
+        ]
+      ],
+      "status": {
+        "running": true,
+        "disks": [
+          {
+            "index": 0,
+            "name": "Write & Paint",
+            "filename": "BOOT    DSK",
+            "drive": 0
+          },
+          {
+            "index": 1,
+            "name": "Missile & Orion",
+            "filename": "DISK0001DSK",
+            "drive": 1
+          },
+          {
+            "index": 2,
+            "name": "Daleks & StuntCopter",
+            "filename": "DISK0002DSK",
+            "drive": null
+          }
+        ],
+        "inserted": [
+          true,
+          true
+        ],
+        "busy": false,
+        "error": null,
+        "detail": "STATUS cycles=1907821024 frames=3523 addr=13f2c halted_n=1 track=0 ready=1 sd=9 reads=11203 writes=24 fills=83 core_menu=1 motor=1 drive0=0 drive1=1 cursor_x=54 cursor_y=9",
+        "cursor": {
+          "x": 54,
+          "y": 9
+        },
+        "core_menu": true,
+        "overflow": false,
+        "storageBusy": false,
+        "inputBusy": false
+      },
+      "errors": []
+    },
+    "game-ejected": {
+      "image": "/tmp/mac-final-exchange/guest-eject-latest.png",
+      "cursor": [
+        [
+          66,
+          171
+        ]
+      ],
+      "status": {
+        "running": true,
+        "disks": [
+          {
+            "index": 0,
+            "name": "Write & Paint",
+            "filename": "BOOT    DSK",
+            "drive": 0
+          },
+          {
+            "index": 1,
+            "name": "Missile & Orion",
+            "filename": "DISK0001DSK",
+            "drive": null
+          },
+          {
+            "index": 2,
+            "name": "Daleks & StuntCopter",
+            "filename": "DISK0002DSK",
+            "drive": null
+          }
+        ],
+        "inserted": [
+          true,
+          false
+        ],
+        "busy": false,
+        "error": null,
+        "detail": "STATUS cycles=2175191024 frames=4016 addr=2a halted_n=1 track=0 ready=1 sd=9 reads=11662 writes=29 fills=89 core_menu=1 motor=1 drive0=0 drive1=255 cursor_x=66 cursor_y=171",
+        "cursor": {
+          "x": 66,
+          "y": 171
+        },
+        "core_menu": true,
+        "overflow": false,
+        "storageBusy": false,
+        "inputBusy": false
+      },
+      "errors": []
+    },
+    "reinsertion-blocked": {
+      "image": "/tmp/mac-final-exchange/native-reinsert-check3.png",
+      "cursor": [
+        [
+          349,
+          49
+        ]
+      ],
+      "status": {
+        "running": true,
+        "disks": [
+          {
+            "index": 0,
+            "name": "Write & Paint",
+            "filename": "BOOT    DSK",
+            "drive": 0
+          },
+          {
+            "index": 1,
+            "name": "Missile & Orion",
+            "filename": "DISK0001DSK",
+            "drive": null
+          },
+          {
+            "index": 2,
+            "name": "Daleks & StuntCopter",
+            "filename": "DISK0002DSK",
+            "drive": null
+          }
+        ],
+        "inserted": [
+          true,
+          false
+        ],
+        "busy": false,
+        "error": null,
+        "detail": "STATUS cycles=2367951024 frames=4372 addr=1993c halted_n=1 track=0 ready=1 sd=9 reads=11662 writes=29 fills=89 core_menu=1 motor=1 drive0=0 drive1=255 cursor_x=349 cursor_y=49",
+        "cursor": {
+          "x": 349,
+          "y": 49
+        },
+        "core_menu": true,
+        "overflow": false,
+        "storageBusy": false,
+        "inputBusy": false
+      },
+      "errors": []
+    },
+    "native-about": {
+      "image": "/tmp/mac-final-exchange/finder-about-final.png",
+      "cursor": [
+        [
+          71,
+          32
+        ]
+      ],
+      "status": {
+        "running": true,
+        "disks": [
+          {
+            "index": 0,
+            "name": "Write & Paint",
+            "filename": "BOOT    DSK",
+            "drive": 0
+          },
+          {
+            "index": 1,
+            "name": "Missile & Orion",
+            "filename": "DISK0001DSK",
+            "drive": null
+          },
+          {
+            "index": 2,
+            "name": "Daleks & StuntCopter",
+            "filename": "DISK0002DSK",
+            "drive": null
+          }
+        ],
+        "inserted": [
+          true,
+          false
+        ],
+        "busy": false,
+        "error": null,
+        "detail": "STATUS cycles=2464281024 frames=4550 addr=401028 halted_n=1 track=0 ready=1 sd=9 reads=11662 writes=29 fills=89 core_menu=1 motor=1 drive0=0 drive1=255 cursor_x=71 cursor_y=32",
+        "cursor": {
+          "x": 71,
+          "y": 32
+        },
+        "core_menu": true,
+        "overflow": false,
+        "storageBusy": false,
+        "inputBusy": false
+      },
+      "errors": []
+    }
+  },
+  "input": "Real Playwright mouse against RTL browser. No RAM patches, host insertion or reset during exchange."
+}
