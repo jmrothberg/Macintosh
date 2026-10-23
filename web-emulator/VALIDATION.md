@@ -4,15 +4,15 @@ The browser executes the original Macintosh ROM and software through Mini vMac. 
 
 ## Current startup and interface
 
-The latest startup test passes in both128K and512K. It recognizes and pauses the real **Happy Mac** and **Welcome to Macintosh** frames independently for four seconds each, verifies the framebuffer remains unchanged, confirms host menus stay hidden, then waits for Finder after automatic resume. Timings and screenshots are in [startup-holds.json](evidence/startup-holds.json), [Happy Mac](evidence/original-startup.png) and [Welcome](evidence/welcome-startup.png).
+The latest startup test passes in both 128K and 512K. It recognizes and pauses the real **Happy Mac** and **Welcome to Macintosh** frames independently for four seconds each, verifies the framebuffer remains unchanged, confirms host menus stay hidden, then waits for Finder after automatic resume. Timings and screenshots are in [startup-holds.json](evidence/startup-holds.json), [Happy Mac](evidence/original-startup.png) and [Welcome](evidence/welcome-startup.png).
 
 Other verified browser behaviors:
 
 - Automatic boot; recovery from a missing ROM through the in-screen file dialog; live loading through **Disks → Load disk file…**.
-- Finder → Alice → Finder transitions hide and restore host menus. Recognition samples a white menu strip, black lower rule and menu glyphs, with two present / three absent100ms samples. The WebGL drawing buffer is retained to avoid discarded-frame reads. This is a visual heuristic, not a universal guest-OS API.
+- Finder → Alice → Finder transitions hide and restore host menus. Recognition samples a white menu strip, black lower rule and menu glyphs, with two present / three absent 100ms samples. The WebGL drawing buffer is retained to avoid discarded-frame reads. This is a visual heuristic, not a universal guest-OS API.
 - Two-drive insertion, guest File → Eject, same-copy reinsertion, and CRC-valid ZIP download. Working copies survive ejection within the session, not page closure.
 - Keyboard menu navigation, Escape, outside-click closing, live library refresh and isolation of host controls from guest clicks/keys.
-- Exact desktop-pixel comparison at device pixel ratios1,1.25,1.5 and2, including odd physical3× scaling, resizing and narrow-window native-resolution scrolling. See [pixel results](evidence/integer-display-results.json).
+- Exact desktop-pixel comparison at device pixel ratios 1, 1.25, 1.5 and 2, including odd physical 3× scaling, resizing and narrow-window native-resolution scrolling. See [pixel results](evidence/integer-display-results.json).
 - Five-page in-screen help, navigation/closing and exact GPL/third-party notice downloads; no extra help tab. Right corner pixels mirror their left counterparts. The original ROM-arrow layer appears over host controls and disappears outside the display.
 - The requested About wording appears in the actual served Finder dialog. The Enterprise artwork layer appears only while both recognized About text lines are present and disappears when the guest dismisses the dialog. The browser and native circuit use the same monochrome bitmap; the RTL backend suppresses the HTML image. Native component tests check both signature matches, rejection after mismatches, exact bitmap output, unchanged surrounding guest pixels and ROM cursor priority. This component check is separate from full-system application acceptance.
 
@@ -21,9 +21,9 @@ Other verified browser behaviors:
 
 ## Application and persistence evidence
 
-MacPaint1.0 passed launch, drawing, save, quit, full-disk download, fresh-browser boot and reopen in both128K and512K. The saved drawing survived; original disk hashes remained unchanged. [128K reopened drawing](evidence/reopened.png), [512K reopened drawing](evidence/reopened-512k.png).
+MacPaint 1.0 passed launch, drawing, save, quit, full-disk download, fresh-browser boot and reopen in both 128K and 512K. The saved drawing survived; original disk hashes remained unchanged. [128K reopened drawing](evidence/reopened.png), [512K reopened drawing](evidence/reopened-512k.png).
 
-MacWrite1.0 passed typing `hello from the browser macintosh`, saving `browserwrite`, quitting, downloading, fresh-browser boot and reopening with the complete text. This is basic128K editing/persistence acceptance, not long-document, printing or512K MacWrite acceptance. [Reopened document](evidence/macwrite-reopened.png), [test details](evidence/macwrite-results.json).
+MacWrite 1.0 passed typing `hello from the browser macintosh`, saving `browserwrite`, quitting, downloading, fresh-browser boot and reopening with the complete text. This is basic 128K editing/persistence acceptance, not long-document, printing or 512K MacWrite acceptance. [Reopened document](evidence/macwrite-reopened.png), [test details](evidence/macwrite-results.json).
 
 An independently copied RTL-written disk reopened the saved `rtl` drawing in this browser. Only the copy's startup-application field was changed to Finder for navigation. This proves cross-emulator readability of that saved drawing, not an RTL cold boot or physical SD acceptance. [Drawing](evidence/rtl-disk-reopened.png), [snapshot details](evidence/rtl-cross-emulator.json).
 
@@ -56,12 +56,31 @@ The browser-file audit found no safe-to-remove runtime component: both cores sup
 
 ## Opt-in RTL browser transport
 
-`rtl.html` reuses the host interface with `rtl-backend.js` instead of Mini vMac. `test_rtl_transport.py` passes mocked catalogue/insertion, mouse/key requests and disk export checks. Its fixture/menu visibility override is transport-only evidence, never RTL video or application acceptance. The existing software backend also passed both real startup holds in128K/512K after the shared hooks changed. Actual RTL backend validation is reported separately; a new bitstream is not implied.
+`rtl.html` reuses the host interface with `rtl-backend.js` instead of Mini vMac. `test_rtl_transport.py` passes mocked catalogue/insertion, mouse/key requests and disk export checks. Its fixture/menu visibility override is transport-only evidence, never RTL video or application acceptance. The existing software backend also passed both real startup holds in 128K/512K after the shared hooks changed. Actual RTL backend validation is reported separately; a new bitstream is not implied.
 
-Actual backend smoke passed on an isolated FAT32 card copy: the shared canvas received genuine Verilator startup pixels, the card catalogue returned BOOT.DSK with its internal Write/Paint volume label, and export returned409600bytes. The boot disk subsequently appeared mounted in drive0. This is transport/video/card-discovery evidence; Finder, app startup, drawing and save/reopen in this RTL backend remain separate acceptance work.
+Actual backend smoke passed on an isolated FAT32 card copy: the shared canvas received genuine Verilator startup pixels, the card catalogue returned BOOT.DSK with its internal Write/Paint volume label, and export returned 409,600 bytes. The boot disk subsequently appeared mounted in drive 0. This initial check established transport/video/card discovery. The later full application test below establishes MacPaint persistence separately.
 
 ![Genuine RTL Happy Mac in the shared browser interface](evidence/rtl-browser-startup.png)
 
 The shared-hook regression also passed the complete software-backend MacPaint draw/save/quit/download/cold-boot/reopen test; original media stayed unchanged.
 
 Native-menu mode was also checked through the shared transport: `core_menu=true` suppresses both HTML Disks/Downloads and their corner layer. The actual synthesized menu uses the separate RTL renderer. Its unit-raster screenshots are [Disks](evidence/native-disks-menu.png) and [Instructions](evidence/native-menu-help.png); these are not full-system application acceptance.
+
+## Final RTL MacPaint acceptance (2026-10-23)
+
+Actual Verilator frames and browser mouse/keyboard events passed MacPaint launch,
+drawing, keyboard filename entry, Save and Quit. A fresh simulator process then
+booted the same writable FAT32 card with the final core, opened `rtlproof`, and
+restored the complete L-shaped drawing. The saved and reopened drawing region
+matched exactly: **691 black pixels, zero differing pixels**. The browser's
+software emulator independently reopened a copy of that RTL-written file too.
+
+![Actual final RTL cold-reopened drawing](evidence/rtl-final-cold-reopened.png)
+
+The initial save and final cold-reopen executables were different: the final core
+adds media protection, observer fields, drive-command isolation and native About
+artwork. [Exact hashes, snapshot provenance and pixel comparison](evidence/rtl-final-acceptance.json)
+record this distinction. This is not an identical-binary restart or a physical
+FPGA/microSD test. Initial Quit removed MacPaint's tools and window; Finder was
+still loading when that first process was stopped. Final-core guest disk exchange
+and physical-board verification remain separate checks.

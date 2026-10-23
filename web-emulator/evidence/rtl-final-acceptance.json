@@ -1,0 +1,38 @@
+{
+  "result": "PASS original RTL draw/save/quit; final RTL cold boot and reopen; independent128K browser cross-check",
+  "initial": {
+    "binary_sha256": "a614ebcb8a9bfdebf2630d04639e7677b0b207966168ff0850eee276fae8fe4e",
+    "card_initial_sha256": "481efbe5308d97de252d9cd466ea44a2ab67963e848e6e3ccdcc18cc54d548ca",
+    "url": "http://127.0.0.1:8090/rtl.html",
+    "started_utc": "2026-10-23T05:42:52Z"
+  },
+  "cold_restart": {
+    "utc": "2026-10-23T06:19:13Z",
+    "saved_card_sha256": "cf9bad09fb1b59fea45a50c4812bdbf11da978e58e6cfaff9b34a9e8e53e070d",
+    "saved_disk_sha256": "efc8a1ab52d9562b6c74411c478dedc3c03b246268e82a1b59103c5271343fa3",
+    "cold_binary_sha256": "970784c02a2d079f5a749f9b40182aa46634fc858997cc00f94cf74a3f1c51d3",
+    "note": "Cold core adds media guards, observer fields, external-drive selection isolation and native About overlay; save core hash in initial.json."
+  },
+  "pixel_comparison": {
+    "original": "paint-saved-check.png",
+    "reopened": "cold/cold-reopened-complete-check.png",
+    "region": [
+      240,
+      120,
+      370,
+      215
+    ],
+    "different_pixels": 0,
+    "original_black_pixels": 691,
+    "reopened_black_pixels": 691,
+    "note": "Both snapshots place guest cursor outside compared drawing region."
+  },
+  "limits": [
+    "Initial save and final cold reopen used different explicitly recorded executable hashes.",
+    "Initial File Quit removed MacPaint tools/window; Finder return was still loading at shutdown.",
+    "No physical FPGA hardware test is claimed.",
+    "Native menu multi-disk insertion/ejection acceptance is separate."
+  ],
+  "local_working_artifacts": "/tmp/mac-rtl-acceptance",
+  "driver": "scripts/rtl_gui_acceptance.py"
+}

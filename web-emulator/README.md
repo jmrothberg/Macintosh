@@ -71,3 +71,8 @@ The hosted edition is assembled by `scripts/prepare_site.py --output NEW_DIRECTO
 The opt-in `rtl.html` uses the same menus, display scaling, help and host cursor with genuine Verilator frames/input instead of Mini vMac. Run `scripts/serve_rtl.py --card /absolute/path/to/working-card.img --port 8089`, then open `http://127.0.0.1:8089/rtl.html`. Use a separate working card copy and never let two simulator processes write the same card.
 
 Disks reflects the actual card catalogue. Eject a disk inside Finder before replacing it. Rescan requires both disks ejected; there is no browser file upload in this mode. When the native circuit menu is enabled, all HTML menus are hidden and FPGA-style operation has no Downloads menu. The server retains disk-export endpoints for testing and backup tools. RTL speed remains much slower than the software emulator. This local endpoint is not available on the published static website.
+
+The actual RTL backend has separately passed a saved MacPaint drawing's cold
+reopen with an exact pixel match; see [the acceptance record](VALIDATION.md#final-rtl-macpaint-acceptance-2026-10-23).
+That result is independent of the software-emulator tests. Physical FPGA and
+microSD operation still require board testing; browser success is not a substitute.
