@@ -13,7 +13,7 @@ cd /home/jonathan/Macintosh
 ./run_browser.sh
 ```
 
-Or double-click **Start Macintosh.desktop**. Keep its terminal open. The launcher opens `http://127.0.0.1:8088/`, selects the installed ROM and Write & Paint disk, and boots automatically. Use this launcher rather than opening HTML files directly.
+Or double-click **Start Macintosh.desktop**. Keep its terminal open. The launcher opens `http://127.0.0.1:8088/`, selects the installed ROM and Write & Paint disk, and boots automatically. Both genuine startup graphics—Happy Mac and Welcome to Macintosh—remain visible for four seconds each. Use this launcher rather than opening HTML files directly.
 
 Use your computer mouse and keyboard. **Disks** inserts software without restarting; eject a game disk in Finder before replacing it. Save and quit inside the Mac, then use **Downloads** to preserve working disk images before closing the browser. Reopen them with **Disks → Load disk file…**. Browser changes do not overwrite the source images.
 

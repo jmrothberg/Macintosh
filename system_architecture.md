@@ -35,7 +35,7 @@ The existing J8 NULLLAB I2C joystick supplies pointer velocity and button-A left
 
 ## Disk, Finder and software transfer
 
-On the board, the SPI master initializes the card; the FAT32 mapper locates root `BOOT.DSK` and maps its 800 sectors, including fragmented files. Cache reads feed GCR data to the guest. Checksum-validated decoded writes commit through SD CMD24 and update the cached sector. The outer FAT32 file stays fixed-size; the Macintosh filesystem inside it manages files and icons.
+On the board, the SPI master initializes the card; the FAT32 mapper locates root `BOOT.DSK` and maps its 800 sectors, including fragmented files. Cache reads feed GCR data to the guest. Checksum-validated decoded writes commit through SD CMD24 and update the cached sector. The outer FAT32 file stays fixed-size; the Macintosh filesystem inside it manages files and icons. Inserting another disk preserves the live cached track. New saves preempt the read-only FAT mapping walk at an SD transaction boundary; insertion retries after the sector commit. The target drive must be ejected and stopped, but the unrelated motor may keep running.
 
 Finder comes from disk because the original ROM contains startup and Toolbox/OS routines, not the complete desktop application and all System resources. Boot loads System/Finder into RAM; launching MacPaint loads its code from the same disk. Embedding ROM in the FPGA bitstream does not remove the need for the boot disk.
 
@@ -58,10 +58,12 @@ flowchart LR
   Copy --> Card[FAT32 microSD]
   Card --> Catalogue[RTL directory discovery and two drive mappings]
   Catalogue --> Cache[SD sector and track cache]
+  Catalogue --> Menu[Actual disk labels in native Disks menu]
+  Menu -->|Insert into empty drive| Catalogue
   Cache --> Mac[68000 / ROM / RAM / Macintosh peripherals]
   Mac --> Video[Native Mac display plus shared RTL Disks menu]
   Mac --> Save[Guest Save]
-  Save --> Cache
+  Save -->|Priority over new disk mapping| Cache
   Cache --> Card
 ```
 
