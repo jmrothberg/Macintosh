@@ -6,7 +6,7 @@ This document describes engineering provenance. “New” means written for this
 
 The Macintosh ROM, System software, Finder, MacPaint and MacWrite are original software executed by the simulated CPU. They were not rewritten for this project. MacPaint is Bill Atkinson's application; the project did not implement its painting tools in Python.
 
-The installed ROM, boot/library disks, working cards and downloaded archives are tracked in this private repository, as are the five curated game images under `games/`. The local browser serves installed assets, and the hosted build packages its ROM and disk library for automatic startup. Asset URLs/checksums and authorship are recorded separately; the emulator’s code license does not license the original software. The SD-copy script transfers installed images without creating or rewriting those applications.
+The installed ROM, the shared `disks/` images, working cards and downloaded archives are tracked in this private repository. The local browser serves installed assets, and the hosted build packages its ROM and disk library for automatic startup. Asset URLs/checksums and authorship are recorded separately; the emulator’s code license does not license the original software. The SD-copy script transfers installed images without creating or rewriting those applications.
 
 ## Upstream Macintosh RTL and fx68k
 
@@ -61,7 +61,7 @@ The distinguishing work is making the existing Mac RTL run as a standalone, smal
 
 ## Keyboard preparation snapshot
 
-`hardware/keyboard/c3-basic-reference/` preserves existing JMR BASIC programmer, HDL, constraints, build script and tests unchanged; `hardware/keyboard/provenance.json` records the newer source HEAD and working-tree hashes for this separate snapshot. Its existing BASIC image is local and ignored. `c3-mac-reports/keyboard_reports.sv` and its test are new Macintosh preparation; the LPF is copied from the BASIC bridge because the U3 pins are unchanged. This forwarding module is not a completed UART/HID-to-Mac decoder. See [keyboard preparation](KEYBOARD_AND_BOARDS.md).
+`archive/legacy-keyboard/c3-basic-reference/` preserves the original BASIC programmer, HDL and constraints. The active `hardware/keyboard/c3_programmer.py` reuses its target-ID, image-hash and USB-connection checks. `hardware/keyboard/keybaord_w_trackball/` contains the current raw-report U3 forwarder and Artix keyboard/trackball decoder; its LPF retains the proven motherboard pin assignments. Current images are published in `fpga/`, with source manifests. See [current keyboard setup](KEYBOARD_AND_BOARDS.md).
 
 ## Tested board programming reference
 

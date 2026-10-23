@@ -6,9 +6,9 @@ The short hexadecimal `.DSK` filenames produced by `scripts/copy_disks.py` are i
 
 ## Corrected Artix build
 
-[Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit](../hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit) is the separately named custom-board build. The original unsuffixed Trackball bitstream is preserved. U3 is unchanged.
+[Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit](../archive/two-slot/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit) is the archived hardware-confirmed custom-board build. Use [fpga/Macintosh.bit](../fpga/Macintosh.bit) for the current release, which also includes the menu refinement. The original unsuffixed Trackball bitstream is preserved. U3 is unchanged.
 
-SHA256: `6f8fda0d127d71b4bc5961b6fc6ce943f4cf263a7d09c4f49340ddd1c7eff948`. Routed setup/hold slack is +0.292/+0.061 ns, with zero DRC errors, unsafe/unknown CDC endpoints or unconstrained internal endpoints. Eleven DSP pipeline advisories remain. Full reports and exact source/ROM hashes are in the package's `build/two-slot-*` files. [Validation summary](evidence/two-drive-correction.json).
+SHA256: `6f8fda0d127d71b4bc5961b6fc6ce943f4cf263a7d09c4f49340ddd1c7eff948`. Routed setup/hold slack is +0.292/+0.061 ns, with zero DRC errors, unsafe/unknown CDC endpoints or unconstrained internal endpoints. Eleven DSP pipeline advisories remain. Full reports and exact source/ROM hashes are in the archive’s `two-slot/two-slot-*` files. [Validation summary](evidence/two-drive-correction.json).
 
 ## Controller fixes
 

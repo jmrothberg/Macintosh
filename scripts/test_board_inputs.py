@@ -13,10 +13,10 @@ def main():
   subprocess.run([str(out/('V'+top))],check=True)
  tools=Path(os.environ.get('OSS_CAD_BIN','/home/jonathan/opt/oss-cad-suite/bin'))
  iv=shutil.which('iverilog') or str(tools/'iverilog');vvp=shutil.which('vvp') or str(tools/'vvp')
- for top,files in [('tb_joystick',['rtl/board/mac_joystick.sv','rtl/board/jmr_joystick_engine.sv','rtl/board/jmr_i2c_master.sv','sim/tb_joystick.sv']),('tb_keyboard_reports',['hardware/keyboard/c3-mac-reports/keyboard_reports.sv','hardware/keyboard/c3-mac-reports/tb_keyboard_reports.sv'])]:
+ for top,files in [('tb_joystick',['rtl/board/mac_joystick.sv','rtl/board/jmr_joystick_engine.sv','rtl/board/jmr_i2c_master.sv','sim/tb_joystick.sv']),('tb_keyboard_reports',['hardware/keyboard/keybaord_w_trackball/keyboard_reports.sv','hardware/keyboard/keybaord_w_trackball/tb_keyboard_reports.sv'])]:
   out=build/top
   subprocess.run([iv,'-g2012','-s',top,'-o',str(out),*[str(ROOT/f) for f in files]],check=True)
   subprocess.run([vvp,str(out)],check=True)
  subprocess.run(['python3','-m','unittest','discover','-s','tests','-v'],cwd=ROOT,check=True)
- subprocess.run(['python3','-m','unittest','discover','-s','hardware/keyboard/c3-basic-reference','-p','test_program_keyboard.py'],cwd=ROOT,check=True)
+ subprocess.run(['python3','-m','unittest','discover','-s','hardware/keyboard/keybaord_w_trackball','-p','test_program_keyboard.py'],cwd=ROOT,check=True)
 if __name__=='__main__':main()

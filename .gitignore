@@ -80,3 +80,8 @@ __pycache__/
 
 # Session lock created while a simulator has the working card open.
 /disks/**/*.lock
+
+# Current release and deliberately retained rollback packages.
+!/fpga/**
+!/fpga/*.bit
+/archive/local-builds/

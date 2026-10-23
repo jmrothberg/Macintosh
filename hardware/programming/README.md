@@ -1,98 +1,65 @@
-# Set up the tested JMR board and program it
+# Program the current keyboard/trackball Macintosh
 
-Target: **the owner's working, repaired A100T D3 3V3 card (XC7A100T-1CSG324C) on the C3 carrier**. The working BASIC setup verifies JTAG detection, FPGA loading, W25Q128 boot-flash programming, VGA and carrier USB keyboard input. Macintosh operation still requires the physical acceptance checks below.
+Target: repaired **JMR A100T D3 card on the C3 motherboard**. Current images are in [fpga/](../../fpga/README.md). Keyboard, trackball, boot, MacPaint and the two-drive correction have been reported working on this hardware. The latest five-page help layout still needs a visual board check.
 
-Older D1 5 V instructions do not apply. Retain the existing repair on the working D3; an unrepaired D3 has a regulator pin error described in the archived bring-up record.
+## 1. Keyboard and trackball U3
 
-## 1. USB keyboard setup: existing carrier program
+Skip U3 programming if keyboard and trackball already work. CH9350L hosts USB devices; the programmable Lattice U3 forwards their reports. This programs U3, not the USB host or FTDI EEPROM.
 
-The three chips have different jobs: CH9350L hosts the USB keyboard; U3 LCMXO2-1200HC translates reports; U4 FT2232HL provides the carrier's USB programming/console connection. The existing setup programs **U3**, not the CH9350L or FTDI EEPROM. Your working board already has this program; do not reflash it merely to run BASIC again.
-
-To restore the tested BASIC keyboard program when needed:
-
-1. Turn power off, disconnect cables and remove the FPGA card before programming the carrier keyboard translator.
-2. Connect carrier USB-C 5 V power, turn SW2 on, and connect a micro-USB data cable to **CONSOLE + PROGRAM**. USB-C is power only.
-3. Disconnect the external FPGA FT2232 adapter and any other FT2232 devices. The carrier utility requires exactly one `0403:6010` device.
-4. With Python Tk and openFPGALoader installed, run:
+1. Power off, disconnect cables and remove the FPGA card.
+2. Connect motherboard USB-C power, turn SW2 on, and connect a normal micro-USB data cable to **CONSOLE + PROGRAM**.
+3. Disconnect the external FT2232 JTAG adapter and other FT2232 devices. The checked programmer requires exactly one matching USB device.
+4. From the Macintosh project root:
 
    ```bash
-   cd /home/jonathan/Macintosh/hardware/keyboard/c3-basic-reference
-   python3 program_keyboard.py --detect-only
-   python3 program_keyboard.py
+   python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --check
+   python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --detect-only
+   python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --flash
    ```
 
-   Detection writes nothing. In the GUI, **Program keyboard bridge** writes the checksum-pinned BASIC keyboard image. The wrapper uses FTDI **channel A (`0`)**, 1 MHz and `--status-pin 4`, checks the single Lattice ID `012ba043`, and rechecks USB identity before writing. Keep those checks intact.
-5. After success, turn off and disconnect power before reinstalling the FPGA card. Fit carrier JP1 **pins 1–2** for keyboard input. Plug the keyboard into the carrier USB-A keyboard socket. Pins 2–3 select PC console; never bridge all three.
+The programmer selects `fpga/keyboard-trackball.bit`, verifies the image and source hashes, and checks the Lattice target ID `012ba043`. It uses onboard FTDI channel A (`0`), status pin 4 and 1 MHz. `--check` opens no device; `--detect-only` writes nothing.
 
-The copied local image is `../keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit`. It is stored in this private repository. Do not substitute the older `keyboard_usb.bit` or `keyboard.bit`.
+Power off before reinstalling the FPGA card. Set **JP1 pins 1–2** for keyboard/trackball input; pins 2–3 select the PC console.
 
-The Macintosh full-report firmware is separate and builds with `python3 scripts/build_keyboard.py` from the project root. Digital receiver/forwarder tests pass; physical Macintosh keyboard acceptance remains pending. Use the checked selector in [keyboard preparation](../../docs/KEYBOARD_AND_BOARDS.md) and preserve the BASIC recovery image.
+## 2. Power and JTAG wiring
 
-## 2. Power and seat the FPGA card
+With power disconnected, seat the repaired D3 in the C3 M.2 socket. Connect **card J2 pin 1 to motherboard J11 pin 1 (3.3 V)** and **card J2 pin 2 to J11 pin 2 (ground)**. J2 is 3.3 V only. The socket carries the clock/video/input signals but does not power this card.
 
-With power disconnected, seat the repaired D3 in the C3 M.2 socket. Connect **card J2 pin 1 (square) to carrier J11 pin 1, 3.3 V**, and **card J2 pin 2 to carrier J11 pin 2, GND**. Card J2 is **3.3 V only**, not the carrier's 5 V USB power input. Do not connect 5 V there.
+Connect the external FT2232 adapter’s channel B to card J3:
 
-The socket does not power this card: J2 supplies power. The socket carries the carrier's 25 MHz clock, video and keyboard signals. An unseated powered card can answer JTAG but cannot run the complete BASIC computer. Turn off before moving the card or any power lead.
+- J3 pin 1, 3.3 V: leave the adapter’s 3.3 V wire disconnected.
+- J3 pin 2, GND → adapter GND.
+- J3 pin 3, TCK → BD0.
+- J3 pin 4, TMS → BD3.
+- J3 pin 5, TDI → BD1.
+- J3 pin 6, TDO → BD2.
 
-## 3. External USB adapter and FPGA JTAG
+Disconnect the motherboard micro-USB data cable and other FT2232 adapters while using external JTAG. Keep separate USB-C power connected. No EEPROM setup is required.
 
-Use the same ordinary dual FT2232HL adapter that worked with BASIC. This is **separate from the onboard carrier USB keyboard-programming path**. Connect external adapter channel B to the card's J3 1×6 header. With gold fingers down, J3 pin 1 is the upper square pad:
+## 3. Load the current Artix image
 
-- J3 pin 1: 3.3 V — leave the adapter's 3.3 V wire disconnected.
-- J3 pin 2: GND → adapter GND.
-- J3 pin 3: TCK → BD0.
-- J3 pin 4: TMS → BD3.
-- J3 pin 5: TDI → BD1.
-- J3 pin 6: TDO → BD2.
-
-Use FTDI **channel B (`1`)** with openFPGALoader. The working procedure needs no EEPROM setup; `empty` or `Can't read iSerialNumber` can describe the adapter's blank EEPROM, not a failed FPGA. Vivado builds the image, but this ordinary adapter is driven by openFPGALoader.
-
-Disconnect the carrier micro-USB data cable and other FT2232 adapters during these commands so only the intended external adapter is selectable. Keep the carrier's separate USB-C power connected. USB device addresses change after reconnecting; do not reuse an old `--busdev-num` value. Do not use the BASIC GUI's F9 BOARD action, which targets another board flow and may grab this adapter.
-
-Detect without writing:
+From the Macintosh project root:
 
 ```bash
 openFPGALoader -c ft2232 --ftdi-channel 1 --detect
 ```
 
-Expect exactly the Artix-7 100T target, ID `0x3631093` (leading zero optional), family `artix a7 100t`, model `xc7a100`. Merely reporting a JTAG frequency is not successful detection. Resolve power/wiring if the FPGA does not answer.
-
-## 4. Load the preserved working BASIC image
-
-A local recovery copy is provided with its checksum in `provenance.json`. It is copied from the working BASIC build, not rebuilt here, and stored in this private repository. Keep the original BASIC project as the source of this exact image.
+Detection must identify the Artix-7 100T, ID `03631093` (leading zero may be omitted). Then load temporarily:
 
 ```bash
-cd /home/jonathan/Macintosh/hardware/programming
-openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 basic-recovery/jmr_a100t_m2_plug.bit
+openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 fpga/Macintosh.bit
 ```
 
-This loads **volatile FPGA configuration**. It is lost when power is removed. To deliberately store this same BASIC image in the card's W25Q128 boot flash instead:
+This is lost on power-off. Once tested, program boot flash with:
 
 ```bash
-openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 -f basic-recovery/jmr_a100t_m2_plug.bit
+openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 -f fpga/Macintosh.bit
 ```
 
-`-f` changes persistent boot firmware. After success, switch power off before removing JTAG leads, then power on with the card seated and J2 connected. BASIC should appear on VGA and accept keyboard input with JP1 on 1–2. A volatile load followed by power-off does not persist.
+Wait for successful completion before disconnecting power. Power off before moving wires or the card. Never load the Lattice U3 image into Artix or use these custom-board images on Nexys.
 
-Do not substitute the wide FGG484 `jmr_a100t_m2.bit` or Nexys bitstream. The correct existing file is `jmr_a100t_m2_plug.bit` for CSG324.
+## 4. Start Macintosh
 
-## 5. What changes for Macintosh
+Prepare the card with `python3 scripts/copy_disks.py`, insert it while powered off, and boot. Leave Write & Paint mounted and use the second slot for games. Save normally to microSD. See [the main README](../../README.md) and [menu instructions](../../docs/FPGA_MENUS.md).
 
-The proven power, adapter, JTAG wiring and openFPGALoader path are reusable. Macintosh requires its own correctly constrained CSG324 image and full-report keyboard support. It does **not** require redesigning this tested board merely because the application is Macintosh.
-
-The packaged JMR image is `build/bitstreams/Macintosh-JMR-A100T-D3.bit`. Inspect its matching reports before bench testing. To rebuild, use `python3 scripts/build_fpga.py --board jmr --bitstream` and select that new run’s exact output instead. For the verified local package:
-
-```bash
-cd /home/jonathan/Macintosh
-BIT_FILE="$PWD/build/bitstreams/Macintosh-JMR-A100T-D3.bit"
-# Temporary configuration only, when intentionally beginning bench acceptance:
-openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 "$BIT_FILE"
-```
-
-Use the target-detection and physical setup steps above first. This command omits `-f`, so it preserves the existing BASIC boot flash. Power cycling restores the persistent image. The Macintosh image embeds your local ROM; it is not committed. RTL MacPaint persistence passes with an exact cold-reopen pixel match. Physical Macintosh behavior remains unaccepted. Use a dedicated test microSD with root `BOOT.DSK`, not valuable sole-copy data.
-
-Macintosh also needs the separate U3 report image. See [keyboard build/selection](../../docs/KEYBOARD_AND_BOARDS.md). Returning to BASIC requires restoring its ASCII U3 firmware. No USB setup, EEPROM write, FPGA load or persistent flash write was performed by this work.
-
-## Sources and historical copies
-
-`reference/A100T_M2_BRINGUP.md` and `reference/D4_PROGRAMMING.md` are exact source snapshots; their relative links and repository-root paths refer to the BASIC repository. `provenance.json` records paths, source HEAD and file hashes. The original successful hardware record and the owner's confirmation establish BASIC hardware status; this guide does not extend that evidence to Macintosh operation or a manufactured D4.
+Superseded firmware and recovery instructions are isolated in [archive/](../../archive/README.md).

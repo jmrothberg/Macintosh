@@ -12,13 +12,13 @@ The overlay observes the guest menu bar, receives the guest cursor position, and
 
 ## Custom-board image
 
-Load [Macintosh-JMR-A100T-D3-Trackball-Menus.bit](../hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-Menus.bit) using the existing custom-board JTAG procedure. U3 firmware and the microSD contents need no changes. The original and hardware-confirmed TwoSlot images remain available for rollback. This is for the custom A100T D3 / C3 board, not Nexys.
+Load [fpga/Macintosh.bit](../fpga/Macintosh.bit) using the existing custom-board JTAG procedure. U3 firmware and the microSD contents need no changes. The original and hardware-confirmed TwoSlot images remain available for rollback. This is for the custom A100T D3 / C3 board, not Nexys.
 
-SHA256: `e97bac941ca7028c7c6f2bb98e13a74f60de970fc082fe88ecb78601b4276783`. Routed setup/hold slack is +0.441/+0.036 ns; zero DRC errors, unsafe/unknown CDC endpoints or unconstrained internal endpoints. Eleven existing DSP pipeline advisories remain. Reports and source hashes are in `hardware/keyboard/keybaord_w_trackball/build/menus-*`; [validation summary](evidence/fpga-menu-validation.json).
+SHA256: `e97bac941ca7028c7c6f2bb98e13a74f60de970fc082fe88ecb78601b4276783`. Routed setup/hold slack is +0.441/+0.036 ns; zero DRC errors, unsafe/unknown CDC endpoints or unconstrained internal endpoints. Eleven existing DSP pipeline advisories remain. Reports and source hashes are in `fpga/macintosh-*`; [validation summary](evidence/fpga-menu-validation.json).
 
 After loading, choose Disks > Instructions / credits. Check Next through all five pages, Previous back to the first, the disabled first/last buttons, and the close box. This new menu layout has not yet been physically retested. The underlying two-drive and trackball RTL matches the confirmed TwoSlot build.
 
-Rebuild with `python3 hardware/keyboard/keybaord_w_trackball/build_fpga.py --bitstream`, then package with `python3 hardware/keyboard/keybaord_w_trackball/package_fpga.py RUN_DIRECTORY --menus`.
+Rebuild with `python3 hardware/keyboard/keybaord_w_trackball/build_fpga.py --bitstream`, then package with `python3 hardware/keyboard/keybaord_w_trackball/package_fpga.py RUN_DIRECTORY`.
 
 ## Validation
 

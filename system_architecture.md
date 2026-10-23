@@ -1,12 +1,12 @@
 # Macintosh system architecture
 
-The FPGA target is an original **128 KiB Macintosh with a 64 KiB ROM**, on either the Nexys A7-100T or the owner's repaired XC7A100T-1CSG324C D3 plug card and C3 carrier. It runs original 68000 instructions from ROM and disk. Finder and applications are original software, not replacement Python windows.
+The FPGA target is an original **128 KiB Macintosh with a 64 KiB ROM**, on the owner's repaired XC7A100T-1CSG324C D3 plug card and C3 carrier with keyboard and trackball. It runs original 68000 instructions from ROM and disk. Finder and applications are original software, not replacement Python windows.
 
 ![Board integration](docs/diagrams/board-integration.svg)
 
 ## Two execution paths
 
-The RTL path uses fx68k and the adapted MiSTer/Plus Too peripheral logic. `GUI.py` launches the shared HTML shell with `scripts/serve_rtl.py`; the server displays genuine simulated video and supplies keyboard/mouse events to a persistent Verilator subprocess. The native Disks overlay is inside the RTL raster, before both simulator capture and hardware VGA. The same core is instantiated by `rtl/board/top_macintosh_a100t.sv` and `rtl/board/top_macintosh_nexys.sv` for the two physical targets. GHDL translates the VIA for simulation; Vivado reads its VHDL directly for hardware.
+The RTL path uses fx68k and the adapted MiSTer/Plus Too peripheral logic. `GUI.py` launches the shared HTML shell with `scripts/serve_rtl.py`; the server displays genuine simulated video and supplies keyboard/mouse events to a persistent Verilator subprocess. The native Disks overlay is inside the RTL raster, before both simulator capture and hardware VGA. The current custom-board core is instantiated by `hardware/keyboard/keybaord_w_trackball/top_macintosh_a100t.sv`. Alternate board wrappers remain development sources; their older releases are archived. GHDL translates the VIA for simulation; Vivado reads its VHDL directly for hardware.
 
 The [fast browser path](web-emulator/README.md) uses Mini vMac's software 68000, compiled to WebAssembly, with an HTML/JavaScript interface. The browser and FPGA can use the same original ROM and raw 400K disk formats. Browser success tests software compatibility and the UI workflow; it does not prove RTL correctness. Optional browser 512K mode does not change FPGA RAM capacity.
 
@@ -23,15 +23,15 @@ The carrier's 25 MHz input feeds an MMCM with a 650 MHz VCO, divided to 32.5 MHz
 
 ## Memory budget and fit
 
-Main RAM 128 KiB, ROM 64 KiB, VGA capture 21.375 KiB, track cache 8 KiB, sector staging 512 bytes, FAT32 map/validation metadata for two drives, plus CPU microcode and queues. Logical byte totals do not predict BRAM packing exactly. Timestamped per-board manifests and reports under `build/fpga*/runs/` give actual utilization and routed timing for their source hashes. The device provides 135 RAMB36 blocks; implementation has ample headroom for this 128K configuration.
+Main RAM 128 KiB, ROM 64 KiB, VGA capture 21.375 KiB, track cache 8 KiB, sector staging 512 bytes, FAT32 map/validation metadata for two drives, plus CPU microcode and queues. Logical byte totals do not predict BRAM packing exactly. The current source manifest and routed reports in `fpga/` give actual utilization and timing for the released image. The device provides 135 RAMB36 blocks; implementation has ample headroom for this 128K configuration.
 
 A whole 400K floppy plus RAM and ROM would exceed the conventional block-RAM budget. Streaming sectors from microSD avoids that problem. SD is storage, not a substitute for CPU RAM.
 
-## Keyboard and joystick
+## Keyboard and trackball
 
-USB keyboard → CH9350L host → MachXO2 U3 raw report forwarder → 115200 8N1 UART → FPGA report FIFO/state comparison → acknowledged Mac keyboard protocol → VIA. Alt maps to Command, Windows/Meta to Option. The default BASIC bridge loses releases by converting reports to ASCII, so the same checked programmer is reused with a separately built Mac forwarding image. Restoring BASIC also restores its U3 image. [Setup instructions](docs/KEYBOARD_AND_BOARDS.md).
+USB keyboard and trackball → CH9350L host → MachXO2 U3 raw report forwarder → 115200 8N1 UART → `mac_keyboard_trackball.sv`. The decoder supplies acknowledged Macintosh key events and relative pointer/button input. Alt maps to Command and Windows/Meta to Option. The current Artix wrapper selects this input path; PC simulation uses the computer keyboard/mouse. [Setup instructions](docs/KEYBOARD_AND_BOARDS.md).
 
-The existing J8 NULLLAB I2C joystick supplies pointer velocity and button-A left click through the reused BASIC engine. Neutral stops motion; a dead zone reduces drift; stale transactions release state and restart the reader. [Joystick instructions and test limits](docs/JOYSTICK.md). A native PS/2 host exists and is component-tested but is not selected in this board top. PC simulations use the computer mouse.
+The owner confirmed this path with the trackball and a wireless Periboard keyboard. Current programming images are in `fpga/`; BASIC ASCII firmware and earlier joystick images are in `archive/`.
 
 ## Disk, Finder and software transfer
 
@@ -41,13 +41,13 @@ Finder comes from disk because the original ROM contains startup and Toolbox/OS 
 
 Use `scripts/copy_disks.py` to add installed raw 409600-byte MFS images to an MBR/FAT32 card root, preserving existing saves, then safely eject. Loose PC application files are not imported automatically. Resource forks and System/Finder must already be intact inside the image. [Detailed workflow](docs/MICROSD.md).
 
-The RTL GUI uses a persistent writable FAT32 card file under `disks/working/`. The browser uses private in-memory disks and requires Downloads after saving/quitting. Both support two drive mappings; RTL selection uses the synthesizable menu and actual FAT32 catalogue, with MacPaint cold-reopen and native Finder disk-exchange evidence recorded in the acceptance guides. Power-loss recovery is not implemented. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
+The RTL GUI uses a persistent writable FAT32 card file, `disks/write-paint-missile.card.img`. The browser uses private in-memory disks and requires Downloads after saving/quitting. Both support two drive mappings; RTL selection uses the synthesizable menu and actual FAT32 catalogue, with MacPaint cold-reopen and native Finder disk-exchange evidence recorded in the acceptance guides. Power-loss recovery is not implemented. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
 
 ## Build and acceptance
 
-`scripts/build_fpga.py --bitstream` targets xc7a100tcsg324-1, stages source/microcode/ROM, synthesizes, routes, checks timing/DRC and writes a local experimental image plus hashes. It never accesses hardware. The packaged images containing ROM are stored in this private repository under `build/bitstreams/`.
+`hardware/keyboard/keybaord_w_trackball/build_fpga.py --bitstream` builds the current custom-board circuit for xc7a100tcsg324-1. Packaging validates source/ROM/image hashes and publishes `fpga/`, preserving the previous release in `archive/`. No build or package command accesses hardware.
 
-Physical bring-up is still pending. Preserve BASIC recovery, use temporary JTAG and dedicated test media first, and validate video, real keyboard packets, joystick click/hold, SD reads/writes and audio before persistent flash. RTL MacPaint save and final-core cold reopen pass with an exact drawing pixel match; the saved image also opens in the browser. See [application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md). Native game insertion, Finder eject and reinsertion pass on a disposable repaired card; see [disk-exchange evidence](docs/RTL_DISK_EXCHANGE_ACCEPTANCE.md). See [readiness](docs/FPGA_READINESS.md), [issues](docs/ISSUES.md) and [code origins](docs/CODE_ORIGINS.md).
+The owner confirmed boot, MacPaint, keyboard/trackball and the two-drive correction on the custom FPGA. The latest menu-only refinement passes native raster tests and routed implementation checks; its appearance awaits a board check. See [current readiness](docs/FPGA_READINESS.md), [menu evidence](docs/FPGA_MENUS.md) and [code origins](docs/CODE_ORIGINS.md).
 
 ## Target storage and interface
 
@@ -67,4 +67,4 @@ flowchart LR
   Cache --> Card
 ```
 
-The same RTL storage and menu logic must run in the PC simulator before the two board builds. The Nexys target uses its 100 MHz oscillator, on-board USB-to-PS/2 keyboard bridge and VGA/microSD ports. The custom target uses its 25 MHz carrier clock and CH9350L/U3 UART keyboard bridge. Both use the joystick as initial mouse input. The browser Downloads menu exports in-memory images; the FPGA persists saves directly to SD and therefore does not need that menu.
+The same storage and native menu logic runs in the PC circuit simulator and custom-board FPGA. The browser Downloads menu exports in-memory images; the FPGA persists saves directly to SD and does not need that menu. Nexys remains a separate development target with different clock, input and pin assignments; its archived images are not current custom-board releases.

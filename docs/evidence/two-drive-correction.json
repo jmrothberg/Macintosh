@@ -1,6 +1,6 @@
 {
   "board": "JMR A100T D3 / C3, trackball input",
-  "bitstream": "hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit",
+  "bitstream": "archive/two-slot/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit",
   "bitstream_sha256": "6f8fda0d127d71b4bc5961b6fc6ce943f4cf263a7d09c4f49340ddd1c7eff948",
   "rtl_simulator_sha256": "4a042c9708bec73010087a490acf4f1d08ea8381e7400e86be8d98ea346b6ee3",
   "setup_slack_ns": 0.292,

@@ -2,18 +2,18 @@
 <defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#36747b"/></marker></defs>
 <rect width="1200" height="760" fill="#f7f6f2"/>
 <style>text{font-family:DejaVu Sans,sans-serif;fill:#203336}.title{font-size:28px;font-weight:bold}.label{font-size:20px;font-weight:bold}.body{font-size:17px}.note{font-size:15px;fill:#536b70}.box{fill:white;stroke:#a5b9b6;stroke-width:2}.line{fill:none;stroke:#36747b;stroke-width:3;marker-end:url(#arrow)}</style>
-<text x="40" y="48" class="title">One Macintosh circuit, two board adapters</text>
+<text x="40" y="48" class="title">Current Macintosh FPGA and circuit simulation</text>
 <text x="40" y="78" class="note">Original 128K software • real RTL Disks menu • normal FAT32 microSD files</text>
 <rect x="40" y="112" width="540" height="150" rx="12" class="box"/>
 <text x="62" y="144" class="label">JMR A100T D3 / C3 carrier</text>
 <text x="62" y="174" class="body">25 MHz clock → 32.5 MHz core / 25 MHz VGA</text>
 <text x="62" y="202" class="body">USB → CH9350L → U3 → report UART</text>
-<text x="62" y="230" class="body">J8 I²C joystick → mouse movement and click</text>
+<text x="62" y="230" class="body">Keyboard + trackball → Mac keys and pointer</text>
 <rect x="620" y="112" width="540" height="150" rx="12" class="box"/>
-<text x="642" y="144" class="label">Digilent Nexys A7-100T</text>
-<text x="642" y="174" class="body">100 MHz clock → 32.5 MHz core / 25 MHz VGA</text>
-<text x="642" y="202" class="body">USB → on-board PIC24 → PS/2 keyboard</text>
-<text x="642" y="230" class="body">JB I²C joystick → mouse movement and click</text>
+<text x="642" y="144" class="label">Verilator circuit simulation</text>
+<text x="642" y="174" class="body">Same CPU, disk controller and native menus</text>
+<text x="642" y="202" class="body">Computer keyboard and mouse → input events</text>
+<text x="642" y="230" class="body">Real simulated raster → local browser</text>
 <path d="M310 262 V300 H600 V326" class="line"/><path d="M890 262 V300 H600" fill="none" stroke="#36747b" stroke-width="3"/>
 <rect x="220" y="330" width="760" height="158" rx="12" fill="#e1efea" stroke="#61938b" stroke-width="2"/>
 <text x="245" y="363" class="label">Shared Macintosh RTL</text>
@@ -32,5 +32,5 @@
 <text x="642" y="631" class="body">FPGA → VGA monitor + physical input</text>
 <text x="642" y="659" class="body">512 × 342 monochrome Macintosh screen</text>
 <text x="40" y="721" class="note">Mini vMac / WebAssembly is the separate fast browser emulator for trying software and interface ideas.</text>
-<text x="40" y="744" class="note">Different board pinouts require different bitstreams. Physical Macintosh operation still requires bench testing.</text>
+<text x="40" y="744" class="note">Custom-board disk/input operation confirmed; latest help-menu layout awaits a board visual check.</text>
 </svg>

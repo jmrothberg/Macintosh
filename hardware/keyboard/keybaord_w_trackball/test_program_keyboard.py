@@ -7,6 +7,7 @@ spec=importlib.util.spec_from_file_location('trackball_programmer',HERE/'program
 m=importlib.util.module_from_spec(spec);spec.loader.exec_module(m)
 class Selection(unittest.TestCase):
  def test_distinct_verified_images(self):
+  if not (HERE.parents[2]/'archive/basic-recovery/keyboard/keyboard_bridge.bit').exists():self.skipTest('Optional recovery archive removed')
   candidate=m.select_firmware('trackball');recovery=m.select_firmware('recovery')
   self.assertNotEqual(candidate,recovery)
   self.assertEqual(m.sha(recovery),m.p.EXPECTED_SHA256)

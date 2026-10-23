@@ -1,0 +1,9 @@
+{
+  "two-slot/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit": "6f8fda0d127d71b4bc5961b6fc6ce943f4cf263a7d09c4f49340ddd1c7eff948",
+  "first-trackball/Macintosh-JMR-A100T-D3-Trackball.bit": "6a6509491a4060d5e5f6e14a2c2281f571acce80d9d95d57211a8e6ed605ed0d",
+  "non-trackball/Macintosh-Nexys-A7-100T.bit": "53593a7c53f139e2c54c0c3a74895d9777d366af04b7c72cbeb545ada1c9e2f0",
+  "non-trackball/Macintosh-JMR-A100T-D3.bit": "bec1eff50f5a042e36b2f4fc4ebf661f09ff2d28c03727312879831f762b515f",
+  "basic-recovery/keyboard/keyboard_bridge.bit": "0ba8623d4808f1a20703581c207cdb18aa74f0dfc50362b8f1cb2a101a345c12",
+  "basic-recovery/fpga/jmr_a100t_m2_plug.bit": "00b761794b0b927b5ba1fc46df8df4708a66fa21440afb9871760b5dcdb04668",
+  "legacy-keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit": "0ba8623d4808f1a20703581c207cdb18aa74f0dfc50362b8f1cb2a101a345c12"
+}

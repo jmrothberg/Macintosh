@@ -1,0 +1,287 @@
+[
+  {
+    "from": "build/bitstreams/Macintosh-JMR-A100T-D3.bit",
+    "to": "archive/non-trackball/Macintosh-JMR-A100T-D3.bit",
+    "sha256": "bec1eff50f5a042e36b2f4fc4ebf661f09ff2d28c03727312879831f762b515f"
+  },
+  {
+    "from": "build/bitstreams/Macintosh-Nexys-A7-100T.bit",
+    "to": "archive/non-trackball/Macintosh-Nexys-A7-100T.bit",
+    "sha256": "53593a7c53f139e2c54c0c3a74895d9777d366af04b7c72cbeb545ada1c9e2f0"
+  },
+  {
+    "from": "build/bitstreams/README.txt",
+    "to": "archive/non-trackball/README.txt",
+    "sha256": "8255a5fad6502212fdb5c0bb96587080fed9b0db646a33f25e54485a4e8e259f"
+  },
+  {
+    "from": "build/bitstreams/SHA256SUMS",
+    "to": "archive/non-trackball/SHA256SUMS",
+    "sha256": "301e78aec730a90a92c03307c28bd851abe651c93df3831ad478cf8a4b5cef79"
+  },
+  {
+    "from": "build/bitstreams/jmr-cdc.rpt",
+    "to": "archive/non-trackball/jmr-cdc.rpt",
+    "sha256": "5635786ebc638479ddf3176c461c69b2b1a1cb3f5dadcc7bd4e0d0fcb35cbf48"
+  },
+  {
+    "from": "build/bitstreams/jmr-check-timing.rpt",
+    "to": "archive/non-trackball/jmr-check-timing.rpt",
+    "sha256": "3dc512cb7ee6f80399927ffbd429dce6640adb76baeae48018f6633564eef124"
+  },
+  {
+    "from": "build/bitstreams/jmr-drc-route.rpt",
+    "to": "archive/non-trackball/jmr-drc-route.rpt",
+    "sha256": "918c03b1affc1aa36ad0482789a553493a1ba085b4e7d1f92688d469354b5d29"
+  },
+  {
+    "from": "build/bitstreams/jmr-timing.rpt",
+    "to": "archive/non-trackball/jmr-timing.rpt",
+    "sha256": "e7dd02df46fdab7dcec457184baa9b879879872fc1086e1e0e053f316b6c7205"
+  },
+  {
+    "from": "build/bitstreams/jmr-utilization-route.rpt",
+    "to": "archive/non-trackball/jmr-utilization-route.rpt",
+    "sha256": "bb9371c8182b938a404297a5ba9a960986d1f46835095a7c1757373ff214f55c"
+  },
+  {
+    "from": "build/bitstreams/manifest.json",
+    "to": "archive/non-trackball/manifest.json",
+    "sha256": "ca853a502bc06a57828323395d2dc719d0b6dd18cfe3c60380dfee6fe3a91782"
+  },
+  {
+    "from": "build/bitstreams/nexys-cdc.rpt",
+    "to": "archive/non-trackball/nexys-cdc.rpt",
+    "sha256": "1a890047dc6fc63afd55c6bef0e2df7cd2146828f2991a1798432393b892ff85"
+  },
+  {
+    "from": "build/bitstreams/nexys-check-timing.rpt",
+    "to": "archive/non-trackball/nexys-check-timing.rpt",
+    "sha256": "e9a93b2fd0009338f09b7d28592c73bb60261c024da444a181958762525840ed"
+  },
+  {
+    "from": "build/bitstreams/nexys-drc-route.rpt",
+    "to": "archive/non-trackball/nexys-drc-route.rpt",
+    "sha256": "f606910b67c665948b0e8ef696633306018a861a1cdaa7847070b530693b6d82"
+  },
+  {
+    "from": "build/bitstreams/nexys-timing.rpt",
+    "to": "archive/non-trackball/nexys-timing.rpt",
+    "sha256": "c8fc3f309521ef30e749c26f5bf323eb4722e08cd80a22852dce21992fd09241"
+  },
+  {
+    "from": "build/bitstreams/nexys-utilization-route.rpt",
+    "to": "archive/non-trackball/nexys-utilization-route.rpt",
+    "sha256": "32d9b5120f017547bbbf57decc97969a45247b589cbb5179af01973142b8f058"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/README.md",
+    "to": "archive/legacy-keyboard/c3-basic-reference/README.md",
+    "sha256": "51033aa6aba8acbf14d44eac67114cb0b1b01327b60566bd3e559932c3087f3e"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/program_keyboard.py",
+    "to": "archive/legacy-keyboard/c3-basic-reference/program_keyboard.py",
+    "sha256": "e21fd3acd1dc077dd27409f0a74a9295b52ddb3b6c9460a2331ee64000ed006e"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/test_program_keyboard.py",
+    "to": "archive/legacy-keyboard/c3-basic-reference/test_program_keyboard.py",
+    "sha256": "39e647df79371ea425e29503f0f542a4a82e65bb5794665f941f2c4cbe8124dd"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/usb_keyboard/README.md",
+    "to": "archive/legacy-keyboard/c3-basic-reference/usb_keyboard/README.md",
+    "sha256": "c529375c5001600ea2c4d1d8e2430555cb2dc7448e2726742e5d6bce688ed38a"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/usb_keyboard/SHA256SUMS",
+    "to": "archive/legacy-keyboard/c3-basic-reference/usb_keyboard/SHA256SUMS",
+    "sha256": "6cf1b0f6ea1c7b7c04fca4641daf5b32215583ed7df1a12fe0ff3e09cdec9f72"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/usb_keyboard/build.sh",
+    "to": "archive/legacy-keyboard/c3-basic-reference/usb_keyboard/build.sh",
+    "sha256": "0293300fa03e948b35eb2241670edcdea1a02bf4fcf32afea0b132c0513ad540"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit",
+    "to": "archive/legacy-keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit",
+    "sha256": "0ba8623d4808f1a20703581c207cdb18aa74f0dfc50362b8f1cb2a101a345c12"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.lpf",
+    "to": "archive/legacy-keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.lpf",
+    "sha256": "034a88c500ce9cdd7182631f125af198b956f76e020e6ef35c9226cedda6cfd0"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.sv",
+    "to": "archive/legacy-keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.sv",
+    "sha256": "b064217312ddcc5d082a486019e0feb8d291964f795ea6522db122d9879e05d4"
+  },
+  {
+    "from": "hardware/keyboard/c3-basic-reference/usb_keyboard/tb_keyboard_bridge.sv",
+    "to": "archive/legacy-keyboard/c3-basic-reference/usb_keyboard/tb_keyboard_bridge.sv",
+    "sha256": "dcd10aa8a92f50c7d8316f43706617ac211a6b6a05e90ac7f0f02132a2f50292"
+  },
+  {
+    "from": "hardware/keyboard/c3-mac-reports/keyboard_reports.lpf",
+    "to": "archive/legacy-keyboard/c3-mac-reports/keyboard_reports.lpf",
+    "sha256": "034a88c500ce9cdd7182631f125af198b956f76e020e6ef35c9226cedda6cfd0"
+  },
+  {
+    "from": "hardware/keyboard/c3-mac-reports/keyboard_reports.sv",
+    "to": "archive/legacy-keyboard/c3-mac-reports/keyboard_reports.sv",
+    "sha256": "efe5cc85e30a9e522becf74ff13bd54c51285cb432b99c612263a6c1855d8b48"
+  },
+  {
+    "from": "hardware/keyboard/c3-mac-reports/tb_keyboard_reports.sv",
+    "to": "archive/legacy-keyboard/c3-mac-reports/tb_keyboard_reports.sv",
+    "sha256": "7b31c33c2e6352dbc087d6ccc101cce9adb131ceb9af8336f46d12bf48f57193"
+  },
+  {
+    "from": "hardware/keyboard/program_keyboard.py",
+    "to": "archive/legacy-keyboard/program_keyboard.py",
+    "sha256": "6740074be6f7236eeab2bc4a9e1351ec3d7b0e5ac93b40068909edd720484874"
+  },
+  {
+    "from": "hardware/keyboard/provenance.json",
+    "to": "archive/legacy-keyboard/provenance.json",
+    "sha256": "9c6cb2148518d71c057101729cd18ddaf4ef90a7fecd88166bf3133a7edb9f37"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/recovery/README.md",
+    "to": "archive/basic-recovery/keyboard/README.md",
+    "sha256": "c529375c5001600ea2c4d1d8e2430555cb2dc7448e2726742e5d6bce688ed38a"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/recovery/SHA256SUMS",
+    "to": "archive/basic-recovery/keyboard/SHA256SUMS",
+    "sha256": "1657d658ef54a65319c3f03891229be27420481add09274797bc3113671ebce9"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/recovery/build.sh",
+    "to": "archive/basic-recovery/keyboard/build.sh",
+    "sha256": "0293300fa03e948b35eb2241670edcdea1a02bf4fcf32afea0b132c0513ad540"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/recovery/keyboard_bridge.bit",
+    "to": "archive/basic-recovery/keyboard/keyboard_bridge.bit",
+    "sha256": "0ba8623d4808f1a20703581c207cdb18aa74f0dfc50362b8f1cb2a101a345c12"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/recovery/keyboard_bridge.lpf",
+    "to": "archive/basic-recovery/keyboard/keyboard_bridge.lpf",
+    "sha256": "034a88c500ce9cdd7182631f125af198b956f76e020e6ef35c9226cedda6cfd0"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/recovery/keyboard_bridge.sv",
+    "to": "archive/basic-recovery/keyboard/keyboard_bridge.sv",
+    "sha256": "b064217312ddcc5d082a486019e0feb8d291964f795ea6522db122d9879e05d4"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/recovery/tb_keyboard_bridge.sv",
+    "to": "archive/basic-recovery/keyboard/tb_keyboard_bridge.sv",
+    "sha256": "dcd10aa8a92f50c7d8316f43706617ac211a6b6a05e90ac7f0f02132a2f50292"
+  },
+  {
+    "from": "hardware/programming/basic-recovery/jmr_a100t_m2_plug.bit",
+    "to": "archive/basic-recovery/fpga/jmr_a100t_m2_plug.bit",
+    "sha256": "00b761794b0b927b5ba1fc46df8df4708a66fa21440afb9871760b5dcdb04668"
+  },
+  {
+    "from": "hardware/programming/reference/A100T_M2_BRINGUP.md",
+    "to": "archive/basic-recovery/reference/A100T_M2_BRINGUP.md",
+    "sha256": "a7d887b888163b69387efeba6f83eb94b1588ebd81296654d2dbaf8a283d2646"
+  },
+  {
+    "from": "hardware/programming/reference/D4_PROGRAMMING.md",
+    "to": "archive/basic-recovery/reference/D4_PROGRAMMING.md",
+    "sha256": "1e06154c35e9f48f3f99ad9862fb95c55b4a3875679ed22ef1ebe07013545237"
+  },
+  {
+    "from": "hardware/programming/provenance.json",
+    "to": "archive/basic-recovery/provenance.json",
+    "sha256": "b39d5df8c5f376224f00ec7c2240d769b6ad05b36514ded5165cfbaa35b4a062"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit",
+    "to": "archive/two-slot/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit",
+    "sha256": "6f8fda0d127d71b4bc5961b6fc6ce943f4cf263a7d09c4f49340ddd1c7eff948"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/TWO-SLOT-SHA256SUMS",
+    "to": "archive/two-slot/TWO-SLOT-SHA256SUMS",
+    "sha256": "e6bde013d83b89881d9858c2538f8f7646a8e0d10a83616cf91631da4f65861c"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/two-slot-manifest.json",
+    "to": "archive/two-slot/two-slot-manifest.json",
+    "sha256": "ceb3bbc97d0137f31403da08008dd96e1f5e306acc20f35a32896ec9881e714c"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/two-slot-timing.rpt",
+    "to": "archive/two-slot/two-slot-timing.rpt",
+    "sha256": "c16b67b4e5b8fb323a97159714de5c834f7724fff5dc0b35ae67484524f836c8"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/two-slot-drc-route.rpt",
+    "to": "archive/two-slot/two-slot-drc-route.rpt",
+    "sha256": "0dee633afd6a58504f98de991368407272047bb6c6b7a48254e92a030f28a382"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/two-slot-check-timing.rpt",
+    "to": "archive/two-slot/two-slot-check-timing.rpt",
+    "sha256": "d663227143accdf2ee85e76f016bbae192c01bbc16f8043bdd559dad812c6286"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/two-slot-cdc.rpt",
+    "to": "archive/two-slot/two-slot-cdc.rpt",
+    "sha256": "3042d756536fc5680b3a6ccd8c11563d688adc71778044aead6d328ddda91cae"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/two-slot-utilization-route.rpt",
+    "to": "archive/two-slot/two-slot-utilization-route.rpt",
+    "sha256": "fa81791f2e47e804e63efc7b9765205529f30317bb44b4c7e40c4ccf7b60a73d"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-Menus.bit",
+    "to": "fpga/Macintosh.bit",
+    "sha256": "e97bac941ca7028c7c6f2bb98e13a74f60de970fc082fe88ecb78601b4276783"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/MENUS-SHA256SUMS",
+    "to": "archive/first-trackball/menu-release-original-checksum.txt",
+    "sha256": "6a1fe5849879578e1540b8042a24f061142be0228da7f342668e9af15f6c3ae2"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/menus-manifest.json",
+    "to": "fpga/macintosh-manifest.json",
+    "sha256": "e4a2395a4324bb61d21d7a040e6bc38a3a6494c57174ae0fdc261956d5beeb80"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/menus-timing.rpt",
+    "to": "fpga/macintosh-timing.rpt",
+    "sha256": "bd78b58775b9c19cc5d937f65bf7c4f407affbb6493376c1016909c1e30f6194"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/menus-drc-route.rpt",
+    "to": "fpga/macintosh-drc-route.rpt",
+    "sha256": "3511d0e8f4077207ca7741302b97445aeb7043daca70912aa19080402b371fc7"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/menus-check-timing.rpt",
+    "to": "fpga/macintosh-check-timing.rpt",
+    "sha256": "71522c2ff1c8b2bcc150e51ab1e6297973ea979a77fc66d3ea9d764f3d181001"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/menus-cdc.rpt",
+    "to": "fpga/macintosh-cdc.rpt",
+    "sha256": "13fc95f07dd09fa635da51368b8dd48b221e8b65d7dcbf475344a8d5da37cdbe"
+  },
+  {
+    "from": "hardware/keyboard/keybaord_w_trackball/build/menus-utilization-route.rpt",
+    "to": "fpga/macintosh-utilization-route.rpt",
+    "sha256": "ac4f76c878ef50c295965fd6075b80f0265123cbe991d9bdb83065e8a0594310"
+  }
+]

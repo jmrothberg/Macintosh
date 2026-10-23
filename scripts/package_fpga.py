@@ -27,7 +27,7 @@ def main():
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument('--jmr',type=Path,required=True,help='Successful JMR bitstream run directory')
     p.add_argument('--nexys',type=Path,required=True,help='Successful Nexys bitstream run directory')
-    p.add_argument('--output',type=Path,default=ROOT/'build/bitstreams',help='New output directory; never overwrites')
+    p.add_argument('--output',type=Path,default=ROOT/'archive/non-trackball-rebuild',help='New output directory; never overwrites')
     args=p.parse_args()
     try:
         checked=[validate(args.jmr,'jmr'),validate(args.nexys,'nexys')]
