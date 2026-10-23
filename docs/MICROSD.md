@@ -54,7 +54,7 @@ The fixture tool creates a regular file using `mkfs.fat`; it never formats a phy
 
 ## Validation boundary
 
-FAT32 and two-drive cache tests cover fragmentation, labels, mount/unmount, rejected selections, sector write/readback and isolation of the other disk and FAT metadata. Native menu tests cover selection, mounted checks, paging, help and startup visibility. MacPaint saved through the RTL SD path and reopened on a cold start of the final core with an exact pixel match ([evidence](RTL_MACPAINT_ACCEPTANCE.md)). Full guest game eject/reinsert and physical card operation remain acceptance gates; see [FPGA completion](FPGA_COMPLETION.md).
+FAT32 and two-drive cache tests cover fragmentation, labels, mount/unmount, rejected selections, sector write/readback and isolation of the other disk and FAT metadata. Native menu tests cover selection, mounted checks, paging, help and startup visibility. MacPaint saved through the RTL SD path and reopened on a cold start of the final core with an exact pixel match ([evidence](RTL_MACPAINT_ACCEPTANCE.md)). Actual native-menu insertion, Finder eject and reinsertion also pass on a disposable repaired card ([evidence](RTL_DISK_EXCHANGE_ACCEPTANCE.md)). Physical card operation remains untested; see [FPGA completion](FPGA_COMPLETION.md).
 
 ## Disk exchange and saves
 
