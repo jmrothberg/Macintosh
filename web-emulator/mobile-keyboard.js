@@ -37,7 +37,9 @@
       event.preventDefault();
       const init = {key:event.key,code:event.code,keyCode:event.keyCode,which:event.which,
         shiftKey:event.shiftKey,ctrlKey:event.ctrlKey,altKey:event.altKey,metaKey:event.metaKey};
-      held.set(event.code,init); emit(type,init);
+      // Return/delete/arrows must follow already queued text, including paste.
+      if (special.has(event.key) && !event.ctrlKey && !event.altKey && !event.metaKey) stroke(init);
+      else { held.set(event.code,init); emit(type,init); }
       if (event.key === 'Escape') editor.blur();
     }
   }, true);
@@ -85,7 +87,8 @@
   editor.addEventListener('beforeinput', event=>{
     if(composing || event.isComposing)return;
     if(event.inputType==='deleteContentBackward' || event.inputType==='deleteContentForward'){
-      event.preventDefault();stroke({key:'Backspace',code:'Backspace',keyCode:8,which:8});reset();
+      event.preventDefault();const forward=event.inputType==='deleteContentForward';
+      stroke({key:forward?'Delete':'Backspace',code:forward?'Delete':'Backspace',keyCode:forward?46:8,which:forward?46:8});reset();
     } else if(event.inputType==='insertLineBreak' || event.inputType==='insertParagraph'){
       event.preventDefault();text('\n');reset();
     }

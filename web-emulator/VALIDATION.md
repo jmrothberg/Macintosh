@@ -4,7 +4,7 @@ The browser executes the original Macintosh ROM and software through Mini vMac. 
 
 ## Touch keyboard
 
-`test_touch_keyboard.py` passes in both 128K and 512K using a touch-capable Chrome context and real Mini vMac/MacPaint. Text insertion, touch Backspace and attached-keyboard typing save the exact filename `Touch Test!1`; download and cold reopen preserve the drawing without changing the source image. The editor is focused only by Downloads → Show keyboard. Separate checks confirm no editor is installed on desktop-only contexts or the RTL backend. Desktop save/reopen and the five-page help regressions also pass. This validates the input bridge, not the iOS system keyboard itself: physical iPhone/iPad Safari keyboard opening and dismissal still require device testing. Input currently supports English letters, numbers and punctuation.
+`test_touch_keyboard.py` passes in both 128K and 512K using a touch-capable Chrome context and real Mini vMac/MacPaint. Text insertion, touch Backspace and attached-keyboard typing save the exact filename `Touch Test!1`; download and cold reopen preserve the drawing without changing the source image. A rapid paste/delete/character/Return sequence also passes in 128K; submission waits for queued text. The editor is focused only by Downloads → Show keyboard. Separate checks confirm no editor is installed on desktop-only contexts or the RTL backend. Desktop save/reopen and the five-page help regressions also pass. This validates the input bridge, not the iOS system keyboard itself: physical iPhone/iPad Safari keyboard opening and dismissal still require device testing. Input currently supports English letters, numbers and punctuation.
 
 ![Touch-entered filename in real MacPaint](evidence/touch-keyboard-filename.png)
 

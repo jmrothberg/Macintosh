@@ -34,10 +34,10 @@ async def main():
   await page.mouse.move(*await point(page,261,135));await page.mouse.down();await page.mouse.move(*await point(page,371,205),steps=30);await page.mouse.up();await shot(page,'painting.png')
   await file_menu(page,75);await shot(page,'save-dialog.png');await page.locator('#downloads-toggle').click();await page.locator('#touch-keyboard-toggle').click()
   assert await page.locator('#touch-keyboard-input').evaluate('(e)=>document.activeElement===e')
-  await page.keyboard.insert_text('Touch Test!?');await page.wait_for_timeout(900)
+  await page.keyboard.insert_text('Touch Test!?')
   await page.locator('#touch-keyboard-input').evaluate("e=>e.dispatchEvent(new InputEvent('beforeinput',{inputType:'deleteContentBackward',bubbles:true,cancelable:true}))")
-  await page.wait_for_timeout(100);await page.keyboard.type('1',delay=80);await page.wait_for_timeout(300)
-  await shot(page,'touch-filename.png')
+  await page.keyboard.type('1')
+  # Immediately Return: it must not overtake queued text or deletion.
   await page.keyboard.press('Enter',delay=150);await page.wait_for_timeout(1500);await shot(page,'saved.png')
   await file_menu(page,155);await page.wait_for_timeout(1000);await shot(page,'quit.png');await page.locator('#downloads-toggle').click()
   async with page.expect_download() as info:await page.locator('#save').click()
