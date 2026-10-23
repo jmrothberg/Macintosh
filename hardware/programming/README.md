@@ -80,9 +80,18 @@ Do not substitute the wide FGG484 `jmr_a100t_m2.bit` or Nexys bitstream. The cor
 
 The proven power, adapter, JTAG wiring and openFPGALoader path are reusable. Macintosh requires its own correctly constrained CSG324 image and full-report keyboard support. It does **not** require redesigning this tested board merely because the application is Macintosh.
 
-Once the Macintosh board integration, simulation period, synthesis and timing checks are complete, the same temporary-load command will take the validated Macintosh `.bit` path. Test it in volatile configuration first; only then intentionally replace persistent BASIC boot firmware. There is currently **no released Macintosh bitstream**, so no runnable Macintosh flash command is supplied.
+The experimental Macintosh build now exists. Build and inspect the reports first:
 
-No USB setup, EEPROM write, FPGA load or flash write was performed while preparing this guide. The live GUI and BASIC source project were left unchanged. See [keyboard work remaining](../../docs/KEYBOARD_AND_BOARDS.md) and [FPGA readiness](../../docs/FPGA_READINESS.md).
+```bash
+cd /home/jonathan/Macintosh
+python3 scripts/build_fpga.py --bitstream
+# Temporary configuration only, when intentionally beginning bench acceptance:
+openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 build/fpga/macintosh_a100t_experimental.bit
+```
+
+Use the target-detection and physical setup steps above first. This command omits `-f`, so it preserves the existing BASIC boot flash. Power cycling restores the persistent image. The Macintosh image embeds your local ROM; it is not committed. Physical Macintosh behavior and RTL application save/reopen remain unaccepted. Use a dedicated test microSD with root `BOOT.DSK`, not valuable sole-copy data.
+
+Macintosh also needs the separate U3 report image. See [keyboard build/selection](../../docs/KEYBOARD_AND_BOARDS.md). Returning to BASIC requires restoring its ASCII U3 firmware. No USB setup, EEPROM write, FPGA load or persistent flash write was performed by this work.
 
 ## Sources and historical copies
 

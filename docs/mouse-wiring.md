@@ -1,5 +1,7 @@
 # Mouse through the joystick connector
 
+> October 22 evening update: board adapters and build scripts are now implemented; experimental implementation checks followed the later `.bit` request. Physical operation and RTL application save/reopen remain unaccepted. See [current status](FPGA_READINESS.md). Fast interactive software testing is available in the browser emulator.
+
 **Status: proposed adapter wiring, checked against carrier schematic/PCB net names; not assembled or electrically tested. The Macintosh PS/2 host RTL now exists with simulated device tests; it is not yet connected in a checked board top.** This is not a plug-in mouse feature of the current BASIC bitstream.
 
 Use a native **PS/2 mouse**, such as the PS/2 version of the Perixx PERIMICE-201 P. A USB mouse with a passive plug adapter is not a substitute unless the mouse itself explicitly supports PS/2.

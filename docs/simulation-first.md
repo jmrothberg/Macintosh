@@ -1,10 +1,12 @@
-# Simulation first: reuse the JMR GUI and simulator
+# Historical simulation-first plan: Simulation first: reuse the JMR GUI and simulator
+
+> October 22 evening update: board adapters and build scripts are now implemented; experimental implementation checks followed the later `.bit` request. Physical operation and RTL application save/reopen remain unaccepted. See [current status](FPGA_READINESS.md). Fast interactive software testing is available in the browser emulator.
 
 ## Development requirement
 
 Update, 2026-10-22: the owner prioritizes running Macintosh programs over original timing accuracy. Functional CPU/peripheral timing remains necessary, but exact original frequency/cycle matching is not an acceptance gate. PC mouse input is explicitly authorized for the initial GUI tests. Physical UART/PS2 adapters remain later hardware work.
 
-The owner's direction is to spend **weeks developing and exercising the simulated Macintosh before FPGA synthesis or generating a `.bit` file**. Current work is simulation only. Do not run FPGA synthesis, implementation, bitstream generation, JTAG programming, or flash programming as a shortcut to debugging this phase.
+The owner's direction is to spend **weeks developing and exercising the simulated Macintosh before FPGA synthesis or generating a `.bit` file**. That was the initial phase. The later explicit request to complete the code and prepare a `.bit` authorized experimental implementation checks. The soak requirement remains unfulfilled; hardware release and programming have not occurred.
 
 The weeks refer to an actual period of interactive use and repeatable test runs once the Macintosh simulator works, not a claim that a few automated tests represent weeks of use. Record dates, source revisions, scenarios, failures and fixes. Passing time alone is not acceptance. This instruction does not schedule an automation or claim a simulator already exists.
 

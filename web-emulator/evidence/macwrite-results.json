@@ -1,0 +1,10 @@
+{
+  "date": "2026-10-22",
+  "model": "128K",
+  "application": "MacWrite1.0",
+  "result": "PASS basic typing,save,quit,download,cold browser boot,reopen",
+  "document": "browserwrite",
+  "text": "hello from the browser macintosh",
+  "saved_disk_sha256": "095cd4d9f2dd8b4d0ae3c39dcdda5d7ec3c35b7d8b0df4d8b3329929fb88d133",
+  "original_unchanged": true
+}

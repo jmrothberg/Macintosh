@@ -3,7 +3,7 @@
 /*
  * PS2 Keyboard to Mac interface module
  */
-module ps2_kbd
+module ps2_kbd #(parameter STREAM_INPUT=0)
 (
 	input	clk,
 	input	ce,
@@ -11,6 +11,8 @@ module ps2_kbd
 	input			 reset,
 
 	input [10:0] ps2_key,
+ input key_valid,
+ output key_ready,
 	output reg   capslock,
 
 	input  [7:0] data_out,
@@ -97,13 +99,15 @@ assign data_in = cmd_test 	  ? 8'h7d :
 wire press        = ps2_key[9];
 wire capslock_key = (ps2_key[8:0] == 'h58);
 
+assign key_ready = ce && !reset && !strobe_out && !cmd_model && !cmd_test && !key_pending && !pop_key;
+
 /* Handle key_pending, and multi-byte keypad responses */
 always @(posedge clk) begin
 	reg old_stb;
 
 	if(ce) begin
 		old_stb <= ps2_key[10];
-		if(old_stb != ps2_key[10]) begin
+		if(STREAM_INPUT ? (key_valid && key_ready) : (old_stb != ps2_key[10])) begin
 			/* Capslock handling */
 			if(capslock_key && press) capslock <= ~capslock;
 
@@ -121,7 +125,7 @@ always @(posedge clk) begin
 	end
 
 	if (cmd_model | cmd_test | reset) key_pending <= 0;
-	if (reset) capslock <= 0;
+	if (reset) begin capslock <= 0;old_stb <= 0;end
 end
 
 

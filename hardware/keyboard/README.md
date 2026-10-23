@@ -1,20 +1,18 @@
-# Keyboard source preparation
+# C3 keyboard firmware and programmer
 
-Start with [the keyboard and board guide](../../docs/KEYBOARD_AND_BOARDS.md).
+Start with the [keyboard and board guide](../../docs/KEYBOARD_AND_BOARDS.md) for power, card removal, adapter selection and programming commands.
 
-- `c3-basic-reference/`: exact copies of the existing BASIC programmer, HDL, tests and instructions. The local ignored `.bit` is the original BASIC image, **not Macintosh firmware**.
-- `c3-mac-reports/`: new unsynthesized report-forwarding HDL and a self-checking digital test. No new `.bit` or programming recipe yet.
-- `provenance.json`: original paths, source HEAD and exact copied-file hashes.
-
-The BASIC source README has historical status and links relative to its original repository. The project guide above explains relocation and current scope. Neither the BASIC program nor the live Macintosh GUI was modified.
-
-Simulation-only checks on this PC (do not run the archived synthesis script):
+- `c3-basic-reference/`: unchanged BASIC programmer, HDL, tests and historical instructions. Its preserved local image restores BASIC ASCII operation.
+- `c3-mac-reports/`: Mac full-report forwarder and exhaustive byte-forwarding test. Built image is local under `build/keyboard-image/`.
+- `program_keyboard.py`: new explicit `basic` / `mac-reports` image selector around the original checked programmer backend.
+- `provenance.json`: original copied-file hashes and source commit.
 
 ```bash
-cd /home/jonathan/Macintosh
-python3 -m unittest discover -s hardware/keyboard/c3-basic-reference -p test_program_keyboard.py
-/home/jonathan/opt/oss-cad-suite/bin/iverilog -g2012 -s tb_keyboard_reports -o /tmp/mac-keyboard-reports-test hardware/keyboard/c3-mac-reports/keyboard_reports.sv hardware/keyboard/c3-mac-reports/tb_keyboard_reports.sv
-/home/jonathan/opt/oss-cad-suite/bin/vvp /tmp/mac-keyboard-reports-test
+python3 scripts/test_board_inputs.py
+python3 scripts/build_keyboard.py
+python3 hardware/keyboard/program_keyboard.py --firmware mac-reports --detect-only
 ```
 
-The five mocked programmer tests and forwarding test passed October 22, 2026. No synthesis or device access was used. The copied BASIC HDL test is a historical output-printing fixture, not a new Macintosh acceptance test.
+Run these from the repository root. The build uses Yosys, nextpnr-machxo2 and ecppack, and does not access USB. Detection is read-only; `--flash` deliberately programs U3 and is described in the linked guide. Preserve the original target-ID, image-hash and status-pin checks. The Mac selector additionally checks the generated manifest and source hash.
+
+Eighteen project Python tests and five preserved programmer tests pass, with USB mocked. UART/report, Mac-key-protocol, joystick and U3 digital fixtures pass. The forwarding image builds, but real Macintosh keyboard operation has not yet been accepted. The BASIC project and working BASIC firmware files are unchanged.

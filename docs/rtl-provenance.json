@@ -1,7 +1,7 @@
 [
   {
     "file": "rtl/dataController_top.sv",
-    "sha256": "ecb64161ce8dff6d7f0368b11f43fd1bc824fa237ea30e7880ef84ed2efd0233",
+    "sha256": "8b3dc16828d16538e6d8235e063b8f4861e7a0941e4d100ba3c10a64331fd07a",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/dataController_top.sv",
     "original_sha256": "a7978312d01a7fa747adcc98d7c85376083a577710c8db28ccf27e95dd997a76"
   },
@@ -25,25 +25,25 @@
   },
   {
     "file": "rtl/mac128_top.sv",
-    "sha256": "5188e496186e7b0e8f973d7b80b7cdd202ff4c7c8b59b97d7fa458551e25b052",
+    "sha256": "9d4ceaeedc0c1c8effae9bded0a66b8e24b404b610c73eb47a2bf345c9538247",
     "original": "new Macintosh integration",
     "original_sha256": null
   },
   {
     "file": "rtl/ps2_kbd.sv",
-    "sha256": "8630855b2899541f1a60b1abf9ecbad279e3b65fd511e73fb5402dccfcdd67a1",
+    "sha256": "bd6396e65e1829a58741c5d89b4958b808dcd5707e106149c2205a70863fccdb",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/ps2_kbd.sv",
     "original_sha256": "ae442f3dbfe80cd596a4b22291e6a4ab5bb4cd92fe180ed33259de9433b6c7ce"
   },
   {
     "file": "rtl/sd_spi_master.sv",
-    "sha256": "10bf8cf21714abd73e256d1bdfb931a1d37eab826a3c7d828ff55bae2f2d6063",
+    "sha256": "74bf5a2d8981b5c743b5772712498c06e00c256c8aceb4a271a1b06ebc156227",
     "original": "/home/jonathan/JMR-BASIC-FPGA-COMPUTER/rtl/phys/sd_spi_master.sv",
     "original_sha256": "10bf8cf21714abd73e256d1bdfb931a1d37eab826a3c7d828ff55bae2f2d6063"
   },
   {
     "file": "rtl/track_cache.sv",
-    "sha256": "97cd81f97182ebd14619971283a7358de38ada4f0860acb20ea39932cbe61f04",
+    "sha256": "f0ac61886a5f9139dca3c063e2c113cea20e79108bc5e3cbb7b7c2786e399050",
     "original": "new Macintosh integration",
     "original_sha256": null
   },
@@ -70,5 +70,35 @@
     "original": "new Macintosh integration",
     "original_sha256": null,
     "sha256": "b127ca800f46a9650af8b64ed567b7f6848ebcd4fb983e1631d8621eabdbf4cf"
+  },
+  {
+    "file": "rtl/board/jmr_i2c_master.sv",
+    "original": "/home/jonathan/JMR-BASIC-FPGA-COMPUTER/rtl/phys/jmr_i2c_master.sv",
+    "original_sha256": "cc1c1698c60d473da51e525e3bb384a458ec3459a94ed3b25d6087e75e2814bf",
+    "sha256": "2843ff2a0ce30fe231256103e229b3e5e8323b9941fd7b6990f8d0cb4eea9ac5"
+  },
+  {
+    "file": "rtl/board/jmr_joystick_engine.sv",
+    "original": "/home/jonathan/JMR-BASIC-FPGA-COMPUTER/rtl/engines/jmr_joystick_engine.sv",
+    "original_sha256": "bcc7ae65c785c578b38eb3bab39ca966abb5ded7a20f2411774b929ffceb09ec",
+    "sha256": "bcc7ae65c785c578b38eb3bab39ca966abb5ded7a20f2411774b929ffceb09ec"
+  },
+  {
+    "file": "rtl/board/mac_joystick.sv",
+    "original": "new Macintosh integration",
+    "original_sha256": null,
+    "sha256": "fb03e29da4d304865feb59d712f2205a7611a7c0e6a68a434e8c5cedfa9c7c84"
+  },
+  {
+    "file": "rtl/board/mac_keyboard.sv",
+    "original": "new Macintosh integration",
+    "original_sha256": null,
+    "sha256": "5ef2ea8e795013b319d0c017466512b504357146756ce015672888c2b577868f"
+  },
+  {
+    "file": "rtl/board/top_macintosh_a100t.sv",
+    "original": "new Macintosh integration",
+    "original_sha256": null,
+    "sha256": "e95d7aeb162a0a5f356e9ae88dfacdd321aa67414fdfd7f4c73c878e2ef039a7"
   }
 ]

@@ -1,0 +1,16 @@
+{
+  "date": "2026-10-22",
+  "status": {
+    "step": 267,
+    "status": "STATUS cycles=1424001024 frames=2630 addr=1393a halted_n=1 track=0 ready=1 sd=9 reads=6808 writes=26 fills=53 motor=3",
+    "time": 1792723520.1112685
+  },
+  "result": "MacPaint File Save completed, document title rtl and drawing visible, no write alert in this run",
+  "disk_sha256": "0fbf7b337e49921d8abd41a2d2c27426471b11802aacbc30720dfdf4e45e3e46",
+  "limitations": [
+    "Process started before final BRAM/reset synthesis refactors; startup equivalence and final component tests are separate evidence",
+    "Not a full final-RTL cold-boot/reopen acceptance",
+    "Earlier hand-tool write alert trigger not reproduced exactly"
+  ],
+  "input_sequence": "boot MacPaint working copy; mouse draw L shape; File Save; KEY r/t/l down/up; Return"
+}

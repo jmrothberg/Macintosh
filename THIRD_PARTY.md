@@ -27,3 +27,7 @@ A new clone therefore needs separately supplied compatible ROM/disk files to run
 ## Detailed attribution
 
 See [Code origins](docs/CODE_ORIGINS.md) for the distinction between unchanged upstream code, adapted upstream/JMR components and newly written integration, tests and tooling.
+
+## Browser software emulator
+
+The separate [web-emulator subtree](web-emulator/README.md) includes Mini vMac, its SDL2/Emscripten adaptations, source and generated WebAssembly/JavaScript under GPL-2.0-only. See its [notices](web-emulator/THIRD_PARTY.md), [license](web-emulator/LICENSE) and pinned provenance. It contains no Macintosh ROM or commercial disk.

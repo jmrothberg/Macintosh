@@ -1,5 +1,7 @@
 # How the Macintosh RTL simulation was built
 
+> October 22 evening update: board adapters and build scripts are now implemented; experimental implementation checks followed the later `.bit` request. Physical operation and RTL application save/reopen remain unaccepted. See [current status](FPGA_READINESS.md). Fast interactive software testing is available in the browser emulator.
+
 Status recorded October 22, 2026. This describes the working PC integration, not a completed board port. See [code origins](CODE_ORIGINS.md) for attribution and [FPGA readiness](FPGA_READINESS.md) for the remaining work.
 
 ## Starting point

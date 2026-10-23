@@ -31,8 +31,24 @@ python3 test_browser.py
 
 ## Limits
 
-MacWrite editing/saving, sound quality, physical keyboard layouts, Firefox/Safari/mobile, live disk swapping, alternate ROMs and other games have not been accepted. Mini vMac's legacy SDL audio emits a ScriptProcessor deprecation warning in Chrome. No public deployment, RTL verification, FPGA synthesis or physical hardware test is implied. The browser disk-save success does not resolve the independent RTL write issue.
+MacWrite formatting/long documents, sound quality, physical keyboard layouts, Firefox/Safari/mobile, live disk swapping, alternate ROMs and other games have not been accepted. Mini vMac's legacy SDL audio emits a ScriptProcessor deprecation warning in Chrome. No public deployment, RTL verification, FPGA synthesis or physical hardware test is implied. The browser disk-save success does not resolve the independent RTL write issue.
 
 For the 512K test, also set `MAC_URL=http://127.0.0.1:8088/512.html`.
 
 ![512K build reopening the saved drawing](evidence/reopened-512k.png)
+
+## Independent check of the RTL-written disk
+
+A snapshot of `build/acceptance/paint.dsk` was copied to `build/browser-test-output/rtl-save-snapshot.dsk`. Only the snapshot startup-application field (bytes90–105) was changed from MacPaint to Finder, for convenient document navigation. The RTL source disk was not modified. The snapshot was loaded into the128K browser emulator, its disk opened, and the saved `rtl` document double-clicked.
+
+**Passed:** MacPaint reopened `rtl` with the expected black horizontal stroke followed by a downward stroke in the lower-right of the drawing. This verifies that the RTL-produced disk contains a readable saved MacPaint document in an independent emulator. It is **cross-emulator persistence evidence**, not an RTL cold-boot test or physical SD-card acceptance. Snapshot hashes and details are in `evidence/rtl-cross-emulator.json`.
+
+![RTL-written drawing reopened in the independent browser emulator](evidence/rtl-disk-reopened.png)
+
+## MacWrite 1.0 on the 128K browser build
+
+Passed a separate application test using a fresh in-memory copy of the original Write/Paint disk: launched MacWrite, typed `hello from the browser macintosh` through browser keyboard events, chose File → Save, entered `browserwrite`, saved, and chose File → Quit. Finder displayed the new document and available space changed from 49K to 47K. Downloaded the working disk, closed the browser, booted the downloaded disk in a fresh browser, and reopened `browserwrite`. Both the title and the complete typed line were visually verified.
+
+The downloaded disk contains the filename and text; its SHA256 is `095cd4d9f2dd8b4d0ae3c39dcdda5d7ec3c35b7d8b0df4d8b3329929fb88d133`. The original disk remains unchanged at SHA256 `3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0`. Local saved disk: `build/browser-test-output/macwrite-saved.dsk` (ignored, outside the served app). This validates basic MacWrite typing and persistence in the128K software emulator; formatting, long documents, printing,512K MacWrite mode and RTL MacWrite behavior were not tested here.
+
+![MacWrite document reopened after a fresh browser boot](evidence/macwrite-reopened.png)

@@ -1,46 +1,53 @@
-# FPGA readiness: not ready for a Macintosh `.bit` yet
+# FPGA build and acceptance
 
-Assessment date: October 22, 2026. Target: XC7A100T-1CSG324C Artix-7 plug card on the JMR C3 carrier. The owner confirms the working BASIC setup; the source bring-up record identifies the repaired D3 on C3. Its JTAG, flash, VGA and USB keyboard operation are proven with BASIC. See [the setup guide](../hardware/programming/README.md). Macintosh hardware operation remains untested.
+Target: the owner's repaired **A100T D3, XC7A100T-1CSG324C, on C3**. BASIC established JTAG, flash, VGA and USB keyboard operation on this hardware. Macintosh physical operation has not been tested. D4 copper is not bench-qualified by those D3 results.
 
-## What the simulation proves
+The later request to finish code and prepare a `.bit` advanced this project into experimental implementation checks. The earlier requested multi-week simulation soak has **not** been completed. A generated file is not a release or permission to replace working boot firmware.
 
-The standalone 128K integration executes the original ROM, boots Finder, launches MacPaint, initializes writable work files and draws through GUI mouse input. The SD cache/GCR/writeback tests exercise meaningful parts of the eventual storage circuit. The model uses 128 KiB RAM, 64 KiB ROM, an 8 KiB track cache and a 512-byte sector staging buffer, plus CPU/peripheral memories.
+## Implemented
 
-This is substantial functional evidence, but it is not an Artix utilization or timing report. The approximate conventional BRAM capacity is 540 KiB; memory shapes, ports, CPU microcode, video adaptation and tool inference still matter. No measured LUT/FF/BRAM utilization, place-and-route result or timing margin is available.
+- Board top and CSG324 pins derived from the tested BASIC setup.
+- 25 MHz input, MMCM/BUFG 32.5 MHz core and 25 MHz pixel clocks; synchronized reset release and synchronous memory-facing reset.
+- 128 KiB RAM, 64 KiB ROM, track cache and raster storage inferred into Xilinx block RAM; CPU microcode initialization included.
+- CH9350 report UART receiver, 64-report queue, held-state comparison and acknowledged Mac key-event bridge.
+- Existing NULLLAB I2C joystick reader adapted to Mac motion/button events, with stale-read recovery.
+- FAT32 `BOOT.DSK` → SPI SD → track cache → original floppy/GCR interface.
+- 640×480 VGA scanout, monochrome image, pulse-density audio output and status LEDs.
+- Mixed-language Vivado build, source/ROM hashes, synthesis/route/timing/DRC/CDC reports, and optional local bitstream generation.
 
-## Engineering work before a usable bitstream
+![Board integration](diagrams/board-integration.svg)
 
-- **Board top and clocks:** wrap the core for the actual carrier's 25 MHz input; generate the chosen core/video clocks, synchronize resets, handle PLL lock and cross-clock signals. The simulator supplies clocks directly and currently follows an upstream display/core ratio rather than an exact original Mac frequency.
-- **Xilinx memory implementation:** confirm RAM/ROM, byte enables, read latency, read-during-write behavior, track buffers and microcode infer usable resources. Supply reproducible ROM/microcode initialization paths. No MiSTer/Intel platform primitive may be accidentally relied upon.
-- **Constraints:** create and review the Macintosh XDC for the actual CSG324 card revision, clock, SD, VGA, keyboard, mouse and audio pins. Set correct I/O standards, timing constraints and intentional exceptions. Existing BASIC constraints are references, not a checked Macintosh pinout.
-- **Video/audio:** `rtl/board/mac_vga.sv` now captures the core raster and generates standard 640x480 VGA, with a full-raster synthetic input test. It uses one 512x342 monochrome buffer (21.375 KiB); tearing is possible. It is not yet connected to a board clock/top or tested on a monitor. Connect the monochrome raster to the carrier's VGA output with supported monitor timing; map/validate audio output and any required buffering. `rtl/board/mac_audio.sv` converts signed audio to a one-bit pulse-density output; polarity/density/reset tests pass. GUI pixel capture is not a physical VGA test; analogue filtering and sound playback are not yet accepted.
-- **Keyboard:** the BASIC programmer/reference and new U3 full-report forwarding source are prepared; see [keyboard/board guide](KEYBOARD_AND_BOARDS.md). Still implement the carrier UART-to-Mac key bridge with press/release/modifier semantics and validate the required carrier firmware. A text-character stream alone does not provide all required key states.
-- **Mouse:** `rtl/board/ps2_mouse_host.sv` now implements reset/ACK/reporting, framing/parity, timeout recovery and packet routing, with simulated device tests. Integrate it into the board top and validate it with the Mac core and real mouse. Qualify the joystick-port adapter, power and voltage translation. Current GUI input starts after PS/2 decoding and does not prove that interface.
-- **SD/storage:** connect physical SPI and validate startup clocks, card types, read/write latency and timeout behavior. The new FAT32 BOOT.DSK mapper supports ordinary file copying and has pin-level SPI simulation tests. Select FAT32_CARD=1 for that path; the default raw backend remains a regression reference. Full hardware operation is still untested. Validate eject/remount, write protection and interrupted I/O.
-- **Build/release:** add a reproducible Vivado project/Tcl build for the exact device, mixed-language sources and initialization assets. Resolve warnings that affect correctness, run synthesis/implementation, inspect resource usage and verify timing/DRC. None of these target-board steps has been done.
+## Reproduce
 
-## Simulation acceptance still required
+```bash
+python3 scripts/test_board_inputs.py
+python3 build.py --test-cache --test-fat32 --test-video --test-mouse --test-audio
+python3 scripts/test_boot_equivalence.py
+python3 scripts/build_keyboard.py
+python3 scripts/build_fpga.py --bitstream
+```
 
-Continued MacPaint interaction produced a disk-write error after the initial successful drawing test. Resolve and regression-test this failure; see [known issues](ISSUES.md).
+Dependencies: simulator tools listed in the main README; Icarus Verilog for input fixtures; Yosys/nextpnr-machxo2/ecppack for U3; Vivado with Artix-7 support for the main FPGA. The local machine uses OSS CAD Suite and Vivado 2026.1. Tool overrides and fallbacks are in the scripts. No build command accesses USB programming devices.
 
-- Save a MacPaint drawing, close/eject cleanly, cold boot and reopen the identical drawing.
-- Launch MacWrite and verify text entry, editing, saving and reopening.
-- Test keyboard modifiers/releases, double-clicking/dragging, reset/eject/reinsert, storage faults and image integrity.
-- Validate the physical-input adapter RTL and video/audio boundaries in simulation.
-- Exercise the system over the requested **multi-week period**, with dated scenarios and failure/fix records. The current single-day evidence does not satisfy this requirement.
+`build/fpga/manifest.json` identifies source and ROM hashes and whether implementation/bitstream completed. The build fails if source changes during the run. Reports are local; the checked-in [build record](evidence/board-build.json) summarizes the final run. The measured run uses 13,896 LUTs (21.92%), 12,418 flip-flops (9.79%) and 57.5 RAMB36 equivalents (42.59%). Worst setup slack is +0.243 ns and hold slack +0.031 ns. There are no DRC errors or unconstrained internal endpoints. Eleven DSP pipelining suggestions remain; the arithmetic meets the selected clocks. CDC reports show no unsafe/unknown crossings among analyzed clocks; asynchronous input ports are reviewed separately through their synchronizers. These figures are implementation evidence, not bench measurements.
 
-The owner previously requested weeks of simulation before synthesis or `.bit` generation. This readiness/documentation update does not change that development phase and does not run Vivado or program the board.
+Source files are staged with a reset default-nettype directive to isolate an upstream compilation-unit directive; the pinned source is not edited.
 
-## Eventual build and bring-up sequence
+## Evidence boundaries
 
-1. Complete the missing board modules and simulation acceptance above.
-2. Establish a versioned source/asset manifest and reviewed constraints for the exact board revision.
-3. Run Vivado synthesis and inspect actual utilization and memory inference.
-4. Run place-and-route, timing analysis and implementation DRC; resolve failures before creating a release bitstream. Exact original Mac timing is not required, but the chosen FPGA clocks must meet electrical timing.
-5. Generate a local `.bit` with explicit ROM provenance. If it embeds ROM bytes, keep it out of the public/source repository.
-6. Perform a supervised temporary JTAG bring-up, checking clocks/reset, VGA, physical input and SD reads before writes. Use dedicated test media and measure hardware behavior.
-7. Record hardware results before considering persistent flash programming or a hardware release.
+Keyboard tests exercise UART framing, report timeout, rollover, modifier aggregation, queue backpressure/overflow recovery and Mac inquiry replies. Joystick tests use an open-drain I2C fixture, directions, neutral, click/drag/release, NACK and stalled clock. Programmer tests mock USB; they prove rejection logic, not electrical operation.
 
-There is currently no valid Macintosh `make bitstream` command, `.bit` release or programming recipe in this repository. Upstream Cyclone V `.rbf` files cannot configure this Artix-7. Existing JMR BASIC bitstreams run BASIC, not Macintosh.
+The memory refactor matched the previous core's startup status trace through 105 million cycles. Component tests check SD/cache/GCR writes, neighboring bytes and readback. These are useful but **do not replace a complete final-RTL MacPaint save/cold-boot/reopen test**. Browser save/reopen success belongs to the separate Mini vMac implementation. A fresh RTL session also saved `rtl`, and the resulting disk reopened with the expected drawing in the independent browser emulator; see [the exact scope](ISSUES.md#fresh-save-and-independent-reopen--october-22-late-evening). This is not yet final-RTL cold-boot/reopen.
 
-Board-reference bring-up notes describe existing hardware and must not be mistaken for Macintosh test evidence. See [the architecture](../system_architecture.md), [simulation status](simulator.md), [mouse wiring](mouse-wiring.md) and [microSD workflow](MICROSD.md).
+Timing exceptions cover asynchronous external inputs only to the first synchronizer stage, external reset assertion, and asynchronous/static indicator/audio outputs. VGA and SD/I2C outputs have explicit route budgets. Physical card response margins, voltage levels, analogue audio and monitor behavior still need measurement. Single-framebuffer VGA may tear. Review all DRC warnings, not only fatal errors.
+
+## Before hardware release
+
+1. Resolve the recorded RTL MacPaint write fault and demonstrate saved drawing survival after cold boot; also exercise MacWrite typing/save.
+2. Capture actual CH9350 packets, including unplug/replug and Caps Lock. Held keys do not time out simply because no report arrives.
+3. Use dedicated media for temporary JTAG bring-up. Check clocks/reset and VGA, then keyboard and joystick, then SD reads/writes and sound. Record the actual monitor/card/keyboard/joystick models.
+4. Check button-A click/hold behavior on the existing NULLLAB module and adjust its state-code interpretation only from observed traffic.
+5. Exercise repeated reset, disk faults, long sessions and power interruptions. Do not describe power-loss recovery as implemented.
+6. Consider persistent flash only after the above acceptance. Preserve the tested BASIC recovery image and U3 firmware.
+
+[Programming guide](../hardware/programming/README.md) · [keyboard](KEYBOARD_AND_BOARDS.md) · [joystick](JOYSTICK.md) · [microSD](MICROSD.md)

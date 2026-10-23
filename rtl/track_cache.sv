@@ -5,7 +5,7 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
  input [21:0] wr_addr,input [15:0] wr_data,input wr_req,output reg wr_ack,
  output reg [31:0] writes,output reg write_error,
  output reg [31:0] fills, output sd_sck,sd_mosi,sd_cs_n,input sd_miso);
- reg [7:0] bytes[0:8191];
+ (* ram_style="block" *) reg [7:0] bytes[0:8191];
  reg [15:0] write_buffer[0:255];
  reg write_seen,collecting,pending;
  reg [9:0] write_sector;
@@ -25,7 +25,22 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
  reg [8:0] commit_byte;
  assign ready=valid && !write_error && loaded_track==track && track<80;
  wire [21:0] offset=addr-{3'b0,base_sector,9'b0};
- always @(posedge clk) data<=ready && offset<8192 ? bytes[offset[12:0]] : 8'hff;
+ // Keep validity gating outside the BRAM output register; no asynchronous
+ // peripheral state drives a RAM reset/enable pin.
+ reg [7:0] read_byte;
+ reg read_valid;
+ always @(posedge clk) begin
+  read_byte<=bytes[offset[12:0]];
+  read_valid<=ready && offset<8192;
+ end
+ always @* data=read_valid ? read_byte : 8'hff;
+ // One explicit write port, shared by refill and commit, permits BRAM inference.
+ wire patch=state==8 && valid && write_sector>=base_sector && write_sector<base_sector+sectors;
+ wire [9:0] patch_sector=write_sector-base_sector;
+ wire [12:0] cache_write_addr=patch ? {patch_sector[3:0],commit_byte} : {sector,ba};
+ wire [7:0] patch_data=commit_byte[0] ? write_buffer[commit_byte[8:1]][7:0] : write_buffer[commit_byte[8:1]][15:8];
+ always @(posedge clk) if(!reset && (patch || (we && state==4)))
+  bytes[cache_write_addr]<=patch ? patch_data : bd;
  function automatic [9:0] track_base(input [6:0] t);
   if(t<16) track_base=t*12;
   else if(t<32) track_base=192+(t-16)*11;
@@ -60,7 +75,7 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
      else begin wr_ack<=1;expected_word<=expected_word+1;end
     end
    end
-   if(we && state==4) bytes[{sector,ba}]<=bd;
+
    case(state)
     0:begin cmd<=1;state<=1;end
     1:if(done) state<=status[2]?5:2;
@@ -85,9 +100,7 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
     // read stream alive during writes avoids resetting the GCR encoder once
     // per sector. Last-word ACK follows the complete cache update.
     8:begin
-     if(valid && write_sector>=base_sector && write_sector<base_sector+sectors)
-      bytes[{(write_sector-base_sector),9'b0}+commit_byte] <=
-       commit_byte[0]?write_buffer[commit_byte[8:1]][7:0]:write_buffer[commit_byte[8:1]][15:8];
+
      if(commit_byte==511) begin pending<=0;collecting<=0;wr_ack<=1;writes<=writes+1;state<=2;end
      else commit_byte<=commit_byte+1;
     end

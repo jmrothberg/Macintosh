@@ -1,4 +1,4 @@
-module dataController_top(
+module dataController_top #(parameter KEY_STREAM=0, SCSI_DEVS=2, SCSI_CD_DEV=SCSI_DEVS)(
 	// clocks:
 	input cache_ready,
  output [6:0] cache_track,
@@ -53,6 +53,7 @@ module dataController_top(
 
 	// keyboard:
 	input [10:0] ps2_key,
+ input key_valid,output key_ready,
 	output capslock,
 
 	// mouse:
@@ -141,9 +142,8 @@ module dataController_top(
 	input                   dcd_img_readonly
 );
 
-	parameter SCSI_DEVS = 2;
-	// Index of the CD-ROM target inside the SCSI arrays, or SCSI_DEVS for none.
-	parameter SCSI_CD_DEV = SCSI_DEVS;
+
+	// SCSI parameters are declared in the module header.
 
 	// Volume: snd_vol[2:0] is a 3-bit binary level (0=mute, 7=max).
 	// The original code summed scaled copies (x1+x2+x4) which is mathematically
@@ -580,11 +580,12 @@ module dataController_top(
 	reg  kbd_out_strobe;
 
 	// Keyboard
-	ps2_kbd kbd(
+	ps2_kbd #(.STREAM_INPUT(KEY_STREAM)) kbd(
 		.clk(clk32),
 		.ce(clk8_en_p),
 		.reset(~_cpuReset),
 		.ps2_key(ps2_key),
+ .key_valid(key_valid),.key_ready(key_ready),
 		.data_out(kbd_out_data),              // data from mac
 		.strobe_out(kbd_out_strobe),
 		.data_in(kbd_in_data),         // data to mac

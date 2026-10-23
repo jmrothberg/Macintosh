@@ -1,6 +1,6 @@
 # Easy software transfer: one BOOT.DSK file
 
-**The card-loader RTL is implemented and tested in simulation. There is no Macintosh FPGA bitstream yet.** No physical card has been written or tested.
+**The card-loader RTL is implemented and tested in simulation. An experimental board build now exists; physical Macintosh operation remains unaccepted.** No physical card has been written or tested.
 
 Use the same host-card approach as BASIC: an ordinary **MBR-partitioned FAT32 microSD card**. Copy one file named `BOOT.DSK` to its top level, safely eject it, and eventually insert it into the carrier. No raw-card flashing is needed for this workflow. The FPGA build must select `FAT32_CARD=1`.
 
@@ -66,6 +66,6 @@ This external authoring recipe is documented from the emulator's own instruction
 
 ## Remaining hardware gates
 
-Board clock/reset, VGA/audio, physical keyboard/mouse, checked constraints and target-device build/implementation remain unfinished. Reliable MacPaint save/cold-boot/reopen and the requested multi-week simulation period also remain release gates. See [FPGA readiness](FPGA_READINESS.md).
+Board clock/reset, VGA/audio, UART keyboard/joystick, constraints and target-device build/implementation are now included; physical interfaces remain unaccepted. Reliable MacPaint save/cold-boot/reopen and the requested multi-week simulation period also remain release gates. See [FPGA readiness](FPGA_READINESS.md).
 
 The ROM is initialized by the build; it is not loaded from BOOT.DSK. No ROM or proprietary application is committed in these preparation scripts.

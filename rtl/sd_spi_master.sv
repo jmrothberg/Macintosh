@@ -94,14 +94,14 @@ module sd_spi_master #(
     // goes through two flops before it is used. Sampling an async pin directly
     // can go metastable and corrupt a bit anywhere in a 512-byte sector -- a
     // fault simulation can never show, because there every pin is settled.
-    logic [1:0] miso_sync;
-    always_ff @(posedge clk or negedge rst_n) begin
+    (* ASYNC_REG="TRUE" *) logic [1:0] miso_sync;
+    always_ff @(posedge clk) begin
         if (!rst_n) miso_sync <= 2'b11;
         else        miso_sync <= {miso_sync[0], spi_miso};
     end
     wire miso_s = miso_sync[1];
 
-    always_ff @(posedge clk or negedge rst_n) begin
+    always_ff @(posedge clk) begin
         if (!rst_n) begin
             state <= ST_IDLE;
             ret_state <= ST_IDLE;

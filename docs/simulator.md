@@ -1,5 +1,7 @@
 # Macintosh RTL simulator
 
+> October 22 evening update: board adapters and build scripts are now implemented; experimental implementation checks followed the later `.bit` request. Physical operation and RTL application save/reopen remain unaccepted. See [current status](FPGA_READINESS.md). Fast interactive software testing is available in the browser emulator.
+
 The initial integration is an original 128K configuration with fx68k, original 64K ROM, 128 KiB RAM, VIA, SCC, RTC, IWM, original keyboard protocol and mouse quadrature. It reuses the JMR Tkinter canvas/PhotoImage display pattern, persistent subprocess command protocol and pin-level SD card model. It does not import the BASIC functional model or patch Mac RAM to fabricate a desktop.
 
 ## What runs
@@ -8,9 +10,9 @@ The initial integration is an original 128K configuration with fx68k, original 6
 
 The original RAM and ROM are inferred word memories with byte writes. `track_cache.sv` holds one track in an 8 KiB buffer and uses the reused synthesizable `sd_spi_master.sv`. Its external environment is the JMR bit-level SPI card model. The image begins at SD LBA 0; this first version uses raw media, not host FAT filename lookup. The Mac still sees a 400K MFS floppy and knows nothing of SD.
 
-While a new track is fetched, the encoder restarts and no disk bytes are published. The CPU keeps running and may retry reads. This prioritizes compatibility over reproducing rotational phase, as requested. Checksum-validated GCR writes drain into a 512-byte staging buffer, then issue SD CMD24. The final word is acknowledged only after the SD transaction succeeds. The track cache is invalidated and refetched after each write. Errors keep the cache unavailable until reset. The host SD model persists completed writes to the working image by atomic file replacement. FAT image selection is not yet implemented.
+While a new track is fetched, the encoder restarts and no disk bytes are published. The CPU keeps running and may retry reads. This prioritizes compatibility over reproducing rotational phase, as requested. Checksum-validated GCR writes drain into a 512-byte staging buffer, then issue SD CMD24. The final word is acknowledged only after the SD transaction succeeds. The committed sector patches the loaded track without resetting the GCR read stream. Errors keep the cache unavailable until reset. The host SD model persists completed writes to the working image by atomic file replacement. The separate FAT32_CARD backend locates BOOT.DSK; the default GUI remains the raw-image path.
 
-The original MiSTer display/clock ratio is retained for functional bring-up; this is not a timing-accurate original Mac. No board PLL, constraints validation, physical PS/2 host, carrier keyboard firmware, audio playback in the GUI or bitstream is claimed. Audio RTL still runs. The GUI uses decoded PS/2 packets as explicitly requested for computer-mouse testing.
+The original MiSTer display/clock ratio is retained for functional bring-up; this is not a timing-accurate original Mac. Board clocks/constraints, physical-input RTL and experimental build scripts now exist; physical operation and GUI audio playback remain unaccepted. Audio RTL still runs. The GUI uses decoded PS/2 packets as explicitly requested for computer-mouse testing.
 
 ## Adaptations and provenance
 

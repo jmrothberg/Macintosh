@@ -30,7 +30,7 @@ To change disks, download first and reload. This first build accepts one raw 409
 
 Configuration is Macintosh **128K RAM**, 64 KiB ROM, 512×342 monochrome display, 68000 CPU. The core's default speed setting is 8× original speed (host performance permitting). It is substantially cheaper than simulating individual RTL clock transitions. It does not run every old Mac program: software requiring 512K, a Plus/II, color, newer system software, PowerPC or OS X needs another machine configuration. Dark Castle's 512K requirement excludes it from this 128K build.
 
-See [VALIDATION.md](VALIDATION.md) for measured tests and limits. These results apply to the browser software emulator, not the FPGA.
+MacPaint save/download/cold-reopen passes in both128K and512K modes; MacWrite typing/save/download/cold-reopen passes in128K mode. See [VALIDATION.md](VALIDATION.md) for test evidence and limits. These results apply to the browser software emulator, not the FPGA.
 
 ## Architecture
 

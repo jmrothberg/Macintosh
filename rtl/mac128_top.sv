@@ -1,6 +1,6 @@
 // Standalone 128K simulation integration. No MiSTer HPS or SDRAM.
-module mac128_top #(parameter bit FAT32_CARD=0)(input clk_sys, input reset, input [24:0] ps2_mouse,
- input [10:0] ps2_key, input write_protect, input sd_miso, output sd_sck,sd_mosi,sd_cs_n,
+module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0)(input clk_sys, input reset, input [24:0] ps2_mouse,
+ input [10:0] ps2_key, input key_valid,output key_ready, input write_protect, input sd_miso, output sd_sck,sd_mosi,sd_cs_n,
  output pixelOut,hsync,vsync, output _hblank,_vblank,
  output [23:0] cpuAddr, output [15:0] cpuDataOut,
  output [7:0] storage_status, output cache_ready, output [6:0] cache_track,
@@ -31,12 +31,17 @@ module mac128_top #(parameter bit FAT32_CARD=0)(input clk_sys, input reset, inpu
  always @(posedge clk_sys) if(reset) disk_inserted<=0;
  else if(diskEject[0]) disk_inserted<=0;
  else if(cache_ready) disk_inserted<=1;
- reg [15:0] ram[0:65535];
- reg [15:0] rom[0:32767];
+ (* ram_style="block" *) reg [15:0] ram[0:65535];
+ (* rom_style="block" *) reg [15:0] rom[0:32767];
  initial $readmemh("mac-rom.hex",rom);
- reg [15:0] mem_q;
+ // Separate registered memory ports preserve the previous one-clock read
+ // latency while allowing both memories to infer Xilinx block RAM.
+ reg [15:0] rom_q,ram_q;reg select_rom_q;
+ wire [15:0] mem_q=select_rom_q ? rom_q : ram_q;
  always @(posedge clk_sys) begin
-   mem_q <= !_romOE ? rom[memoryAddr[15:1]] : ram[memoryAddr[16:1]];
+   rom_q<=rom[memoryAddr[15:1]];
+   ram_q<=ram[memoryAddr[16:1]];
+   select_rom_q<=!_romOE;
    if(!_ramWE) begin
     if(!_memoryUDS) ram[memoryAddr[16:1]][15:8]<=memoryDataOut[15:8];
     if(!_memoryLDS) ram[memoryAddr[16:1]][7:0]<=memoryDataOut[7:0];
@@ -155,7 +160,7 @@ addrController_top ac0
 	.dskLoadRdEn()
 );
 
-dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV)) dc0
+dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STREAM(KEY_STREAM)) dc0
 (
  .cache_ready(cache_ready), .cache_track(cache_track),
 	.clk32(clk_sys),
@@ -192,6 +197,7 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV)) dc0
 
 	// peripherals
 	.ps2_key(ps2_key),
+ .key_valid(key_valid),.key_ready(key_ready),
 	.capslock(),
 	.ps2_mouse(ps2_mouse),
 	// serial uart

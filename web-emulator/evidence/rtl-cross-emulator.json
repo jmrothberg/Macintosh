@@ -1,0 +1,13 @@
+{
+  "date": "2026-10-22",
+  "kind": "cross-emulator persistence verification, NOT RTL cold-boot acceptance",
+  "source": "build/acceptance/paint.dsk",
+  "snapshot": "build/browser-test-output/rtl-save-snapshot.dsk",
+  "snapshot_change": "Only startup application field bytes90:106 changed from Pascal MacPaint to Pascal Finder",
+  "source_snapshot_sha256": "0fbf7b337e49921d8abd41a2d2c27426471b11802aacbc30720dfdf4e45e3e46",
+  "finder_snapshot_sha256": "65cfbef680d1829f515f3ddf381c26de783447340074de891c592dc9e4af00e5",
+  "guest_filename": "rtl",
+  "observed": "Black horizontal stroke followed by downward stroke at lower-right of drawing; title rtl",
+  "browser_model": "128K",
+  "result": "PASS"
+}
