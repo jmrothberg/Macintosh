@@ -27,3 +27,7 @@ Continue simulation and board-adapter development; no synthesis or `.bit` is cla
 The cache now patches a committed sector without reloading/resetting the complete track. Sector/GCR tests pass, including immediate cached readback. This is a targeted improvement, **not confirmation that MacPaint save/quit/reopen is fixed**. The user's existing live backend retains its earlier implementation until explicitly restarted.
 
 Closing a MacPaint drawing can leave the application's menus/tool palettes visible; File → Quit is the distinct application-exit operation. A screenshot of an empty document area alone does not establish a rendering fault.
+
+## Read-only GUI regression — October 22 evening
+
+The 19:47 screenshot shows “read-only disk” and MacPaint “can't find work space on the default drive.” The local GUI.py had reverted to an earlier version without `--writable` or working-copy creation. `run_gui.sh` correctly invoked that file; invoking it directly would have had the same fault. Backed up the reverted file under build/, restored the committed mouse fixes and writable backend, and added disk-copy/backend-mode/launcher tests. Both launch commands now share the same working-copy path. Close the old read-only GUI and relaunch; Cold reset preserves the old process's read-only flag. This fixes the launch regression, not the separate unresolved application save/write error above. No full ROM-to-MacPaint boot was repeated for this change.

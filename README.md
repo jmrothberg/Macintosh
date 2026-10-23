@@ -16,10 +16,12 @@ Keyboard/board preparation: [reuse of the BASIC programmer, full key reports and
 
 ```bash
 cd /home/jonathan/Macintosh
-python3 GUI.py             # Boot Finder
+./run_gui.sh               # Boot Finder (same as python3 GUI.py)
 # Or, instead:
-python3 GUI.py --macpaint  # Boot directly into MacPaint
+./run_gui.sh --macpaint    # Boot directly into MacPaint
 ```
+
+Both launch methods use a writable copy under `disks/working/`; the toolbar must say **writable working disk**. If an already-open window says **read-only disk**, close it and relaunch after updating; Cold reset does not change that server mode.
 
 Run one GUI for a given working disk at a time. Click the display once to activate Mac mouse control; that first click does not click inside the Mac. The host pointer is hidden while active. Move within the display, then use the left button to select tools or draw. Escape or leaving the display releases control. Alt maps to Command and Super/Windows to Option. Escape is reserved for releasing host input. Run/Pause and Cold reset are in the toolbar. Cold reset discards unsaved guest RAM; save valuable work before resetting. Full keyboard acceptance is still pending.
 

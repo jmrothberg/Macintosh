@@ -164,17 +164,36 @@ class App:
         self.root.after(100,self.poll)
     def close(self):self.backend.close();self.root.destroy()
     def run(self):self.root.mainloop()
-if __name__=='__main__':
-    p=argparse.ArgumentParser();p.add_argument('--disk',type=Path,default=ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk');p.add_argument('--attach-server',type=int,help=argparse.SUPPRESS);p.add_argument('--macpaint',action='store_true',help='Create/use a separate working disk with MacPaint as the startup application');args=p.parse_args()
-    source=args.disk.resolve()
-    working=ROOT/'disks/working'/((source.stem+'-macpaint' if args.macpaint else source.stem)+'.dsk')
-    working.parent.mkdir(parents=True,exist_ok=True)
-    if not working.exists():
-        image=bytearray(source.read_bytes())
-        if len(image)!=409600:raise SystemExit('Expected a raw 400KiB disk image')
-        if args.macpaint:
-            if image[:2]!=b'LK':raise SystemExit('Boot block signature missing')
-            # Standard boot-block bbHelloName; System and Finder are unchanged.
-            image[90:106]=b'\x08MacPaint'+bytes(7)
-        working.write_bytes(image)
+def prepare_working_disk(source,macpaint=False,working_dir=None):
+    """Preserve the original and reuse edits in a separate writable disk."""
+    source=Path(source).resolve()
+    folder=Path(working_dir) if working_dir is not None else ROOT/'disks/working'
+    working=folder/((source.stem+'-macpaint' if macpaint else source.stem)+'.dsk')
+    if working.resolve()==source:
+        raise ValueError('Choose the original disk, not the working-copy path')
+    if working.exists():
+        if working.stat().st_size!=409600:
+            raise ValueError(f'Working disk must be 409600 bytes: {working}')
+        return working
+    image=bytearray(source.read_bytes())
+    if len(image)!=409600:raise ValueError('Expected a raw 400KiB disk image')
+    if macpaint:
+        if image[:2]!=b'LK':raise ValueError('Boot block signature missing')
+        # Standard boot-block bbHelloName; System and Finder are unchanged.
+        image[90:106]=b'\x08MacPaint'+bytes(7)
+    folder.mkdir(parents=True,exist_ok=True)
+    # Exclusive creation prevents replacing a working disk created concurrently.
+    with working.open('xb') as out:out.write(image)
+    return working
+
+def main():
+    p=argparse.ArgumentParser()
+    p.add_argument('--disk',type=Path,default=ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk')
+    p.add_argument('--attach-server',type=int,help=argparse.SUPPRESS)
+    p.add_argument('--macpaint',action='store_true',help='Use a separate working disk with MacPaint as the startup application')
+    args=p.parse_args()
+    try:working=prepare_working_disk(args.disk,args.macpaint)
+    except (OSError,ValueError) as error:p.error(str(error))
     App(working,args.attach_server).run()
+
+if __name__=='__main__':main()
