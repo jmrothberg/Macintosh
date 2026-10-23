@@ -23,8 +23,30 @@ int main(int argc,char**argv){
  // Empty external-drive probe must neither issue a bad read nor poison BOOT.
  t.drive=1;for(unsigned i=0;i<50000;i++)tick();require(!(t.status&4),"empty drive poisoned boot");require(!t.ready,"empty drive reported ready");
  t.drive=0;check(boot);
+ // Mounting the empty external drive must preserve the live BOOT stream.
  while(!t.media_ready)tick();t.media_drive=1;t.media_index=1;t.media_cmd=2;tick();t.media_cmd=0;
- auto start=cycles;while(!t.media_done && cycles-start<100000000)tick();require(t.media_done&&!(t.status&4),"second disk mount failed");tick();
+ auto start=cycles;
+ for(unsigned i=0;i<5000;i++){tick();require(t.ready,"unrelated mount interrupted boot cache");}
+ // A save starts AFTER mapping was accepted. It must preempt the long FAT
+ // walk, commit within one sector interval, and then allow insertion to retry.
+ unsigned part=le32(454),bp=part*512,cs=sd.image[bp+13];
+ unsigned db=part+le16(bp+14)+sd.image[bp+16]*le32(bp+36);
+ unsigned rt=db+(le32(bp+44)-2)*cs,bc=0;
+ for(unsigned o=0;o<512;o+=32){size_t e=size_t(rt)*512+o;if(std::equal(sd.image.begin()+e,sd.image.begin()+e+11,"BOOT    DSK"))bc=le16(e+26)|(le16(e+20)<<16);}
+ require(bc>=2,"boot fixture entry missing");
+ size_t boot_physical=size_t(db+(bc-2)*cs+5)*512;
+ auto saved=sd.image;
+ for(unsigned word=0;word<256;word++){
+  unsigned value=0xb000|word;t.wr_addr=5*512+word*2;t.wr_data=value;t.wr_req=1;
+  auto ws=cycles;do{tick();require(t.ready,"save during mount interrupted boot cache");}
+  while(!t.wr_ack && cycles-ws<250000);
+  require(t.wr_ack,"save stranded behind FAT mapping");
+  t.wr_req=0;tick();saved[boot_physical+word*2]=value>>8;saved[boot_physical+word*2+1]=value;
+  boot[5*512+word*2]=value>>8;boot[5*512+word*2+1]=value;
+ }
+ require(sd.image==saved,"concurrent save altered another image or metadata");
+ start=cycles;while(!t.media_done && cycles-start<100000000){tick();require(t.ready,"retried mount interrupted boot cache");}
+ require(t.media_done&&!(t.status&4),"second disk mount/retry failed");tick();
  t.drive=1;check(game);t.drive=0;check(boot);t.drive=1;check(game);
  auto before=sd.image;
  unsigned partition=le32(454),b=partition*512,spc=sd.image[b+13];
@@ -39,5 +61,12 @@ int main(int argc,char**argv){
   game[5*512+word*2]=value>>8;game[5*512+word*2+1]=value;
  }
  require(sd.image==before,"write changed another disk or FAT metadata");check(game);t.drive=0;check(boot);
- std::cout<<"PASS two-drive track cache: empty probe, mount, switching, sector save, cache readback and other-disk isolation; cycles="<<cycles<<"\n";
+ // Eject/unmap and reinsert external disk while BOOT remains selected.
+ for(unsigned command:{3u,2u}){
+  while(!t.media_ready)tick();t.media_drive=1;t.media_index=1;t.media_cmd=command;tick();t.media_cmd=0;
+  start=cycles;while(!t.media_done && cycles-start<100000000){tick();require(t.ready,"external exchange interrupted boot cache");}
+  require(t.media_done&&!(t.status&4),"external exchange failed");tick();check(boot);
+ }
+ t.drive=1;check(game);
+ std::cout<<"PASS two-drive track cache: concurrent save preempts mapping, live-cache-preserving unmap/reinsert, empty probe, mount, switching, sector save, cache readback and other-disk isolation; cycles="<<cycles<<"\n";
 }

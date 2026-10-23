@@ -18,6 +18,7 @@ The custom target uses the carrier's 25 MHz oscillator, CH9350L/U3 report UART, 
 python3 -m unittest discover -s tests -q
 python3 build.py --fat32 --test-cache --test-fat32 --test-video --test-mouse --test-audio
 python3 scripts/test_multidisk_cache.py
+python3 scripts/test_media_guard.py
 python3 tests/test_native_menu.py
 python3 scripts/test_board_inputs.py
 python3 scripts/test_iwm.py

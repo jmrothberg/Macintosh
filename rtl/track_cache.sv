@@ -29,8 +29,12 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  wire [1:0] image_mounted;
  wire done,we; wire [8:0] ba; wire [7:0] bd;
  reg [3:0] state;
+ reg media_pending;
+ reg [7:0] saved_media_cmd;
+ reg [31:0] saved_media_lba;
+ wire map_retry;
  reg [8:0] commit_byte;
- assign media_ready=MULTIDISK && state==2 && !collecting && !pending && !wr_req && !write_error;
+ assign media_ready=MULTIDISK && state==2 && !media_pending && !collecting && !pending && !wr_req && !write_error;
  assign ready=valid && loaded_drive==active_drive && !write_error && loaded_track==track && track<80;
  wire [21:0] offset=addr-{3'b0,base_sector,9'b0};
  // Keep validity gating outside the BRAM output register; no asynchronous
@@ -61,8 +65,10 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
  .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we),
+ .abort_map(collecting || pending || wr_req),.map_retry(map_retry),
  .catalog_mounted(catalog_mounted),.catalog_label_index(catalog_label_index),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_index(catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.image_mounted(image_mounted),.image_readonly(image_readonly));
  end else begin : raw_card
+ assign map_retry=0;
  assign image_mounted=2'b01;assign image_readonly=0;assign catalog_mounted=0;assign catalog_label=0;assign catalog_label_length=0;assign catalog_name=0;assign catalog_count=0;assign catalog_overflow=0;
  sd_spi_master #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
@@ -70,7 +76,7 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we));
  end endgenerate
  always @(posedge clk) begin
-  if(reset) begin loaded_drive<=0;write_drive<=0;media_done<=0;state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;write_seen<=0;collecting<=0;pending<=0;wr_ack<=0;writes<=0;write_error<=0;expected_word<=0;write_sector<=0;commit_byte<=0;end
+  if(reset) begin media_pending<=0;saved_media_cmd<=0;saved_media_lba<=0;loaded_drive<=0;write_drive<=0;media_done<=0;state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;write_seen<=0;collecting<=0;pending<=0;wr_ack<=0;writes<=0;write_error<=0;expected_word<=0;write_sector<=0;commit_byte<=0;end
   else begin
    cmd<=0;wr_ack<=0;media_done<=0;
    if(!wr_req) write_seen<=0;
@@ -90,8 +96,18 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
     0:begin cmd<=1;state<=1;end
     1:if(done) state<=status[2]?5:2;
     2:if(pending) begin lba<={21'b0,write_drive,write_sector};state<=6;end
+      else if(media_pending && !collecting && !wr_req) begin
+       // A new guest write preempts a slow FAT walk. Retry only after its
+       // last-word ACK; never strand the GCR committer behind a whole map.
+       lba<=saved_media_lba;cmd<=saved_media_cmd;state<=9;
+      end
       else if(media_ready && media_cmd!=0) begin
-       valid<=0;lba<={21'b0,media_drive,4'b0,media_index};
+       // Mapping the other drive must not reset this drive's GCR stream.
+       if(media_cmd==1 || loaded_drive==media_drive) valid<=0;
+       lba<={21'b0,media_drive,4'b0,media_index};
+       saved_media_lba<={21'b0,media_drive,4'b0,media_index};
+       saved_media_cmd<=media_cmd==1 ? 1 : media_cmd==2 ? 4 : 5;
+       media_pending<=1;
        cmd<=media_cmd==1 ? 1 : media_cmd==2 ? 4 : 5;state<=9;
       end
       else if(!collecting && !write_error && !ready && track<80 && image_mounted[active_drive]) begin
@@ -118,7 +134,10 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
      if(commit_byte==511) begin pending<=0;collecting<=0;wr_ack<=1;writes<=writes+1;state<=2;end
      else commit_byte<=commit_byte+1;
     end
-    9:if(done) begin media_done<=1;state<=2;end
+    9:if(done) begin
+     if(!map_retry) begin media_done<=1;media_pending<=0;end
+     state<=2;
+    end
     5:begin valid<=0;end // fail closed until explicit reset; never publish partial data
     default:state<=0;
    endcase

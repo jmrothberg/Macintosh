@@ -31,7 +31,7 @@ static void fixture(unsigned cluster_size){
  put16(b+26,filecluster(0));put32(b+28,409600);
  for(unsigned n=0;n<(800+spc-1)/spc;n++)fat(filecluster(n),n+1<(800+spc-1)/spc?filecluster(n+1):0x0fffffff);
  for(unsigned s=0;s<800;s++)for(unsigned j=0;j<512;j++)sd.image[size_t(mapped(s))*512+j]=uint8_t(s*13+j*37+(j>>8));
- t.rst_n=0;t.cmd=0;t.spi_miso=1;for(int i=0;i<10;i++)tick();t.rst_n=1;tick();
+ t.abort_map=0;t.rst_n=0;t.cmd=0;t.spi_miso=1;for(int i=0;i<10;i++)tick();t.rst_n=1;tick();
 }
 static bool command(unsigned cmd,unsigned lba=0){t.cmd=cmd;t.lba=lba;tick();t.cmd=0;uint64_t start=cycles;while(!t.ack_done && cycles-start<150000000)tick();require(t.ack_done,"command timeout");bool ok=!(t.status&4);tick();return ok;}
 int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
@@ -103,6 +103,15 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
   // Both mappings coexist; reading the boot disk needs no remount.
   require(command(2,0),"boot image reread failed");
   require(readback[1]==37,"boot image changed");
+  // A corrupt candidate cannot discard the already-running BOOT mapping.
+  require(command(5,1024),"external unmount failed");
+  fat(start+1,start); // cycle after the first cluster
+  require(!command(4,1025),"corrupt candidate accepted");
+  require(t.image_mounted==1,"candidate failure discarded boot map");
+  require(command(2,0) && readback[1]==37,"candidate failure changed boot read");
+  fat(start+1,start+2);
+  require(command(4,1025),"candidate recovery failed");
+  std::cout<<"PASS corrupt insertion preserves BOOT mapping and recovers\n";
   // A rescan sees directory changes, not a compile-time manifest.
   sd.image[b]=0xe5;
   require(command(1)&&t.catalog_count==1,"rescan retained removed image");

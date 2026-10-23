@@ -12,6 +12,7 @@ module fat32_image #(
  output wire spi_sck,spi_mosi,spi_cs_n,input wire spi_miso,
  output wire [8:0] buf_addr,output wire [7:0] buf_wdata,
  input wire [7:0] buf_rdata,output wire buf_we,
+ input wire abort_map,output logic map_retry,
  input wire [5:0] catalog_index,input wire [5:0] catalog_label_index,
  output wire [87:0] catalog_name,
  output logic [6:0] catalog_count,
@@ -19,7 +20,7 @@ module fat32_image #(
  output wire [1:0] catalog_mounted,output wire [215:0] catalog_label,output wire [4:0] catalog_label_length);
  typedef enum logic [4:0] {IDLE,INIT_WAIT,READ_START,READ_WAIT,MBR,BPB,GEOMETRY,
  ROOT_READ,ROOT_SCAN,FAT_READ,FAT_PARSE,FILE_CHECK,FILE_MAP,FILE_NEXT,
- MAP_LOOKUP,IO_START,IO_WAIT,FINISH,FAIL,REJECT,LABEL_START,LABEL_SEEK,LABEL_PARSE,LABEL_BAD} state_t;
+ MAP_LOOKUP,IO_START,IO_WAIT,FINISH,FAIL,REJECT,LABEL_START,LABEL_SEEK,LABEL_PARSE,LABEL_BAD,CANCEL} state_t;
  state_t state,after_read,after_fat;
  logic [7:0] physical_cmd,physical_status;
  logic [31:0] physical_lba;
@@ -96,15 +97,19 @@ module fat32_image #(
   if(lba[31:11]==0 && lba[9:0]<800) mapped_lba<=mapping[lba[10:0]];
   if(physical_we && state==READ_WAIT) sector[physical_addr]<=physical_data;
   if(!rst_n) begin
-   state<=IDLE;label_index<=0;label_skip<=0;map_drive<=0;drive_mounted<=0;drive_readonly<=0;drive_index[0]<=0;drive_index[1]<=0;catalog_count<=0;catalog_overflow<=0;physical_cmd<=0;physical_lba<=0;ack_done<=0;
+   map_retry<=0;state<=IDLE;label_index<=0;label_skip<=0;map_drive<=0;drive_mounted<=0;drive_readonly<=0;drive_index[0]<=0;drive_index[1]<=0;catalog_count<=0;catalog_overflow<=0;physical_cmd<=0;physical_lba<=0;ack_done<=0;
    mounted<=0;failed<=0;found<=0;directory_end<=0;file_readonly<=0;first_cluster<=0;cmd_prev<=0;request<=0;roots<=0;file_clusters<=0;map_index<=0;
    check_index<=0;cluster_sector<=0;directory_offset<=0;
    partition_start<=0;partition_size<=0;total_sectors<=0;fat_size<=0;fat_start<=0;data_start<=0;
    cluster_count<=0;reserved_count<=0;sectors_per_cluster<=0;cluster_shift<=0;fat_count<=0;cluster<=0;next_cluster<=0;
    after_read<=MBR;after_fat<=ROOT_READ;
   end else begin
-   physical_cmd<=0;ack_done<=0;cmd_prev<=cmd;
-   case(state)
+   physical_cmd<=0;ack_done<=0;map_retry<=0;cmd_prev<=cmd;
+   // Metadata is read-only. Yield an insertion walk at a safe SPI boundary
+   // when a guest save arrives, retaining the other drive's completed map.
+   if(request==4 && abort_map && (state==FILE_CHECK || state==FILE_MAP ||
+      state==FILE_NEXT || state==FAT_READ || state==FAT_PARSE || state==READ_START)) state<=CANCEL;
+   else case(state)
    IDLE:if(cmd!=0 && cmd_prev==0) begin
     request<=cmd;failed<=0;
     if(cmd==1) begin map_drive<=0;drive_mounted<=0;catalog_count<=0;catalog_overflow<=0;mounted<=0;failed<=0;found<=0;directory_end<=0;physical_cmd<=1;state<=INIT_WAIT;end
@@ -126,7 +131,8 @@ module fat32_image #(
     else begin physical_lba<=0;after_read<=MBR;state<=READ_START;end
    end
    READ_START:begin physical_cmd<=2;state<=READ_WAIT;end
-   READ_WAIT:if(physical_done) state<=physical_status[2]?FAIL:after_read;
+   READ_WAIT:if(physical_done) state<=physical_status[2]?FAIL:
+    (request==4 && abort_map ? CANCEL : after_read);
    MBR:begin
     if(le16(510)!=16'haa55 || (sector[450]!=8'h0b && sector[450]!=8'h0c) || le32(454)==0 || le32(458)==0) state<=FAIL;
     else begin partition_start<=le32(454);partition_size<=le32(458);physical_lba<=le32(454);after_read<=BPB;state<=READ_START;end
@@ -217,13 +223,13 @@ module fat32_image #(
      root_seen[roots]<=next_cluster;roots<=roots+1;cluster<=next_cluster;cluster_sector<=0;state<=ROOT_READ;
     end
    end else if(map_index==800) begin
-    if(next_cluster<32'h0ffffff8) state<=FAIL;
+    if(next_cluster<32'h0ffffff8) state<=request==4 ? REJECT : FAIL;
     else begin mounted<=1;drive_mounted[map_drive]<=1;drive_readonly[map_drive]<=file_readonly;state<=FINISH;end
    end else begin cluster<=next_cluster;check_index<=0;state<=FILE_CHECK;end
    FILE_CHECK:begin
     // Reject file cycles and overlap with every root cluster visited so far.
     if(!valid_cluster(cluster) || (check_index<roots && root_seen[check_index[6:0]]==cluster) ||
-       (check_index<file_clusters && file_seen[check_index]==cluster)) state<=FAIL;
+       (check_index<file_clusters && file_seen[check_index]==cluster)) state<=request==4 ? REJECT : FAIL;
     else if(check_index+1>=roots && check_index+1>=file_clusters) begin
      file_seen[file_clusters]<=cluster;file_clusters<=file_clusters+1;cluster_sector<=0;state<=FILE_MAP;
     end else check_index<=check_index+1;
@@ -237,6 +243,7 @@ module fat32_image #(
    IO_START:begin physical_cmd<=request;state<=IO_WAIT;end
    IO_WAIT:if(physical_done) state<=physical_status[2]?FAIL:FINISH;
    FINISH:begin ack_done<=1;state<=IDLE;end
+   CANCEL:begin map_retry<=1;ack_done<=1;state<=IDLE;end
    REJECT:begin failed<=1;ack_done<=1;state<=IDLE;end
    FAIL:begin failed<=1;mounted<=0;drive_mounted<=0;ack_done<=1;state<=IDLE;end
    default:state<=FAIL;

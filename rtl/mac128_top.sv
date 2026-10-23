@@ -59,8 +59,10 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  reg [1:0] requested_command;
  wire cache_media_ready,cache_media_done;
  wire [1:0] image_readonly;
- wire media_allowed=FAT32_CARD && diskMotor==0 &&
-   (selected_command==1 ? disk_inserted==0 && diskEject==0 : !disk_inserted[selected_media_drive] && !diskEject[selected_media_drive]);
+ wire media_allowed;
+ mac_media_guard media_guard(.enabled(FAT32_CARD),.command(selected_command),
+  .target_drive(selected_media_drive),.motor(diskMotor),.inserted(disk_inserted),
+  .ejecting(diskEject),.allowed(media_allowed));
  assign media_ready=cache_media_ready && media_allowed && !unmap_request;
  assign media_done=cache_media_done;
  assign media_inserted=disk_inserted;
