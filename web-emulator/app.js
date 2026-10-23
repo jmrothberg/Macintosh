@@ -310,10 +310,35 @@ function watchDisplayDensity() {
   density.addEventListener('change',()=>{ fitMacDisplay(); watchDisplayDensity(); },{once:true});
 }
 fitMacDisplay(); watchDisplayDensity();
-$('instructions').onclick=()=>{ closeMenus(); window.open('README.md','_blank','noopener,noreferrer'); };
+
 
 // SDL updates the window title during startup; keep the browser product title.
 const browserTitle="JMR's Macintosh in your Browser";
 new MutationObserver(()=>{ if(document.title!==browserTitle) document.title=browserTitle; })
   .observe(document.querySelector('title'),{childList:true,subtree:true,characterData:true});
 document.title=browserTitle;
+
+// A host help window styled like the original Mac; it never sends its input
+// to the running guest. Paging keeps text legible at native display size.
+const helpPages=[
+ ['Using your Macintosh', '<p>Click the Mac screen to use your mouse and keyboard. Double-click a disk, then an application to open it.</p><p>Choose File → Quit inside an application to return to Finder. Closing a MacPaint document leaves its tools open.</p><p>Alt is Command. Windows/Meta is Option. Control opens the emulator’s control menu.</p>'],
+ ['Changing disks', '<p>Choose a game from Disks. It opens in the second drive without restarting the Macintosh.</p><p>Keep Write & Paint, the startup disk, inserted. To replace a game disk, quit its application, select its disk icon in Finder and choose File → Eject.</p><p>Choose another disk from Disks. Ejected working copies stay available in that menu.</p>'],
+ ['Saving your work', '<p>Save your document and quit its application inside the Mac first.</p><p>Downloads saves the selected working disk, or all working disks as a ZIP, to your computer.</p><p>Use Disks → Load disk file… to reopen a downloaded disk. Changes stay in browser memory until downloaded: save before closing or refreshing this page.</p>'],
+ ["JMR’s Macintosh in your Browser", '<p>JMR integration: software library, disk selection, downloads, menus, display fitting and personalized About text.</p><p>Original ROM, System, Finder, applications and Chicago font: Apple and their respective authors. Personalized wording does not change authorship.</p><p>This software emulator does not validate the FPGA circuit.</p>'],
+ ['Emulator credits', '<p>Mini vMac 36.04: Paul C. Pratt and contributors. SDL2/Emscripten fork: yksoft1. GNU GPL v2.</p><p>Emscripten: MIT and Illinois/NCSA licenses. SDL2: zlib license.</p><p>Sources and full notices: <a href="https://github.com/jmrothberg/Macintosh" target="_blank" rel="noopener noreferrer">Project source</a> · <a href="LICENSE" target="_blank" rel="noopener noreferrer">Full GPL license</a> · <a href="THIRD_PARTY.md" target="_blank" rel="noopener noreferrer">Full third-party notices</a></p>']
+];
+let helpIndex=0;
+function drawHelpPage(){const [title,body]=helpPages[helpIndex];$('help-page').innerHTML='<h2>'+title+'</h2>'+body;$('help-page').scrollTop=0;$('help-position').textContent=(helpIndex+1)+' of '+helpPages.length;$('help-prev').disabled=helpIndex===0;$('help-next').disabled=helpIndex===helpPages.length-1;}
+function closeHelp(){$('help-window').hidden=true;$('canvas').focus();}
+$('instructions').onclick=()=>{closeMenus();helpIndex=0;drawHelpPage();$('help-window').hidden=false;$('help-close').focus();};
+$('help-close').onclick=closeHelp;
+$('help-prev').onclick=()=>{if(helpIndex>0){helpIndex--;drawHelpPage();}};
+$('help-next').onclick=()=>{if(helpIndex<helpPages.length-1){helpIndex++;drawHelpPage();}};
+for(const event of ['keydown','keyup','keypress','pointerdown','pointerup','mousedown','mouseup','mousemove','click','wheel']) $('help-window').addEventListener(event,e=>e.stopPropagation());
+$('help-window').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDefault();closeHelp();}if(e.key==='Tab'){const items=[...$('help-window').querySelectorAll('button:not(:disabled),a,[tabindex]')];const i=items.indexOf(document.activeElement);e.preventDefault();items[(i+(e.shiftKey?items.length-1:1))%items.length].focus();}});
+// Mirror the guest's left corner pixels onto the right. This repairs both the
+// white host-menu corner and the guest's diagonal lower-right cut, with no
+// rounded CSS antialiasing or changes to the monochrome framebuffer.
+const cornerContext=$('screen-corners').getContext('2d');cornerContext.imageSmoothingEnabled=false;
+function syncScreenCorners(){const layer=$('screen-corners');layer.hidden=$('host-menus').hidden;if(layer.hidden)return;cornerContext.clearRect(0,0,512,342);cornerContext.save();cornerContext.translate(512,0);cornerContext.scale(-1,1);for(const y of [0,334])cornerContext.drawImage($('canvas'),0,y,8,8,0,y,8,8);cornerContext.restore();}
+setInterval(syncScreenCorners,100);

@@ -90,3 +90,8 @@ The served default disk booted successfully into Finder, and its Apple → About
 The scaling regression `test_integer_display.py` compares the desktop checkerboard against the native framebuffer pixel for pixel. It passed at display density 1, 1.25, 1.5 and 2, including a three-physical-pixel scale, resizing, and narrow-window scrolling. It also verifies the exact persistent browser title and the Instructions/credits menu opening a separate tab. Evidence: [results](evidence/integer-display-results.json).
 
 Direct file launches of index.html and 512.html were checked: both show the local launcher instructions. Both HTTP entry points booted to Finder without JavaScript errors after the loader change.
+
+
+## In-screen instructions and symmetric corners — 2026-10-23
+
+`test_help_window.py` passed: both right corner pixel regions exactly mirror their left counterparts; all five Chicago-text help pages fit; Previous/Next, close and Escape operate inside one browser tab; help interaction leaves the guest framebuffer unchanged. `test_integer_display.py` now expects in-screen help and retains the physical-pixel dither checks at four display densities. The right-corner layer is presentation only; guest memory is unchanged and the layer hides with the host menus during fullscreen games.

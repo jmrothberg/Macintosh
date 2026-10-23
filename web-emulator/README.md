@@ -80,6 +80,8 @@ The **Disks** menu combines the installed library and this session’s working c
 
 ## Display and personalized About box
 
-The display uses whole physical pixels at the current browser zoom/display density. This preserves the original black-and-white checkerboard that appears gray, without fractional-scaling bands. Resize the window to choose the largest whole-pixel scale that fits. On screens narrower than 512 physical pixels the native display scrolls instead of resampling. **Downloads → Instructions/credits** opens this document in another tab.
+The display uses whole physical pixels at the current browser zoom/display density. This preserves the original black-and-white checkerboard that appears gray, without fractional-scaling bands. Resize the window to choose the largest whole-pixel scale that fits. On screens narrower than 512 physical pixels the native display scrolls instead of resampling. **Downloads → Instructions/credits** opens a Macintosh-style window on the screen, using the original Chicago typeface, a striped title bar and five readable pages. Use Previous/Next, the top-left close box, or Escape. Full source/license links remain on the final credits page.
 
 The browser-served copy of the known Finder 1.0 displays “JMR's Macintosh Finder” and “(c) 1984 JMR Enterprises” in its actual About dialog. `software/personalize_finder.py` applies this requested cosmetic customization to copies only; unknown Finder versions and original master disks remain untouched. This personalized text does not change authorship or licensing: the original Finder is Apple's software, and original/upstream credits remain in [THIRD_PARTY.md](THIRD_PARTY.md).
+
+The right screen corners mirror the original left corner pixels. This prevents the host menu from squaring off the upper-right corner and matches the lower-right curve without resampling the desktop.
