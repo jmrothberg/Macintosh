@@ -23,6 +23,18 @@ python3 scripts/build_fpga.py --board nexys --bitstream
 
 These commands only create local outputs and never program hardware. Every invocation writes a new timestamped run directory under `build/fpga-nexys/runs/<stage>/` or `build/fpga/runs/<stage>/`. Existing bits, reports and manifests are preserved. Bitstream filenames are `macintosh_nexys_experimental.bit` and `macintosh_a100t_experimental.bit` respectively. The exact run/log path is printed. Build manifests identify the selected board. Source changes during a build invalidate its success marker. Bitstream generation also requires implementation timing and DRC gates.
 
+## Temporary JTAG test
+
+Use the board’s existing programming USB connection and normal powered setup. The installed `openFPGALoader --list-boards` includes `nexys_a7_100`. When intentionally beginning bench acceptance, detect the target first, then load only the Nexys image:
+
+```bash
+cd /home/jonathan/Macintosh
+openFPGALoader -b nexys_a7_100 --detect
+openFPGALoader -b nexys_a7_100 -m build/bitstreams/Macintosh-Nexys-A7-100T.bit
+```
+
+The `-m` option selects volatile FPGA SRAM. Do not add `-f`: that selects persistent flash. Power cycling restores the existing boot image. These commands are instructions, not a record of a hardware test; no board was programmed by this work. Use a dedicated prepared test card and the wiring above.
+
 ## Keyboard acceptance
 
 The receiver is a new framed/event-queue implementation informed by BASIC `rtl/phys/ps2_rx.sv`. It validates start/odd-parity/stop, times out partial frames, decodes E0/F0, skips Pause and PrintScreen fake shifts, and queues 64 events under downstream backpressure. Queue overflow sets a sticky fault; reset to recover rather than continuing with potentially lost release events. This is not hardware flow control on the PS/2 wire.
