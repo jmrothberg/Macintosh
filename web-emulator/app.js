@@ -8,6 +8,7 @@ let defaultRom = null;
 const workingDisks = [];
 let diskSerial = 0;
 function showReady() {
+  const option=$('library').selectedOptions[0]; $('boot-disk').textContent=option && option.value ? option.textContent : 'Choose a boot disk from Disks';
   if (ready && !running) $('status').textContent = defaultRom
     ? ($('library').value ? 'Ready. ROM and boot disk selected. Click Start Macintosh.' : 'Ready. Your local ROM is loaded. Choose a boot disk, then start.')
     : 'Ready. Choose a ROM and a boot disk, then start.';
@@ -26,21 +27,23 @@ const defaultRomLoaded = (async () => {
   }
   showReady();
 })();
-const diskLibraryLoaded = (async () => {
+async function loadLibrary(initial=false) {
   try {
-    const response = await fetch('local-library.json', {cache: 'no-store'});
+    const response=await fetch('local-library.json',{cache:'no-store'});
     if (!response.ok) throw Error('No local disk library');
-    const catalog = await response.json();
+    const catalog=await response.json(), selected=$('library').value;
     for (const disk of catalog.disks) {
-      const option = document.createElement('option');
-      option.value = disk.url; option.textContent = disk.label;
-      option.selected = disk.id === catalog.default;
-      $('library').append(option);
+      let option=[...$('library').options].find(o=>o.value===disk.url);
+      if (!option) { option=document.createElement('option'); option.value=disk.url; $('library').append(option); }
+      option.dataset.name=disk.label; option.textContent=disk.label;
+      if (initial && disk.id===catalog.default) option.selected=true;
     }
-    if (!$('library').value && catalog.disks.length) $('library').selectedIndex = 1;
-  } catch (_) { $('custom-files').open = true; }
+    if (!initial && selected) $('library').value=selected;
+    if (!$('library').value && catalog.disks.length) $('library').selectedIndex=1;
+  } catch (_) { if (initial) $('custom-files').open=true; }
   showReady();
-})();
+}
+const diskLibraryLoaded=loadLibrary(true);
 $('machine').onchange = () => { if (!running) location.href = $('machine').value === '512' ? '512.html' : 'index.html'; };
 $('library').onchange = () => { $('disk').value = ''; showReady(); refreshDrives(); };
 $('disk').onchange = () => { showReady(); if (running) { $('change').disabled=false; $('change').textContent='Insert file'; } };
@@ -122,7 +125,7 @@ $('start').onclick = async () => {
     Module.FS.writeFile('/Mac128K.ROM', rom);
     running = true;
     $('start').disabled = true; $('rom').disabled = true; $('machine').disabled = true;
-    $('session-controls').hidden = false; $('start').hidden=true; $('change').hidden=false; $('machine-label').hidden=true; $('model-label').hidden=false;
+    $('boot-overlay').hidden=true; $('session-controls').hidden = false; $('start').hidden=true; $('machine-label').hidden=true; $('model-label').hidden=false;
     $('save').disabled = false; $('change').disabled = false;
     $('status').textContent = '';
     $('canvas').focus();
@@ -183,3 +186,54 @@ $('saveall').onclick = () => {
   setTimeout(()=>URL.revokeObjectURL(url),10000);
   $('status').textContent='Downloaded all working disk copies, including ejected disks. Save documents inside the Mac before backing up.';
 };
+
+// Host menus occupy only the unused right end of the guest menu bar.
+let menuRequest=0;
+function closeMenus(focusToggle=false) {
+  menuRequest++;
+  for (const name of ['disks','downloads']) {
+    const toggle=$(name+'-toggle');
+    if (focusToggle && toggle.getAttribute('aria-expanded')==='true') toggle.focus();
+    toggle.setAttribute('aria-expanded','false'); $(name+'-menu').hidden=true;
+  }
+}
+function buildDiskMenu() {
+  const menu=$('disks-menu'); menu.replaceChildren();
+  for (const option of $('library').options) {
+    if (!option.value) continue;
+    const button=document.createElement('button'); button.type='button'; button.setAttribute('role','menuitem');
+    button.textContent=(option.value===$('library').value?'✓ ':'  ')+option.textContent;
+    button.onclick=async()=>{
+      $('library').value=option.value; $('library').onchange(); closeMenus();
+      if (running) { const disk=currentDisk(); if (!disk || driveOf(disk)<0) await $('change').onclick(); }
+      else showReady();
+    };
+    menu.append(button);
+  }
+
+}
+for (const name of ['disks','downloads']) {
+  $(name+'-toggle').onclick=async()=>{
+    const opening=$(name+'-menu').hidden; closeMenus(); if (!opening) return; const request=menuRequest;
+    if (name==='disks') await loadLibrary();
+    if (request!==menuRequest) return;
+    refreshDrives(); if (name==='disks') buildDiskMenu();
+    else { const disk=currentDisk(); $('save').textContent=disk?'Download '+disk.name:'Selected disk'; $('saveall').disabled=!workingDisks.length; }
+    $(name+'-menu').hidden=false; $(name+'-toggle').setAttribute('aria-expanded','true');
+  };
+}
+$('host-menus').addEventListener('keydown',async event=>{
+  event.stopPropagation();
+  if (event.key==='Escape') { event.preventDefault(); closeMenus(true); }
+  if (event.key==='ArrowDown' || event.key==='ArrowUp') {
+    event.preventDefault(); const menu=event.target.closest('.menu');
+    const toggle=menu.querySelector('[aria-haspopup]'); if (toggle.getAttribute('aria-expanded')!=='true') await toggle.onclick();
+    const buttons=[...menu.querySelectorAll('[role=menuitem]:not(:disabled)')];
+    if (buttons.length) { const index=buttons.indexOf(document.activeElement); buttons[(index+(event.key==='ArrowDown'?1:buttons.length-1)+buttons.length)%buttons.length].focus(); }
+  }
+});
+for (const event of ['pointerdown','pointerup','mousedown','mouseup','mousemove','click','keyup','keypress'])
+  $('host-menus').addEventListener(event,e=>e.stopPropagation());
+document.addEventListener('pointerdown',event=>{ if (!$('host-menus').contains(event.target)) closeMenus(); },true);
+for (const id of ['save','saveall']) { const handler=$(id).onclick; $(id).onclick=()=>{ handler(); closeMenus(); }; }
+$('insert-file').onclick=()=>{ if (running) $('change').onclick(); else showReady(); };

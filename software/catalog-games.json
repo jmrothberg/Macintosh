@@ -25,34 +25,62 @@
       "volume_name": "Write & Paint"
     },
     {
+      "id": "alice-amazing",
+      "label": "Alice & Amazing",
+      "image": "games/01-Alice-and-Amazing.dsk",
+      "programs": [
+        "Through the Looking Glass",
+        "Amazing"
+      ],
+      "tested_128k": true,
+      "sha256": "46bdbc1220e27373699429e3c1dd9fbf4ef4c1a2da3ce0adbd242793fd9bc026",
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+    },
+    {
+      "id": "lode-runner",
+      "label": "Lode Runner",
+      "image": "games/02-Lode-Runner.dsk",
+      "programs": [
+        "Lode Runner"
+      ],
+      "tested_128k": true,
+      "sha256": "6ab731940f62afeeba2f2ed6ee8ed9f6e4f61f95935bbbab5b98a9935fdad910",
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+    },
+    {
+      "id": "mouse-stampede",
+      "label": "Mouse Stampede",
+      "image": "games/03-Mouse-Stampede.dsk",
+      "programs": [
+        "Mouse Stampede 1.00"
+      ],
+      "tested_128k": true,
+      "sha256": "da9a8a737f5f3ab20070964d922098595717194f33e269c16afadcad1ec10153",
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+    },
+    {
+      "id": "daleks-stuntcopter",
+      "label": "Daleks & StuntCopter",
+      "image": "games/04-Daleks-and-StuntCopter.dsk",
+      "programs": [
+        "Daleks 0.3",
+        "StuntCopter 1.0"
+      ],
+      "tested_128k": true,
+      "sha256": "ed5887b90d5133038ad1e7a852d1f4243f4a0bd8e70749d848edc43284b27454",
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+    },
+    {
       "id": "games-128k",
       "label": "Missile & Orion",
-      "image": "disks/library/games-128k.dsk",
+      "image": "games/05-Missile-and-Orion.dsk",
       "programs": [
         "Missile 2.3",
         "Orion 1.82"
       ],
       "tested_128k": true,
-      "sources": [
-        {
-          "name": "Missile 2.3",
-          "author": "Robert P. Munafo",
-          "url": "https://www.mrob.com/pub/comp/missile20.html",
-          "download": "https://www.mrob.com/pub/binary/missile-23.bin",
-          "license": "GPLv2; author source page https://www.mrob.com/pub/source/missile.html"
-        },
-        {
-          "name": "Orion 1.82",
-          "author": "Robert P. Munafo",
-          "url": "https://www.mrob.com/pub/comp/orion.html",
-          "download": "https://www.mrob.com/pub/binary/orion-1.82.bin",
-          "license": "Shareware; in-app notice permits non-commercial duplication/distribution with notice retained; historical registration terms remain visible"
-        }
-      ],
-      "free_bytes_before_use": 88064,
-      "sha256": "d19657492f36bd6942d391e0ee5afc7d02a2d9b39eff452b791fe4651666f32d",
-      "validation": "128K browser boot and game controls tested; combined disk MacPaint workspace/drawing tested. No separate RTL gameplay acceptance.",
-      "volume_name": "Missile & Orion"
+      "sha256": "3df942aaf35c908711188def5597d4ee440b415e06f0fdac6959f749024c6eb4",
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
     }
   ]
 }

@@ -44,8 +44,8 @@ class Handler(SimpleHTTPRequestHandler):
                 else:
                     key = path.removeprefix('/local-disks/').removesuffix('.dsk')
                     data = disk_path(key).read_bytes()
-                    if len(data) != 409600 or data[:2] != b'LK' or data[1024:1026] != bytes.fromhex('d2d7'):
-                        raise ValueError('Expected a bootable 400K MFS disk')
+                    if len(data) != 409600 or data[1024:1026] != bytes.fromhex('d2d7'):
+                        raise ValueError('Expected a raw 400K MFS disk')
             except (OSError, ValueError, KeyError):
                 self.send_error(404, 'Local default unavailable; use the file picker')
                 return None
@@ -61,9 +61,18 @@ def main():
     parser = argparse.ArgumentParser()
     parser.add_argument('--port', type=int, default=8088)
     parser.add_argument('--bind', default='127.0.0.1')
+    parser.add_argument('--open', action='store_true', help='Open the emulator in the default browser')
     args = parser.parse_args()
-    print(f'Open http://{args.bind}:{args.port} — Ctrl-C stops the server', flush=True)
-    ThreadingHTTPServer((args.bind, args.port), partial(Handler, directory=str(ROOT))).serve_forever()
+    url = f'http://{args.bind}:{args.port}'
+    try:
+        server = ThreadingHTTPServer((args.bind, args.port), partial(Handler, directory=str(ROOT)))
+    except OSError as error:
+        parser.exit(1, f'Cannot start local emulator: {error}. If it is already running, open {url}.\n')
+    print(f'Open {url} — Ctrl-C stops the server', flush=True)
+    if args.open:
+        import threading, webbrowser
+        threading.Thread(target=webbrowser.open, args=(url,), daemon=True).start()
+    server.serve_forever()
 
 if __name__ == '__main__':
     main()

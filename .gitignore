@@ -36,3 +36,6 @@ __pycache__/
 
 # Separate Sites deployment checkout
 /hosting/macintosh/
+
+# Curated 128K game media explicitly requested for this private repository
+!/games/*.dsk

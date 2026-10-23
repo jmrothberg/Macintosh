@@ -1,4 +1,6 @@
-# Original 128K games and the shared software library
+# Initial game-pack sources and build notes
+
+The current five-disk collection and play instructions are in **[games/README.md](../games/README.md)**. This page preserves the source/license and gameplay evidence for the initial Missile/Orion pack.
 
 Two small, genuinely 128K-compatible programs are installed from their author's own downloads. Both were run with the project's original 64 KiB ROM and 128 KiB RAM browser configuration. The images use the existing original System and Finder; no larger disk emulation or ROM change is needed.
 

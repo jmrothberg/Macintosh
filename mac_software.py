@@ -1,24 +1,43 @@
-"""Shared boot-disk selection for browser, RTL GUI and microSD staging."""
+"""Shared defaults and automatic discovery of raw game disks."""
+import hashlib
 import json
+import re
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+def _allowed(path):
+    path = path.resolve()
+    return path.suffix.lower() == '.dsk' and any(path.is_relative_to((ROOT / folder).resolve()) for folder in ('disks', 'games'))
+
 def library():
     config = json.loads((ROOT / 'software/library.json').read_text())
     entries = list(config['disks'])
-    games = ROOT / 'software/catalog-games.json'
-    if games.exists():
-        entries.extend(json.loads(games.read_text())['disks'])
+    catalog = ROOT / 'software/catalog-games.json'
+    if catalog.exists():
+        entries.extend(json.loads(catalog.read_text())['disks'])
+    known_paths = {(ROOT / entry['image']).resolve() for entry in entries}
+    # Only discover the shallow games folder, never saved working disks.
+    for path in sorted((ROOT / 'games').glob('*.dsk')):
+        if path.resolve() in known_paths or not _allowed(path):
+            continue
+        data = path.read_bytes()
+        if len(data) != 409600 or data[1024:1026] != bytes.fromhex('d2d7'):
+            continue
+        slug = re.sub('[^a-z0-9]+', '-', path.stem.lower()).strip('-') or 'disk'
+        key = 'game-' + slug + '-' + hashlib.sha256(path.name.encode()).hexdigest()[:6]
+        length = data[1060]
+        label = data[1061:1061+length].decode('mac_roman') if 0 < length <= 27 else path.stem
+        entries.append({'id': key, 'label': label, 'image': str(path.relative_to(ROOT)),
+                        'programs': [], 'tested_128k': False, 'discovered': True})
     seen = set()
     for entry in entries:
         key = entry['id']
         if key in seen or not key or any(c not in 'abcdefghijklmnopqrstuvwxyz0123456789-' for c in key):
             raise ValueError('Invalid or duplicate software ID: ' + key)
         seen.add(key)
-        path = (ROOT / entry['image']).resolve()
-        if not path.is_relative_to((ROOT / 'disks').resolve()) or path.suffix.lower() != '.dsk':
-            raise ValueError('Library images must be .dsk files inside disks/')
+        if not _allowed(ROOT / entry['image']):
+            raise ValueError('Library images must be .dsk files inside disks/ or games/')
     return config['default'], entries
 
 def disk_path(key=None):
@@ -30,4 +49,4 @@ def disk_path(key=None):
     raise ValueError('Unknown software disk: ' + key)
 
 def installed_disks():
-    return [entry for entry in library()[1] if disk_path(entry['id']).is_file()]
+    return [entry for entry in library()[1] if (ROOT / entry['image']).is_file()]

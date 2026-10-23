@@ -15,12 +15,14 @@ def prepare_all(output, selected=None):
     images = []
     for entry in installed_disks():
         data = disk_path(entry['id']).read_bytes()
-        if len(data) != 409600 or data[:2] != b'LK' or data[1024:1026] != bytes.fromhex('d2d7'):
-            raise ValueError('Invalid bootable 400K MFS image: ' + entry['id'])
+        if len(data) != 409600 or data[1024:1026] != bytes.fromhex('d2d7'):
+            raise ValueError('Invalid 400K MFS image: ' + entry['id'])
         images.append((entry, data))
     boot = next((data for entry, data in images if entry['id'] == selected), None)
     if boot is None:
         raise ValueError('Selected default disk is not installed: ' + selected)
+    if boot[:2] != b'LK':
+        raise ValueError('Selected BOOT.DSK is not a bootable disk')
     output = Path(output)
     output.mkdir(parents=True, exist_ok=False)
     (output / 'LIBRARY').mkdir()

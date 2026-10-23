@@ -160,5 +160,15 @@
   "models": {
     "128K": "-t lx64 -api sd2 -m 128K",
     "512K": "-t lx64 -api sd2 -m 128K -mem 512K"
+  },
+  "host_font": {
+    "family": "Macintosh Chicago Bitmap",
+    "native_pixel_size": 12,
+    "source": "Original Macintosh System FONT12 bitmap; supplied extraction assets",
+    "license": "Original Apple artwork; not GPL emulator code",
+    "sha256": {
+      "assets/chicago-12.ttf": "d160ad547ed3d8e08a705f89a40a1f0060eec569b99876e3b195a003388a4858",
+      "assets/chicago-12.json": "fe76a3f64508cfcaafc641901cc62a0f02d6e43222d0c00a37112b4f5e596ec7"
+    }
   }
 }

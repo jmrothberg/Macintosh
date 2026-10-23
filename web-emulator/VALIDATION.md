@@ -61,3 +61,10 @@ Chrome/Playwright testing on the current 128K interface passed: automatic defaul
 The regenerated master images visibly show **Write & Paint** and **Missile & Orion** as distinct Finder disk icons. The boot disk remained inserted throughout; the software disk ejected normally. The UI exposes no forced eject. Desktop 1200×1000 and narrow 390×844 screenshots were visually reviewed; the narrow layout has no horizontal page overflow. Narrow-layout QA is not a claim of touch-screen Macintosh input support.
 
 Evidence: [desktop](evidence/live-disks-desktop.png), [narrow](evidence/live-disks-narrow.png). Live-disk evidence verifies software-emulator behavior, not FPGA hardware. Changes remain in browser memory until downloaded; browser downloads cannot save unsaved application documents.
+
+
+## In-screen Disks / Downloads menus
+
+The newer interface removes the external toolbar and frame. Host menus overlay the otherwise unused right end of the Macintosh menu bar, with the original guest menus still usable on the left. Regression checks cover boot, second-drive insertion from Disks, original Finder File → Eject, same-copy reinsertion, and CRC-verified ZIP download. Menu keyboard navigation, Escape, outside-click closing, no JavaScript page errors, and no horizontal overflow at390px were checked. Live library refresh is tested using a temporary intercepted catalog response that adds an entry while the CPU continues running; no real library files are modified. These overlays occupy part of full-screen games too; that small top-right region is reserved for host controls.
+
+The final host menus use the supplied original Chicago12 font at12 native pixels scaled to canvas width, without synthetic bold. Desktop and narrow screenshots were reviewed after applying this font. The menu regression also compares the guest canvas pixel buffer before and after host Arrow/Escape navigation; it remains unchanged, verifying those host inputs do not affect the guest in this test. The512K menu workflow was regression-tested before the final font-only styling;128K passed again with Chicago.
