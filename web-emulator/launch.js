@@ -11,7 +11,8 @@ if (location.protocol === 'file:') {
   const online=document.createElement('a');online.href='https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site/';online.textContent='Or run Macintosh online now';
   panel.append(heading,help,command,local,document.createElement('br'),online);document.body.append(panel);
 } else {
-  const app=document.createElement('script');app.src='app.js';
+  if(location.pathname.endsWith('rtl.html')){const backend=document.createElement('script');backend.src='rtl-backend.js';backend.onload=()=>{const app=document.createElement('script');app.src='app.js';document.body.append(app);};document.body.append(backend);}
+  else {const app=document.createElement('script');app.src='app.js';
   app.onload=()=>{const core=document.createElement('script');core.src=location.pathname.endsWith('512.html')?'vendor/mac512.js':'vendor/mac128.js';document.body.append(core);};
-  document.body.append(app);
+  document.body.append(app);}
 }

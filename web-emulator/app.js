@@ -1,5 +1,6 @@
 // SPDX-License-Identifier: GPL-2.0-only
 'use strict';
+const rtlBackend = window.rtlBackend || null;
 const machine = location.pathname.endsWith('512.html') ? '512K' : '128K';
 const $ = id => document.getElementById(id);
 // Keep the last guest frame readable between SDL renders. Otherwise WebGL may
@@ -19,6 +20,7 @@ function showReady() {
     : 'Ready. Choose a ROM and a boot disk, then start.';
 }
 const defaultRomLoaded = (async () => {
+  if(rtlBackend)return;
   try {
     const response = await fetch('local-default.rom', {cache: 'no-store'});
     if (!response.ok) throw Error('No local ROM');
@@ -34,6 +36,13 @@ const defaultRomLoaded = (async () => {
 })();
 async function loadLibrary(initial=false) {
   try {
+    if(rtlBackend){
+      const state=await rtlBackend.status();
+      const selected=$('library').value; $('library').replaceChildren();workingDisks.length=0;
+      for(const disk of state.disks){const option=document.createElement('option');option.value='rtl:'+disk.index;option.dataset.name=disk.name;option.textContent=disk.name;$('library').append(option);workingDisks.push({...disk,key:'library:'+option.value,path:option.value,boot:disk.drive===0});}
+      if([...$('library').options].some(o=>o.value===selected))$('library').value=selected;
+      refreshDrives();return;
+    }
     const response=await fetch('local-library.json',{cache:'no-store'});
     if (!response.ok) throw Error('No local disk library');
     const catalog=await response.json(), selected=$('library').value;
@@ -62,6 +71,7 @@ var Module = {
 };
 
 async function selectedDisk() {
+  if(rtlBackend){const disk=currentDisk();if(!disk)throw Error('Wait for the RTL card catalogue.');return disk;}
   const file = $('disk').files[0];
   const key = file ? 'file:'+file.name+':'+file.size+':'+file.lastModified : ($('library').value.startsWith('file:') ? $('library').value : 'library:'+$('library').value);
   const existing = workingDisks.find(d => d.key === key);
@@ -84,7 +94,7 @@ async function selectedDisk() {
   $('working').append(option); $('working').value = disk.path;
   return disk;
 }
-function driveOf(disk) { return Module.ccall('BrowserDiskDrive','number',['string'],[disk.path]); }
+function driveOf(disk) { if(rtlBackend)return rtlBackend.driveOf(disk.index); return Module.ccall('BrowserDiskDrive','number',['string'],[disk.path]); }
 function currentDisk() {
   const value=$('library').value;
   return workingDisks.find(d=>d.key===(value.startsWith('file:')?value:'library:'+value));
@@ -107,7 +117,8 @@ function refreshDrives() {
   const other=workingDisks.find(d=>!d.boot && driveOf(d)>=0);
   $('drive-status').textContent='Boot: '+(boot?boot.name:'—')+' · Software: '+(other?other.name:'empty');
 }
-function insertWorking(disk) {
+async function insertWorking(disk) {
+  if(rtlBackend){await rtlBackend.insert(disk.index);await loadLibrary();$('canvas').focus();return;}
   $('working').value = disk.path;
   const result = Module.ccall('BrowserInsertDisk','number',['string'],[disk.path]);
   if (result < 0) throw Error('Both drives are occupied. Quit the game, then select the software disk in Finder and choose File → Eject. Keep the boot disk inserted.');
@@ -120,6 +131,7 @@ $('start').onclick = async () => {
   try {
     if (!ready || running || loading) return;
     loading = true; $('start').disabled = true;
+    if(rtlBackend){await rtlBackend.start($('canvas'));running=true;$('boot-overlay').hidden=true;$('start').hidden=true;$('status').textContent='';await loadLibrary();return;}
     await diskLibraryLoaded;
     const romFile = $('rom').files[0], diskFile = $('disk').files[0];
     if (!diskFile && !$('library').value) throw Error('Choose a boot disk.');
@@ -140,10 +152,10 @@ $('start').onclick = async () => {
   } catch (error) { showError(error.message); }
   finally { loading = false; if (!running) $('start').disabled = !ready; }
 };
-$('save').onclick = () => {
+$('save').onclick = async () => {
   const disk = currentDisk();
   if (!disk) return;
-  const bytes = Module.FS.readFile(disk.path);
+  let bytes;try{bytes=rtlBackend?await rtlBackend.download(disk.index):Module.FS.readFile(disk.path);}catch(error){showError(error.message);return;}
   const diskName = disk.name.replace(/\.(dsk|img)$/i, '') + '-working.dsk';
   const url = URL.createObjectURL(new Blob([bytes], {type:'application/octet-stream'}));
   const link = document.createElement('a'); link.href = url; link.download = diskName; link.click();
@@ -153,12 +165,12 @@ $('save').onclick = () => {
 $('change').onclick = async () => {
   if (!running || loading) return;
   loading = true; $('change').disabled = true;
-  try { insertWorking(await selectedDisk()); }
+  try { await insertWorking(await selectedDisk()); }
   catch (error) { showError(error.message); refreshDrives(); }
   finally { loading = false; refreshDrives(); }
 };
-$('reinsert').onclick = () => {
-  try { insertWorking(workingDisks.find(d => d.path === $('working').value)); }
+$('reinsert').onclick = async () => {
+  try { await insertWorking(workingDisks.find(d => d.path === $('working').value)); }
   catch (error) { showError(error.message); }
 };
 $('working').onchange = refreshDrives;
@@ -184,9 +196,10 @@ function storedZip(files) {
   e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,central.reduce((n,a)=>n+a.length,0),true); e.setUint32(16,offset,true);
   return new Blob([...locals,...central,end],{type:'application/zip'});
 }
-$('saveall').onclick = () => {
+$('saveall').onclick = async () => {
   if (!running) return;
-  const blob = storedZip(workingDisks.map(d=>({name:d.name,data:Module.FS.readFile(d.path)})));
+  let files;try{files=await Promise.all(workingDisks.map(async d=>({name:d.name,data:rtlBackend?await rtlBackend.download(d.index):Module.FS.readFile(d.path)})));}catch(error){showError(error.message);return;}
+  const blob=storedZip(files);
   const url = URL.createObjectURL(blob), link = document.createElement('a');
   link.href=url; link.download='Macintosh-working-disks.zip'; link.click();
   setTimeout(()=>URL.revokeObjectURL(url),10000);
@@ -217,7 +230,7 @@ function buildDiskMenu() {
     menu.append(button);
   }
   menu.append(document.createElement('hr'));
-  const load=document.createElement('button'); load.type='button'; load.setAttribute('role','menuitem'); load.textContent='Load disk file…'; load.onclick=()=>{ closeMenus(); $('disk').click(); }; menu.append(load);
+  const load=document.createElement('button'); load.type='button'; load.setAttribute('role','menuitem'); load.textContent=rtlBackend?'Rescan card (eject both disks first)':'Load disk file…'; load.onclick=async()=>{closeMenus();if(rtlBackend){try{await rtlBackend.rescan();await loadLibrary();}catch(error){showError(error.message);}}else $('disk').click();}; menu.append(load);
 }
 for (const name of ['disks','downloads']) {
   $(name+'-toggle').onclick=async()=>{
@@ -264,6 +277,7 @@ async function autoBoot() {
 const menuProbe=document.createElement('canvas'); menuProbe.width=512; menuProbe.height=20;
 const menuProbeContext=menuProbe.getContext('2d',{willReadFrequently:true});
 function guestHasMenuBar() {
+  if(rtlBackend && rtlBackend.coreMenu())return false;
   if (!running) return false;
   const c=$('canvas'); menuProbeContext.drawImage(c,0,0,c.width,c.height,0,0,512,342);
   const pixels=menuProbeContext.getImageData(0,0,512,20).data;
@@ -327,6 +341,7 @@ const helpPages=[
  ["JMR’s Macintosh in your Browser", '<p>JMR integration: software library, disk selection, downloads, menus, display fitting and personalized About text.</p><p>Original ROM, System, Finder, applications and Chicago font: Apple and their respective authors.</p><p>This software emulator does not validate the FPGA circuit.</p>'],
  ['Emulator credits', '<p>Mini vMac 36.04: Paul C. Pratt and contributors. SDL2/Emscripten fork: yksoft1. GNU GPL v2.</p><p>Emscripten: MIT and Illinois/NCSA licenses. SDL2: zlib license.</p><p>Sources and full notices: <a href="https://github.com/jmrothberg/Macintosh" target="_blank" rel="noopener noreferrer">Project source</a> · <a href="LICENSE" download="Macintosh-GPL-2.0.txt">Full GPL license</a> · <a href="THIRD_PARTY.md" download="Macintosh-third-party-notices.md">Full third-party notices</a></p>']
 ];
+if(rtlBackend){helpPages[0][1]='<p>This display comes from the running Verilator Macintosh circuit. Click it for mouse and keyboard input. Alt is Command; Windows/Meta is Option.</p><p>RTL runs substantially slower than the software emulator. Allow each operation to complete.</p>';helpPages[1][1]='<p>Disks lists the actual mounted FAT32 card catalogue. Quit an application and use Finder File → Eject before replacing its disk.</p><p>Rescan requires both disks ejected and the motor stopped. Add images using the computer-side card preparation tools.</p>';helpPages[2][1]='<p>The local RTL server writes to its working card image. Downloads exports a selected disk or the whole catalogue as a ZIP.</p><p>Save inside the guest and wait for writes to finish before downloading.</p>';helpPages[3][1]='<p>Shared JMR browser interface, with genuine Verilator framebuffer and input. ROM, Macintosh system software and Chicago font retain their original authorship.</p>';helpPages[4][1]='<p>RTL backend: fx68k and MacPlus/MiSTer-derived components through Verilator. See the project THIRD_PARTY.md for source and license attribution. This browser endpoint does not execute Mini vMac.</p>'; }
 let helpIndex=0;
 function drawHelpPage(){const [title,body]=helpPages[helpIndex];$('help-page').innerHTML='<h2>'+title+'</h2>'+body;$('help-page').scrollTop=0;$('help-position').textContent=(helpIndex+1)+' of '+helpPages.length;$('help-prev').disabled=helpIndex===0;$('help-next').disabled=helpIndex===helpPages.length-1;}
 function closeHelp(){$('help-window').hidden=true;$('canvas').focus();}
@@ -408,7 +423,7 @@ document.addEventListener('click',()=>requestAnimationFrame(()=>{
 // Pause two real guest startup frames. Signatures only recognize pixels;
 // they are never rendered. The core stops its clock without a catch-up burst.
 let startupHoldState='waiting',startupHoldScreen=null,startupHoldStarted=0,startupHoldEnded=0;
-const startupHolds=[
+const startupHolds=rtlBackend?[]:[
  {id:'happy-mac',asset:'assets/startup-signature.json',state:'waiting'},
  {id:'welcome',asset:'assets/welcome-signature.json',state:'waiting'}
 ];
@@ -445,3 +460,5 @@ Promise.all(startupHolds.map(async screen=>{
   }
  },16);
 }).catch(()=>{startupHoldState='unavailable';});
+
+if(rtlBackend){ready=true;autoBoot();setInterval(()=>loadLibrary().catch(error=>showError(error.message)),1500);}

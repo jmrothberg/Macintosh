@@ -184,5 +184,13 @@
       "Real Welcome to Macintosh"
     ],
     "implementation": "Read-only framebuffer recognition plus existing BrowserSetStartupHold stopped-clock API; no replacement startup artwork."
+  },
+  "local_rtl_transport": {
+    "files": [
+      "rtl.html",
+      "rtl-backend.js"
+    ],
+    "implementation": "JMR integration using the shared browser interface; local HTTP endpoints transport genuine Verilator frames/input and FAT32 disk metadata. No Mini vMac execution on rtl.html. Native core_menu mode suppresses HTML menus.",
+    "validation": "Mock transport tests plus genuine RTL Happy Mac/card discovery/export smoke; full-system application persistence remains separate."
   }
 }

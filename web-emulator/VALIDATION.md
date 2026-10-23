@@ -53,3 +53,15 @@ Use each test's environment options for another URL/output directory. The startu
 Firefox/Safari/mobile input, all physical keyboard layouts, full sound fidelity, arbitrary ROMs and all historical applications have not been accepted. Browser/OS shortcuts can intercept input; the SDL audio backend emits a ScriptProcessor deprecation warning. Save inside the guest before downloading; no automatic browser persistence is provided.
 
 The browser-file audit found no safe-to-remove runtime component: both cores support documented entry points, all referenced assets are used, and vendor source/configuration/license files are retained for reproducibility and source obligations. Tests and evidence remain available even when not loaded at runtime. Generated `__pycache__` is an ignored local cache. Original media, tests, sources and notices were not deleted during documentation cleanup.
+
+## Opt-in RTL browser transport
+
+`rtl.html` reuses the host interface with `rtl-backend.js` instead of Mini vMac. `test_rtl_transport.py` passes mocked catalogue/insertion, mouse/key requests and disk export checks. Its fixture/menu visibility override is transport-only evidence, never RTL video or application acceptance. The existing software backend also passed both real startup holds in128K/512K after the shared hooks changed. Actual RTL backend validation is reported separately; a new bitstream is not implied.
+
+Actual backend smoke passed on an isolated FAT32 card copy: the shared canvas received genuine Verilator startup pixels, the card catalogue returned BOOT.DSK with its internal Write/Paint volume label, and export returned409600bytes. The boot disk subsequently appeared mounted in drive0. This is transport/video/card-discovery evidence; Finder, app startup, drawing and save/reopen in this RTL backend remain separate acceptance work.
+
+![Genuine RTL Happy Mac in the shared browser interface](evidence/rtl-browser-startup.png)
+
+The shared-hook regression also passed the complete software-backend MacPaint draw/save/quit/download/cold-boot/reopen test; original media stayed unchanged.
+
+Native-menu mode was also checked through the shared transport: `core_menu=true` suppresses both HTML Disks/Downloads and their corner layer. The actual synthesized menu uses the separate RTL renderer. Its unit-raster screenshots are [Disks](evidence/native-disks-menu.png) and [Instructions](evidence/native-menu-help.png); these are not full-system application acceptance.

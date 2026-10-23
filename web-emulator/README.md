@@ -65,3 +65,9 @@ Prebuilt cores are included. To rebuild, activate Emscripten3.1.74 and run from 
 ```
 
 The hosted edition is assembled by `scripts/prepare_site.py --output NEW_DIRECTORY --url SITE_URL` from the project root. It includes configured local ROM/disks as separate static assets; no ROM or applications are compiled into the WASM core. Serve `.wasm` as `application/wasm`. A copy of this tracked directory alone requires manually supplied media.
+
+## Local RTL backend
+
+The opt-in `rtl.html` uses the same menus, display scaling, help and host cursor with genuine Verilator frames/input instead of Mini vMac. Run `scripts/serve_rtl.py --card /absolute/path/to/working-card.img --port 8089`, then open `http://127.0.0.1:8089/rtl.html`. Use a separate working card copy and never let two simulator processes write the same card.
+
+Disks reflects the actual card catalogue. Eject a disk inside Finder before replacing it. Rescan requires both disks ejected; there is no browser file upload in this mode. When the native circuit menu is enabled, all HTML menus are hidden and FPGA-style operation has no Downloads menu. The server retains disk-export endpoints for testing and backup tools. RTL speed remains much slower than the software emulator. This local endpoint is not available on the published static website.
