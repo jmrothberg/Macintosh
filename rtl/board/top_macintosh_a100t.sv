@@ -72,6 +72,7 @@ module top_macintosh_a100t (
  .mouse(mouse),.present(joy_present),.fault(joy_fault));
  wire pixel,ha,va,hs,vs,ready,halted;wire [10:0] sound;wire [7:0] storage;
  mac128_top #(.FAT32_CARD(1),.KEY_STREAM(1)) mac(
+ .media_cmd(2'b0),.media_drive(1'b0),.media_index(6'd0),.catalog_index(6'd0),
  .clk_sys(core_clk),.reset(reset),.ps2_mouse(mouse),.ps2_key({1'b0,key_event}),
  .key_valid(key_valid),.key_ready(key_ready),.write_protect(1'b0),
  .sd_miso(SD_MISO),.sd_sck(SD_SCK),.sd_mosi(SD_MOSI),.sd_cs_n(SD_CS_N),

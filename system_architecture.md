@@ -1,12 +1,12 @@
 # Macintosh system architecture
 
-The FPGA target is an original **128 KiB Macintosh with a 64 KiB ROM**, on the owner's repaired XC7A100T-1CSG324C D3 plug card and C3 carrier. It runs original 68000 instructions from ROM and disk. Finder and applications are original software, not replacement Python windows.
+The FPGA target is an original **128 KiB Macintosh with a 64 KiB ROM**, on either the Nexys A7-100T or the owner's repaired XC7A100T-1CSG324C D3 plug card and C3 carrier. It runs original 68000 instructions from ROM and disk. Finder and applications are original software, not replacement Python windows.
 
 ![Board integration](docs/diagrams/board-integration.svg)
 
 ## Two execution paths
 
-The RTL path uses fx68k and the adapted MiSTer/Plus Too peripheral logic. `GUI.py` displays simulated video and supplies keyboard/mouse events through a persistent Verilator subprocess. The same core is instantiated by `rtl/board/top_macintosh_a100t.sv` for the physical FPGA. GHDL translates the VIA for simulation; Vivado reads its VHDL directly for hardware.
+The RTL path uses fx68k and the adapted MiSTer/Plus Too peripheral logic. `GUI.py` launches the shared HTML shell with `scripts/serve_rtl.py`; the server displays genuine simulated video and supplies keyboard/mouse events to a persistent Verilator subprocess. The native Disks overlay is inside the RTL raster, before both simulator capture and hardware VGA. The same core is instantiated by `rtl/board/top_macintosh_a100t.sv` for the physical FPGA. GHDL translates the VIA for simulation; Vivado reads its VHDL directly for hardware.
 
 The [fast browser path](web-emulator/README.md) uses Mini vMac's software 68000, compiled to WebAssembly, with an HTML/JavaScript interface. The browser and FPGA can use the same original ROM and raw 400K disk formats. Browser success tests software compatibility and the UI workflow; it does not prove RTL correctness. Optional browser 512K mode does not change FPGA RAM capacity.
 
@@ -23,7 +23,7 @@ The carrier's 25 MHz input feeds an MMCM with a 650 MHz VCO, divided to 32.5 MHz
 
 ## Memory budget and fit
 
-Main RAM 128 KiB, ROM 64 KiB, VGA capture 21.375 KiB, track cache 8 KiB, sector staging 512 bytes, FAT32 map/validation metadata about 7.25 KiB, plus CPU microcode and queues. Logical byte totals do not predict BRAM packing exactly. The [final build record](docs/evidence/board-build.json) gives actual utilization and routed timing. The device provides 135 RAMB36 blocks; implementation has ample headroom for this 128K configuration.
+Main RAM 128 KiB, ROM 64 KiB, VGA capture 21.375 KiB, track cache 8 KiB, sector staging 512 bytes, FAT32 map/validation metadata for two drives, plus CPU microcode and queues. Logical byte totals do not predict BRAM packing exactly. Timestamped per-board manifests and reports under `build/fpga*/runs/` give actual utilization and routed timing for their source hashes. The device provides 135 RAMB36 blocks; implementation has ample headroom for this 128K configuration.
 
 A whole 400K floppy plus RAM and ROM would exceed the conventional block-RAM budget. Streaming sectors from microSD avoids that problem. SD is storage, not a substitute for CPU RAM.
 
@@ -39,9 +39,9 @@ On the board, the SPI master initializes the card; the FAT32 mapper locates root
 
 Finder comes from disk because the original ROM contains startup and Toolbox/OS routines, not the complete desktop application and all System resources. Boot loads System/Finder into RAM; launching MacPaint loads its code from the same disk. Embedding ROM in the FPGA bitstream does not remove the need for the boot disk.
 
-Use `scripts/prepare_microsd.py` to stage one prepared raw 409600-byte MFS image as BOOT.DSK, copy it to an MBR/FAT32 card root, then safely eject. Loose PC application files are not imported automatically. Resource forks and System/Finder must already be intact inside the image. [Detailed workflow](docs/MICROSD.md).
+Use `scripts/copy_disks.py` to add installed raw 409600-byte MFS images to an MBR/FAT32 card root, preserving existing saves, then safely eject. Loose PC application files are not imported automatically. Resource forks and System/Finder must already be intact inside the image. [Detailed workflow](docs/MICROSD.md).
 
-The RTL GUI uses a separate writable raw image under disks/working by default. The browser uses a private in-memory disk and requires Download working disk after saving/quitting. The browser supports two drives and live disk switching. The RTL/FPGA currently has one internal drive; multi-disk selection and power-loss recovery are not yet implemented there. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
+The RTL GUI uses a persistent writable FAT32 card file under `disks/working/`. The browser uses private in-memory disks and requires Downloads after saving/quitting. Both support two drive mappings; RTL selection uses the synthesizable menu and actual FAT32 catalogue, with full application acceptance in progress. Power-loss recovery is not implemented. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
 
 ## Build and acceptance
 
@@ -56,10 +56,10 @@ flowchart LR
   Library[400K Macintosh disk images] --> Browser[HTML / JavaScript / Mini vMac WASM]
   Library --> Copy[Normal file-copy script]
   Copy --> Card[FAT32 microSD]
-  Card --> Catalogue[RTL directory discovery and drive mappings — required]
+  Card --> Catalogue[RTL directory discovery and two drive mappings]
   Catalogue --> Cache[SD sector and track cache]
   Cache --> Mac[68000 / ROM / RAM / Macintosh peripherals]
-  Mac --> Video[Native Mac display plus shared RTL Disks menu — required]
+  Mac --> Video[Native Mac display plus shared RTL Disks menu]
   Mac --> Save[Guest Save]
   Save --> Cache
   Cache --> Card

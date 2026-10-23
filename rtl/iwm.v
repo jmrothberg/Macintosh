@@ -32,6 +32,9 @@
 module iwm
 (
 	input cache_ready,
+ input cache_ready_ext,
+ output [6:0] cache_track_ext,
+ output cache_drive,
  output [6:0] cache_track,
 	input clk,
 	input cep,
@@ -99,6 +102,7 @@ module iwm
 	output [21:0] dskCommitAddrExt
 );
 
+	assign cache_drive=selectExternalDrive;
 	wire [7:0] dataInLo = dataIn[7:0];
 	reg [7:0] dataOutLo;
 	assign dataOut = { 8'hBE, dataOutLo };
@@ -214,7 +218,7 @@ module iwm
 
 	floppy floppyExt
 	(
- .cache_ready(1'b0), .cache_track(),
+ .cache_ready(cache_ready_ext), .cache_track(cache_track_ext),
 		.clk(clk),
 		.cep(cep),
 		.cen(cen),
@@ -374,13 +378,13 @@ module iwm
 		// reading any IWM address returns state as selected by Q7 and Q6
 		case ({q7Next,q6Next})
 			2'b00: // data-in register (from disk drive) - MSB is 1 when data is valid
-				dataOutLo <= readDataLatch;
+				dataOutLo = readDataLatch;
 			2'b01: // IWM status register - read only
-				dataOutLo <= { (selectExternalDriveNext ? senseExt : senseInt), 1'b0, diskEnableExt & diskEnableInt, iwmMode };
+				dataOutLo = { (selectExternalDriveNext ? senseExt : senseInt), 1'b0, diskEnableExt & diskEnableInt, iwmMode };
 			2'b10: // handshake - read only
-				dataOutLo <= { _iwmBusy, _writeUnderrun, 6'b000000 };
+				dataOutLo = { _iwmBusy, _writeUnderrun, 6'b000000 };
 			2'b11: // IWM mode register when not enabled (write-only), or (write?) data register when enabled
-				dataOutLo <= 0;
+				dataOutLo = 0;
 		endcase
 	end
 

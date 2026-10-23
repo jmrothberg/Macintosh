@@ -193,6 +193,9 @@ def main():
     selection.add_argument('--disk',type=Path,help='Override the shared default with your own disk image')
     selection.add_argument('--software',help='Installed software disk ID (see --list-software)')
     p.add_argument('--list-software',action='store_true')
+    p.add_argument('--tk',action='store_true',help='Use the diagnostic single-disk Tk frontend')
+    p.add_argument('--card',type=Path,help='Use an existing writable FAT32 simulation card file')
+    p.add_argument('--port',type=int,default=8089,help='Local RTL browser port')
     p.add_argument('--attach-server',type=int,help=argparse.SUPPRESS)
     p.add_argument('--macpaint',action='store_true',help='Use a separate working disk with MacPaint as the startup application')
     args=p.parse_args()
@@ -201,6 +204,20 @@ def main():
         return
     try:working=prepare_working_disk(args.disk or disk_path(args.software),args.macpaint)
     except (OSError,ValueError) as error:p.error(str(error))
-    App(working,args.attach_server).run()
+    if args.tk or args.attach_server:
+        App(working,args.attach_server).run()
+        return
+    # The default circuit GUI shares the browser interface, but its pixels and
+    # input come from Verilator. A separate writable card preserves guest saves.
+    from scripts.make_sim_card import make_card
+    card=args.card.resolve() if args.card else working.with_suffix('.card.img')
+    if not card.exists():
+        if args.card:p.error('The specified card image does not exist')
+        images=[disk_path(e['id']) for e in installed_disks() if disk_path(e['id']).resolve() != (args.disk or disk_path(args.software)).resolve()]
+        make_card(working,card,images,personalize=True)
+    executable=ROOT/'build/core-fat32/Vmac128_top'
+    sources=[ROOT/'build.py',ROOT/'sim/main.cpp',ROOT/'sim/sd_card.h',*ROOT.glob('rtl/*.sv'),*ROOT.glob('rtl/*.v'),*ROOT.glob('rtl/board/*.sv'),*ROOT.glob('rtl/board/*.vh')]
+    if not executable.exists() or any(p.stat().st_mtime>executable.stat().st_mtime for p in sources):subprocess.run([os.sys.executable,str(ROOT/'build.py'),'--fat32'],cwd=ROOT,check=True)
+    os.execv(os.sys.executable,[os.sys.executable,str(ROOT/'scripts/serve_rtl.py'),'--card',str(card),'--port',str(args.port),'--open'])
 
 if __name__=='__main__':main()

@@ -10,7 +10,7 @@ set root $::env(MAC_ROOT)
 set src $root/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl
 create_project -in_memory -part xc7a100tcsg324-1
 set_property target_language Verilog [current_project]
-set_property include_dirs [list $src] [current_fileset]
+set_property include_dirs [list $src $root/rtl/board] [current_fileset]
 foreach name {mac128_top.sv track_cache.sv fat32_image.sv sd_spi_master.sv dataController_top.sv iwm.v floppy.v ps2_kbd.sv fx68k.sv} {
  read_mac_verilog $root/rtl/$name
 }
@@ -18,11 +18,17 @@ foreach name {addrController_top.v addrDecoder.v videoTimer.v videoShifter.v ps2
  read_mac_verilog $src/$name
 }
 read_vhdl -vhdl2008 $src/via6522.vhd
-foreach name {mac_keyboard.sv mac_joystick.sv jmr_i2c_master.sv jmr_joystick_engine.sv mac_vga.sv mac_audio.sv top_macintosh_a100t.sv} {
+foreach name {mac_disk_menu.sv mac_keyboard.sv mac_joystick.sv jmr_i2c_master.sv jmr_joystick_engine.sv mac_vga.sv mac_audio.sv} {
  read_mac_verilog $root/rtl/board/$name
 }
-read_xdc $root/constraints/macintosh_a100t.xdc
-synth_design -top top_macintosh_a100t -part xc7a100tcsg324-1
+set target a100t
+if {$::env(MAC_BOARD) eq "nexys"} {
+ set target nexys
+ read_mac_verilog $root/rtl/board/mac_ps2_keyboard.sv
+}
+read_mac_verilog $root/rtl/board/top_macintosh_${target}.sv
+read_xdc $root/constraints/macintosh_${target}.xdc
+synth_design -top top_macintosh_${target} -part xc7a100tcsg324-1
 report_utilization -file utilization-synth.rpt
 report_drc -file drc-synth.rpt
 write_checkpoint -force synthesized.dcp
@@ -42,7 +48,7 @@ if {$::env(MAC_IMPLEMENT)} {
  if {[llength $bad] || [llength $hold]} {error "Negative setup/hold slack; bitstream blocked"}
  set errors [get_drc_violations -quiet -filter {SEVERITY == Error}]
  if {[llength $errors]} {error "Implementation DRC errors; bitstream blocked"}
- if {$::env(MAC_BITSTREAM)} {write_bitstream -force macintosh_a100t_experimental.bit}
+ if {$::env(MAC_BITSTREAM)} {write_bitstream -force macintosh_${target}_experimental.bit}
 }
 
 set marker [open build-success.txt w]

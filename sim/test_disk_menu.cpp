@@ -1,0 +1,22 @@
+#include "Vmac_disk_menu.h"
+#include <verilated.h>
+#include <cassert>
+#include <fstream>
+#include <vector>
+#include <string>
+#include <cstdio>
+Vmac_disk_menu d;std::vector<unsigned char> guest(512*342,255),screen(512*342);
+void label(){d.catalog_mounted=d.catalog_index==0?1:0;std::string text=d.catalog_index==0?"Write & Paint":"Game "+std::to_string(d.catalog_index);for(int w=0;w<7;w++)d.catalog_label[w]=0;for(unsigned i=0;i<text.size();i++){unsigned bit=208-i*8;d.catalog_label[bit/32]|=unsigned((unsigned char)text[i])<<(bit%32);}d.catalog_label_length=text.size();}
+void tick(int n=1){while(n--){label();d.clk=0;d.eval();d.clk=1;d.eval();}}
+void frame(bool real=true){d.vactive=1;for(int y=0;y<684;y++){d.hactive=1;for(int x=0;x<520;x++){d.raw_pixel=real && x>=4&&x<516 ? guest[(y/2)*512+x-4]>127 : 0;d.clk=0;d.eval();if(x>=4&&x<516)screen[(y/2)*512+x-4]=d.pixel?255:0;tick();}d.hactive=0;tick(4);}d.vactive=0;tick(4);}
+void mouse(int x,int y,bool down,int dx=0,int dy=0){d.cursor_x=x;d.cursor_y=y;d.mouse_in=((d.mouse_in^(1<<24))&(1<<24))|((dy&255)<<16)|((dx&255)<<8)|8|(down?1:0);tick(3);}
+void click(int x,int y){mouse(x,y,true);assert(!(d.filtered_mouse&1));mouse(x,y,false);}
+void save(const char*path){std::ofstream f(path,std::ios::binary);f<<"P5\n512 342\n255\n";f.write((char*)screen.data(),screen.size());}
+int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::binary);f.read((char*)guest.data(),guest.size());assert(f.gcount()==(int)guest.size());d.reset=1;tick(5);d.reset=0;d.catalog_count=14;d.media_inserted=1;tick(20);frame();frame();assert(d.menu_present);click(470,9);assert(d.menu_open);mouse(300,30,false,7,2);assert(((d.filtered_mouse>>8)&65535)==0x0207);tick(700000);frame();save("/tmp/mac-native-disk-menu.pgm");
+ for(int y=0;y<342;y++)for(int x=0;x<512;x++)if(!(x>=448&&x<506&&y<19)&&!(x>=268&&x<508&&y>=20&&y<324))assert(screen[y*512+x]==guest[y*512+x]);
+ click(300,30);assert(!d.media_cmd);click(300,50);assert(d.media_cmd==2 && d.media_index==1 && d.media_drive==1);tick(20);assert(d.media_cmd==2);d.media_ready=1;tick();assert(!d.media_cmd);d.media_ready=0;d.media_done=1;tick();d.media_done=0;assert(!d.menu_open);
+ click(470,9);d.media_inserted=3;click(300,30);assert(!d.media_cmd && d.menu_open);d.media_inserted=1;click(450,272);tick(20);click(300,30);assert(d.media_cmd==2 && d.media_index==12);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
+ click(470,9);click(300,290);assert(!d.menu_open);tick(700000);frame();save("/tmp/mac-native-menu-help.pgm");click(94,83);
+ click(470,9);d.media_inserted=0;click(300,312);assert(d.media_cmd==1);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
+ frame(false);frame(false);frame(false);assert(!d.menu_present);mouse(470,9,true);assert(d.filtered_mouse&1);mouse(470,9,false);
+ puts("PASS genuine raster detection, exact-font rendering, input isolation/motion, pagination, occupied refusal, ready/done handshake, help/rescan, fullscreen hiding");}

@@ -51,6 +51,45 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
  auto count=sd.writes;require(!command(3,800),"out-of-range write accepted");require(sd.writes==count,"bad write reached SD");
  std::cout<<"PASS fragmented FAT32 spc="<<size<<" reads/writes/remount, metadata unchanged\n";
  }
+ // Discover a second real directory entry and change the active image.
+ fixture(8);
+ {
+  unsigned start=4000;
+  size_t b=size_t(root_lba(5))*512+32;
+  std::copy_n("GAME    DSK",11,sd.image.begin()+b);sd.image[b+11]=0x20;
+  put16(b+26,start);put32(b+28,409600);
+  sd.image.resize(size_t(data_base+(start-2)*spc+800)*512,0x5a);
+  for(unsigned n=0;n<100;n++)fat(start+n,n==99?0x0fffffff:start+n+1);
+  size_t header=size_t(data_base+(start-2)*spc+2)*512;
+  sd.image[header]=0xd2;sd.image[header+1]=0xd7;sd.image[header+36]=6;
+  std::copy_n("A Game",6,sd.image.begin()+header+37);
+  require(command(1),"catalog mount failed");
+  require(t.catalog_count==2,"catalog did not discover two images");
+  t.catalog_index=1;t.catalog_label_index=1;t.eval();require(t.catalog_label_length==6,"MFS volume label not discovered");
+  require(((t.catalog_label[6]>>16)&255)=='A',"incorrect MFS label bytes");
+  require(command(4,1025),"select second image failed");
+  require(command(2,1024),"second image read failed");
+  require(std::all_of(readback.begin(),readback.end(),[](uint8_t b){return b==0x5a;}),"wrong selected image");
+  auto original=sd.image;
+  std::fill(payload.begin(),payload.end(),0xa7);
+  require(command(3,1029),"selected image write failed");
+  std::copy(payload.begin(),payload.end(),original.begin()+size_t(data_base+(start-2)*spc+5)*512);
+  require(sd.image==original,"selected image write changed another image or metadata");
+  // Both mappings coexist; reading the boot disk needs no remount.
+  require(command(2,0),"boot image reread failed");
+  require(readback[1]==37,"boot image changed");
+  // A rescan sees directory changes, not a compile-time manifest.
+  sd.image[b]=0xe5;
+  require(command(1)&&t.catalog_count==1,"rescan retained removed image");
+  require(!command(4,1),"out of range catalog selection accepted");
+  require(command(2,0),"rejected selection destroyed boot mapping");
+  require(!command(4,1024),"same writable image mounted in both drives");
+  require(command(2,0),"duplicate mount rejection destroyed boot mapping");
+  require(command(5,0),"ejected mapping unmount failed");
+  require(command(4,1024),"ejected image could not move to other drive");
+  require(command(2,1024),"moved image read failed");
+  std::cout<<"PASS actual FAT32 catalog discovery, selection, write isolation and rescan\n";
+ }
  for(std::string fault:{"mbr","sector-size","spc","small-fat","short-file","cycle","short-chain","root-overlap","missing","overflow","readonly"}){
  fixture(8);size_t b=size_t(partition)*512,r=size_t(root_lba(5))*512;
  if(fault=="mbr")put16(510,0);

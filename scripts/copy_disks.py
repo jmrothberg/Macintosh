@@ -8,6 +8,7 @@ import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from mac_software import installed_disks, disk_path, library
+from software.personalize_finder import personalize_disk
 
 
 def copy_disks(destination, entries=None, default=None):
@@ -24,6 +25,7 @@ def copy_disks(destination, entries=None, default=None):
         data = disk_path(entry['id']).read_bytes()
         if len(data) != 409600 or data[1024:1026] != b'\xd2\xd7':
             raise ValueError('Not a raw 400K MFS disk: ' + entry['id'])
+        data = personalize_disk(data)
         # Stable 8.3 names work without a long-filename parser in hardware.
         name = 'BOOT.DSK' if entry['id'] == default else hashlib.sha256(entry['id'].encode()).hexdigest()[:8].upper() + '.DSK'
         if name in names:
@@ -40,8 +42,10 @@ def copy_disks(destination, entries=None, default=None):
             result.append((name, 'kept existing', label))
             continue
         path = destination / name
+        created = False
         try:
             with path.open('xb') as output:
+                created = True
                 output.write(data)
                 output.flush()
                 os.fsync(output.fileno())
@@ -50,7 +54,7 @@ def copy_disks(destination, entries=None, default=None):
             continue
         except BaseException:
             # Only remove this invocation's incomplete new file.
-            path.unlink(missing_ok=True)
+            if created: path.unlink(missing_ok=True)
             raise
         result.append((name, 'added', label))
     return result
@@ -66,7 +70,7 @@ def main():
     except (ValueError, OSError) as error:
         parser.exit(1, str(error) + '\n')
     print('Existing files were preserved. Safely eject the card before using it on FPGA.')
-    print('Current RTL boots BOOT.DSK only; the multi-disk FPGA menu is not implemented yet.')
+    print('The native Disks menu reads the card directory and Macintosh volume labels.')
 
 if __name__ == '__main__':
     main()

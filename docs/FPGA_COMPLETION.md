@@ -20,7 +20,7 @@ The two hardware targets are the Digilent Nexys A7-100T and the JMR repaired A10
 
 The HTML/JavaScript interface runs Mini vMac compiled to WebAssembly. It supports two drives, live software insertion, guest eject, working disk downloads, and automatic local game discovery. Its disk copies are in browser memory until downloaded. It is a software emulator, not a faster execution of the RTL.
 
-The Verilator/Tk simulator runs the actual fx68k/peripheral RTL. It currently supports one writable disk, and has booted Finder and run MacPaint. The FAT32 RTL maps root BOOT.DSK, including fragmented clusters, and writes its fixed-size sectors in place. The custom board has an experimental timing-checked build. These are foundations, not completion of the multi-disk contract above.
+The Verilator simulator runs the actual fx68k/peripheral RTL and serves its raster in the shared browser shell. Its synthesizable Disks menu reads real FAT32 image labels and controls two separately mapped drives. Sector writes persist in the simulated card file; hardware uses the same controller on microSD. Storage and menu component tests pass. Complete final-RTL application acceptance and both routed board builds remain separate gates. The optional Tk window is a diagnostic frontend.
 
 ## Implementation and acceptance order
 

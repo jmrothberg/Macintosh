@@ -1,7 +1,10 @@
 // Standalone 128K simulation integration. No MiSTer HPS or SDRAM.
-module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0)(input clk_sys, input reset, input [24:0] ps2_mouse,
+module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CARD)(input clk_sys, input reset, input [24:0] ps2_mouse,
  input [10:0] ps2_key, input key_valid,output key_ready, input write_protect, input sd_miso, output sd_sck,sd_mosi,sd_cs_n,
- output pixelOut,hsync,vsync, output _hblank,_vblank,
+ input [1:0] media_cmd,input media_drive,input [5:0] media_index,
+ output media_ready,media_done,output [1:0] media_inserted,
+ input [5:0] catalog_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,
+ output core_menu,output pixelOut,hsync,vsync, output _hblank,_vblank,
  output [23:0] cpuAddr, output [15:0] cpuDataOut,
  output [7:0] storage_status, output cache_ready, output [6:0] cache_track,
  output [31:0] cache_fills, output [1:0] diskMotor,
@@ -11,6 +14,27 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0)(input clk_sys, inp
  wire status_turbo=0, machineType=0, scsiPresent=0;
  wire [1:0] configROMSize=0,configRAMSize=0;
  wire n_reset = !reset;
+ assign core_menu=FPGA_MENU;
+ wire guest_pixel;
+ wire [24:0] guest_mouse;
+ reg [15:0] cursor_x,cursor_y;
+ wire [1:0] menu_command;
+ wire menu_drive;
+ wire [5:0] menu_index,menu_catalog_index;
+ wire [1:0] selected_command=media_cmd!=0 ? media_cmd : menu_command;
+ wire selected_media_drive=media_cmd!=0 ? media_drive : menu_drive;
+ wire [5:0] selected_media_index=media_cmd!=0 ? media_index : menu_index;
+ generate if(FPGA_MENU) begin : native_menu
+  mac_disk_menu menu(.clk(clk_sys),.reset(reset),.raw_pixel(guest_pixel),.hactive(_hblank),.vactive(_vblank),
+   .mouse_in(ps2_mouse),.cursor_x(cursor_x),.cursor_y(cursor_y),
+   .catalog_count(catalog_count),.catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),
+   .media_ready(media_ready && media_cmd==0),.media_done(media_done),.media_inserted(media_inserted),.storage_error(storage_status[2]),
+   .pixel(pixelOut),.filtered_mouse(guest_mouse),.catalog_index(menu_catalog_index),
+   .media_cmd(menu_command),.media_drive(menu_drive),.media_index(menu_index),.menu_present(),.menu_open());
+ end else begin : host_menu
+  assign pixelOut=guest_pixel;assign guest_mouse=ps2_mouse;
+  assign menu_command=0;assign menu_drive=0;assign menu_index=0;assign menu_catalog_index=0;
+ end endgenerate
  wire _cpuReset,_cpuReset_o,_cpuRW,_cpuAS,_cpuUDS,_cpuLDS,_cpuVMA;
  wire E_falling,E_rising; wire [2:0] cpuFC,_cpuIPL;
  assign cpuAddr[0]=0;
@@ -27,10 +51,36 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0)(input clk_sys, inp
  wire dskReadAckInt,dskReadAckExt;
  wire [15:0] dataControllerDataOut,memoryDataOut;
  wire [1:0] diskEject,diskAct;
- reg disk_inserted;
- always @(posedge clk_sys) if(reset) disk_inserted<=0;
- else if(diskEject[0]) disk_inserted<=0;
- else if(cache_ready) disk_inserted<=1;
+ reg [1:0] disk_inserted;
+ reg boot_inserted_once,requested_drive;
+ reg [1:0] unmap_pending;
+ wire unmap_drive=!unmap_pending[0];
+ wire unmap_request=|unmap_pending;
+ reg [1:0] requested_command;
+ wire cache_media_ready,cache_media_done;
+ wire media_allowed=FAT32_CARD && diskMotor==0 &&
+   (selected_command==1 ? disk_inserted==0 && diskEject==0 : !disk_inserted[selected_media_drive] && !diskEject[selected_media_drive]);
+ assign media_ready=cache_media_ready && media_allowed && !unmap_request;
+ assign media_done=cache_media_done;
+ assign media_inserted=disk_inserted;
+ always @(posedge clk_sys) begin
+  if(reset) begin disk_inserted<=0;unmap_pending<=0;boot_inserted_once<=0;requested_drive<=0;requested_command<=0;end
+  else begin
+   if(cache_ready && !boot_inserted_once && !cache_drive) begin disk_inserted[0]<=1;boot_inserted_once<=1;end
+   if(unmap_request && cache_media_ready) begin
+    unmap_pending[unmap_drive]<=0;requested_drive<=unmap_drive;requested_command<=3;
+   end
+   if(media_ready && selected_command!=0) begin requested_drive<=selected_media_drive;requested_command<=selected_command;end
+   if(cache_media_done && !storage_status[2]) begin
+    if(requested_command==2) disk_inserted[requested_drive]<=1;
+    else if(requested_command==1) boot_inserted_once<=0;
+   end
+   // Eject is sticky until an explicit successful insertion, never undone
+   // simply because the track cache remains valid.
+   if(diskEject[0] && disk_inserted[0]) begin disk_inserted[0]<=0;unmap_pending[0]<=1;end
+   if(diskEject[1] && disk_inserted[1]) begin disk_inserted[1]<=0;unmap_pending[1]<=1;end
+  end
+ end
  (* ram_style="block" *) reg [15:0] ram[0:65535];
  (* rom_style="block" *) reg [15:0] rom[0:32767];
  initial $readmemh("mac-rom.hex",rom);
@@ -42,17 +92,45 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0)(input clk_sys, inp
    rom_q<=rom[memoryAddr[15:1]];
    ram_q<=ram[memoryAddr[16:1]];
    select_rom_q<=!_romOE;
+   if(reset) begin cursor_x<=0;cursor_y<=0;end
+   else if(!_ramWE) begin
+    if(memoryAddr[16:1]==16'h0418) begin
+     if(!_memoryUDS)cursor_y[15:8]<=memoryDataOut[15:8];
+     if(!_memoryLDS)cursor_y[7:0]<=memoryDataOut[7:0];
+    end
+    if(memoryAddr[16:1]==16'h0419) begin
+     if(!_memoryUDS)cursor_x[15:8]<=memoryDataOut[15:8];
+     if(!_memoryLDS)cursor_x[7:0]<=memoryDataOut[7:0];
+    end
+   end
    if(!_ramWE) begin
     if(!_memoryUDS) ram[memoryAddr[16:1]][15:8]<=memoryDataOut[15:8];
     if(!_memoryLDS) ram[memoryAddr[16:1]][7:0]<=memoryDataOut[7:0];
    end
  end
  wire [7:0] disk_byte;
- wire [21:0] disk_wr_addr;wire [15:0] disk_wr_data;wire disk_wr_req,disk_wr_ack;
+ wire [21:0] disk_wr_addr,disk_wr_addr_ext;wire [15:0] disk_wr_data,disk_wr_data_ext;
+ wire disk_wr_req,disk_wr_req_ext,disk_wr_ack;
  wire [31:0] disk_writes;wire disk_write_error;
- wire [15:0] sdram_do = dskReadAckInt ? {disk_byte,disk_byte} : dskReadAckExt ? 16'hffff : mem_q;
- track_cache #(.FAT32_CARD(FAT32_CARD)) cache(.clk(clk_sys),.reset(reset),.track(cache_track),.addr(dskReadAddrInt),
- .wr_addr(disk_wr_addr),.wr_data(disk_wr_data),.wr_req(disk_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
+ wire cache_drive;
+ // Register the IWM drive selection synchronously before the BRAM address
+ // mux; an asynchronous IWM reset must not reach the RAM address pins.
+ reg selected_drive;
+ always @(posedge clk_sys) if(reset) selected_drive<=0;else selected_drive<=cache_drive;
+ wire active_drive=FAT32_CARD && selected_drive;
+ wire [6:0] cache_track_int,cache_track_ext;
+ assign cache_track=active_drive ? cache_track_ext : cache_track_int;
+ wire [15:0] sdram_do = dskReadAckInt ? (active_drive ? 16'hffff : {disk_byte,disk_byte}) :
+    dskReadAckExt ? (active_drive ? {disk_byte,disk_byte} : 16'hffff) : mem_q;
+ track_cache #(.FAT32_CARD(FAT32_CARD),.MULTIDISK(FAT32_CARD)) cache(
+ .clk(clk_sys),.reset(reset),.track(cache_track),.drive(active_drive),
+ .addr(active_drive ? dskReadAddrExt : dskReadAddrInt),
+ .wr_addr(active_drive ? disk_wr_addr_ext : disk_wr_addr),
+ .wr_data(active_drive ? disk_wr_data_ext : disk_wr_data),
+ .wr_req(active_drive ? disk_wr_req_ext : disk_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
+ .media_cmd(unmap_request ? 2'd3 : media_ready ? selected_command : 2'b0),.media_drive(unmap_request ? unmap_drive : selected_media_drive),.media_index(selected_media_index),
+ .media_ready(cache_media_ready),.media_done(cache_media_done),
+ .catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_index(catalog_index),.catalog_label_index(FPGA_MENU ? menu_catalog_index : catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),
  .data(disk_byte),.ready(cache_ready),.status(storage_status),.fills(cache_fills),
  .sd_sck(sd_sck),.sd_mosi(sd_mosi),.sd_miso(sd_miso),.sd_cs_n(sd_cs_n));
 fx68k fx68k (
@@ -162,7 +240,8 @@ addrController_top ac0
 
 dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STREAM(KEY_STREAM)) dc0
 (
- .cache_ready(cache_ready), .cache_track(cache_track),
+ .cache_ready(cache_ready && !active_drive), .cache_track(cache_track_int),
+ .cache_ready_ext(cache_ready && active_drive),.cache_track_ext(cache_track_ext),.cache_drive(cache_drive),
 	.clk32(clk_sys),
 	.clk8_en_p(clk8_en_p),
 	.clk8_en_n(clk8_en_n),
@@ -199,7 +278,7 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STRE
 	.ps2_key(ps2_key),
  .key_valid(key_valid),.key_ready(key_ready),
 	.capslock(),
-	.ps2_mouse(ps2_mouse),
+	.ps2_mouse(guest_mouse),
 	// serial uart
 	.serialIn(1'b1),
 	.serialOut(),
@@ -212,7 +291,7 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STRE
 	// video
 	._hblank(_hblank),
 	._vblank(_vblank),
-	.pixelOut(pixelOut),
+	.pixelOut(guest_pixel),
 	.loadPixels(loadPixels),
 	.vid_alt(vid_alt),
 
@@ -224,7 +303,7 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STRE
 	.snd_advance(snd_advance),
 
 	// floppy disk interface
-	.insertDisk({1'b0, disk_inserted}),
+	.insertDisk(disk_inserted),
 	.img800k(2'b0),
 	// the drive mechanism, from mac_model
 	.drive800k(1'b0),
@@ -238,15 +317,15 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STRE
 	.diskMotor(diskMotor),
 	.diskAct(diskAct),
 
-	.writeProtect({1'b1,write_protect}),
+	.writeProtect({write_protect,write_protect}),
 	.dskWriteAddrInt(disk_wr_addr),
 	.dskWriteDataInt(disk_wr_data),
 	.dskWriteReqInt(disk_wr_req),
-	.dskWriteAckInt(disk_wr_ack),
-	.dskWriteAddrExt(),
-	.dskWriteDataExt(),
-	.dskWriteReqExt(),
-	.dskWriteAckExt(1'b0),
+	.dskWriteAckInt(disk_wr_ack && !active_drive),
+	.dskWriteAddrExt(disk_wr_addr_ext),
+	.dskWriteDataExt(disk_wr_data_ext),
+	.dskWriteReqExt(disk_wr_req_ext),
+	.dskWriteAckExt(disk_wr_ack && active_drive),
 
 	.dskCommitDoneInt(),
 	.dskCommitAddrInt(),

@@ -23,9 +23,14 @@ WHERE THINGS ARE
   rtl/, sim/      FPGA circuit and circuit simulator source.
   build/          Generated circuit simulator and experimental FPGA build.
 
-run_gui.sh / GUI.py are the SLOW circuit simulator, not the browser version.
-The experimental FPGA bitstream has passed implementation timing checks;
-physical Macintosh operation on the board is not yet verified.
+To test the SLOW FPGA circuit in the same browser-style display:
+    ./run_gui.sh
+This opens port 8089 and runs Verilator against a persistent simulated FAT32
+card in disks/working/. The on-screen Disks menu is actual FPGA RTL.
+Use --tk only for the older diagnostic window.
+
+FPGA application acceptance and both board implementation checks are in
+progress. Physical Macintosh operation on either board is not yet verified.
 
 README.md has full instructions and the online emulator link.
 

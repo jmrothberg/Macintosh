@@ -24,7 +24,7 @@ void tick(){
  prev_as=t->debug_as;ph=t->_hblank;pv=t->_vblank;cycles++;
 }
 void run(uint64_t n){for(uint64_t i=0;i<n;i++)tick();}
-void reset(){t.reset(new Vmac128_top);t->write_protect=!writable;t->sd_miso=1;t->reset=1;run(1024);t->reset=0;}
+void reset(){t.reset(new Vmac128_top);t->media_cmd=0;t->media_drive=0;t->media_index=0;t->catalog_index=0;t->write_protect=!writable;t->sd_miso=1;t->reset=1;run(1024);t->reset=0;}
 void save(const std::string&p){std::ofstream f(p,std::ios::binary);f<<"P5\n512 342\n255\n";f.write((char*)fb,sizeof(fb));}
 int main(int argc,char**argv){Verilated::commandArgs(argc,argv);if(argc<2){std::cerr<<"usage: mac_sim disk.dsk\n";return 2;}
  disk_path=argv[1];writable=argc>2 && std::string(argv[2])=="--writable";
@@ -46,11 +46,35 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);if(argc<2){std::
  std::cout<<"OK\n";}
  else if(cmd=="STATUS"){
  if(trace){FILE*f=fopen("debug-ram.bin","wb");for(unsigned i=0;i<65536;i++){unsigned w=t->rootp->mac128_top__DOT__ram[i];fputc(w>>8,f);fputc(w&255,f);}fclose(f);}
-std::cout<<"STATUS cycles="<<cycles<<" frames="<<frames<<" addr="<<std::hex<<t->cpuAddr<<std::dec<<" halted_n="<<unsigned(t->cpu_halted)<<" track="<<unsigned(t->cache_track)<<" ready="<<unsigned(t->cache_ready)<<" sd="<<unsigned(t->storage_status)<<" reads="<<sd.reads<<" writes="<<sd.writes<<" fills="<<t->cache_fills<<" motor="<<unsigned(t->diskMotor)<<"\n";}
+std::cout<<"STATUS cycles="<<cycles<<" frames="<<frames<<" addr="<<std::hex<<t->cpuAddr<<std::dec<<" halted_n="<<unsigned(t->cpu_halted)<<" track="<<unsigned(t->cache_track)<<" ready="<<unsigned(t->cache_ready)<<" sd="<<unsigned(t->storage_status)<<" reads="<<sd.reads<<" writes="<<sd.writes<<" fills="<<t->cache_fills<<" core_menu="<<unsigned(t->core_menu)<<" motor="<<unsigned(t->diskMotor)<<"\n";}
  else if(cmd=="PEEK"){unsigned a,n;in>>std::hex>>a>>n;std::cout<<"DATA ";for(unsigned i=0;i<n;i++){unsigned addr=(a+i)&131071;unsigned w=t->rootp->mac128_top__DOT__ram[addr>>1];std::cout<<std::hex<<((w>>((addr&1)?0:8))&255)<<" ";}std::cout<<std::dec<<"\n";}
  else if(cmd=="FRAME"){std::string p;in>>p;save(p);std::cout<<"OK\n";}
  else if(cmd=="MOUSE"){int dx,dy,b;in>>dx>>dy>>b;dy=-dy;unsigned flags=8|(b?1:0)|(dx<0?16:0)|(dy<0?32:0);t->ps2_mouse=((t->ps2_mouse^(1<<24))&(1<<24))|flags|((dx&255)<<8)|((dy&255)<<16);std::cout<<"OK\n";}
  else if(cmd=="KEY"){unsigned code,down;in>>code>>down;t->ps2_key=((t->ps2_key^(1<<10))&(1<<10))|((down&1)<<9)|(code&511);std::cout<<"OK\n";}
+ else if(cmd=="CATALOG"){
+  std::cout<<"DISKS "<<unsigned(t->catalog_count)<<" "<<unsigned(t->catalog_overflow)<<" "<<unsigned(t->media_inserted);
+  for(unsigned i=0;i<t->catalog_count;i++){
+   t->catalog_index=i;t->eval();std::cout<<" ";
+   static const char hex[]="0123456789abcdef";
+   for(int j=10;j>=0;j--){unsigned b=(t->catalog_name[j/4]>>((j%4)*8))&255;std::cout<<hex[b>>4]<<hex[b&15];}
+  }
+  t->catalog_index=0;t->eval();std::cout<<"\n";
+ }
+ else if(cmd=="INSERT" || cmd=="RESCAN"){
+#ifdef MAC_FAT32_CARD
+  unsigned index=0,drive=0;
+  if(cmd=="INSERT")in>>index>>drive;
+  if((cmd=="INSERT" && !in) || index>=t->catalog_count || drive>1)std::cout<<"ERROR invalid disk selection\n";
+  else {
+   t->media_drive=drive;t->media_index=index;t->media_cmd=cmd=="RESCAN"?1:2;t->eval();
+   if(!t->media_ready)std::cout<<"BUSY eject target disk and wait for motor/write completion\n";
+   else {tick();std::cout<<"OK\n";}
+   t->media_cmd=0;t->eval();
+  }
+#else
+  std::cout<<"ERROR disk selection requires FAT32 simulator\n";
+#endif
+ }
  else if(cmd=="RESET"){reset();std::cout<<"OK\n";}
  else if(cmd=="QUIT")break;else std::cout<<"ERROR unknown command\n";std::cout.flush();
  }

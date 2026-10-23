@@ -21,8 +21,8 @@ def main():
  for n in ['microrom.mem','nanorom.mem']:shutil.copy(SRC/'rtl/fx68k'/n,BUILD/n)
  local=['mac128_top.sv','track_cache.sv','fat32_image.sv','sd_spi_master.sv','dataController_top.sv','iwm.v','floppy.v','ps2_kbd.sv','fx68k.sv']
  upstream=['addrController_top.v','addrDecoder.v','videoTimer.v','videoShifter.v','ps2_mouse.v','rtc.v','scc.v','uart/txuart.v','uart/rxuart.v','floppy_track_encoder.v','floppy_track_decoder.v','floppy_write_committer.v','disk_pwm_duty.v','fx68k/fx68kAlu.sv','fx68k/uaddrPla.sv']
- files=[ROOT/'rtl'/n for n in local]+[SRC/'rtl'/n for n in upstream]+[BUILD/'via6522.v']
- cmd=['verilator','--cc','--exe','--build','-j','4','--top-module','mac128_top','--Mdir',str(BUILD/('core-fat32' if a.fat32 else 'core')),'-GFAT32_CARD='+str(int(a.fat32)),'-Wno-fatal','-I'+str(SRC/'rtl'),'-CFLAGS','-O3'+(' -DMAC_FAT32_CARD' if a.fat32 else ''),'-MAKEFLAGS','OPT_FAST=-O3']+list(map(str,files))+[str(ROOT/'sim/main.cpp')]
+ files=[ROOT/'rtl/board/mac_disk_menu.sv']+[ROOT/'rtl'/n for n in local]+[SRC/'rtl'/n for n in upstream]+[BUILD/'via6522.v']
+ cmd=['verilator','--cc','--exe','--build','-j','4','--top-module','mac128_top','--Mdir',str(BUILD/('core-fat32' if a.fat32 else 'core')),'-GFAT32_CARD='+str(int(a.fat32)),'-Wno-fatal','-I'+str(SRC/'rtl'),'-I'+str(ROOT/'rtl/board'),'-CFLAGS','-O3'+(' -DMAC_FAT32_CARD' if a.fat32 else ''),'-MAKEFLAGS','OPT_FAST=-O3']+list(map(str,files))+[str(ROOT/'sim/main.cpp')]
  with (BUILD/('core-fat32-build.log' if a.fat32 else 'core-build.log')).open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
  print('Built '+str(BUILD/('core-fat32' if a.fat32 else 'core')/'Vmac128_top'))
  if a.test_audio:

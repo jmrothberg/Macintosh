@@ -1,6 +1,9 @@
 module dataController_top #(parameter KEY_STREAM=0, SCSI_DEVS=2, SCSI_CD_DEV=SCSI_DEVS)(
 	// clocks:
 	input cache_ready,
+ input cache_ready_ext,
+ output [6:0] cache_track_ext,
+ output cache_drive,
  output [6:0] cache_track,
 	input clk32,					// 32.5 MHz pixel clock
 	input clk8_en_p,
@@ -474,6 +477,7 @@ module dataController_top #(parameter KEY_STREAM=0, SCSI_DEVS=2, SCSI_CD_DEV=SCS
 	// IWM
 	iwm i(
  .cache_ready(cache_ready), .cache_track(cache_track),
+ .cache_ready_ext(cache_ready_ext),.cache_track_ext(cache_track_ext),.cache_drive(cache_drive),
 		.clk(clk32),
 		.cep(clk8_en_p),
 		.cen(clk8_en_n),

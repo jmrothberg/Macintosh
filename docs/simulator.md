@@ -1,50 +1,29 @@
 # Macintosh RTL simulator
 
-> October 22 evening update: board adapters and build scripts are now implemented; experimental implementation checks followed the later `.bit` request. Physical operation and RTL application save/reopen remain unaccepted. See [current status](FPGA_READINESS.md). Fast interactive software testing is available in the browser emulator.
+Run `./run_gui.sh` or `python3 GUI.py` from the project root. The launcher builds a stale/missing FAT32 backend, creates a persistent card file once, and opens `http://127.0.0.1:8089/rtl.html`. Keep the terminal open. `--macpaint` selects a separate application-startup working card; `--card PATH` uses an existing card file. `--tk` retains the raw single-image diagnostic frontend.
 
-The initial integration is an original 128K configuration with fx68k, original 64K ROM, 128 KiB RAM, VIA, SCC, RTC, IWM, original keyboard protocol and mouse quadrature. It reuses the JMR Tkinter canvas/PhotoImage display pattern, persistent subprocess command protocol and pin-level SD card model. It does not import the BASIC functional model or patch Mac RAM to fabricate a desktop.
+The screen is real fx68k/peripheral RTL output. The shared HTML interface supplies input and displays frames; it does not substitute Mini vMac. Boot takes many minutes because Verilator executes every circuit clock. Use `./run_browser.sh` for fast software/UI experimentation instead.
 
-## What runs
+## Input and display
 
-`GUI.py` starts `build/core/Vmac128_top`, polls raster frames without advancing time on observation commands, and routes host input to the RTL. The CPU executes the original ROM and disk machine code. Screens are captured from video pixels/blanking, with upstream VGA vertical doubling removed.
+The computer mouse supplies decoded PS/2 motion/button packets. Keyboard events use the Macintosh keyboard adapter; Alt maps to Command and Super/Windows to Option. The input queue coalesces adjacent motion without crossing button edges and delivers bounded simulation slices to keep display updates moving.
 
-The original RAM and ROM are inferred word memories with byte writes. `track_cache.sv` holds one track in an 8 KiB buffer and uses the reused synthesizable `sd_spi_master.sv`. Its external environment is the JMR bit-level SPI card model. The image begins at SD LBA 0; this first version uses raw media, not host FAT filename lookup. The Mac still sees a 400K MFS floppy and knows nothing of SD.
+The simulator captures the original 512×342 monochrome raster with vertical doubling removed. The native Disks menu overlays that raster in RTL and appears only when the guest menu bar is detected. HTML menu overlays are disabled when the core reports `core_menu=1`. [Native menu design](NATIVE_DISK_MENU.md).
 
-While a new track is fetched, the encoder restarts and no disk bytes are published. The CPU keeps running and may retry reads. This prioritizes compatibility over reproducing rotational phase, as requested. Checksum-validated GCR writes drain into a 512-byte staging buffer, then issue SD CMD24. The final word is acknowledged only after the SD transaction succeeds. The committed sector patches the loaded track without resetting the GCR read stream. Errors keep the cache unavailable until reset. The host SD model persists completed writes to the working image by atomic file replacement. The separate FAT32_CARD backend locates BOOT.DSK; the default GUI remains the raw-image path.
+## Storage
 
-The original MiSTer display/clock ratio is retained for functional bring-up; this is not a timing-accurate original Mac. Board clocks/constraints, physical-input RTL and experimental build scripts now exist; physical operation and GUI audio playback remain unaccepted. Audio RTL still runs. The GUI uses decoded PS/2 packets as explicitly requested for computer-mouse testing.
+The default backend uses the same FAT32 mapper, two-drive selection, SD SPI transactions, track cache and GCR path as the FPGA. A bit-level external SD model holds the card file. Completed writes replace that file atomically; library images stay unchanged. The local server locks its card against another instance of that server. Do not also open it in a direct backend process or image editor.
 
-## Adaptations and provenance
+Macintosh saves live inside the mounted image. There is no native Downloads menu: on hardware the data is already on SD, and in this simulator it is already in the card file. See [microSD workflow](MICROSD.md).
 
-Original inputs remain in `source/` and `reference/jmr-simulation/`. Local adapted RTL lives in `rtl/`, with hashes in `rtl-provenance.json`.
+## Build and diagnostics
 
-- `mac128_top.sv`: standalone top, local RAM/ROM, constant original-128K configuration, track cache and simulation observations.
-- `dataController_top.sv`, `iwm.v`, `floppy.v`: thread cache ready/track through the drive; remove absent SCSI/CD, ADB and HD20 hardware in this fixed configuration.
-- `fx68k.sv`: simulator portability only: packed control structs and separate registered nanodecoder fields from combinational output assembly. No instruction/microcode changes.
-- `ps2_kbd.sv`: immutable key table declared as a localparam for Verilator compatibility.
-- `sd_spi_master.sv`: copied from JMR BASIC; preserved SPI initialization/timeout logic.
-- VIA: GHDL frontend converts original VHDL to build-local Verilog; no stub replaces the chip.
+```bash
+python3 build.py --fat32 --test-cache --test-fat32 --test-video --test-mouse --test-audio
+python3 tests/test_native_menu.py
+python3 -m unittest discover -s tests -q
+```
 
-`build.py` retains full compiler diagnostics in `build/core-build.log`. Warnings are recorded rather than fatal because the upstream core has pre-existing width/unused-port warnings; application success does not establish a warning-free hardware release.
+The backend protocol includes RUN, STATUS, FRAME, MOUSE, KEY, PEEK, CATALOG, INSERT, RESCAN, RESET and QUIT. Observation commands do not advance time. INSERT/RESCAN must be accepted while the selected media is ejected and storage idle. CATALOG reports the actual RTL directory entries. FRAME includes the synthesizable menu.
 
-## Evidence so far
-
-The cache test checked 73,216 payload bytes across track changes and all five density zones, using 143 real simulated SPI sector reads and 14 completed track fills before write tests. Four sector writes then checked every byte and all neighboring sectors, followed by reset/readback. Malformed writes and rejected SD data responses failed closed. Bad R7, bad OCR and a missing read token each kept the cache unavailable. A second test passed all 12 track-zero sectors through SD SPI, the cache, the actual floppy/GCR encoder and the GCR decoder: all payload bytes matched and no checksum rejects occurred.
-
-Cold-ROM execution has reached Happy Mac, Welcome to Macintosh and the Finder desktop with the Write/Paint disk and Trash on the actual raster display. Mouse-driven Finder disk opening and File > Open launched MacPaint 1.0, whose application window and tool palette appeared. On the writable working copy, MacPaint completed both temporary files, entered its event loop and rendered a brush stroke from GUI mouse events. The run had 16 SD writes at the drawing checkpoint (1,437,101,024 simulated system cycles). Save/reload acceptance remains unverified. The multi-week simulation requirement remains outstanding.
-
-## Controls and limits
-
-Run/Pause and Cold reset control the simulator. Click the display once to activate Mac mouse input without forwarding that first click. Move within the display, then use the left button for Mac input. Escape or leaving the display releases control and any held buttons/keys. The host cursor is hidden while active; no pointer warping is required. Simulation runs slower than real time, so allow the displayed Mac cursor to catch up. The worker refreshes the raster between at most 250,000 simulated cycles, including while processing input. Adjacent motion is combined without crossing button or keyboard edges. The keyboard mapping covers letters, digits, common punctuation and basic control keys. Alt maps to Mac Command; the Windows/Super key maps to Option. Full keyboard acceptance remains work in progress.
-
-The GUI automatically creates and reuses a writable image under `disks/working/`; downloaded originals are preserved. `--macpaint` selects a separate working copy with the standard boot-block `bbHelloName` field set to MacPaint; System and Finder remain on disk. This is ordinary startup-application configuration, not a ROM/RAM patch. See [Apple boot-block documentation](https://dev.os9.ca/techpubs/mac/Files/Files-101.html).
-
-The first MacPaint launch on the read-only image displayed “MacPaint can’t find work space on the default drive.” Writable scratch-space and mouse drawing now pass. Save/reload remains unverified; reaching the application window alone did not establish these outcomes.
-
-![Actual MacPaint raster after the GUI mouse brush test](evidence/macpaint-drawing-2026-10-22.png)
-
-## Later interactive findings
-
-Continuous input previously starved frame publication because the worker drained the entire command queue first. The GUI now processes bounded slices and publishes frames during input. A synthetic continuous-motion check observed 15 status/frame-loop updates over 20 movement events. Unit tests cover button-before-drag ordering, motion conservation and activation/release. Desktop XTest pointer injection was ignored in this environment, so physical-user confirmation remains necessary.
-
-Further interaction also produced a MacPaint “having trouble writing” alert at 20 simulated SD writes. Initial startup and a brush stroke passed, but ongoing disk-writing reliability has not. See [known issues](ISSUES.md).
+Build logs are under `build/`; current acceptance boundaries are in [FPGA completion](FPGA_COMPLETION.md) and [open issues](ISSUES.md). Software-emulator save tests are independent evidence, not RTL proof.

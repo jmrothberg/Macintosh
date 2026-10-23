@@ -1,53 +1,38 @@
 # FPGA build and acceptance
 
-Target: the owner's repaired **A100T D3, XC7A100T-1CSG324C, on C3**. BASIC established JTAG, flash, VGA and USB keyboard operation on this hardware. Macintosh physical operation has not been tested. D4 copper is not bench-qualified by those D3 results.
+Targets: **Nexys A7-100T** and the owner's **repaired A100T D3 card on C3 carrier**. Both use `xc7a100tcsg324-1`, but clocks, pins and keyboard adapters differ. Never interchange their bitstreams. BASIC tested the custom hardware foundation; Macintosh operation on either board still needs bench acceptance.
 
-The later request to finish code and prepare a `.bit` advanced this project into experimental implementation checks. The earlier requested multi-week simulation soak has **not** been completed. A generated file is not a release or permission to replace working boot firmware.
+## Implemented circuit
 
-## Implemented
+Both board wrappers instantiate the same 128K Macintosh CPU/peripherals, original 64K ROM, two-drive FAT32 image mapper, track cache, SD SPI writes and native Disks menu. The menu is inside the real RTL raster, so Verilator and VGA see the same pixels. SD images are ordinary root-level files; Macintosh Save writes into them directly.
 
-- Board top and CSG324 pins derived from the tested BASIC setup.
-- 25 MHz input, MMCM/BUFG 32.5 MHz core and 25 MHz pixel clocks; synchronized reset release and synchronous memory-facing reset.
-- 128 KiB RAM, 64 KiB ROM, track cache and raster storage inferred into Xilinx block RAM; CPU microcode initialization included.
-- CH9350 report UART receiver, 64-report queue, held-state comparison and acknowledged Mac key-event bridge.
-- Existing NULLLAB I2C joystick reader adapted to Mac motion/button events, with stale-read recovery.
-- FAT32 `BOOT.DSK` → SPI SD → track cache → original floppy/GCR interface.
-- 640×480 VGA scanout, monochrome image, pulse-density audio output and status LEDs.
-- Mixed-language Vivado build, source/ROM hashes, synthesis/route/timing/DRC/CDC reports, and optional local bitstream generation.
-
-![Board integration](diagrams/board-integration.svg)
+The custom target uses the carrier's 25 MHz oscillator, CH9350L/U3 report UART, I2C joystick, VGA and audio. Nexys uses its 100 MHz oscillator, PIC24 USB-to-PS/2 keyboard interface, on-board SD/VGA/audio and external I2C joystick. Both generate 32.5 MHz core and 25 MHz pixel clocks. [Nexys wiring](NEXYS_A7.md) · [Custom programming](../hardware/programming/README.md).
 
 ## Reproduce
 
 ```bash
+python3 -m unittest discover -s tests -q
+python3 build.py --fat32 --test-cache --test-fat32 --test-video --test-mouse --test-audio
+python3 scripts/test_multidisk_cache.py
+python3 tests/test_native_menu.py
 python3 scripts/test_board_inputs.py
-python3 build.py --test-cache --test-fat32 --test-video --test-mouse --test-audio
-python3 scripts/test_boot_equivalence.py
 python3 scripts/build_keyboard.py
-python3 scripts/build_fpga.py --bitstream
+python3 scripts/build_fpga.py --board jmr --implement
+python3 scripts/build_fpga.py --board nexys --implement
 ```
 
-Dependencies: simulator tools listed in the main README; Icarus Verilog for input fixtures; Yosys/nextpnr-machxo2/ecppack for U3; Vivado with Artix-7 support for the main FPGA. The local machine uses OSS CAD Suite and Vivado 2026.1. Tool overrides and fallbacks are in the scripts. No build command accesses USB programming devices.
+Use `--bitstream` instead of `--implement` after full-system simulation acceptance to also write the board-specific `.bit`. No build command accesses programming devices. Dependencies are Python/Pillow, Verilator/C++/make, GHDL, Icarus Verilog for board fixtures, the MachXO2 toolchain for U3, and Vivado with Artix-7 support.
 
-`build/fpga/manifest.json` identifies source and ROM hashes and whether implementation/bitstream completed. The build fails if source changes during the run. Reports are local; the checked-in [build record](evidence/board-build.json) summarizes the final run. The measured run uses 13,896 LUTs (21.92%), 12,418 flip-flops (9.79%) and 57.5 RAMB36 equivalents (42.59%). Worst setup slack is +0.243 ns and hold slack +0.031 ns. There are no DRC errors or unconstrained internal endpoints. Eleven DSP pipelining suggestions remain; the arithmetic meets the selected clocks. CDC reports show no unsafe/unknown crossings among analyzed clocks; asynchronous input ports are reviewed separately through their synchronizers. These figures are implementation evidence, not bench measurements.
+Each invocation creates a timestamped directory under `build/fpga/runs/` or `build/fpga-nexys/runs/`, preserving earlier outputs. A successful manifest records board, source/ROM hashes, requested stage and bitstream hash where applicable. Source changes during a build invalidate it. Routed timing, DRC, CDC and clock reports accompany the output. Generated bits contain the original ROM and stay local, outside Git.
 
-Source files are staged with a reset default-nettype directive to isolate an upstream compilation-unit directive; the pinned source is not edited.
+## Acceptance boundaries
 
-## Evidence boundaries
+Component tests cover SD/cache/GCR writes, FAT32 fragmentation and invalid media, two-drive isolation, native-menu interaction and host/physical input adapters. These tests do not replace full final-RTL MacPaint draw/save/quit/cold-boot/reopen and game eject/reinsert. Browser acceptance tests use a separate implementation.
 
-Keyboard tests exercise UART framing, report timeout, rollover, modifier aggregation, queue backpressure/overflow recovery and Mac inquiry replies. Joystick tests use an open-drain I2C fixture, directions, neutral, click/drag/release, NACK and stalled clock. Programmer tests mock USB; they prove rejection logic, not electrical operation.
+Both final routed board checks and whole-system application checks are in progress. Do not use an older report's utilization or slack as evidence for changed source. See [completion contract](FPGA_COMPLETION.md) for required acceptance and [open items](ISSUES.md).
 
-The memory refactor matched the previous core's startup status trace through 105 million cycles. Component tests check SD/cache/GCR writes, neighboring bytes and readback. These are useful but **do not replace a complete final-RTL MacPaint save/cold-boot/reopen test**. Browser save/reopen success belongs to the separate Mini vMac implementation. A fresh RTL session also saved `rtl`, and the resulting disk reopened with the expected drawing in the independent browser emulator; see [the exact scope](ISSUES.md#fresh-save-and-independent-reopen--october-22-late-evening). This is not yet final-RTL cold-boot/reopen.
+## Physical bring-up
 
-Timing exceptions cover asynchronous external inputs only to the first synchronizer stage, external reset assertion, and asynchronous/static indicator/audio outputs. VGA and SD/I2C outputs have explicit route budgets. Physical card response margins, voltage levels, analogue audio and monitor behavior still need measurement. Single-framebuffer VGA may tear. Review all DRC warnings, not only fatal errors.
+Use temporary JTAG and dedicated test media first. Preserve the working BASIC FPGA image and its U3 keyboard firmware. Verify target identity and board-specific bitstream before loading. Check clock/reset, VGA, keyboard releases/modifiers, joystick movement/click/drag, SD catalogue, application loading, save and power-cycle/reopen, then audio.
 
-## Before hardware release
-
-1. Resolve the recorded RTL MacPaint write fault and demonstrate saved drawing survival after cold boot; also exercise MacWrite typing/save.
-2. Capture actual CH9350 packets, including unplug/replug and Caps Lock. Held keys do not time out simply because no report arrives.
-3. Use dedicated media for temporary JTAG bring-up. Check clocks/reset and VGA, then keyboard and joystick, then SD reads/writes and sound. Record the actual monitor/card/keyboard/joystick models.
-4. Check button-A click/hold behavior on the existing NULLLAB module and adjust its state-code interpretation only from observed traffic.
-5. Exercise repeated reset, disk faults, long sessions and power interruptions. Do not describe power-loss recovery as implemented.
-6. Consider persistent flash only after the above acceptance. Preserve the tested BASIC recovery image and U3 firmware.
-
-[Programming guide](../hardware/programming/README.md) · [keyboard](KEYBOARD_AND_BOARDS.md) · [joystick](JOYSTICK.md) · [microSD](MICROSD.md)
+Physical SD response margins, voltage levels, CH9350 disconnect behavior, monitor compatibility and analog audio require measurements. Single-buffer VGA may tear. Power-loss recovery is not implemented. Persistent flash programming is a separate action after physical acceptance.

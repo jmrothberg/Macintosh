@@ -23,7 +23,7 @@ The five numbered disks in [games/](games/README.md) contain 128K software inclu
 
 Targets are **Digilent Nexys A7-100T** and the **JMR repaired A100T D3 plug card / C3 carrier**. They need different bitstreams despite using the same Artix-7 part. The joystick provides the initial hardware mouse input.
 
-**Current status:** the browser supports live disk changes and has passed MacPaint and MacWrite save/cold-reopen tests. RTL has booted Finder, run MacPaint, and exercised SD reads/writes. The custom-board design has an experimental routed build. The complete RTL multi-disk interface and physical Macintosh operation are not yet accepted. A browser test or successful synthesis does not prove the board works.
+**Current status:** the browser supports live disk changes and has passed MacPaint and MacWrite save/cold-reopen tests. RTL has booted Finder, run MacPaint, and exercised SD reads/writes. Both board designs include the native disk menu and FAT32 directory reader. The complete RTL multi-disk interface and physical Macintosh operation are not yet accepted. A browser test or successful synthesis does not prove the board works.
 
 The [completion contract](docs/FPGA_COMPLETION.md) specifies the next release: match the browser experience in the RTL simulator first, discover actual microSD image files, persist ordinary Macintosh saves to the card, then build and verify both board targets. FPGA Downloads is unnecessary because saves already live on SD.
 
@@ -34,7 +34,7 @@ To run the slower circuit simulator:
 ./run_gui.sh --macpaint      # Start MacPaint
 ```
 
-This runs Verilator, not the browser emulator. Boot can take about twenty minutes. Click the display to capture your mouse; Escape or leaving the display releases it. Alt maps to Command, Super/Windows to Option. Working disks are preserved under `disks/working/`; do not run two sessions against the same file. The current GUI has one disk and does not yet provide browser menu parity.
+This runs Verilator, not the browser emulator. Boot can take about twenty minutes. Click the display to capture your mouse; Escape or leaving the display releases it. Alt maps to Command, Super/Windows to Option. Working disks are preserved under `disks/working/`; do not run two sessions against the same file. The default GUI opens the shared browser shell at port 8089 and displays the real RTL raster. Its Disks menu is synthesized RTL, also used on both boards. `--tk` retains the single-image diagnostic window. Complete application acceptance of this new multi-disk path is still in progress.
 
 ## Copy disks to microSD
 
@@ -44,7 +44,7 @@ With the FPGA stopped, mount a normal MBR/FAT32 microSD card and run:
 python3 scripts/copy_disks.py /media/jonathan/YOUR_CARD
 ```
 
-The script adds complete disk images, preserves existing files containing saves, and does not format the card. Safely eject afterward. **The current FPGA integration opens only `BOOT.DSK`; the additional images require the unfinished multi-disk integration.** See [microSD details](docs/MICROSD.md).
+The script adds complete disk images, preserves existing files containing saves, and does not format the card. Safely eject afterward. The FAT32 controller discovers root-level 400K `.DSK` files and reads their Macintosh volume labels for the native Disks menu. See [microSD details](docs/MICROSD.md).
 
 ## Source and builds
 

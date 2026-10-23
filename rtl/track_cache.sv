@@ -1,9 +1,13 @@
 // One 8 KiB track buffer. SDHC SPI; raw image at LBA 0 or FAT32 BOOT.DSK.
 // No CPU memory or host file callbacks. Out-of-range tracks never become ready.
-module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] track,input [21:0] addr,
+module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,input [6:0] track,input [21:0] addr,
  output reg [7:0] data, output ready, output [7:0] status,
  input [21:0] wr_addr,input [15:0] wr_data,input wr_req,output reg wr_ack,
  output reg [31:0] writes,output reg write_error,
+ input drive,
+ input [1:0] media_cmd,input media_drive,input [5:0] media_index,
+ output media_ready,output reg media_done,
+ input [5:0] catalog_index,input [5:0] catalog_label_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,
  output reg [31:0] fills, output sd_sck,sd_mosi,sd_cs_n,input sd_miso);
  (* ram_style="block" *) reg [7:0] bytes[0:8191];
  reg [15:0] write_buffer[0:255];
@@ -12,6 +16,8 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
  reg [8:0] expected_word;
  wire [15:0] sd_write_word=write_buffer[ba[8:1]];
  wire [7:0] sd_write_byte=ba[0]?sd_write_word[7:0]:sd_write_word[15:8];
+ wire active_drive=MULTIDISK ? drive : 1'b0;
+ reg loaded_drive,write_drive;
  reg [6:0] loaded_track;
  reg valid;
  reg [9:0] base_sector;
@@ -20,10 +26,12 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
  reg [31:0] lba;
  wire [7:0] sd_status;
  assign status=sd_status | (write_error ? 8'h04 : 8'h00);
+ wire [1:0] image_mounted;
  wire done,we; wire [8:0] ba; wire [7:0] bd;
  reg [3:0] state;
  reg [8:0] commit_byte;
- assign ready=valid && !write_error && loaded_track==track && track<80;
+ assign media_ready=MULTIDISK && state==2 && !collecting && !pending && !wr_req && !write_error;
+ assign ready=valid && loaded_drive==active_drive && !write_error && loaded_track==track && track<80;
  wire [21:0] offset=addr-{3'b0,base_sector,9'b0};
  // Keep validity gating outside the BRAM output register; no asynchronous
  // peripheral state drives a RAM reset/enable pin.
@@ -35,7 +43,7 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
  end
  always @* data=read_valid ? read_byte : 8'hff;
  // One explicit write port, shared by refill and commit, permits BRAM inference.
- wire patch=state==8 && valid && write_sector>=base_sector && write_sector<base_sector+sectors;
+ wire patch=state==8 && valid && write_drive==loaded_drive && write_sector>=base_sector && write_sector<base_sector+sectors;
  wire [9:0] patch_sector=write_sector-base_sector;
  wire [12:0] cache_write_addr=patch ? {patch_sector[3:0],commit_byte} : {sector,ba};
  wire [7:0] patch_data=commit_byte[0] ? write_buffer[commit_byte[8:1]][7:0] : write_buffer[commit_byte[8:1]][15:8];
@@ -52,25 +60,27 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
  fat32_image #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
- .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we));
+ .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we),
+ .catalog_mounted(catalog_mounted),.catalog_label_index(catalog_label_index),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_index(catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.image_mounted(image_mounted));
  end else begin : raw_card
+ assign image_mounted=2'b01;assign catalog_mounted=0;assign catalog_label=0;assign catalog_label_length=0;assign catalog_name=0;assign catalog_count=0;assign catalog_overflow=0;
  sd_spi_master #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
  .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we));
  end endgenerate
  always @(posedge clk) begin
-  if(reset) begin state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;write_seen<=0;collecting<=0;pending<=0;wr_ack<=0;writes<=0;write_error<=0;expected_word<=0;write_sector<=0;commit_byte<=0;end
+  if(reset) begin loaded_drive<=0;write_drive<=0;media_done<=0;state<=0;valid<=0;cmd<=0;loaded_track<=0;base_sector<=0;sector<=0;sectors<=0;lba<=0;fills<=0;write_seen<=0;collecting<=0;pending<=0;wr_ack<=0;writes<=0;write_error<=0;expected_word<=0;write_sector<=0;commit_byte<=0;end
   else begin
-   cmd<=0;wr_ack<=0;
+   cmd<=0;wr_ack<=0;media_done<=0;
    if(!wr_req) write_seen<=0;
    // Drain one checksum-validated GCR sector. Last-word ACK waits for SD commit.
    if(wr_req && !write_seen && !pending && !write_error) begin
     if(wr_addr[0] || wr_addr>=409600 || wr_addr[8:1]!=expected_word[7:0] ||
-       (collecting && wr_addr[18:9]!=write_sector)) begin write_error<=1;valid<=0;end
+       (collecting && (wr_addr[18:9]!=write_sector || write_drive!=active_drive))) begin write_error<=1;valid<=0;end
     else begin
      write_buffer[wr_addr[8:1]]<=wr_data;write_seen<=1;collecting<=1;
-     if(!collecting) write_sector<=wr_addr[18:9];
+     if(!collecting) begin write_sector<=wr_addr[18:9];write_drive<=active_drive;end
      if(wr_addr[8:1]==255) begin pending<=1;expected_word<=0;end
      else begin wr_ack<=1;expected_word<=expected_word+1;end
     end
@@ -79,15 +89,19 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
    case(state)
     0:begin cmd<=1;state<=1;end
     1:if(done) state<=status[2]?5:2;
-    2:if(pending) begin lba<={22'b0,write_sector};state<=6;end
-      else if(!collecting && !write_error && !ready && track<80) begin
-      valid<=0;loaded_track<=track;base_sector<=track_base(track);
-      lba<={22'b0,track_base(track)};sector<=0;sectors<=12-(track>>4);state<=3;
+    2:if(pending) begin lba<={21'b0,write_drive,write_sector};state<=6;end
+      else if(media_ready && media_cmd!=0) begin
+       valid<=0;lba<={21'b0,media_drive,4'b0,media_index};
+       cmd<=media_cmd==1 ? 1 : media_cmd==2 ? 4 : 5;state<=9;
+      end
+      else if(!collecting && !write_error && !ready && track<80 && image_mounted[active_drive]) begin
+      valid<=0;loaded_drive<=active_drive;loaded_track<=track;base_sector<=track_base(track);
+      lba<={21'b0,active_drive,track_base(track)};sector<=0;sectors<=12-(track>>4);state<=3;
     end
     3:begin cmd<=2;state<=4;end
     4:if(done) begin
       if(status[2]) state<=5;
-      else if(collecting || pending || loaded_track!=track) state<=2;
+      else if(collecting || pending || loaded_track!=track || loaded_drive!=active_drive) state<=2;
       else if(sector+1==sectors) begin valid<=1;fills<=fills+1;state<=2;end
       else begin sector<=sector+1;lba<=lba+1;state<=3;end
     end
@@ -104,6 +118,7 @@ module track_cache #(parameter bit FAT32_CARD=0)(input clk,reset,input [6:0] tra
      if(commit_byte==511) begin pending<=0;collecting<=0;wr_ack<=1;writes<=writes+1;state<=2;end
      else commit_byte<=commit_byte+1;
     end
+    9:if(done) begin media_done<=1;state<=2;end
     5:begin valid<=0;end // fail closed until explicit reset; never publish partial data
     default:state<=0;
    endcase

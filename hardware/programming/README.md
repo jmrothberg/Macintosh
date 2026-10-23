@@ -26,7 +26,7 @@ To restore the tested BASIC keyboard program when needed:
 
 The copied local image is `../keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit`. It is ignored by Git; on a fresh clone supply the matching existing image before using the programmer. Do not substitute the older `keyboard_usb.bit` or `keyboard.bit`.
 
-The future Macintosh full-report firmware is separate and has not been built or accepted. Preserve this working BASIC configuration until that receiver and firmware are tested.
+The Macintosh full-report firmware is separate and builds with `python3 scripts/build_keyboard.py` from the project root. Digital receiver/forwarder tests pass; physical Macintosh keyboard acceptance remains pending. Use the checked selector in [keyboard preparation](../../docs/KEYBOARD_AND_BOARDS.md) and preserve the BASIC recovery image.
 
 ## 2. Power and seat the FPGA card
 
