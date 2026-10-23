@@ -1,8 +1,8 @@
 # Open acceptance items
 
-## Final RTL application persistence
+## Application acceptance
 
-The final two-drive FAT32/native-menu integration still requires full MacPaint draw/save/quit/cold-boot/reopen acceptance. Component storage tests prove sector routing, readback and neighboring-data isolation; they do not prove an entire application session. A saved RTL drawing has independently reopened in Mini vMac, but that evidence belongs to an earlier source snapshot.
+MacPaint saved a drawing through the simulated SD path. A cold start of the final two-drive FAT32/native-menu core reopened it with zero differing pixels in the drawing region; the exported image also reopened in Mini vMac. See [reproducible evidence and source hashes](RTL_MACPAINT_ACCEPTANCE.md). Full guest game eject/reinsert remains a separate acceptance item.
 
 MacPaint requires a writable image with free space inside its Macintosh filesystem. More free space on the surrounding SD card does not increase image capacity. Closing a document can leave MacPaint palettes visible; File → Quit exits the application.
 

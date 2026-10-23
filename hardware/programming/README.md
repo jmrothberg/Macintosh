@@ -1,8 +1,8 @@
 # Set up the tested JMR board and program it
 
-Updated October 22, 2026. Target: **the owner's working, repaired A100T D3 3V3 card (XC7A100T-1CSG324C) on the C3 carrier**. The BASIC bring-up record reports successful JTAG detection, FPGA loading, W25Q128 boot-flash programming, VGA BASIC and carrier USB keyboard input on October 21. The owner confirms this setup works. This is tested BASIC hardware, not an unknown development board.
+Target: **the owner's working, repaired A100T D3 3V3 card (XC7A100T-1CSG324C) on the C3 carrier**. The working BASIC setup verifies JTAG detection, FPGA loading, W25Q128 boot-flash programming, VGA and carrier USB keyboard input. Macintosh operation still requires the physical acceptance checks below.
 
-The corrected D4 design retains the FPGA pin map but its manufactured hardware has not yet been bench-tested. Older D1 5 V instructions do not apply. Retain the existing repair on the working D3; an unrepaired D3 has a regulator pin error described in the archived bring-up record.
+Older D1 5 V instructions do not apply. Retain the existing repair on the working D3; an unrepaired D3 has a regulator pin error described in the archived bring-up record.
 
 ## 1. USB keyboard setup: existing carrier program
 

@@ -8,6 +8,10 @@ Both board wrappers instantiate the same 128K Macintosh CPU/peripherals, origina
 
 The custom target uses the carrier's 25 MHz oscillator, CH9350L/U3 report UART, I2C joystick, VGA and audio. Nexys uses its 100 MHz oscillator, PIC24 USB-to-PS/2 keyboard interface, on-board SD/VGA/audio and external I2C joystick. Both generate 32.5 MHz core and 25 MHz pixel clocks. [Nexys wiring](NEXYS_A7.md) · [Custom programming](../hardware/programming/README.md).
 
+## Local bitstream package
+
+`build/bitstreams/` contains `Macintosh-Nexys-A7-100T.bit` and `Macintosh-JMR-A100T-D3.bit`, with `SHA256SUMS`, source manifests and routed reports. Hash verification passes for both files. No hardware has been programmed. These are experimental board images pending physical acceptance.
+
 ## Reproduce
 
 ```bash
@@ -30,7 +34,7 @@ Each invocation creates a timestamped directory under `build/fpga/runs/` or `bui
 
 Component tests cover SD/cache/GCR writes, FAT32 fragmentation and invalid media, two-drive mapping and IWM command isolation, rejected SD writes and pre-commit reset recovery, native-menu interaction and host/physical input adapters. These tests do not replace full final-RTL MacPaint draw/save/quit/cold-boot/reopen and game eject/reinsert. Browser acceptance tests use a separate implementation.
 
-Both routed board checks pass for the sources recorded in [two-board implementation evidence](evidence/two-board-implementation.json). Custom-board setup/hold slack is +0.370/+0.029 ns; Nexys is +0.605/+0.048 ns. Both use 64.5 of 135 block RAM tiles. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipeline advisories remain. Both board-specific bitstreams have been generated from this source, including drive isolation and native About artwork. Whole-system cold-reopen and disk-switching checks are still in progress. Do not use these results for changed source. See [completion contract](FPGA_COMPLETION.md) for required acceptance and [open items](ISSUES.md).
+Both routed board checks pass for the sources recorded in [two-board implementation evidence](evidence/two-board-implementation.json). Custom-board setup/hold slack is +0.370/+0.029 ns; Nexys is +0.605/+0.048 ns. Both use 64.5 of 135 block RAM tiles. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipeline advisories remain. Both board-specific bitstreams have been generated from this source, including drive isolation and native About artwork. MacPaint final-core cold reopen passes with an exact drawing pixel match; [application evidence](RTL_MACPAINT_ACCEPTANCE.md) records source hashes and screenshots. Full guest game eject/reinsert remains a separate acceptance item. Do not use these results for changed source. See [completion contract](FPGA_COMPLETION.md) for required acceptance and [open items](ISSUES.md).
 
 ## Physical bring-up
 

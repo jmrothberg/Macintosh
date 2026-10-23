@@ -6,7 +6,7 @@ The FPGA target is an original **128 KiB Macintosh with a 64 KiB ROM**, on eithe
 
 ## Two execution paths
 
-The RTL path uses fx68k and the adapted MiSTer/Plus Too peripheral logic. `GUI.py` launches the shared HTML shell with `scripts/serve_rtl.py`; the server displays genuine simulated video and supplies keyboard/mouse events to a persistent Verilator subprocess. The native Disks overlay is inside the RTL raster, before both simulator capture and hardware VGA. The same core is instantiated by `rtl/board/top_macintosh_a100t.sv` for the physical FPGA. GHDL translates the VIA for simulation; Vivado reads its VHDL directly for hardware.
+The RTL path uses fx68k and the adapted MiSTer/Plus Too peripheral logic. `GUI.py` launches the shared HTML shell with `scripts/serve_rtl.py`; the server displays genuine simulated video and supplies keyboard/mouse events to a persistent Verilator subprocess. The native Disks overlay is inside the RTL raster, before both simulator capture and hardware VGA. The same core is instantiated by `rtl/board/top_macintosh_a100t.sv` and `rtl/board/top_macintosh_nexys.sv` for the two physical targets. GHDL translates the VIA for simulation; Vivado reads its VHDL directly for hardware.
 
 The [fast browser path](web-emulator/README.md) uses Mini vMac's software 68000, compiled to WebAssembly, with an HTML/JavaScript interface. The browser and FPGA can use the same original ROM and raw 400K disk formats. Browser success tests software compatibility and the UI workflow; it does not prove RTL correctness. Optional browser 512K mode does not change FPGA RAM capacity.
 
@@ -47,7 +47,7 @@ The RTL GUI uses a persistent writable FAT32 card file under `disks/working/`. T
 
 `scripts/build_fpga.py --bitstream` targets xc7a100tcsg324-1, stages source/microcode/ROM, synthesizes, routes, checks timing/DRC and writes a local experimental image plus hashes. It never accesses hardware. Generated images containing ROM are ignored by Git.
 
-Physical bring-up is still pending. Preserve BASIC recovery, use temporary JTAG and dedicated test media first, and validate video, real keyboard packets, joystick click/hold, SD reads/writes and audio before persistent flash. The RTL MacPaint write issue still requires application save/cold-boot/reopen acceptance. The browser has independently passed that sequence. See [readiness](docs/FPGA_READINESS.md), [issues](docs/ISSUES.md) and [code origins](docs/CODE_ORIGINS.md).
+Physical bring-up is still pending. Preserve BASIC recovery, use temporary JTAG and dedicated test media first, and validate video, real keyboard packets, joystick click/hold, SD reads/writes and audio before persistent flash. RTL MacPaint save and final-core cold reopen pass with an exact drawing pixel match; the saved image also opens in the browser. See [application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md). Full guest game eject/reinsert is a separate acceptance item. See [readiness](docs/FPGA_READINESS.md), [issues](docs/ISSUES.md) and [code origins](docs/CODE_ORIGINS.md).
 
 ## Target storage and interface
 

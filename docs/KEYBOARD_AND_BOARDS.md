@@ -1,6 +1,6 @@
 # Keyboard preparation and board portability
 
-Updated October 22 evening: the main FPGA receiver, queue and handshake are implemented and digitally tested. U3 report-forwarding firmware builds locally. **Physical Macintosh keyboard acceptance is pending.** The original BASIC programmer backend is reused with an explicit new image selector.
+The main FPGA receiver, queue and handshake are implemented and digitally tested. U3 report-forwarding firmware builds locally. **Physical Macintosh keyboard acceptance is pending.** The original BASIC programmer backend is reused with an explicit new image selector.
 
 ## Build and select the Mac keyboard firmware
 
@@ -19,15 +19,13 @@ Follow the power/card-removal/adapter procedure below and in the [programming gu
 
 `rtl/board/mac_keyboard.sv` parses 115200 8N1 full reports, queues 64 whole reports, compares all held keys, aggregates modifiers, and supplies valid/ready events through `ps2_kbd`. Queue overflow releases delivered keys and records a fault. Rollover retains prior valid state; malformed/partial packets are discarded. No inactivity release is synthesized; real unplug behavior needs bench testing. Mac inquiry tests cover letters, modifier releases and arrow prefixes. Caps Lock and real MacWrite typing remain application acceptance tasks.
 
-The following describes the reused electrical interface and remaining physical acceptance.
-
 ## Can we reuse the BASIC keyboard hardware?
 
-Yes, where the motherboard has the same CH9350L → U3 → keyboard UART circuit. The existing BASIC U3 firmware converts USB reports to ASCII and repeats characters. That loses key-up, held modifiers and simultaneous keys. ASCII is sufficient for a limited typing terminal, but not a faithful Macintosh keyboard. We should preserve full reports instead of trying to reconstruct missing state from characters.
+Yes, where the motherboard has the same CH9350L → U3 → keyboard UART circuit. The existing BASIC U3 firmware converts USB reports to ASCII and repeats characters. That loses key-up, held modifiers and simultaneous keys. ASCII is sufficient for a limited typing terminal, but not a faithful Macintosh keyboard. The Macintosh firmware preserves full reports.
 
 The new `hardware/keyboard/c3-mac-reports/keyboard_reports.sv` forwards the CH9350L serial waveform through U3 unchanged. It needs no packet buffering, baud conversion or repeat timer. The destination FPGA must synchronize and decode the UART. The pin constraints preserve the reference U3 pins: clock 4, CH9350 input 11, UART output 13, LVCMOS33. These are **MachXO2 pins**, not Artix pins. The module has no USB implementation: CH9350L remains the USB host.
 
-This source is deliberately separate from the preserved BASIC firmware. Once eventually flashed, report mode will no longer produce BASIC characters. Restore the checked BASIC image to return to the old behavior. The new local report image is experimental; commands above explicitly select it.
+This source is deliberately separate from the preserved BASIC firmware. Report mode does not produce BASIC characters. Restore the checked BASIC image to return to the old behavior. The new local report image is experimental; commands above explicitly select it.
 
 ## Copied programming program and instructions
 

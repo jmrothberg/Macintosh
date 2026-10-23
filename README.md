@@ -23,9 +23,16 @@ The five numbered disks in [games/](games/README.md) contain 128K software inclu
 
 Targets are **Digilent Nexys A7-100T** and the **JMR repaired A100T D3 plug card / C3 carrier**. They need different bitstreams despite using the same Artix-7 part. The joystick provides the initial hardware mouse input.
 
-**Current status:** the browser supports live disk changes and has passed MacPaint and MacWrite save/cold-reopen tests. RTL has booted Finder, run MacPaint, and exercised SD reads/writes. Both board designs include the native disk menu and FAT32 directory reader and pass routed timing/DRC. The complete RTL multi-disk interface and physical Macintosh operation are not yet accepted. A browser test or successful synthesis does not prove the board works.
+**Current status:** both board-specific bitstreams are built and pass routed timing/DRC. RTL MacPaint saved a drawing and the final core reopened it after a cold start with an exact pixel match; the saved disk also opens in the fast browser. Full guest game eject/reinsert and physical-board acceptance are still separate checks. [Application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md) · [Build evidence and limits](docs/FPGA_READINESS.md).
 
-The [completion contract](docs/FPGA_COMPLETION.md) specifies the next release: match the browser experience in the RTL simulator first, discover actual microSD image files, persist ordinary Macintosh saves to the card, then build and verify both board targets. FPGA Downloads is unnecessary because saves already live on SD.
+The local package is `build/bitstreams/`:
+
+- `Macintosh-Nexys-A7-100T.bit` — Digilent Nexys A7-100T.
+- `Macintosh-JMR-A100T-D3.bit` — repaired JMR D3 plug card on C3 carrier.
+
+The folder includes `SHA256SUMS`, source manifests and routed reports. These images are different: select the file for your board. No hardware has been programmed. Generated images contain the installed ROM and remain local.
+
+The [completion contract](docs/FPGA_COMPLETION.md) describes the shared browser/RTL experience, actual microSD file discovery, persistent Macintosh saves and the acceptance requirements for both boards. FPGA Downloads is unnecessary because saves already live on SD.
 
 To run the slower circuit simulator:
 
@@ -34,7 +41,7 @@ To run the slower circuit simulator:
 ./run_gui.sh --macpaint      # Start MacPaint
 ```
 
-This runs Verilator, not the browser emulator. Boot can take about twenty minutes. Click the display to capture your mouse; Escape or leaving the display releases it. Alt maps to Command, Super/Windows to Option. Working disks are preserved under `disks/working/`; do not run two sessions against the same file. The default GUI opens the shared browser shell at port 8089 and displays the real RTL raster. Its Disks menu is synthesized RTL, also used on both boards. `--tk` retains the single-image diagnostic window. Complete application acceptance of this new multi-disk path is still in progress.
+This runs Verilator, not the browser emulator. Boot can take about twenty minutes. Click the display to capture your mouse; Escape or leaving the display releases it. Alt maps to Command, Super/Windows to Option. Working disks are preserved under `disks/working/`; do not run two sessions against the same file. The default GUI opens the shared browser shell at port 8089 and displays the real RTL raster. Its Disks menu is synthesized RTL, also used on both boards. `--tk` retains the single-image diagnostic window. MacPaint persistence is verified; full guest game eject/reinsert remains a separate check.
 
 ## Copy disks to microSD
 
