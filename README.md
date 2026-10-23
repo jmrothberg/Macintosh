@@ -23,7 +23,7 @@ The five numbered disks in [games/](games/README.md) contain 128K software inclu
 
 Targets are **Digilent Nexys A7-100T** and the **JMR repaired A100T D3 plug card / C3 carrier**. They need different bitstreams despite using the same Artix-7 part. The joystick provides the initial hardware mouse input.
 
-**Current status:** both board-specific bitstreams are built and pass routed timing/DRC. RTL MacPaint saved a drawing and the final core reopened it after a cold start with an exact pixel match; the saved disk also opens in the fast browser. Full guest game eject/reinsert and physical-board acceptance are still separate checks. [Application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md) · [Build evidence and limits](docs/FPGA_READINESS.md).
+**Current status:** both board-specific bitstreams are built and pass routed timing/DRC. RTL MacPaint saved a drawing and the final core reopened it after a cold start with an exact pixel match; the saved disk also opens in the fast browser. The native Disks menu also passes actual Finder game insertion, eject and reinsertion on a disposable repaired card. Physical-board acceptance remains pending. [Application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md) · [Build evidence and limits](docs/FPGA_READINESS.md).
 
 The local package is `build/bitstreams/`:
 
@@ -41,7 +41,7 @@ To run the slower circuit simulator:
 ./run_gui.sh --macpaint      # Start MacPaint
 ```
 
-This runs Verilator, not the browser emulator. Boot can take about twenty minutes. Click the display to capture your mouse; Escape or leaving the display releases it. Alt maps to Command, Super/Windows to Option. Working disks are preserved under `disks/working/`; do not run two sessions against the same file. The default GUI opens the shared browser shell at port 8089 and displays the real RTL raster. Its Disks menu is synthesized RTL, also used on both boards. `--tk` retains the single-image diagnostic window. MacPaint persistence is verified; full guest game eject/reinsert remains a separate check.
+This runs Verilator, not the browser emulator. Boot takes tens of minutes, depending on the computer and disk state. Click the display to capture your mouse; Escape or leaving the display releases it. Alt maps to Command, Super/Windows to Option. Working disks are preserved under `disks/working/`; do not run two sessions against the same file. The default GUI opens the shared browser shell at port 8089 and displays the real RTL raster. Its Disks menu is synthesized RTL, also used on both boards. `--tk` retains the single-image diagnostic window. MacPaint persistence and native Finder disk exchange are verified; see [disk-exchange evidence](docs/RTL_DISK_EXCHANGE_ACCEPTANCE.md) for the repaired-card test scope.
 
 ## Copy disks to microSD
 

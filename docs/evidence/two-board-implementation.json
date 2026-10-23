@@ -13,7 +13,7 @@
     "cdc_unsafe": 0,
     "cdc_unknown": 0,
     "hardware_tested": false,
-    "application_acceptance": "Corrected-core GUI exchange/cold-reopen checks in progress; see separate application evidence.",
+    "application_acceptance": "Corrected core: MacPaint cold reopen exact pixel match; native Finder game insert/eject/reinsert passed on repaired disposable card; see separate application evidence. Physical boards untested.",
     "manifest": {
       "board": "jmr",
       "utc": "2026-10-23T08:12:18.254345+00:00",
@@ -121,7 +121,7 @@
     "cdc_unsafe": 0,
     "cdc_unknown": 0,
     "hardware_tested": false,
-    "application_acceptance": "Corrected-core GUI exchange/cold-reopen checks in progress; see separate application evidence.",
+    "application_acceptance": "Corrected core: MacPaint cold reopen exact pixel match; native Finder game insert/eject/reinsert passed on repaired disposable card; see separate application evidence. Physical boards untested.",
     "manifest": {
       "board": "nexys",
       "utc": "2026-10-23T08:12:08.682211+00:00",

@@ -43,4 +43,4 @@ The final core displays actual FAT32 labels and mounted checks, and refuses a re
 ![Actual native catalogue](evidence/rtl-native-catalogue.png)
 ![Occupied-drive protection](evidence/rtl-native-occupied.png)
 
-Full guest game recognition/eject/reinsert is **not yet accepted**: the GUI server received SIGTERM while an insertion waited for the guest disk motor to become idle. The process produced no RTL error report; the external termination cause is unknown. This is an incomplete check, not a passed result. Component mount/eject/isolation tests pass separately.
+Actual native insertion, Finder eject and reinsertion pass on the corrected core using a disposable repaired card. The boot disk remains mounted throughout. [Disk-exchange acceptance](RTL_DISK_EXCHANGE_ACCEPTANCE.md) provides the actual guest screenshots, card/core hashes and test limits. Physical joystick/VGA acceptance remains pending.

@@ -30,9 +30,12 @@ card in disks/working/. The on-screen Disks menu is actual FPGA RTL.
 Use --tk only for the older diagnostic window.
 
 Both board bitstreams are in build/bitstreams/, with checksums and build reports.
-Both pass routed timing/DRC; RTL MacPaint save/cold-reopen passes. Full guest game
-eject/reinsert and physical Macintosh operation remain separate acceptance checks.
+Both pass routed timing/DRC; RTL MacPaint save/cold-reopen passes. Native game
+insertion/eject/reinsertion also passes. Physical Macintosh operation is untested.
 Use the file named for your board; no hardware has been programmed.
+
+Unused larger-memory software and alternate-ROM research are preserved outside
+this active project at /home/jonathan/Downloads/Macintosh-optional-software.
 
 README.md has full instructions and the online emulator link.
 

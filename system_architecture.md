@@ -41,13 +41,13 @@ Finder comes from disk because the original ROM contains startup and Toolbox/OS 
 
 Use `scripts/copy_disks.py` to add installed raw 409600-byte MFS images to an MBR/FAT32 card root, preserving existing saves, then safely eject. Loose PC application files are not imported automatically. Resource forks and System/Finder must already be intact inside the image. [Detailed workflow](docs/MICROSD.md).
 
-The RTL GUI uses a persistent writable FAT32 card file under `disks/working/`. The browser uses private in-memory disks and requires Downloads after saving/quitting. Both support two drive mappings; RTL selection uses the synthesizable menu and actual FAT32 catalogue, with full application acceptance in progress. Power-loss recovery is not implemented. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
+The RTL GUI uses a persistent writable FAT32 card file under `disks/working/`. The browser uses private in-memory disks and requires Downloads after saving/quitting. Both support two drive mappings; RTL selection uses the synthesizable menu and actual FAT32 catalogue, with MacPaint cold-reopen and native Finder disk-exchange evidence recorded in the acceptance guides. Power-loss recovery is not implemented. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
 
 ## Build and acceptance
 
 `scripts/build_fpga.py --bitstream` targets xc7a100tcsg324-1, stages source/microcode/ROM, synthesizes, routes, checks timing/DRC and writes a local experimental image plus hashes. It never accesses hardware. Generated images containing ROM are ignored by Git.
 
-Physical bring-up is still pending. Preserve BASIC recovery, use temporary JTAG and dedicated test media first, and validate video, real keyboard packets, joystick click/hold, SD reads/writes and audio before persistent flash. RTL MacPaint save and final-core cold reopen pass with an exact drawing pixel match; the saved image also opens in the browser. See [application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md). Full guest game eject/reinsert is a separate acceptance item. See [readiness](docs/FPGA_READINESS.md), [issues](docs/ISSUES.md) and [code origins](docs/CODE_ORIGINS.md).
+Physical bring-up is still pending. Preserve BASIC recovery, use temporary JTAG and dedicated test media first, and validate video, real keyboard packets, joystick click/hold, SD reads/writes and audio before persistent flash. RTL MacPaint save and final-core cold reopen pass with an exact drawing pixel match; the saved image also opens in the browser. See [application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md). Native game insertion, Finder eject and reinsertion pass on a disposable repaired card; see [disk-exchange evidence](docs/RTL_DISK_EXCHANGE_ACCEPTANCE.md). See [readiness](docs/FPGA_READINESS.md), [issues](docs/ISSUES.md) and [code origins](docs/CODE_ORIGINS.md).
 
 ## Target storage and interface
 
