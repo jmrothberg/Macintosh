@@ -1,7 +1,7 @@
 [
   {
     "file": "rtl/dataController_top.sv",
-    "sha256": "8b3dc16828d16538e6d8235e063b8f4861e7a0941e4d100ba3c10a64331fd07a",
+    "sha256": "106466f7431bde2d93ee3f0bbbc16ba1eaab93703f494b9f21776f6f1e33c69a",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/dataController_top.sv",
     "original_sha256": "a7978312d01a7fa747adcc98d7c85376083a577710c8db28ccf27e95dd997a76"
   },
@@ -19,13 +19,13 @@
   },
   {
     "file": "rtl/iwm.v",
-    "sha256": "fea53b17bf35cab757d630ec87ea9583be0e2d05b2089b400303684f6c78f3c8",
+    "sha256": "f8bebe1202a6091240b61b5287b170071b8f16064fb0bd9b7c0c49a17431b78a",
     "original": "/home/jonathan/Macintosh/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/iwm.v",
     "original_sha256": "4263cdffd972a5219bc111b2332fe7b29e0431d634ec41452ddc6d1a545a4f1c"
   },
   {
     "file": "rtl/mac128_top.sv",
-    "sha256": "9d4ceaeedc0c1c8effae9bded0a66b8e24b404b610c73eb47a2bf345c9538247",
+    "sha256": "91519676cd31f059ab635b3a4894968caa0fe1ee64ba72a8524c1ee50ecc81e5",
     "original": "new Macintosh integration",
     "original_sha256": null
   },
@@ -43,7 +43,7 @@
   },
   {
     "file": "rtl/track_cache.sv",
-    "sha256": "f0ac61886a5f9139dca3c063e2c113cea20e79108bc5e3cbb7b7c2786e399050",
+    "sha256": "ece2eecd272890bfa5b23513ef631d8732b9f84ca3d60c6b61774af548fe69ac",
     "original": "new Macintosh integration",
     "original_sha256": null
   },
@@ -51,7 +51,7 @@
     "file": "rtl/fat32_image.sv",
     "original": "new Macintosh integration",
     "original_sha256": null,
-    "sha256": "0317eb49669d2e54e0078e1f7cfb3eb1e4527d2ec01cddd8518a7534c617ab40"
+    "sha256": "4c11999cb9bcf29025d82db647d2491ae390b2f858c359947d8885128ef8f5a4"
   },
   {
     "file": "rtl/board/mac_vga.sv",
@@ -99,6 +99,31 @@
     "file": "rtl/board/top_macintosh_a100t.sv",
     "original": "new Macintosh integration",
     "original_sha256": null,
-    "sha256": "e95d7aeb162a0a5f356e9ae88dfacdd321aa67414fdfd7f4c73c878e2ef039a7"
+    "sha256": "ed6b68449cac62f23688004a1e15159300c86d46c8f69b41d35fa02be3fae94d"
+  },
+  {
+    "file": "rtl/board/mac_about_logo.vh",
+    "sha256": "65b73069de19820e747408ddd562e07cd97610f0a111c0ef1627e36176583a88",
+    "original": "generated from user-supplied Enterprise artwork and original Finder raster signatures; see scripts/generate_about_logo.py and web-emulator/THIRD_PARTY.md"
+  },
+  {
+    "file": "rtl/board/mac_menu_font.vh",
+    "sha256": "550935ce2a8f57f8416f49d988559e3eb7a07fee50c9586592e48934653efd19",
+    "original": "generated from original Apple Chicago font and ROM-arrow assets; artwork retains original attribution"
+  },
+  {
+    "file": "rtl/board/mac_disk_menu.sv",
+    "sha256": "6beb3069bc48b57afb07cce06bc7434063a414e45d8625aadb4d5451f7483680",
+    "original": "new Macintosh integration; uses the attributed generated font and artwork"
+  },
+  {
+    "file": "rtl/board/mac_ps2_keyboard.sv",
+    "sha256": "93c42e69a8547430eb70628e1f2a9899dbed9aa6e37372edf1756bb207dd286d",
+    "original": "new Macintosh framed PS/2 event receiver, informed by BASIC interface; see NEXYS_A7.md"
+  },
+  {
+    "file": "rtl/board/top_macintosh_nexys.sv",
+    "sha256": "c3825d77fc65597a57e6e2edd02a706b8685f88aca5085f5a95a5559c239079a",
+    "original": "new Macintosh board integration using tested BASIC Nexys pin assignments and interface references"
   }
 ]

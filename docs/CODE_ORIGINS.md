@@ -6,7 +6,7 @@ This document describes engineering provenance. “New” means written for this
 
 The Macintosh ROM, System software, Finder, MacPaint and MacWrite are original software executed by the simulated CPU. They were not rewritten for this project. MacPaint is Bill Atkinson's application; the project did not implement its painting tools in Python.
 
-ROMs, disk images and archives are local assets in ignored directories. Their download URLs and checksums are recorded separately. Online availability and a private repository do not establish redistribution rights. No commercial applications or ROMs are included in the new microSD preparation tool or committed card package.
+The installed ROM, boot/library disks, working cards and downloaded archives are local Git-ignored assets. The five curated game images under `games/` are tracked explicitly. The local browser serves installed assets, and the hosted build packages its ROM and disk library for automatic startup. Asset URLs/checksums and authorship are recorded separately; the emulator’s code license does not license the original software. The SD-copy script transfers installed images without creating or rewriting those applications.
 
 ## Upstream Macintosh RTL and fx68k
 
@@ -28,7 +28,7 @@ Adapted upstream files under `rtl/`:
 - `ps2_kbd.sv`: immutable table changed to a localparam for tool compatibility; the keyboard mapping/bridge is upstream work. An optional valid/ready input now protects its pending-event slot and multi-byte arrow replies.
 - `dataController_top.sv`, `iwm.v`, `floppy.v`: fixed original-128K interfaces, absent-device tie-offs/removal, and track-cache ready/track plumbing. Macintosh peripheral and GCR behavior is predominantly upstream.
 
-`docs/rtl-provenance.json` records each local RTL file's hash and original counterpart. The fx68k directory contains a GPL v3 license text; preserve its notices and examine the applicable module licenses when distributing derivatives. No single new project license is asserted over the mixed imported tree. See [THIRD_PARTY.md](../THIRD_PARTY.md).
+`docs/rtl-provenance.json` records each local RTL file’s current hash and either its original counterpart or its project/generated-asset origin. The fx68k directory contains a GPL v3 license text; preserve its notices and examine the applicable module licenses when distributing derivatives. No single new project license is asserted over the mixed imported tree. See [THIRD_PARTY.md](../THIRD_PARTY.md).
 
 ## Existing JMR BASIC project reuse
 
@@ -48,7 +48,7 @@ The remaining `reference/jmr-simulation/` Python hardware models and runtime fil
 - `rtl/board/mac_audio.sv` and `sim/test_audio.cpp`: new signed-sample pulse-density DAC and exact-density/reset tests. Analogue carrier validation is outstanding.
 - `rtl/board/ps2_mouse_host.sv` and `sim/test_mouse.cpp`: new native PS/2 host and device fixture based on the protocol references in the mouse wiring guide; no Altera controller source was imported.
 - `rtl/board/mac_vga.sv` and `sim/test_vga.cpp`: new monochrome framebuffer/scanout bridge and exhaustive synthetic-raster test. The 640x480 porch/sync constants follow the existing BASIC VGA implementation; source capture follows this project’s GUI raster convention.
-- `rtl/fat32_image.sv`: new fixed-size FAT32 BOOT.DSK sector mapper, using the existing JMR SPI controller. It follows the BASIC card workflow but does not copy its sequential text-file engine. Full file-chain mapping, fragmentation and bounds/error handling are local work.
+- `rtl/fat32_image.sv`: new fixed-size FAT32 catalogue and two-drive image sector mapper, using the existing JMR SPI controller. It follows the BASIC card workflow but does not copy its sequential text-file engine. Full file-chain mapping, fragmentation and bounds/error handling are local work.
 - `rtl/track_cache.sv`: one 8 KiB track cache, 400K zone geometry, refill/validity logic, 512-byte sector-write staging, SD request sequencing and final-acknowledgment/error handling. It uses the existing JMR SPI master and upstream decoded floppy requests.
 - `build.py` and `scripts/bootstrap_ghdl.sh`: local simulator source/build orchestration and tool bootstrap. GHDL, Verilator, compiler, Python, Tkinter and Pillow remain third-party tools/libraries.
 - `sim/test_cache.cpp`, `sim/gcr_test.sv`, `sim/test_gcr.cpp`, `sim/gcr_write_test.sv`, `sim/test_gcr_write.cpp`: integration test harnesses, payload checks and fault scenarios, using the credited RTL and SD model.
@@ -71,7 +71,7 @@ The distinguishing work is making the existing Mac RTL run as a standalone, smal
 
 New work: `mac_keyboard.sv`, `mac_joystick.sv`, `top_macintosh_a100t.sv`, digital input fixtures, build scripts, programmer image-selection wrapper and source-hash manifests. `jmr_joystick_engine.sv` is copied from BASIC; `jmr_i2c_master.sv` is adapted with two-stage input synchronizers. CSG324 pin assignments are reused from the tested BASIC constraints. Main RAM/ROM and track-cache structures were adjusted to infer Xilinx BRAM while preserving synchronous read latency.
 
-The browser subtree uses **Mini vMac**, principally Paul C. Pratt's work, through yksoft1's SDL2/Emscripten fork. It is not a new CPU emulator and not a JavaScript translation of our RTL. New UI, file/download handling, build and acceptance tooling surround that core. See [browser provenance and license](../web-emulator/THIRD_PARTY.md), complete included source and GPL-2.0 license. No Mac software is bundled.
+The browser subtree uses **Mini vMac**, principally Paul C. Pratt's work, through yksoft1's SDL2/Emscripten fork. It is not a new CPU emulator and not a JavaScript translation of our RTL. New UI, file/download handling, build and acceptance tooling surround that core. See [browser provenance and license](../web-emulator/THIRD_PARTY.md), complete included source and GPL-2.0 license. Runtime ROM/disk delivery is described above and in the browser notices.
 
 ## Shared RTL interface and multi-disk integration
 
