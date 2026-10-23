@@ -24,7 +24,7 @@ To restore the tested BASIC keyboard program when needed:
    Detection writes nothing. In the GUI, **Program keyboard bridge** writes the checksum-pinned BASIC keyboard image. The wrapper uses FTDI **channel A (`0`)**, 1 MHz and `--status-pin 4`, checks the single Lattice ID `012ba043`, and rechecks USB identity before writing. Keep those checks intact.
 5. After success, turn off and disconnect power before reinstalling the FPGA card. Fit carrier JP1 **pins 1–2** for keyboard input. Plug the keyboard into the carrier USB-A keyboard socket. Pins 2–3 select PC console; never bridge all three.
 
-The copied local image is `../keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit`. It is ignored by Git; on a fresh clone supply the matching existing image before using the programmer. Do not substitute the older `keyboard_usb.bit` or `keyboard.bit`.
+The copied local image is `../keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit`. It is stored in this private repository. Do not substitute the older `keyboard_usb.bit` or `keyboard.bit`.
 
 The Macintosh full-report firmware is separate and builds with `python3 scripts/build_keyboard.py` from the project root. Digital receiver/forwarder tests pass; physical Macintosh keyboard acceptance remains pending. Use the checked selector in [keyboard preparation](../../docs/KEYBOARD_AND_BOARDS.md) and preserve the BASIC recovery image.
 
@@ -59,7 +59,7 @@ Expect exactly the Artix-7 100T target, ID `0x3631093` (leading zero optional), 
 
 ## 4. Load the preserved working BASIC image
 
-A local recovery copy is provided with its checksum in `provenance.json`. It is copied from the working BASIC build, not rebuilt here. Bitstreams remain excluded from Git; keep the original BASIC project and obtain this exact image separately on a new clone.
+A local recovery copy is provided with its checksum in `provenance.json`. It is copied from the working BASIC build, not rebuilt here, and stored in this private repository. Keep the original BASIC project as the source of this exact image.
 
 ```bash
 cd /home/jonathan/Macintosh/hardware/programming

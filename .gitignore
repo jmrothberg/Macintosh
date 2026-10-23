@@ -1,12 +1,9 @@
-# Local copyrighted software and original downloaded archives
-/downloads/
-/roms/
-/disks/
+# Vivado/Verilator intermediates and local tools stay untracked.
+# The private repository includes the installed ROM, disks, download
+# archives and packaged bitstreams so a clone runs without collecting them.
 /previous-512k-research/
-# Vendor releases mix ROMs, disks and non-Artix bitstreams
-/source/**/releases/
-# Build outputs and local tools; retain HDL microcode .mem source files
-/build/
+/build/*
+!/build/bitstreams/
 /.Xil/
 *.bit
 *.bin
@@ -24,12 +21,13 @@
 *.vcd
 __pycache__/
 .DS_Store
-# Full checksums are local because they include the ignored asset tree
+# Checksums of the whole working tree, including generated intermediates
 /SHA256SUMS
 /INITIAL-DOWNLOAD-SHA256SUMS
 
 /.tools/
 *.state
+*.lock
 
 # Generated local microSD image packages
 /software/microsd*/
@@ -37,5 +35,48 @@ __pycache__/
 # Separate Sites deployment checkout
 /hosting/macintosh/
 
-# Curated 128K game media explicitly requested for this private repository
+# Extension rules above ignore these names everywhere. Re-include the
+# installed private assets, including files inside formerly ignored folders.
+!/roms/
+!/roms/**
+!/roms/**/*.rom
+!/roms/**/*.ROM
+
+!/disks/
+!/disks/**
+!/disks/**/*.dsk
+!/disks/**/*.img
+!/disks/**/*.image
+
+!/downloads/
+!/downloads/**
+!/downloads/**/*.bin
+!/downloads/**/*.dsk
+!/downloads/**/*.img
+!/downloads/**/*.image
+!/downloads/**/*.sit
+!/downloads/**/*.zip
+!/downloads/**/*.rom
+!/downloads/**/*.ROM
+!/downloads/**/*.dc42
+
 !/games/*.dsk
+
+!/build/bitstreams/**
+!/build/bitstreams/*.bit
+
+!/source/**/releases/
+!/source/**/releases/**
+!/source/**/releases/*.rom
+!/source/**/releases/*.ROM
+!/source/**/releases/*.dsk
+!/source/**/releases/*.zip
+!/source/**/releases/*.rbf
+!/source/**/releases/*.img
+!/source/**/releases/*.bin
+
+!/hardware/keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit
+!/hardware/programming/basic-recovery/*.bit
+
+# Session lock created while a simulator has the working card open.
+/disks/**/*.lock

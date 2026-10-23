@@ -29,7 +29,7 @@ This source is deliberately separate from the preserved BASIC firmware. Report m
 
 ## Copied programming program and instructions
 
-The exact existing files are in `hardware/keyboard/c3-basic-reference/`, with SHA-256 hashes and source commit in `hardware/keyboard/provenance.json`. Its programmer is unchanged and still accepts **only the existing BASIC image**. Its README is an archival copy, including old paths, relative image links and historical status text; use the local instructions here for this project. The existing image is copied locally but ignored by Git. A fresh clone must obtain that matching image separately; the programmer refuses a missing or different image.
+The exact existing files are in `hardware/keyboard/c3-basic-reference/`, with SHA-256 hashes and source commit in `hardware/keyboard/provenance.json`. Its programmer is unchanged and still accepts **only the existing BASIC image**. Its README is an archival copy, including old paths, relative image links and historical status text; use the local instructions here for this project. The existing image is stored in this private repository. The programmer refuses a missing or different image.
 
 For the **matching C3 board only**, the original procedure is:
 

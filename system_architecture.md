@@ -45,7 +45,7 @@ The RTL GUI uses a persistent writable FAT32 card file under `disks/working/`. T
 
 ## Build and acceptance
 
-`scripts/build_fpga.py --bitstream` targets xc7a100tcsg324-1, stages source/microcode/ROM, synthesizes, routes, checks timing/DRC and writes a local experimental image plus hashes. It never accesses hardware. Generated images containing ROM are ignored by Git.
+`scripts/build_fpga.py --bitstream` targets xc7a100tcsg324-1, stages source/microcode/ROM, synthesizes, routes, checks timing/DRC and writes a local experimental image plus hashes. It never accesses hardware. The packaged images containing ROM are stored in this private repository under `build/bitstreams/`.
 
 Physical bring-up is still pending. Preserve BASIC recovery, use temporary JTAG and dedicated test media first, and validate video, real keyboard packets, joystick click/hold, SD reads/writes and audio before persistent flash. RTL MacPaint save and final-core cold reopen pass with an exact drawing pixel match; the saved image also opens in the browser. See [application evidence](docs/RTL_MACPAINT_ACCEPTANCE.md). Native game insertion, Finder eject and reinsertion pass on a disposable repaired card; see [disk-exchange evidence](docs/RTL_DISK_EXCHANGE_ACCEPTANCE.md). See [readiness](docs/FPGA_READINESS.md), [issues](docs/ISSUES.md) and [code origins](docs/CODE_ORIGINS.md).
 

@@ -6,7 +6,7 @@ The source snapshot is from [MiSTer-devel/MacPlus_MiSTer](https://github.com/MiS
 
 The [upstream fx68k license](source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl/fx68k/LICENSE) and all file-level notices are preserved. No blanket license is asserted over the mixed upstream tree. Review applicable licenses before distributing a derivative. The preserved source snapshot is unmodified; adapted modules live separately in `rtl/`, with hashes in `docs/rtl-provenance.json`. MiSTer-specific host/platform logic is reference material for the Artix port, not proof that the project builds in Vivado.
 
-The upstream `releases/` directory remains local but is excluded from Git because it includes packaged ROMs, disk images and unrelated FPGA bitstreams. CPU microcode `.mem` files are source dependencies and remain tracked.
+The upstream `releases/` directory is tracked in this private repository. It includes packaged ROMs, disk images and non-Artix FPGA bitstreams from the pinned source archive. CPU microcode `.mem` files are source dependencies and remain tracked.
 
 ## Board reference copies
 
@@ -14,11 +14,11 @@ The upstream `releases/` directory remains local but is excluded from Git becaus
 
 ## Local archival software
 
-`roms/`, `disks/`, `downloads/` are intentionally Git-ignored. The original source/software archives remain available on the user’s computer. The five curated game disks under `games/` are explicitly tracked and retain their original authorship. A private repository is not treated as permission to redistribute copyrighted ROMs or commercial applications.
+`roms/`, `disks/` and `downloads/` are tracked in this private repository so a clone has the installed ROM, disks and original archives. The five curated game disks under `games/` retain their original authorship. Keeping this repository private is not permission to redistribute copyrighted ROMs or commercial applications.
 
 Sources include [Early Macintosh disk images](https://www.earlymacintosh.org/disk_images.html) and Macintosh Repository's [ROM archive](https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-) and [Dark Castle archive](https://www.macintoshrepository.org/3868-dark-castle). No redistribution license for these commercial assets has been verified.
 
-A new clone therefore needs separately supplied compatible ROM/disk files to run the current simulator. There is no automatic commercial-software downloader in this repository. Generated bitstreams that embed ROM bytes must also stay local.
+A clone includes the compatible ROM and disk files used by the current simulator. There is no automatic commercial-software downloader in this repository. Packaged bitstreams that embed ROM bytes are stored with the private repository; Vivado implementation output is not.
 
 ## JMR simulation reuse references
 

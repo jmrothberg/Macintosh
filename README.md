@@ -30,7 +30,7 @@ The local package is `build/bitstreams/`:
 - `Macintosh-Nexys-A7-100T.bit` — Digilent Nexys A7-100T.
 - `Macintosh-JMR-A100T-D3.bit` — repaired JMR D3 plug card on C3 carrier.
 
-The folder includes `SHA256SUMS`, source manifests and routed reports. These images are different: select the file for your board. No hardware has been programmed. Generated images contain the installed ROM and remain local.
+The folder includes `SHA256SUMS`, source manifests and routed reports. These images are different: select the file for your board. No hardware has been programmed. Generated images contain the installed ROM and are stored in this private repository.
 
 The [completion contract](docs/FPGA_COMPLETION.md) describes the shared browser/RTL experience, actual microSD file discovery, persistent Macintosh saves and the acceptance requirements for both boards. FPGA Downloads is unnecessary because saves already live on SD.
 
@@ -57,7 +57,7 @@ The script adds complete disk images, preserves existing files containing saves,
 
 The browser uses Mini vMac compiled to WebAssembly, with project-specific JavaScript menus, input handling and library delivery. The RTL uses fx68k and adapted Macintosh peripheral logic, with project-specific SD mapping/cache/writeback, board interfaces and simulation tools. Both execute original software; neither replaces Finder with a drawn imitation.
 
-A fresh clone requires separately supplied ROM/software assets. See [browser setup](web-emulator/README.md), [code origins](docs/CODE_ORIGINS.md) and [third-party notices](THIRD_PARTY.md). Original ROMs, generated bitstreams, working disks and downloaded source archives are excluded from Git.
+A clone of this private repository includes the original ROM, installed and working disks, packaged board bitstreams and downloaded source archives. See [browser setup](web-emulator/README.md), [code origins](docs/CODE_ORIGINS.md) and [third-party notices](THIRD_PARTY.md). Vivado and Verilator build intermediates stay out of Git and are recreated by the build scripts.
 
 For RTL builds, install Python 3, Tkinter/Pillow, Verilator, a C++17 compiler, make and GHDL. Vivado is required for FPGA implementation.
 
@@ -82,6 +82,7 @@ python3 scripts/test_multidisk_cache.py
 - `scripts/`, `software/`, `tests/`: build/media tools and tests.
 - `docs/`: current engineering guides and test evidence.
 - `source/`, `reference/`, `board-reference/`: pinned upstream and reused JMR sources.
-- `build/`, `.tools/`, `downloads/`, `hosting/`: local generated outputs, tools, inputs and publication checkout; not launch locations.
+- `downloads/`: original downloaded archives, tracked in this private repository.
+- `build/bitstreams/`: packaged board images. Other `build/` output, `.tools/` and `hosting/` stay local and are not launch locations.
 
 Start with [system architecture](system_architecture.md), [FPGA completion contract](docs/FPGA_COMPLETION.md), [keyboard/boards](docs/KEYBOARD_AND_BOARDS.md), [joystick](docs/JOYSTICK.md), and the [tested BASIC USB/JTAG procedure adapted for Macintosh](hardware/programming/README.md).

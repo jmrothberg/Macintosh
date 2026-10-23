@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+ <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+  <meta name="theme-color" content="#9cf">
+  <meta name="msapplication-navbutton-color" content="#9cf">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+ <meta name="viewport" content="width=device-width, initial-scale=1">
+ <meta name="GENERATOR" content="Rilybot AROS from RHTF">
+ <meta name="Author" content="Robert Munafo">
+ <meta name="format-detection" content="telephone=no">
+ <link rel="search" type="application/opensearchdescription+xml" title="mrob" href="/opensearch.xml">
+ <meta name="keywords" content="Orion, Space, Flight, Simulator" />
+ <meta name="description" content="Orion, the Space Flight Simulator -- Explore a wide variety of topics from large numbers to sociology at mrob.com" />
+ <meta name="x-rhtf-glname" content="orion" />
+ <link rel="shortcut icon" href="/favicon.ico" />
+ <title> Orion, the Space Flight Simulator at MROB </title>
+ <link rel="stylesheet" href="../../style.css" />
+ <link rel="canonical" href="http://www.mrob.com/pub/comp/orion.html">
+</head>
+
+<body >
+<div class="motd edtrl"><div class="mdbef0"></div><div class="mdbef1">mdbtxt1</div><div class="mdbef2">mdbtxt2</div><center><a href="#postmotd">Proceed to Safety</a></center></div><div class="mdspc edtrl"></div><a name="postmotd" class="edtrl"><div id="banner">
+<div id="topnav">
+<a href="../../pub/index.html">mrob</a>
+&nbsp;&nbsp;
+<a href="../../pub/ries/index.html">RIES</a> <a href="../../pub/math/numbers.html">Numbers</a> <a href="../../pub/math/largenum.html">Largenum</a> <a href="../../pub/math/nu-sequences.html">Sequences</a> <a href="../../pub/muency.html">Mandelbrot</a>
+&nbsp;&nbsp;
+<a href="xmorphia/index.html">Xmorphia</a>
+</div>
+  <div id="search">
+    <form action="https://www.google.com/search" style="display: inline; float:right">
+      <label for="q">Search:</label>
+      <input name="query" type="hidden" value="site:mrob.com" />
+      <input style="font-family:Palatino" name="q" id="q" size="15" value="" />
+      <input name="btnG" type="submit" value="Go" />
+    </form>
+  </div>
+</div>
+<div style="clear:both;"></div>
+<div id="content">
+<h1>Orion, the Space Flight Simulator&nbsp;&nbsp;&nbsp;&nbsp;</h1>
+<p class="a"><span class="k">Orion</span> was a flight simulator I created for the original 128K
+Macintosh in 1985. In order to get reasonable speed, the entire thing
+was written in assembly language, including most of the graphics<sup><a href="#fn_1">1</a></sup>.
+</p>
+
+<br /><p align="center"><img src="../../images/0-other/orion-1.jpg" alt="initial screen" title="initial screen" ><br /><i>initial screen</i></p><br />
+<p class="a">
+Across the bottom are flight controls and toggles to enable display of
+various features, such as names of stars and stars that would normally
+be too dim to see. You could also hide the menubar (going to true
+"full-screen mode") to make the experience a little more immersive.
+</p>
+
+<br /><p align="center"><img src="../../images/0-other/orion-2.jpg" alt="with grid, more stars and crescent Venus" title="with grid, more stars and crescent Venus" ><br /><i>with grid, more stars and crescent Venus</i></p><br />
+<p class="a">
+The program enabled orbiting planets, but substantial knowledge of
+orbital mechanics was needed because the program did not provide any
+automatic navigation functions. However, gravity was normally turned
+off, making the ship automatically "follow" the nearest object
+whenever you hit the Stop control button.
+</p>
+
+<p class="a">
+I continued Orion development for a few years, and the more recent versions
+properly handle different sized screens and color systems. Here it is running
+under MacOS 9.0.4:
+</p>
+
+<br /><p align="center"><img src="../../images/0-other/orion-3.jpg" alt="near another star, integrated help" title="near another star, integrated help" ><br /><i>near another star, integrated help</i></p><br />
+<p class="a">
+This image also shows the nearby star <a href="http://en.wikipedia.org/wiki/Ross_128">Ross 128</a> and an imaginary
+system of planets. All of the stars in Orion are real, including all
+stars within 10 parsecs of the Sun (that were known in the early
+1980s).
+</p>
+
+<p class="a">
+The help screens were integrated, so you could view the help pages and
+use the flight controls simultaneously. The little gray rectangles
+are hyperlinks going to other pages of the built-in help.
+</p>
+
+<p class="a">
+There was at least one "easter egg": If you flew near Pluto and
+positioned in such a way that Pluto was visible on-screen and was
+blocking the Sun, the game would send you through a wormhole to a
+randomly-selected star.<sup><a href="#fn_2">2</a></sup>
+</p>
+
+<br /><p align="center"><img src="../../images/0-other/orion-NUOP.jpg" alt="The NUOP Animation" title="The NUOP Animation" ><br /><i>The NUOP Animation</i></p><br />
+<p class="a"><h3 id="dl">Download</h3></p>
+
+<p class="a">
+Here is a binary: <a href="../binary/orion-1.82.bin">Orion 1.82.bin</a>. This is
+the Sep 3 1988 version, which should work on all versions of the
+"Classic" MacOS for 68K or PowerPC processors. It does not work in the
+"Classic environment" of MacOS X but runs fine in the Mini vMac,
+Basilisk II and SheepShaver emulators.
+</p>
+
+<p class="a"><hr />
+</p>
+
+<p class="a"><span class="b">Footnotes</span>
+</p>
+
+<p class="a"><a name="fn_1">
+<b>1 :</b> </a>
+ I wrote my own fillrect, plot single pixel, draw line (and
+dotted lines), fonts, and bitmap copy to screen; a few things like
+polygon fill for planet phases is still QuickDraw.
+</p>
+
+<p class="a"><a name="fn_2">
+<b>2 :</b> </a>
+ The phrase "Umbra Plutato, Nu Wop, Nu Wop!" was a
+<a href="http://dartmouth.edu">Dartmouth</a> inside joke referring to "Data potato
+du wop du wop!", an error message displayed by the "Avatar" smart
+terminal (used mainly for word-processing, but a stand-alone
+microcomputer in its own right.) The "Data potato" phrase was a quote
+from a full-page
+<a href="http://www.newyorker.com/magazine/1979/08/20/what-about-us">cartoon</a>
+by James Stevenson in the New Yorker magazine (1979 August 20, page 29).
+
+
+</p><hr>
+<span class="footer">
+<span class="s">Robert Munafo's home pages on <a href="https://aws.amazon.com">AWS</a> &nbsp;&nbsp;
+&copy; 1996-2024 Robert P. Munafo.</span>
+&nbsp;&nbsp; <a href="../../pub/personal.html">about</a> &nbsp;&nbsp; <a href="../../main-contact.html">contact</a>
+<br />
+<span class="s">This work is licensed under a Creative Commons
+Attribution-NonCommercial 4.0 International License.
+Details <a href="../../cc-license.html">here</a>.</span>
+</span>
+<br />
+<span class="s">This page was written in the "embarrassingly readable" markup language <a href="../../pub/rhtf/index.html">RHTF</a>, and was last updated on 2017 Apr 06.</span> <img src="../../images/symbols/rbot-16.png" alt=""  ><span style="font-size: small">s.27</span><br /></div>
+</body></html>
