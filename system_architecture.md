@@ -41,10 +41,28 @@ Finder comes from disk because the original ROM contains startup and Toolbox/OS 
 
 Use `scripts/prepare_microsd.py` to stage one prepared raw 409600-byte MFS image as BOOT.DSK, copy it to an MBR/FAT32 card root, then safely eject. Loose PC application files are not imported automatically. Resource forks and System/Finder must already be intact inside the image. [Detailed workflow](docs/MICROSD.md).
 
-The RTL GUI uses a separate writable raw image under disks/working by default. The browser uses a private in-memory disk and requires Download working disk after saving/quitting. Multiple drives, live disk switching and power-loss recovery are not implemented as user workflows.
+The RTL GUI uses a separate writable raw image under disks/working by default. The browser uses a private in-memory disk and requires Download working disk after saving/quitting. The browser supports two drives and live disk switching. The RTL/FPGA currently has one internal drive; multi-disk selection and power-loss recovery are not yet implemented there. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
 
 ## Build and acceptance
 
-The user's later completion/bitstream request advanced the project to experimental Vivado checks; the earlier multi-week soak is not fulfilled. `scripts/build_fpga.py --bitstream` targets xc7a100tcsg324-1, stages source/microcode/ROM, synthesizes, routes, checks timing/DRC and writes a local experimental image plus hashes. It never accesses hardware. Generated images containing ROM are ignored by Git.
+`scripts/build_fpga.py --bitstream` targets xc7a100tcsg324-1, stages source/microcode/ROM, synthesizes, routes, checks timing/DRC and writes a local experimental image plus hashes. It never accesses hardware. Generated images containing ROM are ignored by Git.
 
 Physical bring-up is still pending. Preserve BASIC recovery, use temporary JTAG and dedicated test media first, and validate video, real keyboard packets, joystick click/hold, SD reads/writes and audio before persistent flash. The RTL MacPaint write issue still requires application save/cold-boot/reopen acceptance. The browser has independently passed that sequence. See [readiness](docs/FPGA_READINESS.md), [issues](docs/ISSUES.md) and [code origins](docs/CODE_ORIGINS.md).
+
+## Target storage and interface
+
+```mermaid
+flowchart LR
+  Library[400K Macintosh disk images] --> Browser[HTML / JavaScript / Mini vMac WASM]
+  Library --> Copy[Normal file-copy script]
+  Copy --> Card[FAT32 microSD]
+  Card --> Catalogue[RTL directory discovery and drive mappings — required]
+  Catalogue --> Cache[SD sector and track cache]
+  Cache --> Mac[68000 / ROM / RAM / Macintosh peripherals]
+  Mac --> Video[Native Mac display plus shared RTL Disks menu — required]
+  Mac --> Save[Guest Save]
+  Save --> Cache
+  Cache --> Card
+```
+
+The same RTL storage and menu logic must run in the PC simulator before the two board builds. The Nexys target uses its 100 MHz oscillator, on-board USB-to-PS/2 keyboard bridge and VGA/microSD ports. The custom target uses its 25 MHz carrier clock and CH9350L/U3 UART keyboard bridge. Both use the joystick as initial mouse input. The browser Downloads menu exports in-memory images; the FPGA persists saves directly to SD and therefore does not need that menu.

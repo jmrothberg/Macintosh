@@ -14,7 +14,7 @@ The upstream `releases/` directory remains local but is excluded from Git becaus
 
 ## Local archival software
 
-`roms/`, `disks/`, `downloads/` and `previous-512k-research/` are intentionally Git-ignored. The original source/software archives remain available on the user's computer. A private repository is not treated as permission to redistribute copyrighted ROMs or commercial applications.
+`roms/`, `disks/`, `downloads/` are intentionally Git-ignored. The original source/software archives remain available on the user's computer. A private repository is not treated as permission to redistribute copyrighted ROMs or commercial applications.
 
 Sources include [Early Macintosh disk images](https://www.earlymacintosh.org/disk_images.html) and Macintosh Repository's [ROM archive](https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-) and [Dark Castle archive](https://www.macintoshrepository.org/3868-dark-castle). No redistribution license for these commercial assets has been verified.
 

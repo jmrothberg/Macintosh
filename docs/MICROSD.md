@@ -1,4 +1,21 @@
-# Easy software transfer: one BOOT.DSK file
+# microSD software transfer
+
+## Copy the installed library without replacing saves
+
+With the FPGA stopped, mount an MBR/FAT32 microSD card on your computer and run:
+
+```bash
+cd /home/jonathan/Macintosh
+python3 scripts/copy_disks.py /media/jonathan/YOUR_CARD
+```
+
+Use the actual mounted card path. The script does not format anything. It copies the default image as `BOOT.DSK` and other installed images as stable eight-character `.DSK` filenames in the card root. It prints each filename and its software label. Existing names are preserved, including modified images containing your saves. Safely eject the card afterward. You can also use an existing empty staging folder as the destination.
+
+**Current limit:** the existing FPGA controller boots only `BOOT.DSK`. Copying the other images does not make them selectable yet. Directory discovery, two mounted drives, safe eject and the on-screen Disks menu are specified in [FPGA completion contract](FPGA_COMPLETION.md) and remain required work.
+
+Macintosh Save writes files inside the mounted disk image. The finished FPGA path will persist those writes directly to microSD, so it will not need the browser's Downloads menu. The browser still needs Downloads because its modified disks live in browser memory. Loose PC application files cannot be copied into an image merely by putting them beside it.
+
+## Easy software transfer: one BOOT.DSK file
 
 **The card-loader RTL is implemented and tested in simulation. An experimental board build now exists; physical Macintosh operation remains unaccepted.** No physical card has been written or tested.
 
