@@ -1,0 +1,6 @@
+__pycache__/
+*.rom
+*.ROM
+*.dsk
+*.img
+*.bin

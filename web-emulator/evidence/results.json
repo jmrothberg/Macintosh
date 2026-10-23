@@ -1,0 +1,14 @@
+{
+  "date": "2026-10-22",
+  "tests": [
+    "128K full acceptance PASS",
+    "512K full acceptance PASS"
+  ],
+  "original_rom_sha256": "13fe8312cf6167a2bb4351297b48cc1ee29c523b788e58270434742bfeda864c",
+  "original_disk_sha256": "3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0",
+  "downloaded_disk_sha256": {
+    "/tmp/mac-browser-saved.dsk": "b53d0256f3ec2645ec4f577a2d7a3ef7ac84af065568a7946e2fc40aaf7e9d79",
+    "/tmp/mac-browser-test/saved.dsk": "011b4193cc9d5197a1c6427f7b281a7226e4633d3368251d64717f42a00f62d5",
+    "/tmp/mac-browser-test512/saved.dsk": "48ba719ce8f2061d26d4f8eeef2b0e3889ad808055941c0bc427bcb0c02f904e"
+  }
+}
