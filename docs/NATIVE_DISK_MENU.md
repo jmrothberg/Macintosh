@@ -40,3 +40,12 @@ the menu alone, with no extra BRAM. Pre-route internal timing slack is +20.673 n
 at 32.5 MHz; full-board routed timing is a separate check.
 
 ![Native RTL overlay component raster](../web-emulator/evidence/native-about-overlay.png)
+
+## Integrated GUI evidence
+
+The final core displays actual FAT32 labels and mounted checks, and refuses a replacement when both drives are occupied. MacPaint File → Quit removes its palettes and Finder’s regular menu bar returns. See [integration evidence](evidence/rtl-native-integration.json).
+
+![Actual native catalogue](evidence/rtl-native-catalogue.png)
+![Occupied-drive protection](evidence/rtl-native-occupied.png)
+
+Full guest game recognition/eject/reinsert is **not yet accepted**: the GUI server received SIGTERM while an insertion waited for the guest disk motor to become idle. The process produced no RTL error report; the external termination cause is unknown. This is an incomplete check, not a passed result. Component mount/eject/isolation tests pass separately.

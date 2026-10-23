@@ -1,0 +1,53 @@
+{
+  "core_sha256": "970784c02a2d079f5a749f9b40182aa46634fc858997cc00f94cf74a3f1c51d3",
+  "passed": [
+    "Actual FAT32 catalogue labels and mounted checks shown by native RTL menu",
+    "Native selection with two occupied drives refuses replacement",
+    "Final-core MacPaint File Quit removes its window and palettes",
+    "Original Finder menu bar reappears after Quit"
+  ],
+  "not_completed": [
+    "Guest Finder game-disk recognition, eject and reinsertion",
+    "Actual guest About Finder logo observation",
+    "Physical board testing"
+  ],
+  "interruption": {
+    "server_exit_code": 143,
+    "signal": "SIGTERM",
+    "diagnostic_log_bytes": 0,
+    "cause": "Unknown external termination; periodic session polling did not prevent it. No RTL error report was produced.",
+    "last_status": {
+      "running": true,
+      "disks": [
+        {
+          "index": 0,
+          "name": "Write & Paint",
+          "filename": "BOOT    DSK",
+          "drive": 0
+        },
+        {
+          "index": 1,
+          "name": "Missile & Orion",
+          "filename": "DISK0001DSK",
+          "drive": null
+        }
+      ],
+      "inserted": [
+        true,
+        false
+      ],
+      "busy": false,
+      "error": null,
+      "detail": "STATUS cycles=1888511024 frames=3487 addr=40dd82 halted_n=1 track=0 ready=1 sd=9 reads=11128 writes=30 fills=84 core_menu=1 motor=1 drive0=0 drive1=255 cursor_x=361 cursor_y=50",
+      "cursor": {
+        "x": 361,
+        "y": 50
+      },
+      "core_menu": true,
+      "overflow": false,
+      "storageBusy": false,
+      "inputBusy": false
+    }
+  },
+  "scope": "Menu screenshots are actual final-core raster, not synthetic unit renders. Pending insertion was waiting for disk motor idle; no successful mount claim."
+}
