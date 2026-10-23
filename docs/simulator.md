@@ -27,3 +27,16 @@ python3 -m unittest discover -s tests -q
 The backend protocol includes RUN, STATUS, FRAME, MOUSE, KEY, PEEK, CATALOG, INSERT, RESCAN, RESET and QUIT. Observation commands do not advance time. INSERT/RESCAN must be accepted while the selected media is ejected and storage idle. CATALOG reports the actual RTL directory entries. FRAME includes the synthesizable menu.
 
 Build logs are under `build/`; current acceptance boundaries are in [FPGA completion](FPGA_COMPLETION.md) and [open issues](ISSUES.md). Software-emulator save tests are independent evidence, not RTL proof.
+
+## Long acceptance runs on Linux
+
+For a long automated GUI test, a temporary user service keeps the server independent of a terminal/tool session. Build the FAT32 backend first and create a disposable card using the [fixture command](MICROSD.md#test-the-same-path-locally). From the repository root:
+
+```bash
+systemd-run --user --collect --unit=macintosh-rtl-acceptance \
+  --working-directory="$PWD" /usr/bin/python3 scripts/serve_rtl.py \
+  --card "$PWD/build/test-card.img" --port 8090
+systemctl --user status macintosh-rtl-acceptance
+```
+
+Open `http://127.0.0.1:8090/rtl.html`. This is a transient test service, not an installed boot service. Do not share its writable card with another simulator. After saving/quitting and letting disk activity finish, stop it with `systemctl --user stop macintosh-rtl-acceptance`. Its card file persists for a cold-reopen check. Diagnostic logs are per-card files under `build/rtl-*.log`; the GUI input helper is documented in [MacPaint acceptance](RTL_MACPAINT_ACCEPTANCE.md).
