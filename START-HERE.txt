@@ -1,6 +1,9 @@
 MACINTOSH — RUN IT HERE
 
-Open a terminal in this folder and run:
+Double-click Start Macintosh.desktop and choose Launch/Allow Launching if asked.
+It starts the local server and opens the browser.
+
+Or open a terminal in this folder and run:
     ./run_browser.sh
 
 The browser opens automatically at http://127.0.0.1:8088.
@@ -15,7 +18,7 @@ WHERE THINGS ARE
   games/          Numbered game disks, pictures and a short play guide.
   disks/          Startup disks and RTL working copies.
   roms/           Original Macintosh ROM.
-  web-emulator/   Fast browser emulator source.
+  web-emulator/   Browser SOURCE files (HTML needs the launcher/server).
   docs/           FPGA status, microSD instructions and engineering notes.
   rtl/, sim/      FPGA circuit and circuit simulator source.
   build/          Generated circuit simulator and experimental FPGA build.
@@ -25,3 +28,7 @@ The experimental FPGA bitstream has passed implementation timing checks;
 physical Macintosh operation on the board is not yet verified.
 
 README.md has full instructions and the online emulator link.
+
+Do not start by double-clicking web-emulator/index.html or 512.html.
+Use Start Macintosh.desktop or run_browser.sh. The default is the original 128K.
+For optional 512K, run the launcher first, then open http://127.0.0.1:8088/512.html.

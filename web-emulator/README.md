@@ -9,7 +9,7 @@ cd /home/jonathan/Macintosh
 ./run_browser.sh
 ```
 
-The launcher opens **http://127.0.0.1:8088** automatically. Keep its terminal open. The original Macintosh 128K boots automatically using the installed ROM and startup disk. The page shows only the Mac screen, including the actual ROM startup graphics. The two additional menus appear only when the guest's normal menu bar is visible.
+Double-click **Start Macintosh.desktop** in the project folder, or use the terminal command above. The launcher opens **http://127.0.0.1:8088** automatically. Repeated launches reuse the running server. Direct file opens of `index.html` or `512.html` show a launch guide; those source pages require HTTP to boot. Keep its terminal open. The original Macintosh 128K boots automatically using the installed ROM and startup disk. The page shows only the Mac screen, including the actual ROM startup graphics. The two additional menus appear only when the guest's normal menu bar is visible.
 
 Default files:
 

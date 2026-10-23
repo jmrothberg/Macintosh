@@ -24,6 +24,13 @@ DEFAULT_ROM = ROOT.parent / 'roms/Macintosh-128K-28BA61CE.rom'
 class Handler(SimpleHTTPRequestHandler):
     def send_head(self):
         path = urlsplit(self.path).path
+        if path == '/local-server.json':
+            data = b'{"application":"jmr-macintosh"}'
+            self.send_response(200)
+            self.send_header('Content-Type', 'application/json')
+            self.send_header('Content-Length', str(len(data)))
+            self.end_headers()
+            return io.BytesIO(data)
         if path == '/local-default.rom' or path == '/local-library.json' or path.startswith('/local-disks/'):
             # The convenience endpoint is for this computer, even if the user
             # deliberately binds the static app to a LAN interface.
@@ -68,6 +75,18 @@ def main():
     try:
         server = ThreadingHTTPServer((args.bind, args.port), partial(Handler, directory=str(ROOT)))
     except OSError as error:
+        if args.open:
+            from urllib.request import urlopen
+            try:
+                with urlopen(url + '/local-server.json', timeout=2) as response:
+                    existing = json.load(response)
+                if existing.get('application') == 'jmr-macintosh':
+                    import webbrowser
+                    webbrowser.open(url)
+                    print(f'Macintosh is already running: {url}', flush=True)
+                    return
+            except (OSError, ValueError):
+                pass
         parser.exit(1, f'Cannot start local emulator: {error}. If it is already running, open {url}.\n')
     print(f'Open {url} — Ctrl-C stops the server', flush=True)
     if args.open:

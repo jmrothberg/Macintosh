@@ -12,7 +12,7 @@ An original Macintosh 128K RTL integration for the **XC7A100T-1CSG324C Artix-7 p
 
 ![Actual original-ROM Happy Mac startup, with no browser controls](web-emulator/evidence/original-startup.png)
 
-For local use, run the launcher below; opening `index.html` directly or using a generic HTTP server does not provide the local ROM/library endpoints. Keep the launcher terminal open.
+For local use, double-click **Start Macintosh.desktop** (Linux; allow launching if asked), or run the launcher below; opening `index.html` directly or using a generic HTTP server does not provide the local ROM/library endpoints. Keep the launcher terminal open.
 
 ```bash
 cd /home/jonathan/Macintosh

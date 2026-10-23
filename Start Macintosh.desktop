@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Start Macintosh
+Comment=Run JMR's Macintosh in your Browser with the installed ROM and disks
+Exec=/home/jonathan/Macintosh/run_browser.sh
+Path=/home/jonathan/Macintosh
+Terminal=true
+Icon=computer
+Categories=Game;Emulator;
