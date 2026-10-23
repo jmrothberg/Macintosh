@@ -33,3 +33,6 @@ __pycache__/
 
 # Generated local microSD image packages
 /software/microsd*/
+
+# Separate Sites deployment checkout
+/hosting/macintosh/

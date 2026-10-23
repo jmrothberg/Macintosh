@@ -10,15 +10,16 @@
   "source_changes": [
     "Generated config: -t lx64 -api sd2 -m 128K",
     "OSGLUSD2.c and PROGMAIN.c: emscripten_sleep replaces obsolete sleep_with_yield",
-    "OSGLUSD2.c: fflush after completed browser disk write"
+    "OSGLUSD2.c: fflush after completed browser disk write",
+    "OSGLUSD2.c: exported BrowserDiskDrive and BrowserInsertDisk for guest-controlled two-drive live insertion; no forced ejection"
   ],
   "sha256": {
-    "vendor/mac512.js": "f4e7d939c00e1a6253cee769a1b4cfff8fdeb2c20bf5393cd077fdc1c8c7bee1",
-    "vendor/mac512.wasm": "73a6d84a3e3f937c8854a692312552556bb8ac9d7fdc5fb683139377e6e1a9a6",
+    "vendor/mac512.js": "38a1b2c537629e4e452ed1111b8498f7cffa77255c7ffd5b3a0f272c2fb15c91",
+    "vendor/mac512.wasm": "b1953c1779d5b6a365ac838416f4c88b1b8b8e3f551f304e68d31274989ff878",
     "vendor/SDL-LICENSE.txt": "9b9e1764f06701bcf7ce21e942c682d5921ba0900c6fca760321b1c8837a9662",
     "vendor/EMSCRIPTEN-LICENSE.txt": "620a78084fc7ca97c0b5dea9abf891f3ffcadfdbf305276f099c9c4e12fc1d86",
-    "vendor/mac128.js": "4fb0df2e9f7c4a3667752b12cf73381b99fc1c3336cfa842c5c43a5137e7281c",
-    "vendor/mac128.wasm": "0e7602695c9544b049e64e62b9ba989fea2cc4c2926cfc0ef43269626d4325d7",
+    "vendor/mac128.js": "1d5dedee2b4311605021f58266f1611c692fd3ebc653f6f89d389ce9d68a6af5",
+    "vendor/mac128.wasm": "aae8c17c281c0e86fe6497b50c6a018ebb2c88a033961e970e6f7c35831bdd86",
     "vendor/cfg512/STRCONST.h": "a29b770a39e37ebd9d43a92f68d10511b54fe7a6e5818c89d9097369c9937d9b",
     "vendor/cfg512/EMCONFIG.h": "a343d14c85575cddf0263db99c9536059bdae135a06ac310be8b8aa8a144fd15",
     "vendor/cfg512/CNFGRAPI.h": "e93d927a584d06616fe775ce961d8c828bd9512da2ba40da4e1d3bddf3e17f2e",
@@ -64,7 +65,7 @@
     "vendor/setup/BLDUTIL4.i": "27a93d09539b88e474dcc99f914bb048baa4f1c1ca186fcfece0148ef50ca1aa",
     "vendor/setup/BLDUTIL3.i": "c54dda76694914cb289e4257c21ab24f50355caa0996e996ef03cd0cf03cda63",
     "vendor/src/PROGMAIN.c": "6acc00ec72c07cf72050c42ae5b7f3b808863ec29c92522f3caaefd22dddb2df",
-    "vendor/src/OSGLUSD2.c": "9ee304404afebf99c730d52658634193f01d7b1494c5f1884d62662f399b0bbb",
+    "vendor/src/OSGLUSD2.c": "6540c517c45d52c93833cc3eceae28d2b4b8adf819a1716ab5e1de48fc24a046",
     "vendor/src/main.r": "b34151f47fe42710260d67098377a74571c17fe00b1cff411b454da95be137cf",
     "vendor/src/VIDEMDEV.h": "f3390cda3251e0c277f1c87ef72ca67e68bed28042c932e705164977dd5d8dd0",
     "vendor/src/VIDEMDEV.c": "c5f2bea90d2525b0a255ca09e7b05617a5bc4c5bbe6ba45b4a938d148b547649",

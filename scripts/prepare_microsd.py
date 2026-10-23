@@ -3,6 +3,7 @@
 import argparse
 import hashlib
 import json
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -33,10 +34,10 @@ def prepare(image: Path, output: Path, raw: bool = False) -> Path:
     }
     (output / 'manifest.json').write_text(json.dumps(manifest, indent=2) + '\n')
     (output / 'README.txt').write_text(
-        'PREPARATION ONLY — NO FPGA BITSTREAM IS READY\n\n'
+        'EXPERIMENTAL MACINTOSH — PHYSICAL ACCEPTANCE PENDING\n\n'
         + ('Raw mode: image bytes belong at physical SD LBA 0.\n' if raw else
            'Copy BOOT.DSK to the root of a normal MBR/FAT32 microSD card.\n'
-           'Safely eject the card. Future board build must enable FAT32_CARD=1.\n'
+           'Safely eject the card. The Macintosh board build enables FAT32_CARD=1.\n'
            'Programs are inside BOOT.DSK; loose host applications are not imported.\n')
         + 'No physical card was written. See docs/MICROSD.md.\n'
           'No ROM is included. ROM is initialized by the build.\n'
@@ -46,12 +47,16 @@ def prepare(image: Path, output: Path, raw: bool = False) -> Path:
 
 def main():
     p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument('--image', type=Path, required=True, help='Quiescent raw 400KiB MFS boot disk')
+    selection = p.add_mutually_exclusive_group()
+    selection.add_argument('--image', type=Path, help='Override the shared default with a quiescent raw 400KiB MFS disk')
+    selection.add_argument('--software', help='Installed disk ID; omit to use the shared default')
     p.add_argument('--output', type=Path, default=ROOT / 'software/microsd', help='New staging directory; must not already exist')
     p.add_argument('--raw', action='store_true', help='Legacy raw-LBA staging instead of ordinary BOOT.DSK copy')
     args = p.parse_args()
     try:
-        result = prepare(args.image, args.output, raw=args.raw)
+        sys.path.insert(0, str(ROOT))
+        from mac_software import disk_path
+        result = prepare(args.image or disk_path(args.software), args.output, raw=args.raw)
     except (ValueError, OSError) as exc:
         p.exit(1, f'Cannot prepare image: {exc}\n')
     print(f'Prepared {result}\nNo physical card was written. See docs/MICROSD.md.')

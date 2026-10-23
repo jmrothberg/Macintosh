@@ -9,22 +9,24 @@ cd /home/jonathan/Macintosh/web-emulator
 python3 serve.py
 ```
 
-Open **http://127.0.0.1:8088** in Chrome or Firefox. Choose:
+Open **http://127.0.0.1:8088** in Chrome or Firefox. The local server automatically loads `../roms/Macintosh-128K-28BA61CE.rom` in both modes. The default boot disk is selected automatically; choose 128K or 512K RAM before starting. The ROM picker remains available to override it or when the default is missing.
+
+Default files:
 
 - ROM: `../roms/Macintosh-128K-28BA61CE.rom`
-- Disk: `../disks/MacWrite-1.0-MacPaint-1.0.dsk`
+- Disk: `../disks/library/write-paint-missile.dsk`
 
-Click **Start Macintosh**, double-click the Write/Paint disk, then double-click MacPaint or MacWrite. The server serves only this directory. The file picker reads files locally into browser memory; no upload endpoint, telemetry, remote dependency, or external account is used. Original files are never modified.
+Click **Start**, double-click the **Write & Paint** disk, then double-click MacPaint or MacWrite. The server serves this directory plus the configured local ROM and disk-library endpoints for loopback clients. It does not expose the parent ROM/disk directories. The file picker reads files locally into browser memory; no upload endpoint, telemetry, remote dependency, or external account is used. Original files are never modified.
 
-For a static web host, copy this folder (including `vendor/mac128.js` and `vendor/mac128.wasm`) to its document root. Serve `.wasm` as `application/wasm`. No special cross-origin isolation or backend is required. Users supply their own files through the picker. Do not upload proprietary ROMs or software with the site. No public deployment was performed.
+The hosted edition packages the configured default ROM and disks as static assets, so visitors do not need to find files. `scripts/prepare_site.py --output NEW_DIRECTORY --url SITE_URL` assembles that edition, including social-preview metadata and the original startup screenshot. Serve `.wasm` as `application/wasm`; no special cross-origin isolation or backend is required. Copying only the Git-tracked web folder without those local assets leaves the manual file pickers available.
 
 ## Mouse, keyboard and saving
 
 Click inside the display. The computer mouse controls the Mac pointer; hold the left button to draw or drag. Keyboard events include key releases and modifiers. Alt maps to Command; Windows/Meta maps to Option. Control opens Mini vMac's own control menu. Browser/OS shortcuts may intercept some combinations.
 
-The boot disk is writable **in memory**, not read-only. Save and quit within the Mac application, wait for Finder, then click **Download working disk**. Keep that downloaded `.dsk` and select it next time. Closing/reloading the page without downloading loses changes. Browser download does not force a Mac application to save an unsaved document. This implementation intentionally avoids invisible persistent storage or overwriting the source disk.
+The boot disk is writable **in memory**, not read-only. Save and quit within the Mac application, wait for Finder, then open **Save disks, load files & help** and click **Download selected disk**. Keep that downloaded `.dsk` and select it next time. Closing/reloading the page without downloading loses changes. Browser download does not force a Mac application to save an unsaved document. This implementation intentionally avoids invisible persistent storage or overwriting the source disk.
 
-To change disks, download first and reload. This first build accepts one raw 409600-byte disk at startup; live disk swapping and larger images are not exposed. MacPaint Close leaves its tool palettes; File → Quit returns to Finder.
+To play games, select **Missile & Orion** in the single disk picker and click **Insert**. It mounts in the second drive without restarting the Macintosh. Keep **Write & Paint**, the boot/system disk, inserted: Finder may refuse to eject it because the system is using it. To replace the software disk, quit its application, select its icon in Finder and choose **File → Eject**, then select another disk and click **Insert**. Previously inserted disks remain in the same picker as working copies; **Reinsert** reuses their changed bytes. **Already inserted** means no action is needed. There is no forced eject. Both drives accept raw 409600-byte images. Download selected or all working copies (one ZIP) from the collapsed tools panel before closing the page. MacPaint Close leaves its tool palettes; File → Quit returns to Finder.
 
 ## Compatibility and speed
 
@@ -49,9 +51,9 @@ flowchart LR
 
 ## Source, license and rebuilding
 
-The entire web-emulator subtree is distributed under **GPL-2.0-only**; see [LICENSE](LICENSE). Mini vMac is principally Paul C. Pratt's work; this SDL2/Emscripten fork is from [yksoft1/minivmac-em](https://github.com/yksoft1/minivmac-em), pinned at `c8561015d9679572c507b276eec78eb29474f1f3`. Full core sources, configuration generator and generated 128K configuration are included in `vendor/src`, `vendor/setup`, and `vendor/cfg`. Original copyright notices are preserved.
+The emulator integration and Mini vMac code are distributed under **GPL-2.0-only**; see [LICENSE](LICENSE). Mini vMac is principally Paul C. Pratt's work; this SDL2/Emscripten fork is from [yksoft1/minivmac-em](https://github.com/yksoft1/minivmac-em), pinned at `c8561015d9679572c507b276eec78eb29474f1f3`. ROMs, System/Finder, MacPaint, MacWrite and other packaged media retain their original rights and are not relicensed under GPL. Full core sources, configuration generator and generated 128K configuration are included in `vendor/src`, `vendor/setup`, and `vendor/cfg`. Original copyright notices are preserved.
 
-Our new work is the file-picker UI, safe local-only server, download workflow, reproducible build command, tests and documentation. Core adaptations replace obsolete `emscripten_sleep_with_yield` with modern `emscripten_sleep` (Asyncify), and flush completed disk writes so browser downloads see them. The 128K configuration was generated with the upstream tool using `-t lx64 -api sd2 -m 128K`; its fixed-width C integer types are compatible with the wasm32 compilation. No Mac ROM or applications are compiled into the module.
+Our new work is the file-picker UI, safe local-only server, download workflow, reproducible build command, tests and documentation. Core adaptations replace obsolete `emscripten_sleep_with_yield` with modern `emscripten_sleep` (Asyncify), flush completed disk writes so browser downloads see them, and expose insertion/status APIs for two guest-controlled drives. The new JavaScript retains ejected working copies and exports an uncompressed ZIP with CRC32 checksums. The 128K configuration was generated with the upstream tool using `-t lx64 -api sd2 -m 128K`; its fixed-width C integer types are compatible with the wasm32 compilation. No Mac ROM or applications are compiled into the module.
 
 Built with **Emscripten 3.1.74** and its SDL2 port. Install/activate that SDK using the [official Emscripten SDK](https://github.com/emscripten-core/emsdk), then:
 
@@ -64,6 +66,13 @@ The generated JavaScript/WebAssembly are included, so normal users do not need a
 
 ## Optional 512K machine
 
-Use the **512K mode** link above the title, or open `512.html`. This is the same original-ROM machine with 512 KiB RAM, generated by upstream `-m 128K -mem 512K`. It still uses the 64 KiB original ROM and raw 400K disks. This removes the 128K memory ceiling for compatible software, but does not make newer Mac software universally compatible. Dark Castle itself has not been tested in this browser build. Download your working disk before switching modes.
+Choose **512K RAM** before starting, or open `512.html`. The selector becomes a compact model label after boot. This is the same original-ROM machine with 512 KiB RAM, generated by upstream `-m 128K -mem 512K`. It still uses the 64 KiB original ROM and raw 400K disks. This removes the 128K memory ceiling for compatible software, but does not make newer Mac software universally compatible. Dark Castle itself has not been tested in this browser build. Download your working disk before switching modes.
 
 Rebuild it with `./build.sh 512`; the default `./build.sh` builds 128K. Both configurations and binaries are included.
+
+
+### Compact interface and updated disk names
+
+![Two disks in Finder, compact desktop interface](evidence/live-disks-desktop.png)
+
+The one disk picker combines the installed library and this session’s working copies. Downloads, local file overrides, and detailed help are under **Save disks, load files & help**. If an already-open session still shows the old Write/Paint names, download your work and refresh once to load the corrected master images. Routine software disk changes do not require refresh.

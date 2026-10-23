@@ -1,13 +1,69 @@
 #!/usr/bin/env python3
-"""Serve only this app, never the parent ROM/disk directories."""
+"""Serve the app and one explicit local ROM; never expose parent directories."""
 from http.server import ThreadingHTTPServer, SimpleHTTPRequestHandler
 from functools import partial
 from pathlib import Path
+from urllib.parse import urlsplit
 import argparse
-parser = argparse.ArgumentParser()
-parser.add_argument('--port', type=int, default=8088)
-parser.add_argument('--bind', default='127.0.0.1')
-a = parser.parse_args()
-root = Path(__file__).resolve().parent
-print(f'Open http://{a.bind}:{a.port} — Ctrl-C stops the server', flush=True)
-ThreadingHTTPServer((a.bind, a.port), partial(SimpleHTTPRequestHandler, directory=str(root))).serve_forever()
+import io
+import ipaddress
+import json
+import sys
+
+ROOT = Path(__file__).resolve().parent
+sys.path.insert(0, str(ROOT.parent))
+if (ROOT.parent / 'mac_software.py').exists():
+    from mac_software import disk_path, installed_disks, library
+else:
+    def library(): return '', []
+    def installed_disks(): return []
+    def disk_path(key): raise ValueError('No local disk library')
+DEFAULT_ROM = ROOT.parent / 'roms/Macintosh-128K-28BA61CE.rom'
+
+class Handler(SimpleHTTPRequestHandler):
+    def send_head(self):
+        path = urlsplit(self.path).path
+        if path == '/local-default.rom' or path == '/local-library.json' or path.startswith('/local-disks/'):
+            # The convenience endpoint is for this computer, even if the user
+            # deliberately binds the static app to a LAN interface.
+            if not ipaddress.ip_address(self.client_address[0]).is_loopback:
+                self.send_error(404)
+                return None
+            content_type = 'application/octet-stream'
+            try:
+                if path == '/local-library.json':
+                    default, _ = library()
+                    disks = [{'id': e['id'], 'label': e['label'], 'programs': e.get('programs', []),
+                              'url': '/local-disks/' + e['id'] + '.dsk'} for e in installed_disks()]
+                    data = json.dumps({'default': default, 'disks': disks}).encode()
+                    content_type = 'application/json'
+                elif path == '/local-default.rom':
+                    data = DEFAULT_ROM.read_bytes()
+                    if len(data) != 65536:
+                        raise ValueError('Local ROM must be 64 KiB')
+                else:
+                    key = path.removeprefix('/local-disks/').removesuffix('.dsk')
+                    data = disk_path(key).read_bytes()
+                    if len(data) != 409600 or data[:2] != b'LK' or data[1024:1026] != bytes.fromhex('d2d7'):
+                        raise ValueError('Expected a bootable 400K MFS disk')
+            except (OSError, ValueError, KeyError):
+                self.send_error(404, 'Local default unavailable; use the file picker')
+                return None
+            self.send_response(200)
+            self.send_header('Content-Type', content_type)
+            self.send_header('Content-Length', str(len(data)))
+            self.send_header('Cache-Control', 'no-store')
+            self.end_headers()
+            return io.BytesIO(data)
+        return super().send_head()
+
+def main():
+    parser = argparse.ArgumentParser()
+    parser.add_argument('--port', type=int, default=8088)
+    parser.add_argument('--bind', default='127.0.0.1')
+    args = parser.parse_args()
+    print(f'Open http://{args.bind}:{args.port} — Ctrl-C stops the server', flush=True)
+    ThreadingHTTPServer((args.bind, args.port), partial(Handler, directory=str(ROOT))).serve_forever()
+
+if __name__ == '__main__':
+    main()

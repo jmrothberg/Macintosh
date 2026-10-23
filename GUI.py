@@ -187,12 +187,19 @@ def prepare_working_disk(source,macpaint=False,working_dir=None):
     return working
 
 def main():
+    from mac_software import disk_path, installed_disks
     p=argparse.ArgumentParser()
-    p.add_argument('--disk',type=Path,default=ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk')
+    selection=p.add_mutually_exclusive_group()
+    selection.add_argument('--disk',type=Path,help='Override the shared default with your own disk image')
+    selection.add_argument('--software',help='Installed software disk ID (see --list-software)')
+    p.add_argument('--list-software',action='store_true')
     p.add_argument('--attach-server',type=int,help=argparse.SUPPRESS)
     p.add_argument('--macpaint',action='store_true',help='Use a separate working disk with MacPaint as the startup application')
     args=p.parse_args()
-    try:working=prepare_working_disk(args.disk,args.macpaint)
+    if args.list_software:
+        for entry in installed_disks():print(entry['id']+' — '+entry['label'])
+        return
+    try:working=prepare_working_disk(args.disk or disk_path(args.software),args.macpaint)
     except (OSError,ValueError) as error:p.error(str(error))
     App(working,args.attach_server).run()
 

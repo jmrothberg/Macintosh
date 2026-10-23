@@ -233,6 +233,9 @@ LOCALPROC NativeStrFromCStr(char *r, char *s)
 #endif
 
 LOCALVAR MyFilePtr Drives[NumDrives]; /* open disk image files */
+#ifdef EMSCRIPTEN
+LOCALVAR char BrowserDrivePaths[NumDrives][256];
+#endif
 
 LOCALPROC InitDrives(void)
 {
@@ -337,6 +340,9 @@ LOCALFUNC blnr Sony_Insert0(MyFilePtr refnum, blnr locked,
 
 		{
 			Drives[Drive_No] = refnum;
+#ifdef EMSCRIPTEN
+            snprintf(BrowserDrivePaths[Drive_No], 256, "%s", drivepath);
+#endif
 			DiskInsertNotify(Drive_No, locked);
 
 			IsOk = trueblnr;
@@ -368,6 +374,28 @@ LOCALFUNC blnr Sony_Insert1(char *drivepath, blnr silentfail)
 	}
 	return falseblnr;
 }
+
+/* Browser operations never force-eject a disk. Guest Eject closes/flushed files. */
+#ifdef EMSCRIPTEN
+EMSCRIPTEN_KEEPALIVE int BrowserDiskDrive(const char *path)
+{
+    tDrive i;
+    for (i = 0; i < NumDrives; ++i) {
+        if (vSonyIsInserted(i) && strcmp(BrowserDrivePaths[i], path) == 0)
+            return (int)i;
+    }
+    return -1;
+}
+EMSCRIPTEN_KEEPALIVE int BrowserInsertDisk(const char *path)
+{
+    tDrive freeDrive;
+    int existing = BrowserDiskDrive(path);
+    if (existing >= 0) return existing;
+    if (!path || strlen(path) >= 256 || !FirstFreeDisk(&freeDrive)) return -1;
+    if (!Sony_Insert1((char *)path, trueblnr)) return -2;
+    return BrowserDiskDrive(path);
+}
+#endif
 
 LOCALFUNC tMacErr LoadMacRomFrom(char *path)
 {

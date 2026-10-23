@@ -2,40 +2,184 @@
 'use strict';
 const machine = location.pathname.endsWith('512.html') ? '512K' : '128K';
 const $ = id => document.getElementById(id);
+let loading = false;
 let running = false, ready = false, diskName = 'Macintosh-working.dsk';
+let defaultRom = null;
+const workingDisks = [];
+let diskSerial = 0;
+function showReady() {
+  if (ready && !running) $('status').textContent = defaultRom
+    ? ($('library').value ? 'Ready. ROM and boot disk selected. Click Start Macintosh.' : 'Ready. Your local ROM is loaded. Choose a boot disk, then start.')
+    : 'Ready. Choose a ROM and a boot disk, then start.';
+}
+const defaultRomLoaded = (async () => {
+  try {
+    const response = await fetch('local-default.rom', {cache: 'no-store'});
+    if (!response.ok) throw Error('No local ROM');
+    const bytes = new Uint8Array(await response.arrayBuffer());
+    if (bytes.length !== 65536) throw Error('Invalid local ROM');
+    defaultRom = bytes;
+    $('rom-default').textContent = 'Original Macintosh ROM loaded automatically.';
+  } catch (_) {
+    $('rom-default').textContent = 'Choose your 64 KiB ROM file';
+    $('custom-files').open = true;
+  }
+  showReady();
+})();
+const diskLibraryLoaded = (async () => {
+  try {
+    const response = await fetch('local-library.json', {cache: 'no-store'});
+    if (!response.ok) throw Error('No local disk library');
+    const catalog = await response.json();
+    for (const disk of catalog.disks) {
+      const option = document.createElement('option');
+      option.value = disk.url; option.textContent = disk.label;
+      option.selected = disk.id === catalog.default;
+      $('library').append(option);
+    }
+    if (!$('library').value && catalog.disks.length) $('library').selectedIndex = 1;
+  } catch (_) { $('custom-files').open = true; }
+  showReady();
+})();
+$('machine').onchange = () => { if (!running) location.href = $('machine').value === '512' ? '512.html' : 'index.html'; };
+$('library').onchange = () => { $('disk').value = ''; showReady(); refreshDrives(); };
+$('disk').onchange = () => { showReady(); if (running) { $('change').disabled=false; $('change').textContent='Insert file'; } };
 var Module = {
   canvas: $('canvas'), noInitialRun: true,
   print: text => console.log(text),
   printErr: text => console.warn(text),
-  onRuntimeInitialized() { ready = true; $('start').disabled = false; $('status').textContent = 'Ready. Choose your ROM and boot disk, then start.'; },
+  onRuntimeInitialized() { ready = true; $('start').disabled = false; showReady(); },
   onAbort(message) { $('status').textContent = 'Emulator stopped: ' + message; }
 };
+
+async function selectedDisk() {
+  const file = $('disk').files[0];
+  const key = file ? 'file:'+file.name+':'+file.size+':'+file.lastModified : ($('library').value.startsWith('file:') ? $('library').value : 'library:'+$('library').value);
+  const existing = workingDisks.find(d => d.key === key);
+  if (existing) return existing;
+  let bytes, name;
+  if (file) { bytes = new Uint8Array(await file.arrayBuffer()); name = file.name; }
+  else {
+    if (!$('library').value) throw Error('Choose a software disk or disk file.');
+    const response = await fetch($('library').value, {cache:'no-store'});
+    if (!response.ok) throw Error('Selected disk is unavailable. Choose a disk file.');
+    bytes = new Uint8Array(await response.arrayBuffer());
+    name = $('library').selectedOptions[0].dataset.name || $('library').selectedOptions[0].textContent;
+  }
+  if (bytes.length !== 409600) throw Error('Use a raw 400K (409600-byte) disk image.');
+  const disk = {key, name, path:'/working-'+(++diskSerial)+'.dsk', bytes};
+  Module.FS.writeFile(disk.path, bytes);
+  workingDisks.push(disk);
+  if (file) { const option=document.createElement('option'); option.value=key; option.textContent=name; option.dataset.name=name; $('library').append(option); $('library').value=key; $('disk').value=''; }
+  const option = document.createElement('option'); option.value = disk.path;
+  $('working').append(option); $('working').value = disk.path;
+  return disk;
+}
+function driveOf(disk) { return Module.ccall('BrowserDiskDrive','number',['string'],[disk.path]); }
+function currentDisk() {
+  const value=$('library').value;
+  return workingDisks.find(d=>d.key===(value.startsWith('file:')?value:'library:'+value));
+}
+function refreshDrives() {
+  if (!running) return;
+  for (const option of $('library').options) {
+    if (!option.dataset.name) option.dataset.name=option.textContent;
+    const disk=workingDisks.find(d=>d.key===(option.value.startsWith('file:')?option.value:'library:'+option.value));
+    const drive=disk?driveOf(disk):-1;
+    option.textContent=option.dataset.name+(drive>=0 ? (disk.boot?' · boot disk':' · inserted') : disk?' · working copy':'');
+  }
+  const disk=currentDisk(), drive=disk?driveOf(disk):-1;
+  $('working').value=disk?disk.path:'';
+  $('save').disabled=!disk;
+  $('change').textContent=drive>=0?'Already inserted':disk?'Reinsert':'Insert';
+  $('change').disabled=loading || drive>=0;
+  if ($('disk').files[0]) { $('change').textContent='Insert file'; $('change').disabled=loading; }
+  const boot=workingDisks.find(d=>d.boot);
+  const other=workingDisks.find(d=>!d.boot && driveOf(d)>=0);
+  $('drive-status').textContent='Boot: '+(boot?boot.name:'—')+' · Software: '+(other?other.name:'empty');
+}
+function insertWorking(disk) {
+  $('working').value = disk.path;
+  const result = Module.ccall('BrowserInsertDisk','number',['string'],[disk.path]);
+  if (result < 0) throw Error('Both drives are occupied. Quit the game, then select the software disk in Finder and choose File → Eject. Keep the boot disk inserted.');
+  refreshDrives();
+  $('status').textContent = disk.name+' inserted in drive '+(result+1)+'. Open its disk icon in Finder. Macintosh keeps running.';
+  $('canvas').focus();
+}
+
 $('start').onclick = async () => {
   try {
-    if (!ready || running) return;
+    if (!ready || running || loading) return;
+    loading = true; $('start').disabled = true;
+    await diskLibraryLoaded;
     const romFile = $('rom').files[0], diskFile = $('disk').files[0];
-    if (!romFile || !diskFile) throw Error('Choose both a ROM and a boot disk.');
-    const rom = new Uint8Array(await romFile.arrayBuffer());
-    const disk = new Uint8Array(await diskFile.arrayBuffer());
-    if (rom.length !== 65536) throw Error('This build requires a 64 KiB Macintosh 128K ROM.');
-    if (disk.length !== 409600) throw Error('This build accepts a raw 400K (409600-byte) disk image.');
+    if (!diskFile && !$('library').value) throw Error('Choose a boot disk.');
+    if (!romFile) await defaultRomLoaded;
+    const rom = romFile ? new Uint8Array(await romFile.arrayBuffer()) : defaultRom;
+    if (!rom) throw Error('Choose a 64 KiB Macintosh ROM file.');
+    if (rom.length !== 65536) throw Error('Use a64 KiB original Macintosh ROM.');
+    const disk = await selectedDisk(); disk.boot=true;
     Module.FS.writeFile('/Mac128K.ROM', rom);
-    Module.FS.writeFile('/disk1.dsk', disk);
-    diskName = diskFile.name.replace(/\.(dsk|img)$/i, '') + '-working.dsk';
     running = true;
-    $('start').disabled = true; $('rom').disabled = true; $('disk').disabled = true;
-    $('save').disabled = false;
-    $('status').textContent = 'Running Macintosh '+machine+' · writable disk copy · click display for input';
+    $('start').disabled = true; $('rom').disabled = true; $('machine').disabled = true;
+    $('session-controls').hidden = false; $('start').hidden=true; $('change').hidden=false; $('machine-label').hidden=true; $('model-label').hidden=false;
+    $('save').disabled = false; $('change').disabled = false;
+    $('status').textContent = '';
     $('canvas').focus();
-    Module.callMain(['--rom', '/Mac128K.ROM', '/disk1.dsk']);
+    Module.callMain(['--rom', '/Mac128K.ROM', disk.path]);
+    refreshDrives();
   } catch (error) { $('status').textContent = error.message; }
+  finally { loading = false; if (!running) $('start').disabled = !ready; }
 };
 $('save').onclick = () => {
-  const bytes = Module.FS.readFile('/disk1.dsk');
+  const disk = currentDisk();
+  if (!disk) return;
+  const bytes = Module.FS.readFile(disk.path);
+  const diskName = disk.name.replace(/\.(dsk|img)$/i, '') + '-working.dsk';
   const url = URL.createObjectURL(new Blob([bytes], {type:'application/octet-stream'}));
   const link = document.createElement('a'); link.href = url; link.download = diskName; link.click();
   setTimeout(() => URL.revokeObjectURL(url), 10000);
   $('status').textContent = 'Downloaded working disk. Keep it to resume your saved Mac files.';
 };
+$('change').onclick = async () => {
+  if (!running || loading) return;
+  loading = true; $('change').disabled = true;
+  try { insertWorking(await selectedDisk()); }
+  catch (error) { $('status').textContent = error.message; refreshDrives(); }
+  finally { loading = false; refreshDrives(); }
+};
+$('reinsert').onclick = () => {
+  try { insertWorking(workingDisks.find(d => d.path === $('working').value)); }
+  catch (error) { $('status').textContent = error.message; }
+};
+$('working').onchange = refreshDrives;
+setInterval(refreshDrives, 1000);
 $('canvas').onclick = () => $('canvas').focus();
 window.addEventListener('beforeunload', event => { if (running) { event.preventDefault(); event.returnValue = ''; } });
+
+// An uncompressed ZIP keeps every working image in a single browser download.
+function storedZip(files) {
+  const encoder = new TextEncoder(), locals = [], central = []; let offset = 0;
+  function crc32(data) { let crc = -1; for (const byte of data) { crc ^= byte; for (let i=0;i<8;i++) crc = (crc>>>1)^((crc&1)?0xedb88320:0); } return (crc^-1)>>>0; }
+  files.forEach((file,index) => {
+    const name = encoder.encode((index+1)+'-'+file.name.replace(/[^a-zA-Z0-9._ -]/g,'_').replace(/\.(dsk|img)$/i,'')+'-working.dsk');
+    const data = file.data, crc = crc32(data), local = new Uint8Array(30+name.length), l = new DataView(local.buffer);
+    l.setUint32(0,0x04034b50,true); l.setUint16(4,20,true); l.setUint16(6,0x800,true); l.setUint16(12,0x21,true);
+    l.setUint32(14,crc,true); l.setUint32(18,data.length,true); l.setUint32(22,data.length,true); l.setUint16(26,name.length,true); local.set(name,30);
+    const entry = new Uint8Array(46+name.length), c = new DataView(entry.buffer);
+    c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint16(8,0x800,true); c.setUint16(14,0x21,true);
+    c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,name.length,true); c.setUint32(42,offset,true); entry.set(name,46);
+    locals.push(local,data); central.push(entry); offset += local.length+data.length;
+  });
+  const end = new Uint8Array(22), e = new DataView(end.buffer);
+  e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,central.reduce((n,a)=>n+a.length,0),true); e.setUint32(16,offset,true);
+  return new Blob([...locals,...central,end],{type:'application/zip'});
+}
+$('saveall').onclick = () => {
+  if (!running) return;
+  const blob = storedZip(workingDisks.map(d=>({name:d.name,data:Module.FS.readFile(d.path)})));
+  const url = URL.createObjectURL(blob), link = document.createElement('a');
+  link.href=url; link.download='Macintosh-working-disks.zip'; link.click();
+  setTimeout(()=>URL.revokeObjectURL(url),10000);
+  $('status').textContent='Downloaded all working disk copies, including ejected disks. Save documents inside the Mac before backing up.';
+};

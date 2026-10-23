@@ -31,7 +31,7 @@ python3 test_browser.py
 
 ## Limits
 
-MacWrite formatting/long documents, sound quality, physical keyboard layouts, Firefox/Safari/mobile, live disk swapping, alternate ROMs and other games have not been accepted. Mini vMac's legacy SDL audio emits a ScriptProcessor deprecation warning in Chrome. No public deployment, RTL verification, FPGA synthesis or physical hardware test is implied. The browser disk-save success does not resolve the independent RTL write issue.
+MacWrite formatting/long documents, sound quality, physical keyboard layouts, Firefox/Safari/mobile input, alternate ROMs and other games have not been accepted. Mini vMac's legacy SDL audio emits a ScriptProcessor deprecation warning in Chrome. No public deployment, RTL verification, FPGA synthesis or physical hardware test is implied. The browser disk-save success does not resolve the independent RTL write issue.
 
 For the 512K test, also set `MAC_URL=http://127.0.0.1:8088/512.html`.
 
@@ -52,3 +52,12 @@ Passed a separate application test using a fresh in-memory copy of the original 
 The downloaded disk contains the filename and text; its SHA256 is `095cd4d9f2dd8b4d0ae3c39dcdda5d7ec3c35b7d8b0df4d8b3329929fb88d133`. The original disk remains unchanged at SHA256 `3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0`. Local saved disk: `build/browser-test-output/macwrite-saved.dsk` (ignored, outside the served app). This validates basic MacWrite typing and persistence in the128K software emulator; formatting, long documents, printing,512K MacWrite mode and RTL MacWrite behavior were not tested here.
 
 ![MacWrite document reopened after a fresh browser boot](evidence/macwrite-reopened.png)
+
+
+## Live disks and compact interface — 2026-10-22
+
+Chrome/Playwright testing on the current 128K interface passed: automatic default boot, one visible disk picker, hidden Start/model selector after boot, live insertion of the second library disk, guest Finder File → Eject, and reinsert of the same retained working copy without a page reload. Download-all produced a valid CRC-checked ZIP containing two 409600-byte images. The same compact-interface test also passed on the 512K core. Reproduce with `python3 web-emulator/test_live_disks.py` while the local server is running, or set `MAC_WEB_URL=http://127.0.0.1:8088/512.html` for 512K. It requires Playwright and `/usr/bin/google-chrome`, and writes temporary evidence to `/tmp/clean-ui-*`.
+
+The regenerated master images visibly show **Write & Paint** and **Missile & Orion** as distinct Finder disk icons. The boot disk remained inserted throughout; the software disk ejected normally. The UI exposes no forced eject. Desktop 1200×1000 and narrow 390×844 screenshots were visually reviewed; the narrow layout has no horizontal page overflow. Narrow-layout QA is not a claim of touch-screen Macintosh input support.
+
+Evidence: [desktop](evidence/live-disks-desktop.png), [narrow](evidence/live-disks-narrow.png). Live-disk evidence verifies software-emulator behavior, not FPGA hardware. Changes remain in browser memory until downloaded; browser downloads cannot save unsaved application documents.

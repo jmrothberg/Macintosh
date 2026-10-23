@@ -1,0 +1,58 @@
+{
+  "disks": [
+    {
+      "id": "write-paint-missile",
+      "label": "Write & Paint",
+      "image": "disks/library/write-paint-missile.dsk",
+      "programs": [
+        "MacPaint 1.0",
+        "MacWrite 1.0",
+        "Missile 2.3"
+      ],
+      "tested_128k": true,
+      "sources": [
+        {
+          "name": "Missile 2.3",
+          "author": "Robert P. Munafo",
+          "url": "https://www.mrob.com/pub/comp/missile20.html",
+          "download": "https://www.mrob.com/pub/binary/missile-23.bin",
+          "license": "GPLv2; author source page https://www.mrob.com/pub/source/missile.html"
+        }
+      ],
+      "free_bytes_before_use": 44032,
+      "sha256": "f6ae1a59322f86069c70715d2287636319e0e58660f7ea52171239413742ba58",
+      "validation": "128K browser boot and game controls tested; combined disk MacPaint workspace/drawing tested. No separate RTL gameplay acceptance.",
+      "volume_name": "Write & Paint"
+    },
+    {
+      "id": "games-128k",
+      "label": "Missile & Orion",
+      "image": "disks/library/games-128k.dsk",
+      "programs": [
+        "Missile 2.3",
+        "Orion 1.82"
+      ],
+      "tested_128k": true,
+      "sources": [
+        {
+          "name": "Missile 2.3",
+          "author": "Robert P. Munafo",
+          "url": "https://www.mrob.com/pub/comp/missile20.html",
+          "download": "https://www.mrob.com/pub/binary/missile-23.bin",
+          "license": "GPLv2; author source page https://www.mrob.com/pub/source/missile.html"
+        },
+        {
+          "name": "Orion 1.82",
+          "author": "Robert P. Munafo",
+          "url": "https://www.mrob.com/pub/comp/orion.html",
+          "download": "https://www.mrob.com/pub/binary/orion-1.82.bin",
+          "license": "Shareware; in-app notice permits non-commercial duplication/distribution with notice retained; historical registration terms remain visible"
+        }
+      ],
+      "free_bytes_before_use": 88064,
+      "sha256": "d19657492f36bd6942d391e0ee5afc7d02a2d9b39eff452b791fe4651666f32d",
+      "validation": "128K browser boot and game controls tested; combined disk MacPaint workspace/drawing tested. No separate RTL gameplay acceptance.",
+      "volume_name": "Missile & Orion"
+    }
+  ]
+}

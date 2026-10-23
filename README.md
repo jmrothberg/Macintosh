@@ -8,16 +8,26 @@ An original Macintosh 128K RTL integration for the **XC7A100T-1CSG324C Artix-7 p
 
 ## Fast browser version
 
+**[▶ Run Macintosh in your browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site)** — click Start; the ROM and boot disk are already selected. No download or local server needed.
+
+![Browser interface with two distinctly named disks](web-emulator/evidence/live-disks-desktop.png)
+
+For local use:
+
 ```bash
 cd /home/jonathan/Macintosh
 python3 web-emulator/serve.py
 ```
 
-Open **http://127.0.0.1:8088**, select your local ROM and disk, and click **Start Macintosh**. Use the computer mouse and keyboard. For 512K, follow the mode link. Save inside the Mac application, quit to Finder, then **Download working disk** before closing the browser. Your source disk is never overwritten.
+Open **http://127.0.0.1:8088** and click **Start Macintosh**. The installed ROM and Write & Paint startup disk load automatically. Use the computer mouse and keyboard. Select 128K or 512K memory before starting; both use the same original ROM. Insert the games disk into the second drive while the Mac keeps running. Save and quit inside the Mac, then download your working disks before closing the browser. Your source disks are never overwritten.
+
+The library contains **Write & Paint** (MacPaint, MacWrite and Missile) and **Missile & Orion**. These names also appear on the actual Finder icons. To change games disks, select the games disk in Finder and use **File → Eject**, then insert another using the browser controls. Leave the startup disk mounted. See [software library and compatibility](software/GAMES.md).
+
+If you already had the old version open, download any saves and refresh once to receive the corrected disk library and interface. Routine disk changes do not restart the emulator.
 
 ![MacPaint drawing reopened after a fresh browser boot](web-emulator/evidence/reopened.png)
 
-This actual test screenshot shows the drawing reopened from a downloaded disk. [Browser instructions, static hosting and source](web-emulator/README.md) explain the HTML/JavaScript/WebAssembly implementation. No RTL simulator is needed. The server serves only the web-emulator directory; ROMs and commercial disks are not bundled. Compatible original Mac software is the target, not every later Macintosh application. Dark Castle itself remains untested.
+This actual test screenshot shows the drawing reopened from a downloaded disk. [Browser instructions, static hosting and source](web-emulator/README.md) explain the HTML/JavaScript/WebAssembly implementation. No RTL simulator is needed. The local server serves the emulator and fixed, validated paths for the installed ROM/software library. Git does not include the original ROM or commercial disk images. Compatible original Mac software is the target, not every later Macintosh application. Dark Castle itself remains untested.
 
 ![FPGA board integration](docs/diagrams/board-integration.svg)
 
@@ -60,7 +70,7 @@ Access to the private repository is required. Install/provide Python 3 with Tkin
 Supply your separately obtained compatible assets at these paths:
 
 - `roms/Macintosh-128K-28BA61CE.rom`: original 65,536-byte ROM, checksum identifier `28BA61CE`.
-- `disks/MacWrite-1.0-MacPaint-1.0.dsk`: raw 409,600-byte MFS System/Finder + Write/Paint disk for the default launch.
+- `disks/MacWrite-1.0-MacPaint-1.0.dsk`: unchanged original raw 409,600-byte MFS System/Finder + Write/Paint source disk. The shared default uses its separately assembled library copy.
 
 ```bash
 python3 build.py --test-cache
