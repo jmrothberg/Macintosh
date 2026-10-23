@@ -41,9 +41,10 @@
     {
       "name": "two-drive-cache",
       "result": "passed",
-      "log_sha256": "c10acc94d230ab83b5e7670f38606295bf6fec87916033477519d2554064cd24",
+      "log_sha256": "41d534da0546f6f356926600701c762b82eeddb37a914efbb1176b298e5f8369",
       "summary": [
-        "PASS two-drive track cache: concurrent save preempts mapping, live-cache-preserving unmap/reinsert, empty probe, mount, switching, sector save, cache readback and other-disk isolation; cycles=127038693"
+        "PASS three writes preempt/retry insertion; maximum word ACK cycles=97264",
+        "PASS two-drive track cache: concurrent save preempts mapping, live-cache-preserving unmap/reinsert, empty probe, mount, switching, sector save, cache readback and other-disk isolation; cycles=127194108"
       ]
     },
     {
@@ -118,6 +119,14 @@
       "log_sha256": "14d95ea3b8baef831e969755551dcfb31c089333208c84ba8d49e481f67337ea",
       "summary": [
         "PASS media guard: old defect reproduced; 1024 exhaustive cases and timer/rescan transitions"
+      ]
+    },
+    {
+      "name": "old-cache-negative-control",
+      "result": "passed",
+      "log_sha256": "fc3793a5aec7f5babbad015a8f7df28c473534f94ca2e248d8a862239b37c6b6",
+      "summary": [
+        "New regression rejects the prior cache because unrelated-drive mounting interrupts BOOT data."
       ]
     }
   ]

@@ -26,7 +26,6 @@ int main(int argc,char**argv){
  // Mounting the empty external drive must preserve the live BOOT stream.
  while(!t.media_ready)tick();t.media_drive=1;t.media_index=1;t.media_cmd=2;tick();t.media_cmd=0;
  auto start=cycles;
- for(unsigned i=0;i<5000;i++){tick();require(t.ready,"unrelated mount interrupted boot cache");}
  // A save starts AFTER mapping was accepted. It must preempt the long FAT
  // walk, commit within one sector interval, and then allow insertion to retry.
  unsigned part=le32(454),bp=part*512,cs=sd.image[bp+13];
@@ -36,15 +35,22 @@ int main(int argc,char**argv){
  require(bc>=2,"boot fixture entry missing");
  size_t boot_physical=size_t(db+(bc-2)*cs+5)*512;
  auto saved=sd.image;
+ unsigned attempt=0;unsigned long long max_ack=0;
+ for(unsigned delay:{0u,5000u,40000u}){
+ for(unsigned i=0;i<delay;i++){tick();require(t.ready,"unrelated mount interrupted boot cache");require(!t.media_done,"mount completed before retry fixture");}
  for(unsigned word=0;word<256;word++){
-  unsigned value=0xb000|word;t.wr_addr=5*512+word*2;t.wr_data=value;t.wr_req=1;
+  unsigned value=(0xb000+attempt*0x100)|word;t.wr_addr=5*512+word*2;t.wr_data=value;t.wr_req=1;
   auto ws=cycles;do{tick();require(t.ready,"save during mount interrupted boot cache");}
   while(!t.wr_ack && cycles-ws<250000);
   require(t.wr_ack,"save stranded behind FAT mapping");
+  max_ack=std::max(max_ack,cycles-ws);
   t.wr_req=0;tick();saved[boot_physical+word*2]=value>>8;saved[boot_physical+word*2+1]=value;
   boot[5*512+word*2]=value>>8;boot[5*512+word*2+1]=value;
  }
  require(sd.image==saved,"concurrent save altered another image or metadata");
+ attempt++;
+ }
+ std::cout<<"PASS three writes preempt/retry insertion; maximum word ACK cycles="<<max_ack<<"\n";
  start=cycles;while(!t.media_done && cycles-start<100000000){tick();require(t.ready,"retried mount interrupted boot cache");}
  require(t.media_done&&!(t.status&4),"second disk mount/retry failed");tick();
  t.drive=1;check(game);t.drive=0;check(boot);t.drive=1;check(game);
