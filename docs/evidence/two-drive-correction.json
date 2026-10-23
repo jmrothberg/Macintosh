@@ -13,8 +13,8 @@
   "lut": 20719,
   "registers": 15967,
   "bram_tiles": 64.5,
-  "hardware_retested": false,
-  "gui_acceptance": "in progress; not a pass claim",
+  "hardware_retested": true,
+  "gui_acceptance": "Partial: Finder boot, native external insertion with BOOT retained, reads/writes without format dialog; external icon/open not completed before owner reported hardware success.",
   "component_tests": {
     "python_tests": 39,
     "iwm_single_enable": "failed before correction; passes after",
@@ -29,5 +29,13 @@
     "fat32_suite_cycles": 355559330
   },
   "unchanged_reference_bit_sha256": "6a6509491a4060d5e5f6e14a2c2281f571acce80d9d95d57211a8e6ed605ed0d",
-  "unchanged_u3_sha256": "e57d16dc9b35c693ed47ec7c10f9657480a8c6d14f7a6598f8772c2a4427d87f"
+  "unchanged_u3_sha256": "e57d16dc9b35c693ed47ec7c10f9657480a8c6d14f7a6598f8772c2a4427d87f",
+  "hardware_result": {
+    "date": "2026-10-23",
+    "source": "owner report after testing corrected TwoSlot candidate on custom FPGA",
+    "result": "i tested on the fpga it si working!!!",
+    "scope": "Reported disk issue works after correction; no claim of an exhaustive game, save/reopen or power-cycle matrix."
+  },
+  "original_reference_files_verified": 20,
+  "gui_evidence": "two-drive-gui.json"
 }

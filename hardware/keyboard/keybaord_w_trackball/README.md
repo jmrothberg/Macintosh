@@ -4,9 +4,9 @@ This separate package is named `keybaord_w_trackball` as requested. It targets t
 
 ## Two-drive correction
 
-The owner has confirmed that this input path works with the trackball and a wireless Periboard keyboard, and boots/runs MacPaint. The original packaged Artix image still has two-drive controller defects. See [two-drive correction and tests](../../../docs/TWO_DRIVE_FIX.md). The corrected Artix build preserves the working keyboard/trackball code; U3 does not need another flash. Keep the original image as a rollback reference. Hardware retesting of the corrected disk path remains required.
+The owner has confirmed that this input path works with the trackball and a wireless Periboard keyboard, and boots/runs MacPaint. The original packaged Artix image still has two-drive controller defects. See [two-drive correction and tests](../../../docs/TWO_DRIVE_FIX.md). The corrected Artix build preserves the working keyboard/trackball code; U3 does not need another flash. Keep the original image as a rollback reference. The owner confirmed successful operation of the corrected build on the custom FPGA on 2026-10-23.
 
-Use **[build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit](build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit)** for that retest. `build/two-slot-manifest.json`, `build/two-slot-*.rpt` and `build/TWO-SLOT-SHA256SUMS` accompany it. The unsuffixed Artix image remains the original rollback reference. See the [board retest steps](../../../docs/TWO_DRIVE_FIX.md#board-retest).
+Use **[build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit](build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit)** for the corrected two-drive implementation. `build/two-slot-manifest.json`, `build/two-slot-*.rpt` and `build/TWO-SLOT-SHA256SUMS` accompany it. The unsuffixed Artix image remains the original rollback reference. See the [board retest steps](../../../docs/TWO_DRIVE_FIX.md#board-retest).
 
 After rebuilding, preserve that reference with:
 

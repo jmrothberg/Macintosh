@@ -4,9 +4,9 @@ The FPGA presents two Macintosh floppy drives backed by files on one FAT32 micro
 
 The short hexadecimal `.DSK` filenames produced by `scripts/copy_disks.py` are intentional FAT short names. The Disks menu reads each Macintosh volume's name from inside the image. Renaming a Macintosh volume does not require renaming its host `.DSK` file.
 
-## Corrected Artix candidate
+## Corrected Artix build
 
-[Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit](../hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit) is the separately named custom-board candidate. The original unsuffixed Trackball bitstream is preserved. U3 is unchanged.
+[Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit](../hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit) is the separately named custom-board build. The original unsuffixed Trackball bitstream is preserved. U3 is unchanged.
 
 SHA256: `6f8fda0d127d71b4bc5961b6fc6ce943f4cf263a7d09c4f49340ddd1c7eff948`. Routed setup/hold slack is +0.292/+0.061 ns, with zero DRC errors, unsafe/unknown CDC endpoints or unconstrained internal endpoints. Eleven DSP pipeline advisories remain. Full reports and exact source/ROM hashes are in the package's `build/two-slot-*` files. [Validation summary](evidence/two-drive-correction.json).
 
@@ -29,7 +29,17 @@ These changes preserve the input adapter and existing card contents. They do not
 - `python3 scripts/test_iwm_gcr.py`: real phased IWM, floppy encoder/decoder, FAT32 mapper and SPI card model; compare all twelve sectors of track zero while switching internal/external/internal/external after one interface enable.
 - FAT32 regression in `sim/test_fat32.cpp`: fragmented external image with 64 sectors per cluster, all 800 sectors interleaved with BOOT reads, boundary writes and remount; compare complete card contents to detect unintended writes.
 
-The owner's trackball build physically boots and runs MacPaint, with a trackball and wireless Periboard keyboard. The reported external-slot format error and system-disk recovery hang remain hardware acceptance failures until the corrected Artix image is retested. Passing simulated transactions does not certify the physical card or prove every game runs.
+The owner confirmed on 2026-10-23 that the corrected build works on the custom FPGA, following the reported two-slot failure. Keyboard, trackball (including a wireless Periboard keyboard), boot and MacPaint had already been confirmed. This is an owner-reported hardware result; an exhaustive game, save/reopen and power-cycle matrix has not been recorded.
+
+## GUI evidence
+
+The final RTL core booted the original ROM into Finder, then accepted Alice & Amazing through the native Disks menu with BOOT retained. Reads and metadata writes continued without a format dialog. This run ended after the owner reported successful FPGA operation; the external Finder icon, opening its contents and eject/reinsert were not completed in this GUI run. [Recorded scope and status](evidence/two-drive-gui.json).
+
+The disposable simulation card used copies of the owner's BOOT and Alice files in a new FAT32 fixture with one sector per cluster. It was not a raw clone of the physical card; 64-sector clusters were tested separately in the FAT32 regression. The physical card was not written by this test.
+
+![Original startup on the corrected RTL core](evidence/two-drive-startup.png)
+
+![Finder booted from Write & Paint](evidence/two-drive-finder.png)
 
 ## Removing the physical card
 
@@ -46,4 +56,4 @@ A black desktop icon can mean selected; an outlined/dimmed disk can represent an
 5. Run and quit the game, then open MacPaint from the still-mounted startup disk.
 6. Eject only the game in Finder, choose another game from Disks, and repeat. Do not remove the physical card during the test.
 
-If an initialize prompt or red error LED returns, cancel rather than initialize and record whether the LED appeared before or after guest eject. The corrected circuit still needs this physical acceptance; no script has flashed it automatically.
+If an initialize prompt or red error LED returns, cancel rather than initialize and record whether the LED appeared before or after guest eject. The owner has reported successful operation of the corrected circuit. These steps remain the repeatable regression procedure; no script has flashed it automatically.
