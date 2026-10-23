@@ -2,6 +2,7 @@
 """Local HTTP frontend for the genuine Verilator Macintosh, using a FAT32 card FILE."""
 import argparse
 import fcntl
+import hashlib
 from collections import deque
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -88,6 +89,7 @@ class Runtime:
         try:fcntl.flock(self.card_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:raise ValueError('This card image is already open in another RTL server')
         self.card=Card(card);self.inputs=InputQueue();self.jobs=queue.Queue(maxsize=8)
+        self.log_path=ROOT/'build'/ ('rtl-'+hashlib.sha256(str(Path(card).resolve()).encode()).hexdigest()[:12]+'.log')
         self.closed=False;self.lock=threading.Lock();self.drive_map={};self.pending={}
         self.status={'running':False,'disks':[],'inserted':[False,False],'busy':True,'error':None}
         image=Image.new('L',(512,342),0);buffer=io.BytesIO();image.save(buffer,format='PNG');self.frame=buffer.getvalue()
@@ -95,11 +97,11 @@ class Runtime:
 
     def worker(self):
         try:
-            log=(ROOT/'build/rtl-http.log').open('w')
+            log=self.log_path.open('w')
             self.proc=subprocess.Popen([str(ROOT/'build/core-fat32/Vmac128_top'),str(self.card.path),'--writable'],cwd=ROOT/'build',stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,text=True)
             def q(cmd):
                 self.proc.stdin.write(cmd+'\n');self.proc.stdin.flush();line=self.proc.stdout.readline()
-                if not line:raise RuntimeError('RTL process stopped; see build/rtl-http.log')
+                if not line:raise RuntimeError(f'RTL process stopped; see {self.log_path}')
                 return line.strip()
             with tempfile.TemporaryDirectory(prefix='mac-rtl-http-') as tmp:
                 path=Path(tmp)/'frame.pgm';steps=InputSequencer(self.inputs).steps();remaining=0
