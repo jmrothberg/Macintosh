@@ -76,6 +76,45 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
   require(std::equal(readback.begin(),readback.end(),original.begin()+size_t(mapped(400))*512),"interrupted transfer changed sector");
   std::cout<<"PASS rejected write and pre-commit reset/remount, media unchanged\n";
  }
+ // Physical-card geometry regression: two independent fragmented images,
+ // 32 KiB clusters, and all 800 sectors, including the partial last cluster.
+ fixture(64);
+ {
+  constexpr unsigned clusters=13;
+  auto external_cluster=[](unsigned n){return 1000+((n*5)%clusters)*3;};
+  auto external_lba=[&](unsigned s){return data_base+(external_cluster(s/spc)-2)*spc+s%spc;};
+  sd.image.resize(size_t(data_base+1040*spc)*512,0xcc);
+  size_t entry=size_t(root_lba(5))*512+32;
+  std::copy_n("FRAGMENTDSK",11,sd.image.begin()+entry);sd.image[entry+11]=0x20;
+  put16(entry+26,external_cluster(0));put32(entry+28,409600);
+  for(unsigned n=0;n<clusters;n++)fat(external_cluster(n),n+1<clusters?external_cluster(n+1):0x0fffffff);
+  for(unsigned s=0;s<800;s++)for(unsigned j=0;j<512;j++)
+   sd.image[size_t(external_lba(s))*512+j]=uint8_t(0xa9^(s&255)^((s>>8)*53)^(j*29)^(j>>8));
+  auto expected=sd.image;
+  require(command(1),"SPC64 boot mount failed");
+  require(command(4,1025)&&t.image_mounted==3,"SPC64 external fragmented mount failed");
+  auto verify_both=[&](){
+   for(unsigned s=0;s<800;s++){
+    require(command(2,1024+s),"SPC64 external sector read failed");
+    require(std::equal(readback.begin(),readback.end(),expected.begin()+size_t(external_lba(s))*512),"SPC64 external sector bytes differ");
+    require(command(2,s),"SPC64 retained BOOT sector read failed");
+    require(std::equal(readback.begin(),readback.end(),expected.begin()+size_t(mapped(s))*512),"SPC64 retained BOOT map/bytes differ");
+   }
+  };
+  verify_both();
+  require(sd.writes==0&&sd.image==expected,"SPC64 read sweep changed card");
+  for(unsigned s:{0u,63u,64u,767u,768u,799u}){
+   for(unsigned j=0;j<512;j++)payload[j]=uint8_t(s*7+j*19+(s>>8));
+   require(command(3,1024+s),"SPC64 external boundary write failed");
+   std::copy(payload.begin(),payload.end(),expected.begin()+size_t(external_lba(s))*512);
+   require(sd.image==expected,"SPC64 external write changed BOOT, FAT or neighbour");
+  }
+  require(command(5,1024)&&t.image_mounted==1,"SPC64 external unmount lost BOOT");
+  require(command(4,1025)&&t.image_mounted==3,"SPC64 external remount failed");
+  verify_both();
+  require(sd.image==expected,"SPC64 remount/read changed card");
+  std::cout<<"PASS fragmented external SPC64 all800 sectors, interleaved BOOT all800, boundary writes/remount and full-card isolation\n";
+ }
  // Discover a second real directory entry and change the active image.
  fixture(8);
  {

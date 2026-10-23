@@ -50,12 +50,13 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  wire [21:0] dskReadAddrInt,dskReadAddrExt;
  wire dskReadAckInt,dskReadAckExt;
  wire [15:0] dataControllerDataOut,memoryDataOut;
- wire [1:0] diskEject,diskAct;
+ wire [1:0] diskEject,diskAct,disk_commit_busy;
  reg [1:0] disk_inserted;
  reg boot_inserted_once,requested_drive;
  reg [1:0] unmap_pending;
  wire unmap_drive=!unmap_pending[0];
- wire unmap_request=|unmap_pending;
+ // Keep the old mapping until every accepted sector has drained.
+ wire unmap_request=(|unmap_pending) && !(|disk_commit_busy);
  reg [1:0] requested_command;
  wire cache_media_ready,cache_media_done;
  wire [1:0] image_readonly;
@@ -63,7 +64,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  mac_media_guard media_guard(.enabled(FAT32_CARD),.command(selected_command),
   .target_drive(selected_media_drive),.motor(diskMotor),.inserted(disk_inserted),
   .ejecting(diskEject),.allowed(media_allowed));
- assign media_ready=cache_media_ready && media_allowed && !unmap_request;
+ assign media_ready=cache_media_ready && media_allowed && !(|unmap_pending) && !(|disk_commit_busy);
  assign media_done=cache_media_done;
  assign media_inserted=disk_inserted;
  always @(posedge clk_sys) begin
@@ -114,6 +115,8 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  wire [7:0] disk_byte;
  wire [21:0] disk_wr_addr,disk_wr_addr_ext;wire [15:0] disk_wr_data,disk_wr_data_ext;
  wire disk_wr_req,disk_wr_req_ext,disk_wr_ack;
+ wire disk_wr_ack_int,disk_wr_ack_ext,cache_wr_req,cache_wr_drive;
+ wire [21:0] cache_wr_addr;wire [15:0] cache_wr_data;
  wire [31:0] disk_writes;wire disk_write_error;
  wire cache_drive;
  // Register the IWM drive selection synchronously before the BRAM address
@@ -125,12 +128,19 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  assign cache_track=active_drive ? cache_track_ext : cache_track_int;
  wire [15:0] sdram_do = dskReadAckInt ? (active_drive ? 16'hffff : {disk_byte,disk_byte}) :
     dskReadAckExt ? (active_drive ? {disk_byte,disk_byte} : 16'hffff) : mem_q;
+ // The GCR committers can outlive the CPU's current IWM selection.
+ // Retain a sector's owner through its final durable SD acknowledgement.
+ mac_disk_write_mux write_mux(.clk(clk_sys),.reset(reset),.read_drive(active_drive),
+ .req0(disk_wr_req),.addr0(disk_wr_addr),.data0(disk_wr_data),.ack0(disk_wr_ack_int),
+ .req1(FAT32_CARD && disk_wr_req_ext),.addr1(disk_wr_addr_ext),.data1(disk_wr_data_ext),.ack1(disk_wr_ack_ext),
+ .cache_req(cache_wr_req),.cache_addr(cache_wr_addr),.cache_data(cache_wr_data),
+ .cache_drive(cache_wr_drive),.cache_ack(disk_wr_ack));
  track_cache #(.FAT32_CARD(FAT32_CARD),.MULTIDISK(FAT32_CARD)) cache(
  .clk(clk_sys),.reset(reset),.track(cache_track),.drive(active_drive),
  .addr(active_drive ? dskReadAddrExt : dskReadAddrInt),
- .wr_addr(active_drive ? disk_wr_addr_ext : disk_wr_addr),
- .wr_data(active_drive ? disk_wr_data_ext : disk_wr_data),
- .wr_req(active_drive ? disk_wr_req_ext : disk_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
+ .wr_drive(cache_wr_drive),.wr_addr(cache_wr_addr),
+ .wr_data(cache_wr_data),
+ .wr_req(cache_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
  .media_cmd(unmap_request ? 2'd3 : media_ready ? selected_command : 2'b0),.media_drive(unmap_request ? unmap_drive : selected_media_drive),.media_index(selected_media_index),
  .media_ready(cache_media_ready),.media_done(cache_media_done),.image_readonly(image_readonly),
  .catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_index(catalog_index),.catalog_label_index(FPGA_MENU ? menu_catalog_index : catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),
@@ -312,7 +322,7 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STRE
 	.drive800k(1'b0),
 	// medium sidedness from each floppy_loader
 	.mediaSides(2'b0),
-	.diskEject(diskEject),
+	.diskEject(diskEject),.diskCommitBusy(disk_commit_busy),
 	.dskReadAddrInt(dskReadAddrInt),
 	.dskReadAckInt(dskReadAckInt),
 	.dskReadAddrExt(dskReadAddrExt),
@@ -324,11 +334,11 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STRE
 	.dskWriteAddrInt(disk_wr_addr),
 	.dskWriteDataInt(disk_wr_data),
 	.dskWriteReqInt(disk_wr_req),
-	.dskWriteAckInt(disk_wr_ack && !active_drive),
+	.dskWriteAckInt(disk_wr_ack_int),
 	.dskWriteAddrExt(disk_wr_addr_ext),
 	.dskWriteDataExt(disk_wr_data_ext),
 	.dskWriteReqExt(disk_wr_req_ext),
-	.dskWriteAckExt(disk_wr_ack && active_drive),
+	.dskWriteAckExt(disk_wr_ack_ext),
 
 	.dskCommitDoneInt(),
 	.dskCommitAddrInt(),

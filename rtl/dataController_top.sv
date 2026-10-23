@@ -112,6 +112,7 @@ module dataController_top #(parameter KEY_STREAM=0, SCSI_DEVS=2, SCSI_CD_DEV=SCS
 	input         dskWriteAckExt,
 
 	// commit notice, per drive - see iwm.v's dskCommit* ports
+	output [1:0] diskCommitBusy,
 	output        dskCommitDoneInt,
 	output [21:0] dskCommitAddrInt,
 	output        dskCommitDoneExt,
@@ -517,6 +518,7 @@ module dataController_top #(parameter KEY_STREAM=0, SCSI_DEVS=2, SCSI_CD_DEV=SCS
 		.dskWriteReqExt(dskWriteReqExt),
 		.dskWriteAckExt(dskWriteAckExt),
 
+		.diskCommitBusy(diskCommitBusy),
 		.dskCommitDoneInt(dskCommitDoneInt),
 		.dskCommitAddrInt(dskCommitAddrInt),
 		.dskCommitDoneExt(dskCommitDoneExt),

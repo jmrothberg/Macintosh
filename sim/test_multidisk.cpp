@@ -17,7 +17,7 @@ static unsigned le32(size_t p){return le16(p)|le16(p+2)<<16;}
 int main(int argc,char**argv){
  Verilated::commandArgs(argc,argv);require(argc==4,"usage: test card boot game");
  sd.image=load(argv[1]);auto boot=load(argv[2]),game=load(argv[3]);sd.present=true;
- t.reset=1;t.sd_miso=1;t.drive=0;t.media_cmd=0;t.catalog_index=0;t.wr_req=0;t.track=0;t.addr=0;
+ t.reset=1;t.sd_miso=1;t.drive=0;t.wr_drive=0;t.media_cmd=0;t.catalog_index=0;t.wr_req=0;t.track=0;t.addr=0;
  for(int i=0;i<10;i++)tick();t.reset=0;check(boot);
  require(t.catalog_count==2,"wrong card catalog");
  // Empty external-drive probe must neither issue a bad read nor poison BOOT.
@@ -60,13 +60,16 @@ int main(int argc,char**argv){
  unsigned root=data+(le32(b+44)-2)*spc,first=0;
  for(unsigned o=0;o<512;o+=32){size_t e=size_t(root)*512+o;if(std::equal(sd.image.begin()+e,sd.image.begin()+e+11,"DISK0001DSK"))first=le16(e+26)|(le16(e+20)<<16);}
  require(first>=2,"game fixture entry missing");size_t physical=size_t(data+(first-2)*spc+5)*512;
+ // A sector committer owns its drive even if the CPU selects the other disk.
+ t.wr_drive=1;
  for(unsigned word=0;word<256;word++){
+  if(word==128)t.drive=0;
   unsigned value=0xa000|word;t.wr_addr=5*512+word*2;t.wr_data=value;t.wr_req=1;
   start=cycles;do{tick();}while(!t.wr_ack && cycles-start<1000000);require(t.wr_ack,"sector word not acknowledged");
   t.wr_req=0;tick();before[physical+word*2]=value>>8;before[physical+word*2+1]=value;
   game[5*512+word*2]=value>>8;game[5*512+word*2+1]=value;
  }
- require(sd.image==before,"write changed another disk or FAT metadata");check(game);t.drive=0;check(boot);
+ require(sd.image==before,"write changed another disk or FAT metadata");t.drive=1;check(game);t.drive=0;check(boot);
  // Eject/unmap and reinsert external disk while BOOT remains selected.
  for(unsigned command:{3u,2u}){
   while(!t.media_ready)tick();t.media_drive=1;t.media_index=1;t.media_cmd=command;tick();t.media_cmd=0;

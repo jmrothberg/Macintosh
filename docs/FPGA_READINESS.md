@@ -2,6 +2,10 @@
 
 Targets: **Nexys A7-100T** and the owner's **repaired A100T D3 card on C3 carrier**. Both use `xc7a100tcsg324-1`, but clocks, pins and keyboard adapters differ. Never interchange their bitstreams. BASIC tested the custom hardware foundation; Macintosh operation on either board still needs bench acceptance.
 
+## Current two-drive correction
+
+The original packaged images predate the [two-drive controller corrections](TWO_DRIVE_FIX.md). Do not treat their earlier component/GUI acceptance as physical two-slot acceptance. The owner has confirmed keyboard, trackball, boot and MacPaint on the custom trackball variant; external-drive mounting and recovery exposed additional defects now covered by focused regressions. The keyboard/USB firmware remains unchanged. See the [trackball package](../hardware/keyboard/keybaord_w_trackball/README.md) for its separately named corrected Artix candidate and retest status.
+
 ## Implemented circuit
 
 Both board wrappers instantiate the same 128K Macintosh CPU/peripherals, original 64K ROM, two-drive FAT32 image mapper, track cache, SD SPI writes and native Disks menu. The menu is inside the real RTL raster, so Verilator and VGA see the same pixels. SD images are ordinary root-level files; Macintosh Save writes into them directly.

@@ -1,0 +1,33 @@
+{
+  "board": "JMR A100T D3 / C3, trackball input",
+  "bitstream": "hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit",
+  "bitstream_sha256": "6f8fda0d127d71b4bc5961b6fc6ce943f4cf263a7d09c4f49340ddd1c7eff948",
+  "rtl_simulator_sha256": "4a042c9708bec73010087a490acf4f1d08ea8381e7400e86be8d98ea346b6ee3",
+  "setup_slack_ns": 0.292,
+  "hold_slack_ns": 0.061,
+  "drc_errors": 0,
+  "dsp_pipeline_advisories": 11,
+  "cdc_unsafe": 0,
+  "cdc_unknown": 0,
+  "unconstrained_internal_endpoints": 0,
+  "lut": 20719,
+  "registers": 15967,
+  "bram_tiles": 64.5,
+  "hardware_retested": false,
+  "gui_acceptance": "in progress; not a pass claim",
+  "component_tests": {
+    "python_tests": 39,
+    "iwm_single_enable": "failed before correction; passes after",
+    "write_mux_checks": 33474,
+    "eject_during_word": [
+      128,
+      255
+    ],
+    "eject_regression": "old reset behavior fails; accepted sector drains after correction",
+    "two_drive_cache_cycles": 127852494,
+    "phased_iwm_gcr_cycles": 103878566,
+    "fat32_suite_cycles": 355559330
+  },
+  "unchanged_reference_bit_sha256": "6a6509491a4060d5e5f6e14a2c2281f571acce80d9d95d57211a8e6ed605ed0d",
+  "unchanged_u3_sha256": "e57d16dc9b35c693ed47ec7c10f9657480a8c6d14f7a6598f8772c2a4427d87f"
+}

@@ -109,6 +109,7 @@ module floppy
 	input         dskWriteAck,
 
 	// SD persistence tap, mirrors the SDRAM commit for floppy_sd_writer
+	output        dskCommitBusy,   // validated sector pending or draining
 	output        dskCommitDone,   // one clk pulse: sector fully committed to SDRAM
 	output [21:0] dskCommitAddr    // image byte offset of sector byte 0, valid at dskCommitDone
 );
@@ -324,10 +325,14 @@ module floppy
 		.buf_data     ( wcBufData )
 	);
 
+	wire wcBusy;
+	assign dskCommitBusy = wcBusy || secValid;
+	// Eject discards incomplete GCR input, but a validated sector must finish.
+	// Decoder reset preserves buf_mem and its registered read port.
 	floppy_write_committer wc
 	(
 		.clk          ( clk ),
-		.rst          ( !_reset || writePathReset ),
+		.rst          ( !_reset || (writePathReset && !dskCommitBusy) ),
 
 		.sector_valid ( secValid ),
 		.sector_addr  ( secAddr ),
@@ -339,7 +344,7 @@ module floppy
 		.wr_req       ( dskWriteReq ),
 		.wr_ack       ( dskWriteAck ),
 
-		.busy         (  ),
+		.busy         ( wcBusy ),
 		.done         ( dskCommitDone ),
 		.committed_addr ( dskCommitAddr )
 	);

@@ -96,6 +96,7 @@ module iwm
 	input         dcd_img_readonly,
 
 	// commit notice, per drive - see floppy.v's dskCommit* ports
+	output [1:0] diskCommitBusy,
 	output        dskCommitDoneInt,
 	output [21:0] dskCommitAddrInt,
 	output        dskCommitDoneExt,
@@ -118,8 +119,13 @@ module iwm
 	assign _writeUnderrun = ~(selectExternalDrive ? writeUnderrunExt : writeUnderrunInt);
 
 	// floppy disk drives
-	reg diskEnableExt, diskEnableInt;
-	reg diskEnableExtNext, diskEnableIntNext;
+	// Apple SWIM Chip User's Reference (11-Jan-1988), IWM mode pp10-11:
+	// https://bitsavers.org/pdf/apple/disk/sony/SWIM_Chip_Users_Ref_198801.pdf
+	// One MotorOn latch; DriveSel routes it to /ENBL1 or /ENBL2.
+	// This is distinct from each Sony drive's physical motor register.
+	reg motorOn, motorOnNext;
+	wire diskEnableInt = motorOn & ~selectExternalDrive;
+	wire diskEnableExt = motorOn & selectExternalDrive;
 	wire newByteReadyInt;
 	wire [7:0] readDataInt;
 	wire senseInt = readDataInt[7]; // bit 7 doubles as the sense line here
@@ -149,7 +155,7 @@ module iwm
 
 	// write path: the target drive follows selectExternalDriveNext, as q7Next/q6Next
 	wire dataRegWrite = (_cpuRW == 1'b0) && selectIWM && (_cpuLDS == 1'b0) &&
-	                    ({q7Next, q6Next} == 2'b11) && (diskEnableExt | diskEnableInt);
+	                    ({q7Next, q6Next} == 2'b11) && motorOnNext;
 	wire writeReqInt = cen && dataRegWrite && !selectExternalDriveNext;
 	wire writeReqExt = cen && dataRegWrite &&  selectExternalDriveNext;
 
@@ -212,6 +218,7 @@ module iwm
 		.dskWriteReq(dskWriteReqInt),
 		.dskWriteAck(dskWriteAckInt),
 
+		.dskCommitBusy(diskCommitBusy[0]),
 		.dskCommitDone(dskCommitDoneInt),
 		.dskCommitAddr(dskCommitAddrInt)
 	);
@@ -229,8 +236,7 @@ module iwm
 		.ca2(ca2),
 		.SEL(SEL),
 		.lstrb(lstrb),
-		// Only the selected drive receives command strobes, even if both
-		// enable latches remain set while the ROM switches drives.
+		// DriveSel routes the common enable to exactly one physical drive.
 		._enable(~(diskEnableExt & selectExternalDrive & ~dcdOwnsPort)),
 		.writeData(dataInLo), // see floppyInt's writeData comment above
 		.readData(readDataExt),
@@ -260,6 +266,7 @@ module iwm
 		.dskWriteReq(dskWriteReqExt),
 		.dskWriteAck(dskWriteAckExt),
 
+		.dskCommitBusy(diskCommitBusy[1]),
 		.dskCommitDone(dskCommitDoneExt),
 		.dskCommitAddr(dskCommitAddrExt)
 	);
@@ -315,8 +322,7 @@ module iwm
 		ca1Next <= ca1;
 		ca2Next <= ca2;
 		lstrbNext <= lstrb;
-		diskEnableExtNext <= diskEnableExt;
-		diskEnableIntNext <= diskEnableInt;
+		motorOnNext <= motorOn;
 		selectExternalDriveNext <= selectExternalDrive;
 		q6Next <= q6;
 		q7Next <= q7;
@@ -332,10 +338,7 @@ module iwm
 				3'h3: // lstrb
 					lstrbNext <= cpuAddrRegHi[0];
 				3'h4: // disk enable
-					if (selectExternalDrive)
-						diskEnableExtNext <= cpuAddrRegHi[0];
-					else
-						diskEnableIntNext <= cpuAddrRegHi[0];
+					motorOnNext <= cpuAddrRegHi[0];
 				3'h5: // external drive
 					selectExternalDriveNext <= cpuAddrRegHi[0];
 				3'h6: // Q6
@@ -353,8 +356,7 @@ module iwm
 			ca1 <= 0;
 			ca2 <= 0;
 			lstrb <= 0;
-			diskEnableExt <= 0;
-			diskEnableInt <= 0;
+			motorOn <= 0;
 			selectExternalDrive <= 0;
 			q6 <= 0;
 			q7 <= 0;
@@ -364,8 +366,7 @@ module iwm
 			ca1 <= ca1Next;
 			ca2 <= ca2Next;
 			lstrb <= lstrbNext;
-			diskEnableExt <= diskEnableExtNext;
-			diskEnableInt <= diskEnableIntNext;
+			motorOn <= motorOnNext;
 			selectExternalDrive <= selectExternalDriveNext;
 			q6 <= q6Next;
 			q7 <= q7Next;
@@ -379,9 +380,9 @@ module iwm
 		// reading any IWM address returns state as selected by Q7 and Q6
 		case ({q7Next,q6Next})
 			2'b00: // data-in register (from disk drive) - MSB is 1 when data is valid
-				dataOutLo = readDataLatch;
+				dataOutLo = motorOnNext ? readDataLatch : 8'hff;
 			2'b01: // IWM status register - read only
-				dataOutLo = { (selectExternalDriveNext ? senseExt : senseInt), 1'b0, diskEnableExt & diskEnableInt, iwmMode };
+				dataOutLo = { (selectExternalDriveNext ? senseExt : senseInt), 1'b0, motorOnNext, iwmMode };
 			2'b10: // handshake - read only
 				dataOutLo = { _iwmBusy, _writeUnderrun, 6'b000000 };
 			2'b11: // IWM mode register when not enabled (write-only), or (write?) data register when enabled
@@ -400,7 +401,7 @@ module iwm
 				// writing to any IWM address modifies state as selected by Q7 and Q6
 				case ({q7Next,q6Next})
 					2'b11: begin
-						if (~(diskEnableExt | diskEnableInt))
+						if (!motorOnNext)
 							iwmMode <= dataInLo[4:0];
 					end
 				endcase

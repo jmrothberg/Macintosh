@@ -1,6 +1,6 @@
 # Validation
 
-Digital checks pass; physical USB enumeration and board operation are untested. No programmer was opened and no hardware was flashed.
+The owner confirms physical keyboard/trackball operation, including a wireless Periboard keyboard, Macintosh boot and MacPaint. The original packaged Artix image failed external-slot mounting and recovery; see [two-drive corrections](../../../docs/TWO_DRIVE_FIX.md) for the corrected candidate and its separate acceptance scope. This agent has not opened a programmer or flashed hardware.
 
 - U3 passthrough: all 256 UART byte values, idle, break and partial-frame waveform preservation.
 - Combined decoder: keyboard make/break interleaved with relative-mouse reports, signed X/Y and wheel, button hold/release, embedded header bytes, status frames, partial-frame timeout and recovery, absolute-report rejection and reset.

@@ -4,7 +4,7 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  output reg [7:0] data, output ready, output [7:0] status,
  input [21:0] wr_addr,input [15:0] wr_data,input wr_req,output reg wr_ack,
  output reg [31:0] writes,output reg write_error,
- input drive,
+ input drive, input wr_drive,
  input [1:0] media_cmd,input media_drive,input [5:0] media_index,
  output media_ready,output reg media_done,output [1:0] image_readonly,
  input [5:0] catalog_index,input [5:0] catalog_label_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,
@@ -17,6 +17,8 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  wire [15:0] sd_write_word=write_buffer[ba[8:1]];
  wire [7:0] sd_write_byte=ba[0]?sd_write_word[7:0]:sd_write_word[15:8];
  wire active_drive=MULTIDISK ? drive : 1'b0;
+ // A draining sector retains its writer even when the CPU selects another drive.
+ wire active_write_drive=MULTIDISK ? wr_drive : 1'b0;
  reg loaded_drive,write_drive;
  reg [6:0] loaded_track;
  reg valid;
@@ -83,10 +85,10 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
    // Drain one checksum-validated GCR sector. Last-word ACK waits for SD commit.
    if(wr_req && !write_seen && !pending && !write_error) begin
     if(wr_addr[0] || wr_addr>=409600 || wr_addr[8:1]!=expected_word[7:0] ||
-       (collecting && (wr_addr[18:9]!=write_sector || write_drive!=active_drive))) begin write_error<=1;valid<=0;end
+       (collecting && (wr_addr[18:9]!=write_sector || write_drive!=active_write_drive))) begin write_error<=1;valid<=0;end
     else begin
      write_buffer[wr_addr[8:1]]<=wr_data;write_seen<=1;collecting<=1;
-     if(!collecting) begin write_sector<=wr_addr[18:9];write_drive<=active_drive;end
+     if(!collecting) begin write_sector<=wr_addr[18:9];write_drive<=active_write_drive;end
      if(wr_addr[8:1]==255) begin pending<=1;expected_word<=0;end
      else begin wr_ack<=1;expected_word<=expected_word+1;end
     end

@@ -11,7 +11,7 @@ set src $root/source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a/rtl
 create_project -in_memory -part xc7a100tcsg324-1
 set_property target_language Verilog [current_project]
 set_property include_dirs [list $src $root/rtl/board] [current_fileset]
-foreach name {mac128_top.sv mac_media_guard.sv track_cache.sv fat32_image.sv sd_spi_master.sv dataController_top.sv iwm.v floppy.v ps2_kbd.sv fx68k.sv} {
+foreach name {mac128_top.sv mac_media_guard.sv mac_disk_write_mux.sv track_cache.sv fat32_image.sv sd_spi_master.sv dataController_top.sv iwm.v floppy.v ps2_kbd.sv fx68k.sv} {
  read_mac_verilog $root/rtl/$name
 }
 foreach name {addrController_top.v addrDecoder.v videoTimer.v videoShifter.v ps2_mouse.v rtc.v scc.v uart/txuart.v uart/rxuart.v floppy_track_encoder.v floppy_track_decoder.v floppy_write_committer.v disk_pwm_duty.v fx68k/fx68kAlu.sv fx68k/uaddrPla.sv} {

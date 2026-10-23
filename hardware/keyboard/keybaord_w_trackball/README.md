@@ -2,6 +2,18 @@
 
 This separate package is named `keybaord_w_trackball` as requested. It targets the repaired JMR A100T D3 card on the C3 carrier. The original BASIC `usb_keyboard` program, programmer defaults and existing Macintosh keyboard/joystick bitstreams are preserved. No hardware is programmed by a build or `--check`.
 
+## Two-drive correction
+
+The owner has confirmed that this input path works with the trackball and a wireless Periboard keyboard, and boots/runs MacPaint. The original packaged Artix image still has two-drive controller defects. See [two-drive correction and tests](../../../docs/TWO_DRIVE_FIX.md). The corrected Artix build preserves the working keyboard/trackball code; U3 does not need another flash. Keep the original image as a rollback reference. Hardware retesting of the corrected disk path remains required.
+
+Use **[build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit](build/Macintosh-JMR-A100T-D3-Trackball-TwoSlot.bit)** for that retest. `build/two-slot-manifest.json`, `build/two-slot-*.rpt` and `build/TWO-SLOT-SHA256SUMS` accompany it. The unsuffixed Artix image remains the original rollback reference. See the [board retest steps](../../../docs/TWO_DRIVE_FIX.md#board-retest).
+
+After rebuilding, preserve that reference with:
+
+```bash
+python3 hardware/keyboard/keybaord_w_trackball/package_fpga.py RUN_DIRECTORY --two-slot
+```
+
 ## What changes
 
 ```text
