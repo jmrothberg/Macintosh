@@ -229,8 +229,9 @@ module iwm
 		.ca2(ca2),
 		.SEL(SEL),
 		.lstrb(lstrb),
-		// disabled while the DCD owns the port
-		._enable(~(diskEnableExt & ~dcdOwnsPort)),
+		// Only the selected drive receives command strobes, even if both
+		// enable latches remain set while the ROM switches drives.
+		._enable(~(diskEnableExt & selectExternalDrive & ~dcdOwnsPort)),
 		.writeData(dataInLo), // see floppyInt's writeData comment above
 		.readData(readDataExt),
 		.advanceDriveHead(advanceDriveHead),

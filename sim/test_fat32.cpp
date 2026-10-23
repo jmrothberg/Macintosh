@@ -51,6 +51,31 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
  auto count=sd.writes;require(!command(3,800),"out-of-range write accepted");require(sd.writes==count,"bad write reached SD");
  std::cout<<"PASS fragmented FAT32 spc="<<size<<" reads/writes/remount, metadata unchanged\n";
  }
+ // SD rejection must reach the caller without changing stored bytes. Recovery
+ // requires a new mount after the controller invalidates the failed mapping.
+ fixture(8);require(command(1),"write-fault fixture mount failed");
+ {
+  auto original=sd.image;
+  std::fill(payload.begin(),payload.end(),0x63);
+  setenv("MAC_SD_REJECT_WRITE","1",1);
+  require(!command(3,400),"SD write rejection reported success");
+  unsetenv("MAC_SD_REJECT_WRITE");
+  require(sd.image==original,"rejected SD write changed media");
+  require(!(t.status&8),"failed write retained a usable mapping");
+  require(command(1)&&command(2,400),"remount after rejected write failed");
+  require(std::equal(readback.begin(),readback.end(),original.begin()+size_t(mapped(400))*512),"rejected write survived remount");
+  // Abort midway through SPI payload, before card commit. This establishes
+  // reset recovery for an incomplete transfer, not physical power-loss safety.
+  t.cmd=3;t.lba=400;tick();t.cmd=0;
+  uint64_t start=cycles;
+  while(!(sd.rx_mode==2 && sd.write_buf.size()>=128) && cycles-start<10000000)tick();
+  require(sd.rx_mode==2 && sd.write_buf.size()<512,"reset fixture missed partial write");
+  t.rst_n=0;for(int i=0;i<10;i++)tick();t.rst_n=1;tick();
+  require(sd.image==original,"partial pre-commit transfer changed media");
+  require(command(1)&&command(2,400),"mount after interrupted transfer failed");
+  require(std::equal(readback.begin(),readback.end(),original.begin()+size_t(mapped(400))*512),"interrupted transfer changed sector");
+  std::cout<<"PASS rejected write and pre-commit reset/remount, media unchanged\n";
+ }
  // Discover a second real directory entry and change the active image.
  fixture(8);
  {

@@ -58,6 +58,7 @@ For RTL builds, install Python 3, Tkinter/Pillow, Verilator, a C++17 compiler, m
 python3 -m unittest discover -s tests -q
 python3 build.py --test-cache --test-fat32 --test-video --test-mouse --test-audio
 python3 scripts/test_board_inputs.py
+python3 scripts/test_iwm.py
 ```
 
 `build.py` produces the simulator, not a bitstream. Board build instructions and release limits are in [FPGA readiness](docs/FPGA_READINESS.md). No build script flashes hardware.

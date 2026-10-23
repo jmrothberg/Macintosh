@@ -16,6 +16,7 @@ python3 build.py --fat32 --test-cache --test-fat32 --test-video --test-mouse --t
 python3 scripts/test_multidisk_cache.py
 python3 tests/test_native_menu.py
 python3 scripts/test_board_inputs.py
+python3 scripts/test_iwm.py
 python3 scripts/build_keyboard.py
 python3 scripts/build_fpga.py --board jmr --implement
 python3 scripts/build_fpga.py --board nexys --implement
@@ -27,9 +28,9 @@ Each invocation creates a timestamped directory under `build/fpga/runs/` or `bui
 
 ## Acceptance boundaries
 
-Component tests cover SD/cache/GCR writes, FAT32 fragmentation and invalid media, two-drive isolation, native-menu interaction and host/physical input adapters. These tests do not replace full final-RTL MacPaint draw/save/quit/cold-boot/reopen and game eject/reinsert. Browser acceptance tests use a separate implementation.
+Component tests cover SD/cache/GCR writes, FAT32 fragmentation and invalid media, two-drive mapping and IWM command isolation, rejected SD writes and pre-commit reset recovery, native-menu interaction and host/physical input adapters. These tests do not replace full final-RTL MacPaint draw/save/quit/cold-boot/reopen and game eject/reinsert. Browser acceptance tests use a separate implementation.
 
-Both final routed board checks pass for the sources recorded in [two-board implementation evidence](evidence/two-board-implementation.json). Custom-board setup/hold slack is +0.339/+0.029 ns; Nexys is +0.759/+0.014 ns. Both use 64.5 of 135 block RAM tiles. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipeline advisories remain. Whole-system application checks are still in progress. Do not use these results for changed source. See [completion contract](FPGA_COMPLETION.md) for required acceptance and [open items](ISSUES.md).
+Both routed board checks pass for the sources recorded in [two-board implementation evidence](evidence/two-board-implementation.json). Custom-board setup/hold slack is +0.339/+0.029 ns; Nexys is +0.759/+0.014 ns. Both use 64.5 of 135 block RAM tiles. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipeline advisories remain. A subsequent drive-selection correction is covered by the IWM regression and awaits fresh routing. Whole-system application checks are still in progress. Do not use these results for changed source. See [completion contract](FPGA_COMPLETION.md) for required acceptance and [open items](ISSUES.md).
 
 ## Physical bring-up
 
