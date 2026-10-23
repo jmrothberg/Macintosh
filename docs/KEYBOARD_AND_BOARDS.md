@@ -66,22 +66,17 @@ The receiver implements start/stop validation, packet resynchronization, partial
 
 The core already takes an 11-bit decoded event: bit 10 changes per event, bit 9 is down/up, bit 8 is extended, bits 7–0 are PS/2 set-2 code. This is an internal encoding; the physical keyboard does not need to be PS/2. Preserve the GUI convention: Alt maps to Mac Command, Super/Windows to Option, Shift to Shift. The original keyboard has no Control key; the imported mapping leaves Control and many modern keys unmapped. Both physical Shift keys must aggregate into one Mac Shift state so releasing one does not release the other. Apply the same rule to duplicate Command/Option keys.
 
-The original bridge had one pending slot and could discard events while busy. The optional `STREAM_INPUT` mode now acknowledges acceptance and holds the UART queue until the Mac protocol can take another event, including the two-part arrow sequence. Default legacy toggle mode remains for the existing GUI. Caps Lock behavior and full MacWrite typing/save still need application acceptance.
+The `STREAM_INPUT` mode acknowledges acceptance and holds the UART queue until the Mac protocol can take another event, including the two-part arrow sequence. Default legacy toggle mode remains for the existing GUI. Caps Lock behavior and full MacWrite typing/save still need application acceptance.
 
 ## Motherboards and development boards
 
 Keep the Macintosh CPU, memory, disk mapper and guest software common. Change the outer board wrapper for oscillator/reset, pin assignments, VGA/audio, SD wiring and keyboard/mouse electrical interfaces.
 
-The owner has confirmed the intended board is the already-working BASIC FPGA hardware. The newer BASIC bring-up record identifies it as the **repaired A100T D3 on the C3 carrier**, tested with VGA, USB keyboard, JTAG and boot flash on October 21, 2026. This resolves the earlier uncertainty caused by the older ASIC-only owner guide. Use [the copied and updated setup/JTAG guide](../hardware/programming/README.md). Its external FT2232 channel B FPGA path is distinct from the carrier's onboard channel A U3 programmer. A manufactured D4 remains untested.
+The custom target is the owner’s repaired A100T D3 on the C3 carrier, already tested with BASIC VGA, USB keyboard, JTAG and boot flash. Use [the copied setup/JTAG guide](../hardware/programming/README.md). Its external FT2232 channel B FPGA path is distinct from the carrier’s onboard channel A U3 programmer.
 
-For a standard FPGA development board, select its input front end after identifying the exact model:
+The standard development target is **Nexys A7-100T**. Its PIC24 USB keyboard bridge supplies PS/2 events to `mac_ps2_keyboard.sv`; it does not use the custom-board U3 firmware. The receiver validates parity and framing, queues make/break events and feeds the same Macintosh keyboard protocol. See [Nexys wiring and acceptance](NEXYS_A7.md).
 
-- An existing USB keyboard host or PS/2 translator can supply decoded key events through its documented interface.
-- A USB connector used for programming or USB-to-UART is not automatically a keyboard host.
-- For early bench testing, a PC may supply **key events** over a board's 3.3 V UART, with a defined framed protocol and buffering; ordinary terminal ASCII loses the same state as the BASIC bridge. This host tool is not yet implemented.
-- Alternatively, a compatible external keyboard host can supply full reports to the shared receiver. Check voltage and pinout before connection; do not feed RS-232 or 5 V logic into Artix I/O.
-
-The primary board is now identified as the owner’s repaired A100T D3/C3 setup. Any additional commercial development board would need its own identified model and pin file. Do not connect two UART transmitters to the same FPGA input.
+A different board requires its own clock, pin constraints and input adapter. A USB programming connector is not automatically a keyboard host. Do not connect two UART transmitters to one FPGA input or feed RS-232/5 V logic into Artix I/O.
 
 ## Validation and remaining gates
 

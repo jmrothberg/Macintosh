@@ -13,13 +13,13 @@ Disks lists twelve actual MFS volume names per page, with Previous/Next controls
 
 `scripts/generate_menu_font.py` converts the existing original Chicago12 and ROM-arrow JSON assets into `rtl/board/mac_menu_font.vh`; artwork retains its original attribution. One sequential glyph renderer builds a 175,104-bit text plane after content changes, using six inferred block RAM tiles. Rectangles, selection inversion and the original arrow compose over that plane. A one-pixel-ahead synchronous read preserves the guest raster phase. Text may briefly disappear while the changed plane is rebuilt.
 
-Standalone Vivado 2026.1 synthesis estimated 4,400 LUTs, 3,139 registers, 6 block RAM tiles and 0 DSPs. Internal pre-route setup slack was +21.304 ns with a 32.5 MHz clock constraint. This is an out-of-context estimate, not full-system timing closure or physical-board acceptance. The standalone DRC lacked board configuration properties; board XDC files supply them.
+Vivado 2026.1 standalone synthesis of the complete menu and About overlay uses 4,983 LUTs, 3,171 registers, six block RAM tiles and no DSPs, with +20.673 ns internal pre-route slack at 32.5 MHz. Both complete board builds pass routed timing and DRC; see [board evidence](evidence/two-board-implementation.json). Physical-board acceptance is separate.
 
 ## Validation and limits
 
 Run `python3 tests/test_native_menu.py` with Verilator, a C++ compiler and Pillow installed. It uses a saved actual Finder raster, drives the native module, and tests menu recognition, relative-motion preservation, withheld guest clicks, mounted/occupied-drive refusal, pagination, ready/done handshakes, rescan, help and full-screen hiding. It also checks that pixels outside the overlay remain identical to the guest. Test images are unit-renderer evidence; integrated ROM/Finder disk-switching and physical joystick/VGA acceptance are separate gates.
 
-The bar detector is a pixel heuristic, not a universal guest-OS API. Mouse coordinates depend on classic Macintosh low-memory behavior. Menu selection does not make an incompatible program run on 128K. Full-system synthesis/timing and application save/reopen acceptance must be repeated after integration before generating a board bitstream.
+The bar detector is a pixel heuristic, not a universal guest-OS API. Mouse coordinates depend on classic Macintosh low-memory behavior. Menu selection does not make an incompatible program run on 128K. Source-matched full-system synthesis/timing and MacPaint cold reopen pass. Changes to this circuit require new implementation and application checks.
 
 ## Finder About artwork
 
@@ -33,11 +33,6 @@ its HTML logo when the native circuit provides it. Signature mismatch removes
 the overlay on the next frame. Unit tests use a real About screenshot with host
 decorations removed and verify exact output, negative signatures and cursor
 priority. Full application/storage acceptance remains a separate gate.
-
-Standalone synthesis with the About overlay uses 4,983 LUTs, 3,171 registers,
-6 BRAM tiles and no DSPs. This is 583 additional LUTs and 32 registers versus
-the menu alone, with no extra BRAM. Pre-route internal timing slack is +20.673 ns
-at 32.5 MHz; full-board routed timing is a separate check.
 
 ![Native RTL overlay component raster](../web-emulator/evidence/native-about-overlay.png)
 

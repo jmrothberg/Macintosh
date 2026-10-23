@@ -80,17 +80,16 @@ Do not substitute the wide FGG484 `jmr_a100t_m2.bit` or Nexys bitstream. The cor
 
 The proven power, adapter, JTAG wiring and openFPGALoader path are reusable. Macintosh requires its own correctly constrained CSG324 image and full-report keyboard support. It does **not** require redesigning this tested board merely because the application is Macintosh.
 
-Build the selected Macintosh board image and inspect its reports first:
+The packaged JMR image is `build/bitstreams/Macintosh-JMR-A100T-D3.bit`. Inspect its matching reports before bench testing. To rebuild, use `python3 scripts/build_fpga.py --board jmr --bitstream` and select that new run’s exact output instead. For the verified local package:
 
 ```bash
 cd /home/jonathan/Macintosh
-python3 scripts/build_fpga.py --board jmr --bitstream
+BIT_FILE="$PWD/build/bitstreams/Macintosh-JMR-A100T-D3.bit"
 # Temporary configuration only, when intentionally beginning bench acceptance:
-# Set BIT_FILE to the exact JMR .bit path printed by the successful build.
 openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 "$BIT_FILE"
 ```
 
-Use the target-detection and physical setup steps above first. This command omits `-f`, so it preserves the existing BASIC boot flash. Power cycling restores the persistent image. The Macintosh image embeds your local ROM; it is not committed. Physical Macintosh behavior and RTL application save/reopen remain unaccepted. Use a dedicated test microSD with root `BOOT.DSK`, not valuable sole-copy data.
+Use the target-detection and physical setup steps above first. This command omits `-f`, so it preserves the existing BASIC boot flash. Power cycling restores the persistent image. The Macintosh image embeds your local ROM; it is not committed. RTL MacPaint persistence passes with an exact cold-reopen pixel match. Physical Macintosh behavior remains unaccepted. Use a dedicated test microSD with root `BOOT.DSK`, not valuable sole-copy data.
 
 Macintosh also needs the separate U3 report image. See [keyboard build/selection](../../docs/KEYBOARD_AND_BOARDS.md). Returning to BASIC requires restoring its ASCII U3 firmware. No USB setup, EEPROM write, FPGA load or persistent flash write was performed by this work.
 
