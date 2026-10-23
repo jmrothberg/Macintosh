@@ -1,0 +1,116 @@
+{
+  "date": "2026-10-23",
+  "hardware_tested": false,
+  "scope": "Component tests and builds; application evidence is recorded separately in rtl-macpaint-acceptance.json. No physical board claim.",
+  "checks": [
+    {
+      "name": "python",
+      "result": "passed",
+      "log_sha256": "baab0ed174fcaffc84a2a975527ddfe2cbf9c190f932ddf237b40ff418d3a55f",
+      "summary": [
+        "PASS genuine raster detection, exact-font rendering, input isolation/motion, pagination, occupied refusal, ready/done handshake, help/rescan, fullscreen hiding",
+        "Ran 29 tests in 0.365s",
+        "OK"
+      ]
+    },
+    {
+      "name": "fat32",
+      "result": "passed",
+      "log_sha256": "d7549f9678812cb40a2b0590295ce166a157934be229087e2a039b9dc1a8f3cf",
+      "summary": [
+        "PASS fragmented FAT32 spc=1 reads/writes/remount, metadata unchanged",
+        "PASS fragmented FAT32 spc=8 reads/writes/remount, metadata unchanged",
+        "PASS fragmented FAT32 spc=128 reads/writes/remount, metadata unchanged",
+        "PASS rejected write and pre-commit reset/remount, media unchanged",
+        "PASS actual FAT32 catalog discovery, selection, write isolation and rescan",
+        "PASS reject mbr",
+        "PASS reject sector-size",
+        "PASS reject spc",
+        "PASS reject small-fat",
+        "PASS reject short-file",
+        "PASS reject cycle",
+        "PASS reject short-chain",
+        "PASS reject root-overlap",
+        "PASS reject missing",
+        "PASS reject overflow",
+        "PASS reject catalog-boot-overflow",
+        "PASS reject readonly",
+        "PASS FAT32 SPI suite cycles=179149010"
+      ]
+    },
+    {
+      "name": "two-drive-cache",
+      "result": "passed",
+      "log_sha256": "60fc93ad6ecb8e545ea1847108b3c12586430f1779d38a041905d959e6a96564",
+      "summary": [
+        "PASS two-drive track cache: empty probe, mount, switching, sector save, cache readback and other-disk isolation; cycles=85507147"
+      ]
+    },
+    {
+      "name": "iwm-drive-isolation",
+      "result": "passed",
+      "log_sha256": "8da0f2da76c21f82620411d85cd96990a5a167df41138be1ea137445bead81db",
+      "summary": [
+        "PASS IWM two-drive motor, step and eject isolation"
+      ]
+    },
+    {
+      "name": "components",
+      "result": "passed",
+      "log_sha256": "2c41d3c61acda4582f739c70bc90dd86a44381f7916b2a6545c51358fbdcb847",
+      "summary": [
+        "PASS audio: signed polarity and exact pulse density for 7 levels, reset mute",
+        "PASS PS/2 reset/BAT/ID/F4, host parity, signed motion/button release, overflow, parity/frame/packet/device faults",
+        "PASS VGA: 420000 positions, 175104 source pixels, sync/blanking/reset, lit=87542",
+        "PASS five SD writes, all bytes and neighbours, reset/readback, invalid write rejected",
+        "PASS bytes=73216 SPI_reads=151 fills=1 cycles=8165787",
+        "PASS fail-closed fault status=5 cycles=15000011",
+        "PASS fail-closed fault status=5 cycles=15000011",
+        "PASS fail-closed fault status=13 cycles=15000011",
+        "PASS rejected SD write: no ACK, cache unavailable, disk unchanged",
+        "PASS GCR encoder -> decoder -> registered committer -> SD CMD24: sector 0 and every neighbouring byte verified"
+      ]
+    },
+    {
+      "name": "startup-equivalence",
+      "result": "passed",
+      "log_sha256": "072db40966005b9d3ad77cc2bfc5de1069e10625c52b522b2f110266a37a653a",
+      "summary": [
+        "PASS memory refactor: identical ROM/RAM startup and initial disk boot trace through 105 million cycles"
+      ]
+    },
+    {
+      "name": "board-inputs",
+      "result": "passed",
+      "log_sha256": "b7ac7c5f33bf996fb6b78e072a7a906ac428b90f15b101cb42539f3baaccf182",
+      "summary": [
+        "PASS keyboard: UART reports, chords, duplicate reports, both shifts, backpressure, rollover, timeout, framing recovery",
+        "PASS Mac keyboard bridge: acknowledged events, modifiers, releases, multi-byte prefix backpressure",
+        "PASS joystick: I2C address/register transactions=29, neutral, velocity, drag, release, NACK, stalled bus",
+        "PASS: 256 UART bytes, idle, break and partial frame preserved",
+        "PASS genuine raster detection, exact-font rendering, input isolation/motion, pagination, occupied refusal, ready/done handshake, help/rescan, fullscreen hiding",
+        "Ran 28 tests in 0.252s",
+        "OK",
+        "Ran 5 tests in 0.002s",
+        "OK"
+      ]
+    },
+    {
+      "name": "nexys-ps2",
+      "result": "passed",
+      "log_sha256": "b3f3a7fd1401cdf85da5b32b68342ee38f1ab624db714ad44042d0f9bae293c8",
+      "summary": [
+        "PASS PS2 make/break, E0, queue backpressure, parity rejection/recovery"
+      ]
+    },
+    {
+      "name": "u3-build",
+      "result": "passed",
+      "log_sha256": "f0e49fabfb12d5a87f97cdccb9e7764a9ebe9c1b9799d9d35ba15b688916c165",
+      "summary": [
+        "PASS: 256 UART bytes, idle, break and partial frame preserved",
+        "Built experimental Mac report image: /home/jonathan/Macintosh/build/keyboard-image/keyboard_reports.bit"
+      ]
+    }
+  ]
+}
