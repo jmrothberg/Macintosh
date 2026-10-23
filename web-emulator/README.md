@@ -74,5 +74,9 @@ Disks reflects the actual card catalogue. Eject a disk inside Finder before repl
 
 The actual RTL backend has separately passed a saved MacPaint drawing's cold
 reopen with an exact pixel match; see [the acceptance record](VALIDATION.md#final-rtl-macpaint-acceptance-2026-10-23).
-That result is independent of the software-emulator tests. Physical FPGA and
+The corrected RTL core also passed native insertion, Finder eject/reinsertion,
+and opening the game disk to show its application icons, with the startup disk
+retained and no reset. That exchange used a previously interrupted disposable
+card repaired by Finder; it is not a clean-card or power-loss guarantee.
+These results are independent of the software-emulator tests. Physical FPGA and
 microSD operation still require board testing; browser success is not a substitute.

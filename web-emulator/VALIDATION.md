@@ -84,5 +84,22 @@ and restored the same 691 pixels with zero differences, with the normal arrow
 outside the comparison region. [Exact hashes, snapshot provenance and pixel comparison](evidence/rtl-final-acceptance.json)
 record this distinction. This is not an identical-binary restart or a physical
 FPGA/microSD test. Initial Quit removed MacPaint's tools and window; Finder was
-still loading when that first process was stopped. Final-core guest disk exchange
-and physical-board verification remain separate checks.
+still loading when that first process was stopped. Physical-board verification remains separate from these simulator checks.
+
+## Corrected RTL disk exchange and Finder icons
+
+The same current core (`5b948215…`) passed native Disks insertion, original Finder
+File → Eject, native reinsertion and Finder recognition without a CPU reset,
+while retaining the startup disk. Double-clicking the reinserted volume showed
+real Orion 1.82 and Missile 2.3 application icons. Apple → About the Finder also
+displayed the circuit's Enterprise bitmap and JMR signature, with HTML overlays
+disabled. [Exact snapshots and provenance](evidence/rtl-disk-exchange.json).
+
+![Actual corrected RTL game-disk contents](evidence/rtl-game-disk-icons.png)
+![Actual corrected RTL Finder About](evidence/rtl-finder-about.png)
+
+This used a disposable previously interrupted card that Finder repaired; it is
+not clean-card boot, gameplay or physical-board acceptance. Both motors were off
+during this corrected GUI reinsertion. Separate exhaustive guard tests cover the
+unrelated-running-motor defect, and storage regressions cover incoming saves
+while metadata mapping yields and retries. Original source media were preserved.
