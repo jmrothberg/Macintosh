@@ -23,7 +23,7 @@ The five numbered disks in [games/](games/README.md) contain 128K software inclu
 
 Targets are **Digilent Nexys A7-100T** and the **JMR repaired A100T D3 plug card / C3 carrier**. They need different bitstreams despite using the same Artix-7 part. The joystick provides the initial hardware mouse input.
 
-**Current status:** the browser supports live disk changes and has passed MacPaint and MacWrite save/cold-reopen tests. RTL has booted Finder, run MacPaint, and exercised SD reads/writes. Both board designs include the native disk menu and FAT32 directory reader. The complete RTL multi-disk interface and physical Macintosh operation are not yet accepted. A browser test or successful synthesis does not prove the board works.
+**Current status:** the browser supports live disk changes and has passed MacPaint and MacWrite save/cold-reopen tests. RTL has booted Finder, run MacPaint, and exercised SD reads/writes. Both board designs include the native disk menu and FAT32 directory reader and pass routed timing/DRC. The complete RTL multi-disk interface and physical Macintosh operation are not yet accepted. A browser test or successful synthesis does not prove the board works.
 
 The [completion contract](docs/FPGA_COMPLETION.md) specifies the next release: match the browser experience in the RTL simulator first, discover actual microSD image files, persist ordinary Macintosh saves to the card, then build and verify both board targets. FPGA Downloads is unnecessary because saves already live on SD.
 

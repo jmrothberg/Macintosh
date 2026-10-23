@@ -128,6 +128,8 @@ class Runtime:
                     disks=[]
                     for drive in (0,1):
                         if not mask&(1<<drive):self.drive_map.pop(drive,None)
+                        elif f'drive{drive}' in parts:
+                            self.drive_map[drive]=int(parts[f'drive{drive}']);self.pending.pop(drive,None)
                         elif drive in self.pending:self.drive_map[drive]=self.pending.pop(drive)
                         elif drive==0 and drive not in self.drive_map and b'BOOT    DSK' in names:self.drive_map[0]=names.index(b'BOOT    DSK')
                     fault=int(parts['sd'])&4
@@ -138,7 +140,7 @@ class Runtime:
                     with Image.open(path) as image:image.save(buffer,format='PNG')
                     with self.lock:
                         self.frame=buffer.getvalue()
-                        self.status={'running':True,'disks':disks,'inserted':[bool(mask&1),bool(mask&2)],'busy':bool(self.pending),'error':'RTL storage operation failed' if fault else None,'detail':raw,'core_menu':bool(int(parts.get('core_menu','0'))),'overflow':bool(int(catalog[2])),'storageBusy':bool(int(parts['sd'])&2),'inputBusy':bool(remaining or self.inputs.qsize())}
+                        self.status={'running':True,'disks':disks,'inserted':[bool(mask&1),bool(mask&2)],'busy':bool(self.pending),'error':'RTL storage operation failed' if fault else None,'detail':raw,'cursor':{'x':int(parts.get('cursor_x','0')),'y':int(parts.get('cursor_y','0'))},'core_menu':bool(int(parts.get('core_menu','0'))),'overflow':bool(int(catalog[2])),'storageBusy':bool(int(parts['sd'])&2),'inputBusy':bool(remaining or self.inputs.qsize())}
         except Exception as error:
             with self.lock:self.status.update(running=False,error=str(error),busy=False)
         finally:

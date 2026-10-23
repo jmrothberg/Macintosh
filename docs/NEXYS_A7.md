@@ -1,6 +1,6 @@
 # Nexys A7-100T target preparation
 
-This target is prepared for the Nexys A7-100T, part `xc7a100tcsg324-1`. Synthesis passed for both board targets; place/route and physical Macintosh board acceptance remain pending. Do not treat the working BASIC bitstream as Macintosh validation. Complete simulator/storage acceptance before generating a new bitstream.
+This target is prepared for the Nexys A7-100T, part `xc7a100tcsg324-1`. Both board targets pass synthesis and routed timing/DRC; physical Macintosh board acceptance remains pending. Do not treat the working BASIC bitstream as Macintosh validation. Complete simulator/storage acceptance before generating a new bitstream.
 
 The target uses the BASIC project's tested pin assignments from `constraints/nexys_a7_100t.xdc`. The Macintosh-specific XDC retains only connected ports and uses its own timing constraints. A100T/JMR remains the default target.
 
@@ -36,10 +36,8 @@ verilator --cc --exe --build -Wno-fatal --top-module mac_ps2_keyboard \
 
 Observed PASS: serial make/break, extended make/break, stable queued head while stalled, sixteen queued events in order, and corrupt parity rejection followed by a valid frame. No physical keyboard or joystick test has been performed on this Macintosh target.
 
-## Synthesis checkpoint
+## Routed implementation
 
-The final synthesis-only recheck passed both targets. Nexys uses 13,791 LUTs, 12,191 registers, 58.5 block RAM tiles and 5 DSPs; JMR uses 15,559 LUTs and 12,971 registers with the same RAM/DSP totals. No critical/error, undriven or multi-driver log findings. The asynchronous cache-address, incomplete audio buffering and mixed IWM assignment warnings were resolved and rechecked. Each synthesis DRC now reports only eleven DSP pipelining advisories (DPIP-1, DPOP-1, DPOP-2). Place/route timing and hardware acceptance remain pending. No bitstream was generated.
+The shared native-menu/two-drive source passes implementation on Nexys with 18,657 LUTs, 15,387 registers and 64.5 block RAM tiles. Worst setup slack is +0.759 ns and hold slack +0.014 ns. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipelining advisories remain. These are source-specific implementation results, not physical testing.
 
-Reproducible source hashes and detailed reports are in the local run manifests:
-- JMR: `build/fpga/runs/synthesis/20261023T051359.249666Z/`
-- Nexys: `build/fpga-nexys/runs/synthesis/20261023T051402.215485Z/`
+[Two-board evidence](evidence/two-board-implementation.json) records the complete source hashes and local report paths. Final whole-system application acceptance is still required before packaging bitstreams.

@@ -202,19 +202,24 @@ def main():
     if args.list_software:
         for entry in installed_disks():print(entry['id']+' — '+entry['label'])
         return
-    try:working=prepare_working_disk(args.disk or disk_path(args.software),args.macpaint)
-    except (OSError,ValueError) as error:p.error(str(error))
-    if args.tk or args.attach_server:
-        App(working,args.attach_server).run()
-        return
-    # The default circuit GUI shares the browser interface, but its pixels and
-    # input come from Verilator. A separate writable card preserves guest saves.
-    from scripts.make_sim_card import make_card
-    card=args.card.resolve() if args.card else working.with_suffix('.card.img')
-    if not card.exists():
-        if args.card:p.error('The specified card image does not exist')
-        images=[disk_path(e['id']) for e in installed_disks() if disk_path(e['id']).resolve() != (args.disk or disk_path(args.software)).resolve()]
-        make_card(working,card,images,personalize=True)
+    if args.card and (args.tk or args.attach_server or args.disk or args.software or args.macpaint):
+        p.error('--card selects an existing RTL card; do not combine it with disk/startup or Tk options')
+    if args.card:
+        card=args.card.resolve()
+        if not card.is_file():p.error('The specified card image does not exist')
+    else:
+        try:working=prepare_working_disk(args.disk or disk_path(args.software),args.macpaint)
+        except (OSError,ValueError) as error:p.error(str(error))
+        if args.tk or args.attach_server:
+            App(working,args.attach_server).run()
+            return
+        # The default circuit GUI shares the browser interface, but its pixels
+        # and input come from Verilator. Preserve this card after first launch.
+        from scripts.make_sim_card import make_card
+        card=working.with_suffix('.card.img')
+        if not card.exists():
+            images=[disk_path(e['id']) for e in installed_disks() if disk_path(e['id']).resolve() != (args.disk or disk_path(args.software)).resolve()]
+            make_card(working,card,images,personalize=True)
     executable=ROOT/'build/core-fat32/Vmac128_top'
     sources=[ROOT/'build.py',ROOT/'sim/main.cpp',ROOT/'sim/sd_card.h',*ROOT.glob('rtl/*.sv'),*ROOT.glob('rtl/*.v'),*ROOT.glob('rtl/board/*.sv'),*ROOT.glob('rtl/board/*.vh')]
     if not executable.exists() or any(p.stat().st_mtime>executable.stat().st_mtime for p in sources):subprocess.run([os.sys.executable,str(ROOT/'build.py'),'--fat32'],cwd=ROOT,check=True)

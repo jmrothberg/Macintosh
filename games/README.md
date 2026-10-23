@@ -51,7 +51,7 @@ The hosted build discovers the same folder when `scripts/prepare_site.py` runs. 
 
 Back up any existing `BOOT.DSK` containing your saves. Copy the desired game disk to the root of the configured microSD card and name the copy **BOOT.DSK**. Keep these numbered masters unchanged. The current FPGA loads one disk per boot; the browser's two-drive menu does not imply an FPGA disk-switching menu.
 
-For the RTL simulator: `./run_gui.sh --disk games/02-Lode-Runner.dsk`. For a fresh complete card-copy package: `python3 scripts/prepare_library.py --output /tmp/macintosh-card-new`.
+For the RTL simulator: `./run_gui.sh --disk games/02-Lode-Runner.dsk`. For microSD, run `python3 scripts/copy_disks.py /media/jonathan/YOUR_CARD` with the card mounted and FPGA stopped. Images go directly in the card root; existing saves are preserved.
 
 All supplied disks fit the existing 400K image interface. **Browser tests do not establish physical FPGA compatibility, timing or completed game playthroughs.** Actual board testing is still required.
 

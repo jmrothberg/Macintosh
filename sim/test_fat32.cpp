@@ -90,7 +90,7 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
   require(command(2,1024),"moved image read failed");
   std::cout<<"PASS actual FAT32 catalog discovery, selection, write isolation and rescan\n";
  }
- for(std::string fault:{"mbr","sector-size","spc","small-fat","short-file","cycle","short-chain","root-overlap","missing","overflow","readonly"}){
+ for(std::string fault:{"mbr","sector-size","spc","small-fat","short-file","cycle","short-chain","root-overlap","missing","overflow","catalog-boot-overflow","readonly"}){
  fixture(8);size_t b=size_t(partition)*512,r=size_t(root_lba(5))*512;
  if(fault=="mbr")put16(510,0);
  if(fault=="sector-size")put16(b+11,1024);
@@ -102,9 +102,17 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);
  if(fault=="root-overlap")fat(filecluster(1),2);
  if(fault=="missing")sd.image[r]='X';
  if(fault=="overflow")put32(458,0xffffffff);
+ if(fault=="catalog-boot-overflow"){
+  for(unsigned i=0;i<64;i++){
+   size_t e=size_t(root_lba(2))*512+i*32;
+   std::copy_n("GAME0000DSK",11,sd.image.begin()+e);
+   sd.image[e+6]="0123456789ABCDEF"[i>>4];sd.image[e+7]="0123456789ABCDEF"[i&15];
+   sd.image[e+11]=0x20;put16(e+26,filecluster(0));put32(e+28,409600);
+  }
+ }
  if(fault=="readonly")sd.image[r+11]|=1;
  auto original=sd.image;bool ok=command(1);
- if(fault=="readonly")require(ok&&!command(3,0),"readonly write accepted");
+ if(fault=="readonly"){require(ok && t.image_readonly==1,"readonly attribute not exposed to guest");require(!command(3,0),"readonly write accepted");}
  else require(!ok && !(t.status&8),"malformed card accepted");
  require(sd.writes==0 && sd.image==original,"mount/failure wrote card");
  std::cout<<"PASS reject "<<fault<<"\n";

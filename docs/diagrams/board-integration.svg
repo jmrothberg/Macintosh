@@ -1,54 +1,36 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="740" viewBox="0 0 1200 740"><defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto"><path d="M0,0 L8,4 L0,8" fill="#397178"/></marker></defs><rect width="1200" height="740" fill="#f7f6f2"/><style>text{font-family:DejaVu Sans,sans-serif;fill:#203336}.title{font-size:28px;font-weight:bold}.label{font-size:18px;font-weight:bold}.body{font-size:15px}.note{font-size:14px;fill:#536b70}</style>
-<text x="40" y="48" class="title">Macintosh 128K • the tested JMR A100T / C3 hardware</text>
-<text x="40" y="78" class="note">Board integration: original Mac software, reusable BASIC interfaces, new Mac adapters</text>
-<rect x="40" y="120" width="300" height="135" rx="12" fill="#fff" stroke="#a5b9b6"/>
-<text x="58" y="150" class="label">USB keyboard</text>
-<text x="58" y="177" class="body">CH9350L hosts USB</text>
-<text x="58" y="199" class="body">U3 forwards complete reports</text>
-<text x="58" y="221" class="body">115200 baud UART → FPGA</text>
-<rect x="40" y="280" width="300" height="135" rx="12" fill="#fff" stroke="#a5b9b6"/>
-<text x="58" y="310" class="label">Existing NULLLAB joystick</text>
-<text x="58" y="337" class="body">J8: 3.3 V, GND, SCL, SDA</text>
-<text x="58" y="359" class="body">BASIC I²C reader reused</text>
-<text x="58" y="381" class="body">Stick → speed; A → click / drag</text>
-<rect x="40" y="440" width="300" height="135" rx="12" fill="#fff" stroke="#a5b9b6"/>
-<text x="58" y="470" class="label">microSD card</text>
-<text x="58" y="497" class="body">FAT32 root: BOOT.DSK</text>
-<text x="58" y="519" class="body">400 KiB Mac disk image inside</text>
-<text x="58" y="541" class="body">Finder, System and applications</text>
-<rect x="390" y="120" width="420" height="455" rx="12" fill="#e5f0eb" stroke="#a5b9b6"/>
-<text x="408" y="150" class="label">XC7A100T-1CSG324C</text>
-<text x="408" y="177" class="body">25 MHz input → 32.5 MHz core</text>
-<text x="408" y="199" class="body">25 MHz VGA clock; synchronized resets</text>
-<text x="408" y="221" class="body"></text>
-<text x="408" y="243" class="body">Keyboard reports → queued key events</text>
-<text x="408" y="265" class="body">Joystick → Mac mouse quadrature</text>
-<text x="408" y="287" class="body"></text>
-<text x="408" y="309" class="body">fx68k 68000 + original Mac peripherals</text>
-<text x="408" y="331" class="body">128 KiB RAM + 64 KiB original ROM</text>
-<text x="408" y="353" class="body"></text>
-<text x="408" y="375" class="body">FAT32 sector map + 8 KiB track cache</text>
-<text x="408" y="397" class="body">VGA framebuffer + audio output</text>
-<rect x="860" y="120" width="300" height="115" rx="12" fill="#fff" stroke="#a5b9b6"/>
-<text x="878" y="150" class="label">VGA display</text>
-<text x="878" y="177" class="body">512 × 342 monochrome image</text>
-<text x="878" y="199" class="body">Centered in 640 × 480 VGA</text>
-<rect x="860" y="280" width="300" height="100" rx="12" fill="#fff" stroke="#a5b9b6"/>
-<text x="878" y="310" class="label">Carrier sound output</text>
-<text x="878" y="337" class="body">Mac audio → pulse density</text>
-<text x="878" y="359" class="body">Analogue hardware test pending</text>
-<rect x="860" y="440" width="300" height="135" rx="12" fill="#fff" stroke="#a5b9b6"/>
-<text x="878" y="470" class="label">Programming</text>
-<text x="878" y="497" class="body">Keyboard U3: carrier USB, A</text>
-<text x="878" y="519" class="body">Artix J3: external FT2232, B</text>
-<text x="878" y="541" class="body">Keep BASIC recovery images</text>
-<path d="M340,185 L390,185" fill="none" stroke="#397178" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M340,345 L390,345" fill="none" stroke="#397178" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M340,505 L390,505" fill="none" stroke="#397178" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M810,180 L860,180" fill="none" stroke="#397178" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M810,330 L860,330" fill="none" stroke="#397178" stroke-width="2" marker-end="url(#arrow)"/>
-<path d="M860,500 L810,500" fill="none" stroke="#397178" stroke-width="2" marker-end="url(#arrow)"/>
-<text x="40" y="630" class="label">Two independent ways to run the same original software</text>
-<text x="40" y="660" class="body">RTL simulator: verifies hardware behavior. Browser emulator: fast software execution for daily use.</text>
-<text x="40" y="695" class="note">Digital tests and build reports do not replace physical keyboard, joystick, VGA, audio and SD acceptance.</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto-start-reverse"><path d="M0,0 L8,4 L0,8" fill="#36747b"/></marker></defs>
+<rect width="1200" height="760" fill="#f7f6f2"/>
+<style>text{font-family:DejaVu Sans,sans-serif;fill:#203336}.title{font-size:28px;font-weight:bold}.label{font-size:20px;font-weight:bold}.body{font-size:17px}.note{font-size:15px;fill:#536b70}.box{fill:white;stroke:#a5b9b6;stroke-width:2}.line{fill:none;stroke:#36747b;stroke-width:3;marker-end:url(#arrow)}</style>
+<text x="40" y="48" class="title">One Macintosh circuit, two board adapters</text>
+<text x="40" y="78" class="note">Original 128K software • real RTL Disks menu • normal FAT32 microSD files</text>
+<rect x="40" y="112" width="540" height="150" rx="12" class="box"/>
+<text x="62" y="144" class="label">JMR A100T D3 / C3 carrier</text>
+<text x="62" y="174" class="body">25 MHz clock → 32.5 MHz core / 25 MHz VGA</text>
+<text x="62" y="202" class="body">USB → CH9350L → U3 → report UART</text>
+<text x="62" y="230" class="body">J8 I²C joystick → mouse movement and click</text>
+<rect x="620" y="112" width="540" height="150" rx="12" class="box"/>
+<text x="642" y="144" class="label">Digilent Nexys A7-100T</text>
+<text x="642" y="174" class="body">100 MHz clock → 32.5 MHz core / 25 MHz VGA</text>
+<text x="642" y="202" class="body">USB → on-board PIC24 → PS/2 keyboard</text>
+<text x="642" y="230" class="body">JB I²C joystick → mouse movement and click</text>
+<path d="M310 262 V300 H600 V326" class="line"/><path d="M890 262 V300 H600" fill="none" stroke="#36747b" stroke-width="3"/>
+<rect x="220" y="330" width="760" height="158" rx="12" fill="#e1efea" stroke="#61938b" stroke-width="2"/>
+<text x="245" y="363" class="label">Shared Macintosh RTL</text>
+<text x="245" y="395" class="body">fx68k 68000 + 128 KiB RAM + 64 KiB ROM + Mac peripherals</text>
+<text x="245" y="425" class="body">Two drive maps → track cache → IWM / GCR guest interface</text>
+<text x="245" y="455" class="body">Native Chicago Disks menu + original Macintosh raster</text>
+<path d="M330 488 V535" class="line"/><path d="M870 488 V535" class="line"/>
+<rect x="40" y="540" width="540" height="142" rx="12" class="box"/>
+<text x="62" y="573" class="label">Storage</text>
+<text x="62" y="603" class="body">SD SPI ↔ FAT32 ↔ BOOT.DSK + game images</text>
+<text x="62" y="631" class="body">Names read from actual Macintosh volumes</text>
+<text x="62" y="659" class="body">Ordinary Mac Save persists inside each image</text>
+<rect x="620" y="540" width="540" height="142" rx="12" class="box"/>
+<text x="642" y="573" class="label">Same pixels in simulation and hardware</text>
+<text x="642" y="603" class="body">Verilator → local browser + computer input</text>
+<text x="642" y="631" class="body">FPGA → VGA monitor + physical input</text>
+<text x="642" y="659" class="body">512 × 342 monochrome Macintosh screen</text>
+<text x="40" y="721" class="note">Mini vMac / WebAssembly is the separate fast browser emulator for trying software and interface ideas.</text>
+<text x="40" y="744" class="note">Different board pinouts require different bitstreams. Physical Macintosh operation still requires bench testing.</text>
 </svg>

@@ -6,7 +6,7 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  output reg [31:0] writes,output reg write_error,
  input drive,
  input [1:0] media_cmd,input media_drive,input [5:0] media_index,
- output media_ready,output reg media_done,
+ output media_ready,output reg media_done,output [1:0] image_readonly,
  input [5:0] catalog_index,input [5:0] catalog_label_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,
  output reg [31:0] fills, output sd_sck,sd_mosi,sd_cs_n,input sd_miso);
  (* ram_style="block" *) reg [7:0] bytes[0:8191];
@@ -61,9 +61,9 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
  .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we),
- .catalog_mounted(catalog_mounted),.catalog_label_index(catalog_label_index),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_index(catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.image_mounted(image_mounted));
+ .catalog_mounted(catalog_mounted),.catalog_label_index(catalog_label_index),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_index(catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.image_mounted(image_mounted),.image_readonly(image_readonly));
  end else begin : raw_card
- assign image_mounted=2'b01;assign catalog_mounted=0;assign catalog_label=0;assign catalog_label_length=0;assign catalog_name=0;assign catalog_count=0;assign catalog_overflow=0;
+ assign image_mounted=2'b01;assign image_readonly=0;assign catalog_mounted=0;assign catalog_label=0;assign catalog_label_length=0;assign catalog_name=0;assign catalog_count=0;assign catalog_overflow=0;
  sd_spi_master #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),

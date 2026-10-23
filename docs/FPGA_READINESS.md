@@ -29,7 +29,7 @@ Each invocation creates a timestamped directory under `build/fpga/runs/` or `bui
 
 Component tests cover SD/cache/GCR writes, FAT32 fragmentation and invalid media, two-drive isolation, native-menu interaction and host/physical input adapters. These tests do not replace full final-RTL MacPaint draw/save/quit/cold-boot/reopen and game eject/reinsert. Browser acceptance tests use a separate implementation.
 
-Both final routed board checks and whole-system application checks are in progress. Do not use an older report's utilization or slack as evidence for changed source. See [completion contract](FPGA_COMPLETION.md) for required acceptance and [open items](ISSUES.md).
+Both final routed board checks pass for the sources recorded in [two-board implementation evidence](evidence/two-board-implementation.json). Custom-board setup/hold slack is +0.339/+0.029 ns; Nexys is +0.759/+0.014 ns. Both use 64.5 of 135 block RAM tiles. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipeline advisories remain. Whole-system application checks are still in progress. Do not use these results for changed source. See [completion contract](FPGA_COMPLETION.md) for required acceptance and [open items](ISSUES.md).
 
 ## Physical bring-up
 

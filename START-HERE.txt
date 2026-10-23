@@ -29,8 +29,8 @@ This opens port 8089 and runs Verilator against a persistent simulated FAT32
 card in disks/working/. The on-screen Disks menu is actual FPGA RTL.
 Use --tk only for the older diagnostic window.
 
-FPGA application acceptance and both board implementation checks are in
-progress. Physical Macintosh operation on either board is not yet verified.
+Both board implementations pass routed timing/DRC. Final FPGA application
+acceptance is still in progress. Physical Macintosh operation on either board is not yet verified.
 
 README.md has full instructions and the online emulator link.
 

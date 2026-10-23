@@ -45,6 +45,16 @@ class LaunchTests(unittest.TestCase):
         args=launch.call_args.args[0]
         self.assertEqual(args[1:],['/tmp/test-working.dsk','--writable'])
 
+    def test_existing_card_does_not_create_or_replace_working_disks(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);card=root/'saved.card.img';card.write_bytes(b'preserved')
+            with patch.object(gui,'ROOT',root), patch.object(gui.os.sys,'argv',['GUI.py','--card',str(card)]), patch.object(gui,'prepare_working_disk') as prepare, patch.object(gui.subprocess,'run') as build, patch.object(gui.os,'execv',side_effect=SystemExit) as launch:
+                with self.assertRaises(SystemExit):gui.main()
+                prepare.assert_not_called()
+                self.assertIn(str(card),launch.call_args.args[1])
+                self.assertEqual(card.read_bytes(),b'preserved')
+                build.assert_called_once()
+
     def test_shell_launcher_forwards_options_from_another_directory(self):
         with tempfile.TemporaryDirectory() as tmp:
             d=Path(tmp);stub=d/'python3'

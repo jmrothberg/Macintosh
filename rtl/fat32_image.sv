@@ -15,7 +15,7 @@ module fat32_image #(
  input wire [5:0] catalog_index,input wire [5:0] catalog_label_index,
  output wire [87:0] catalog_name,
  output logic [6:0] catalog_count,
- output logic catalog_overflow,output wire [1:0] image_mounted,
+ output logic catalog_overflow,output wire [1:0] image_mounted,output wire [1:0] image_readonly,
  output wire [1:0] catalog_mounted,output wire [215:0] catalog_label,output wire [4:0] catalog_label_length);
  typedef enum logic [4:0] {IDLE,INIT_WAIT,READ_START,READ_WAIT,MBR,BPB,GEOMETRY,
  ROOT_READ,ROOT_SCAN,FAT_READ,FAT_PARSE,FILE_CHECK,FILE_MAP,FILE_NEXT,
@@ -58,6 +58,7 @@ module fat32_image #(
  logic [31:0] starts[0:63];
  logic readonly_flags[0:63];
  logic [1:0] drive_readonly;
+ assign image_readonly=drive_readonly & drive_mounted;
  assign catalog_name = catalog_index < catalog_count ? names[catalog_index] : 88'd0;
  wire [87:0] entry_name={sector[directory_offset],sector[directory_offset+1],sector[directory_offset+2],
  sector[directory_offset+3],sector[directory_offset+4],sector[directory_offset+5],sector[directory_offset+6],
@@ -169,7 +170,7 @@ module fat32_image #(
     if(sector[directory_offset]==0) directory_end<=1;
     if(!directory_end && sector[directory_offset]!=0 && sector[directory_offset]!=8'he5 &&
        (sector[directory_offset+11]&8'h18)==0 && name_match) begin
-     if(found || le32(directory_offset+28)!=409600) state<=FAIL;
+     if(found || le32(directory_offset+28)!=409600 || catalog_count>=64) state<=FAIL;
      else begin
       first_cluster<={le16(directory_offset+20),le16(directory_offset+26)};
       found<=1;drive_index[0]<=catalog_count[5:0];file_readonly<=sector[directory_offset+11][0];
