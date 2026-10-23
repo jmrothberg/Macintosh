@@ -1,23 +1,27 @@
-Macintosh 128K — start with README.md
+MACINTOSH — RUN IT HERE
 
-Working: original-ROM RTL boot, Finder, writable MacPaint startup and GUI drawing.
-Not ready: board .bit build, physical FPGA operation, save/reopen acceptance,
-and the required multi-week simulation period.
+Open a terminal in this folder and run:
+    ./run_browser.sh
 
-Run here: python3 GUI.py --macpaint
-Cold startup is very slow (roughly twenty minutes in the current RTL build).
+The browser opens automatically at http://127.0.0.1:8088.
+Keep the terminal open. Ctrl-C stops the local server.
+The original 128K Macintosh boots automatically with its ROM and Write & Paint disk.
 
-Documentation:
-  docs/IMPLEMENTATION.md — how the integration was built
-  docs/CODE_ORIGINS.md — upstream, JMR reuse, and new project work
-  docs/MICROSD.md — program installation, staging and future card transfer
-  docs/FPGA_READINESS.md — exact remaining work before a bitstream
-  system_architecture.md — system design and memory budget
+Disks: insert a game while the Mac keeps running.
+Downloads: save working disk copies to your computer before closing the page.
+To reopen a saved disk, choose Load disk file in Disks.
 
-Copying a PC folder onto FAT32 is not supported by the current controller.
-Use scripts/prepare_microsd.py to stage a complete raw MFS disk image;
-this tool never writes a physical card. Read docs/MICROSD.md first.
+WHERE THINGS ARE
+  games/          Numbered game disks, pictures and a short play guide.
+  disks/          Startup disks and RTL working copies.
+  roms/           Original Macintosh ROM.
+  web-emulator/   Fast browser emulator source.
+  docs/           FPGA status, microSD instructions and engineering notes.
+  rtl/, sim/      FPGA circuit and circuit simulator source.
+  build/          Generated circuit simulator and experimental FPGA build.
 
-ROMs/disks/card images are local assets and excluded from GitHub.
-Existing BASIC .bit and upstream MiSTer .rbf files are not Macintosh builds
-for this Artix-7 board.
+run_gui.sh / GUI.py are the SLOW circuit simulator, not the browser version.
+The experimental FPGA bitstream has passed implementation timing checks;
+physical Macintosh operation on the board is not yet verified.
+
+README.md has full instructions and the online emulator link.

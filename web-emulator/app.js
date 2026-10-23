@@ -2,6 +2,11 @@
 'use strict';
 const machine = location.pathname.endsWith('512.html') ? '512K' : '128K';
 const $ = id => document.getElementById(id);
+// Keep the last guest frame readable between SDL renders. Otherwise WebGL may
+// discard it and a menu probe would mistake that transient blank for a game.
+const nativeCanvasContext=$('canvas').getContext.bind($('canvas'));
+$('canvas').getContext=(type,options)=>nativeCanvasContext(type,
+  /^(webgl2?|experimental-webgl)$/.test(type)?{...options,preserveDrawingBuffer:true}:options);
 let loading = false;
 let running = false, ready = false, diskName = 'Macintosh-working.dsk';
 let defaultRom = null;
@@ -46,13 +51,14 @@ async function loadLibrary(initial=false) {
 const diskLibraryLoaded=loadLibrary(true);
 $('machine').onchange = () => { if (!running) location.href = $('machine').value === '512' ? '512.html' : 'index.html'; };
 $('library').onchange = () => { $('disk').value = ''; showReady(); refreshDrives(); };
-$('disk').onchange = () => { showReady(); if (running) { $('change').disabled=false; $('change').textContent='Insert file'; } };
+$('disk').onchange = () => { $('error-panel').hidden=true; if (running) $('change').onclick(); else autoBoot(); };
+$('rom').onchange = () => { $('error-panel').hidden=true; if (!running) autoBoot(); };
 var Module = {
   canvas: $('canvas'), noInitialRun: true,
   print: text => console.log(text),
   printErr: text => console.warn(text),
-  onRuntimeInitialized() { ready = true; $('start').disabled = false; showReady(); },
-  onAbort(message) { $('status').textContent = 'Emulator stopped: ' + message; }
+  onRuntimeInitialized() { ready = true; $('start').disabled = false; showReady(); autoBoot(); },
+  onAbort(message) { showError('Emulator stopped: ' + message); }
 };
 
 async function selectedDisk() {
@@ -131,7 +137,7 @@ $('start').onclick = async () => {
     $('canvas').focus();
     Module.callMain(['--rom', '/Mac128K.ROM', disk.path]);
     refreshDrives();
-  } catch (error) { $('status').textContent = error.message; }
+  } catch (error) { showError(error.message); }
   finally { loading = false; if (!running) $('start').disabled = !ready; }
 };
 $('save').onclick = () => {
@@ -148,12 +154,12 @@ $('change').onclick = async () => {
   if (!running || loading) return;
   loading = true; $('change').disabled = true;
   try { insertWorking(await selectedDisk()); }
-  catch (error) { $('status').textContent = error.message; refreshDrives(); }
+  catch (error) { showError(error.message); refreshDrives(); }
   finally { loading = false; refreshDrives(); }
 };
 $('reinsert').onclick = () => {
   try { insertWorking(workingDisks.find(d => d.path === $('working').value)); }
-  catch (error) { $('status').textContent = error.message; }
+  catch (error) { showError(error.message); }
 };
 $('working').onchange = refreshDrives;
 setInterval(refreshDrives, 1000);
@@ -210,7 +216,8 @@ function buildDiskMenu() {
     };
     menu.append(button);
   }
-
+  menu.append(document.createElement('hr'));
+  const load=document.createElement('button'); load.type='button'; load.setAttribute('role','menuitem'); load.textContent='Load disk file…'; load.onclick=()=>{ closeMenus(); $('disk').click(); }; menu.append(load);
 }
 for (const name of ['disks','downloads']) {
   $(name+'-toggle').onclick=async()=>{
@@ -237,3 +244,44 @@ for (const event of ['pointerdown','pointerup','mousedown','mouseup','mousemove'
 document.addEventListener('pointerdown',event=>{ if (!$('host-menus').contains(event.target)) closeMenus(); },true);
 for (const id of ['save','saveall']) { const handler=$(id).onclick; $(id).onclick=()=>{ handler(); closeMenus(); }; }
 $('insert-file').onclick=()=>{ if (running) $('change').onclick(); else showReady(); };
+
+function showError(message) {
+  $('error-text').textContent=message; $('error-panel').hidden=false;
+  $('error-rom').hidden=running; $('error-disk').hidden=running;
+  $('error-dismiss').focus();
+}
+$('error-dismiss').onclick=()=>{ $('error-panel').hidden=true; $('canvas').focus(); };
+$('error-rom').onclick=()=>$('rom').click();
+$('error-disk').onclick=()=>$('disk').click();
+for (const event of ['keydown','keyup','keypress','pointerdown','pointerup','mousedown','mouseup','mousemove','click'])
+  $('error-panel').addEventListener(event,e=>e.stopPropagation());
+async function autoBoot() {
+  await Promise.all([defaultRomLoaded,diskLibraryLoaded]);
+  if (ready && !running && !loading) await $('start').onclick();
+}
+// Inspect the guest pixels, not the host DOM: ROM startup and games without
+// a Macintosh menu bar must remain completely unobstructed.
+const menuProbe=document.createElement('canvas'); menuProbe.width=512; menuProbe.height=20;
+const menuProbeContext=menuProbe.getContext('2d',{willReadFrequently:true});
+function guestHasMenuBar() {
+  if (!running) return false;
+  const c=$('canvas'); menuProbeContext.drawImage(c,0,0,c.width,c.height,0,0,512,342);
+  const pixels=menuProbeContext.getImageData(0,0,512,20).data;
+  const white=(x,y)=>pixels[(y*512+x)*4]>200;
+  let top=0,bottom=0,rule=0,ink=0;
+  for(let x=10;x<502;x++){top+=white(x,1);bottom+=white(x,17);rule+=!white(x,19);}
+  for(let x=16;x<220;x++) if(!white(x,9)) ink++;
+  return top>340 && bottom>340 && rule>475 && ink>5 && ink<170;
+}
+let menuPresentSamples=0,menuAbsentSamples=0;
+function syncHostMenuVisibility() {
+  const present=guestHasMenuBar();
+  menuPresentSamples=present?menuPresentSamples+1:0;
+  menuAbsentSamples=present?0:menuAbsentSamples+1;
+  if ((present && menuPresentSamples<2) || (!present && menuAbsentSamples<3)) return;
+  const visible=present;
+  if (!visible && !$('host-menus').hidden) closeMenus();
+  $('host-menus').hidden=!visible;
+}
+setInterval(syncHostMenuVisibility,100);
+autoBoot();

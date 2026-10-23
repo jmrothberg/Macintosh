@@ -6,7 +6,7 @@ All five `.dsk` files are here in this one folder. They are 400K MFS disks for t
 
 ## Start here
 
-1. Start the Macintosh. Open **Disks** at the top-right of its screen and select a game disk.
+1. Open the browser emulator and let the Macintosh boot automatically. Open **Disks** at the top-right of its screen and select a game disk.
 2. Open that disk in Finder, then double-click the game. Keep the startup disk mounted; games use the second drive.
 3. To change games disks, quit the game, select its disk icon in Finder, choose **File → Eject**, then choose another disk from **Disks**. No restart is needed.
 4. Save within the game first, then use **Downloads** to keep your working disk before closing the browser.
@@ -27,7 +27,7 @@ A great first choice: collect gold, climb ladders and avoid guards. Open Lode Ru
 
 **03 — Mouse Stampede**
 
-A fast arcade game similar to Centipede. This disk boots directly into the game when selected before Start. Choose One Player, then Start. Move the mouse and hold the button to fire. Tested with 128K: player motion, shots, enemies and score increase.
+A fast arcade game similar to Centipede. This disk also starts the game directly when used as a boot disk in the RTL/FPGA version. Choose One Player, then Start. Move the mouse and hold the button to fire. Tested with 128K: player motion, shots, enemies and score increase.
 
 **04 — Daleks & StuntCopter**
 

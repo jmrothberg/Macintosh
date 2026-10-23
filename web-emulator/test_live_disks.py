@@ -4,7 +4,7 @@ async def main():
  async with async_playwright() as p:
   b=await p.chromium.launch(executable_path='/usr/bin/google-chrome',headless=True,args=['--no-sandbox']);page=await b.new_page(viewport={'width':1200,'height':950});errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
   await page.goto(os.environ.get('MAC_WEB_URL','http://127.0.0.1:8088'));await page.wait_for_function('ready && document.querySelector("#library").options.length>1');await page.screenshot(path='/tmp/menus-beforeboot.png')
-  await page.locator('#start').click();await page.wait_for_timeout(5000)
+  await page.wait_for_function('running && !document.querySelector("#host-menus").hidden');await page.wait_for_timeout(500)
   await page.locator('#disks-toggle').click();await page.locator('#disks-menu').wait_for(state='visible');await page.screenshot(path='/tmp/menus-disks.png')
   buttons=page.locator('#disks-menu button');texts=await buttons.all_text_contents();print(texts)
   game=next(t for t in texts if 'Missile' in t and 'Orion' in t)

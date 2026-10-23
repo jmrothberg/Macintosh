@@ -8,9 +8,9 @@ An original Macintosh 128K RTL integration for the **XC7A100T-1CSG324C Artix-7 p
 
 ## Fast browser version
 
-**[▶ Run Macintosh in your browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site)** — click Start; the ROM and boot disk are already selected. No download or local server needed.
+**[▶ Run Macintosh in your browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site)** — the original 128K Mac boots automatically; the ROM and boot disk are already selected. No download or local server needed.
 
-![Browser interface with two distinctly named disks](web-emulator/evidence/live-disks-desktop.png)
+![Actual original-ROM Happy Mac startup, with no browser controls](web-emulator/evidence/original-startup.png)
 
 For local use, run the launcher below; opening `index.html` directly or using a generic HTTP server does not provide the local ROM/library endpoints. Keep the launcher terminal open.
 
@@ -19,7 +19,11 @@ cd /home/jonathan/Macintosh
 ./run_browser.sh
 ```
 
-Open **http://127.0.0.1:8088** and click **Start Macintosh**. The installed ROM and Write & Paint startup disk load automatically. Use the computer mouse and keyboard. Select 128K or 512K memory before starting; both use the same original ROM. Insert the games disk into the second drive while the Mac keeps running. Save and quit inside the Mac, then download your working disks before closing the browser. Your source disks are never overwritten.
+The launcher opens **http://127.0.0.1:8088** automatically. The original 128K Mac boots with its installed ROM and Write & Paint disk. Only the Mac screen is shown. **Disks** and **Downloads** appear when the Mac's own menu bar is visible; they disappear during startup and fullscreen games. Use the computer mouse and keyboard.
+
+Insert a game from **Disks** while the Mac keeps running. Save and quit inside the Mac, then use **Downloads** to save working disks to your computer before closing the page. Reopen a saved image through **Disks → Load disk file…**. Source disks are never overwritten.
+
+**Local folder guide:** `games/` holds the numbered game disks; `disks/` holds startup disks and RTL working copies; `roms/` holds the original ROM; `web-emulator/` holds browser source; `docs/` holds engineering instructions. Generated FPGA/simulator output is in `build/`. Start with [START-HERE.txt](START-HERE.txt). `run_gui.sh` and `GUI.py` launch the much slower circuit simulator, not the browser emulator.
 
 **[Game disks and simple play guide](games/README.md):** five numbered 128K disks, all together in `games/`, including Alice, Lode Runner, Mouse Stampede, Daleks, StuntCopter, Missile and Orion, plus Amazing (launch/menu tested). Use the original-style **Disks** and **Downloads** menus on the Mac display. 128K is the default; the menus use the original Chicago12 typeface.
 
@@ -35,7 +39,7 @@ This actual test screenshot shows the drawing reopened from a downloaded disk. [
 
 The primary hardware target is the owner's repaired **A100T D3 / C3 carrier**. Use the [tested BASIC USB/JTAG procedure, updated for Macintosh](hardware/programming/README.md), [keyboard guide](docs/KEYBOARD_AND_BOARDS.md) and [joystick guide](docs/JOYSTICK.md). The existing joystick is the default hardware mouse input; no mouse purchase is needed for initial bring-up.
 
-## Run on this computer
+## Run the slow FPGA circuit simulator
 
 ```bash
 cd /home/jonathan/Macintosh
