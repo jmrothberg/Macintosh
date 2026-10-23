@@ -95,3 +95,8 @@ Direct file launches of index.html and 512.html were checked: both show the loca
 ## In-screen instructions and symmetric corners — 2026-10-23
 
 `test_help_window.py` passed: both right corner pixel regions exactly mirror their left counterparts; all five Chicago-text help pages fit; Previous/Next, close and Escape operate inside one browser tab; help interaction leaves the guest framebuffer unchanged. `test_integer_display.py` now expects in-screen help and retains the physical-pixel dither checks at four display densities. The right-corner layer is presentation only; guest memory is unchanged and the layer hides with the host menus during fullscreen games.
+
+
+## Cursor and downloadable notices — 2026-10-23
+
+The host buttons and links use the default arrow cursor, including Disks and Downloads. The help-window test checks computed cursor styles, downloads the GPL and third-party notices, compares their exact bytes to the source files, and verifies that no additional browser tab opens. The requested personalized-wording sentence is removed. Credits were checked against the pinned Mini vMac source, license files, provenance and static/local asset loaders; the stale claim that the hosted build contains no ROM/disks was corrected.

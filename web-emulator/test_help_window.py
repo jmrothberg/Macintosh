@@ -1,4 +1,5 @@
 import asyncio,io,os
+from pathlib import Path
 from PIL import Image,ImageChops
 from playwright.async_api import async_playwright
 async def main():
@@ -10,6 +11,8 @@ async def main():
    left=im.crop((0,y,8*k,y+8*k));right=im.crop((w-8*k,y,w,y+8*k)).transpose(Image.Transpose.FLIP_LEFT_RIGHT)
    assert ImageChops.difference(left,right).getbbox() is None,'Corners differ'
   await page.screenshot(path='/tmp/mac-matched-corners.png')
+  for selector in ['#disks-toggle','#downloads-toggle']:
+   await page.locator(selector).hover();assert await page.locator(selector).evaluate('(e)=>getComputedStyle(e).cursor')=='default'
   await page.locator('#downloads-toggle').click();await page.locator('#instructions').click();await page.locator('#help-window').wait_for(state='visible');assert len(page.context.pages)==1
   before=await page.locator('#canvas').evaluate('(c)=>c.toDataURL()')
   for i in range(5):
@@ -17,9 +20,14 @@ async def main():
    assert await page.locator('#help-page').evaluate('(e)=>e.scrollHeight<=e.clientHeight'),f'Page {i+1} overflows'
    await page.screenshot(path=f'/tmp/mac-help-page-{i+1}.png')
    if i<4:await page.locator('#help-next').click()
-  await page.locator('#help-prev').click();assert '4 of 5'==await page.locator('#help-position').inner_text()
+  for label,source in [('Full GPL license','LICENSE'),('Full third-party notices','THIRD_PARTY.md')]:
+   link=page.get_by_role('link',name=label,exact=True);await link.hover();assert await link.evaluate('(e)=>getComputedStyle(e).cursor')=='default'
+   async with page.expect_download() as info:await link.click()
+   download=await info.value;path=await download.path();assert Path(path).read_bytes()==(Path(__file__).parent/source).read_bytes()
+   assert len(page.context.pages)==1
+  await page.locator('#help-prev').click();assert 'Personalized wording' not in await page.locator('#help-page').inner_text();assert '4 of 5'==await page.locator('#help-position').inner_text()
   assert before==await page.locator('#canvas').evaluate('(c)=>c.toDataURL()'),'Help input reached guest'
   await page.keyboard.press('Escape');assert not await page.locator('#help-window').is_visible();assert not errors,errors
-  print('PASS symmetric corners, five readable pages, previous/next/Escape, no new tab, guest input isolation')
+  print('PASS symmetric corners, five readable pages, previous/next/Escape, no new tab, guest input isolation, arrow cursors and exact notice downloads')
   await b.close()
 asyncio.run(main())

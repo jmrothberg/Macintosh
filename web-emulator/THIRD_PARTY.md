@@ -4,7 +4,9 @@
 - Emscripten 3.1.74 compiler/runtime: https://github.com/emscripten-core/emscripten/tree/3.1.74. MIT and University of Illinois/NCSA licenses; text in vendor/EMSCRIPTEN-LICENSE.txt. This runtime contributes generated JavaScript and libc support.
 - SDL2 Emscripten port (SDL release-2.30.9 selected by Emscripten's port specification): https://github.com/libsdl-org/SDL. zlib license, text in vendor/SDL-LICENSE.txt. Actual selected version is recorded in build provenance; the compiler's pinned port defines the exact source archive.
 
-No ROM, system disk, application disk or third-party prebuilt demo disk is distributed here. Screenshots are captures of this user's local software in the running emulator.
+The browser source and emulator binaries are in this folder. The local server supplies the installed original ROM and disk library; the hosted build packages those assets so it boots automatically. ROM, System/Finder, applications and game images retain their respective authors’ rights and are not covered by the emulator’s GPL license. Screenshots show software running in the emulator.
+
+JMR integration includes the default library, live disk menus and retained working copies, downloads, input handling, in-screen help, whole-pixel display sizing, corner presentation and customized Finder About text. The browser executes the Mini vMac software CPU; the FPGA RTL implementation is a separate system.
 
 
 ### Original Macintosh Chicago12 font
