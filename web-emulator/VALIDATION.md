@@ -2,6 +2,12 @@
 
 The browser executes the original Macintosh ROM and software through Mini vMac. These checks use real Chrome/Playwright mouse and keyboard events on Linux. They do not establish RTL timing, FPGA synthesis, physical microSD reliability or board readiness.
 
+## Touch keyboard
+
+`test_touch_keyboard.py` passes in both 128K and 512K using a touch-capable Chrome context and real Mini vMac/MacPaint. Text insertion, touch Backspace and attached-keyboard typing save the exact filename `Touch Test!1`; download and cold reopen preserve the drawing without changing the source image. The editor is focused only by Downloads → Show keyboard. Separate checks confirm no editor is installed on desktop-only contexts or the RTL backend. Desktop save/reopen and the five-page help regressions also pass. This validates the input bridge, not the iOS system keyboard itself: physical iPhone/iPad Safari keyboard opening and dismissal still require device testing. Input currently supports English letters, numbers and punctuation.
+
+![Touch-entered filename in real MacPaint](evidence/touch-keyboard-filename.png)
+
 ## Current startup and interface
 
 The latest startup test passes in both 128K and 512K. It recognizes and pauses the real **Happy Mac** and **Welcome to Macintosh** frames independently for four seconds each, verifies the framebuffer remains unchanged, confirms host menus stay hidden, then waits for Finder after automatic resume. Timings and screenshots are in [startup-holds.json](evidence/startup-holds.json), [Happy Mac](evidence/original-startup.png) and [Welcome](evidence/welcome-startup.png).

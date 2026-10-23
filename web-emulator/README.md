@@ -20,6 +20,8 @@ The page contains only the Macintosh screen. Both genuine startup screens—**Ha
 
 Click the display to use the mouse and keyboard. Hold the left mouse button to draw or drag. Alt maps to Command, Windows/Meta to Option, and Control opens Mini vMac's control menu. Browser and operating-system shortcuts may intercept some combinations.
 
+**On iPhone/iPad:** tap the text field inside the Mac (for example, the filename in Save), then choose **Downloads → Show keyboard…**. Type normally; dismiss the device keyboard to resume pointing. The command is available on touch-capable devices and never opens automatically. Attached keyboards keep their normal behavior. The touch bridge supports English letters, numbers, punctuation, Return and deletion; other scripts are not yet supported. This feature is not loaded by the RTL frontend.
+
 In Finder, open **Write & Paint**, then MacPaint or MacWrite. MacPaint's Close command closes a document while retaining its tools; **File → Quit** returns to Finder.
 
 The additional **Disks** and **Downloads** menus appear only while the guest has its menu bar. They disappear during startup and full-screen games. Their Chicago font and arrow cursor come from the original Macintosh assets. Menu visibility uses guest-pixel recognition, not a modification to the guest operating system.
@@ -51,7 +53,7 @@ The core normally runs at its 8× speed setting, subject to host performance. Ap
 
 ## Files, source and rebuilding
 
-`index.html` / `512.html`, `launch.js` and `app.js` are the entry pages, loader and browser integration. `serve.py` serves the local ROM/library; `assets/` contains the font, cursor, About artwork and recognition signatures. `vendor/mac128.*` and `vendor/mac512.*` are the two runnable cores. `vendor/src`, `vendor/setup`, and `vendor/cfg*` retain corresponding source and model configurations. `test_*.py` and `evidence/` are validation material, not runtime dependencies.
+`index.html` / `512.html`, `launch.js` and `app.js` are the entry pages, loader and browser integration. `mobile-keyboard.js` provides opt-in touch text entry; `serve.py` serves the local ROM/library; `assets/` contains the font, cursor, About artwork and recognition signatures. `vendor/mac128.*` and `vendor/mac512.*` are the two runnable cores. `vendor/src`, `vendor/setup`, and `vendor/cfg*` retain corresponding source and model configurations. `test_*.py` and `evidence/` are validation material, not runtime dependencies.
 
 The pinned core is [yksoft1/minivmac-em](https://github.com/yksoft1/minivmac-em), commit `c8561015d9679572c507b276eec78eb29474f1f3`, based on Paul C. Pratt's Mini vMac 36.04. JMR integration adds the library/menus, input handling, working-copy downloads, display presentation, startup holds and tests. Local core adaptations support modern Asyncify sleeps, completed-write flushing, drive insertion/status and the stopped-clock startup hold.
 

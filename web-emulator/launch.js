@@ -13,6 +13,7 @@ if (location.protocol === 'file:') {
 } else {
   if(location.pathname.endsWith('rtl.html')){const backend=document.createElement('script');backend.src='rtl-backend.js';backend.onload=()=>{const app=document.createElement('script');app.src='app.js';document.body.append(app);};document.body.append(backend);}
   else {const app=document.createElement('script');app.src='app.js';
-  app.onload=()=>{const core=document.createElement('script');core.src=location.pathname.endsWith('512.html')?'vendor/mac512.js':'vendor/mac128.js';document.body.append(core);};
+  app.onload=()=>{const keyboard=document.createElement('script');keyboard.src='mobile-keyboard.js';keyboard.onload=loadCore;keyboard.onerror=loadCore;document.body.append(keyboard);};
+  function loadCore(){const core=document.createElement('script');core.src=location.pathname.endsWith('512.html')?'vendor/mac512.js':'vendor/mac128.js';document.body.append(core);};
   document.body.append(app);}
 }
