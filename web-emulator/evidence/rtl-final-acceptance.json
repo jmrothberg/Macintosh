@@ -1,21 +1,12 @@
 {
-  "result": "PASS original RTL draw/save/quit; final RTL cold boot and reopen; independent128K browser cross-check",
-  "initial": {
-    "binary_sha256": "a614ebcb8a9bfdebf2630d04639e7677b0b207966168ff0850eee276fae8fe4e",
-    "card_initial_sha256": "481efbe5308d97de252d9cd466ea44a2ab67963e848e6e3ccdcc18cc54d548ca",
-    "url": "http://127.0.0.1:8090/rtl.html",
-    "started_utc": "2026-10-23T05:42:52Z"
-  },
-  "cold_restart": {
-    "utc": "2026-10-23T06:19:13Z",
-    "saved_card_sha256": "cf9bad09fb1b59fea45a50c4812bdbf11da978e58e6cfaff9b34a9e8e53e070d",
-    "saved_disk_sha256": "efc8a1ab52d9562b6c74411c478dedc3c03b246268e82a1b59103c5271343fa3",
-    "cold_binary_sha256": "970784c02a2d079f5a749f9b40182aa46634fc858997cc00f94cf74a3f1c51d3",
-    "note": "Cold core adds media guards, observer fields, external-drive selection isolation and native About overlay; save core hash in initial.json."
-  },
+  "core_sha256": "5b948215404f7bbe1f5b2195cf5cf4453ac72d570a04d7a90cb8f770041c5d92",
+  "initial_card_sha256": "cf9bad09fb1b59fea45a50c4812bdbf11da978e58e6cfaff9b34a9e8e53e070d",
+  "card": "/tmp/mac-corrected-paint.img",
+  "service_invocation": "88e0b962c5864e6f890642a9178a4901",
+  "source_card": "/tmp/mac-rtl-acceptance/saved-before-cold.img",
+  "note": "New disposable copy of previously saved MacPaint card. Earlier proof and all original media preserved.",
+  "final_card_sha256": "9c831e1bb5dd783cf89a504a8aa023a0a4ff186fcf9b0a426911678b121377e9",
   "pixel_comparison": {
-    "original": "paint-saved-check.png",
-    "reopened": "cold/cold-reopened-complete-check.png",
     "region": [
       240,
       120,
@@ -25,14 +16,53 @@
     "different_pixels": 0,
     "original_black_pixels": 691,
     "reopened_black_pixels": 691,
-    "note": "Both snapshots place guest cursor outside compared drawing region."
+    "source": "/tmp/mac-rtl-acceptance/paint-saved-check.png",
+    "reopened": "paint-reopened-settled.png",
+    "note": "Real guest arrow outside ROI;24writes completed; no storage/input error, sd9 before stopped secondaryservice."
   },
-  "limits": [
-    "Initial save and final cold reopen used different explicitly recorded executable hashes.",
-    "Initial File Quit removed MacPaint tools/window; Finder return was still loading at shutdown.",
-    "No physical FPGA hardware test is claimed.",
-    "Native menu multi-disk insertion/ejection acceptance is separate."
-  ],
-  "local_working_artifacts": "/tmp/mac-rtl-acceptance",
-  "driver": "scripts/rtl_gui_acceptance.py"
+  "final_snapshot": {
+    "image": "/tmp/mac-corrected-paint/paint-reopened-settled.png",
+    "cursor": [
+      [
+        419,
+        9
+      ]
+    ],
+    "status": {
+      "running": true,
+      "disks": [
+        {
+          "index": 0,
+          "name": "Write & Paint",
+          "filename": "BOOT    DSK",
+          "drive": 0
+        },
+        {
+          "index": 1,
+          "name": "Missile & Orion",
+          "filename": "DISK0001DSK",
+          "drive": null
+        }
+      ],
+      "inserted": [
+        true,
+        false
+      ],
+      "busy": false,
+      "error": null,
+      "detail": "STATUS cycles=1183961024 frames=2186 addr=401026 halted_n=1 track=0 ready=1 sd=9 reads=7717 writes=24 fills=54 core_menu=1 motor=1 drive0=0 drive1=255 cursor_x=419 cursor_y=9",
+      "cursor": {
+        "x": 419,
+        "y": 9
+      },
+      "core_menu": true,
+      "overflow": false,
+      "storageBusy": false,
+      "inputBusy": false
+    },
+    "errors": []
+  },
+  "original_save_core_sha256": "a614ebcb8a9bfdebf2630d04639e7677b0b207966168ff0850eee276fae8fe4e",
+  "previous_cold_core_sha256": "970784c02a2d079f5a749f9b40182aa46634fc858997cc00f94cf74a3f1c51d3",
+  "scope": "Cold reopening of earlier RTL-saved file on new disposable card copy with corrected media guard/cache/mapper. Not identical-binary save/restart, not physical FPGA acceptance."
 }

@@ -77,9 +77,11 @@ software emulator independently reopened a copy of that RTL-written file too.
 
 ![Actual final RTL cold-reopened drawing](evidence/rtl-final-cold-reopened.png)
 
-The initial save and final cold-reopen executables were different: the final core
-adds media protection, observer fields, drive-command isolation and native About
-artwork. [Exact hashes, snapshot provenance and pixel comparison](evidence/rtl-final-acceptance.json)
+The initial save and current cold-reopen executables were different. The current
+core (`5b948215…`) also includes the target-drive insertion guard and preemptible
+FAT mapping. On a new copy of the saved card it completed 24 workspace writes
+and restored the same 691 pixels with zero differences, with the normal arrow
+outside the comparison region. [Exact hashes, snapshot provenance and pixel comparison](evidence/rtl-final-acceptance.json)
 record this distinction. This is not an identical-binary restart or a physical
 FPGA/microSD test. Initial Quit removed MacPaint's tools and window; Finder was
 still loading when that first process was stopped. Final-core guest disk exchange

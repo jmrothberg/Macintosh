@@ -8,7 +8,7 @@ pixels** in native coordinates `(240,120)` through `(369,214)`. Both comparison
 screenshots place the guest cursor outside that region.
 
 ![Saved by the original RTL run](evidence/rtl-macpaint-saved.png)
-![Reopened by the final RTL core after cold boot](evidence/rtl-macpaint-cold-reopened.png)
+![Reopened by the corrected RTL core after cold boot](evidence/rtl-macpaint-corrected-cold-reopened.png)
 
 ## Observed sequence
 
@@ -36,11 +36,20 @@ evidence, separate from the final RTL cold-reopen result.
 
 The original save core SHA256 was
 `a614ebcb8a9bfdebf2630d04639e7677b0b207966168ff0850eee276fae8fe4e`.
-The final cold-reopen core SHA256 was
-`970784c02a2d079f5a749f9b40182aa46634fc858997cc00f94cf74a3f1c51d3`.
-The latter adds bounded media guards, observer status fields, external-drive
-command isolation and native About artwork. This was **not an identical-binary
-restart**. Exact card/disk hashes and comparison data are recorded in
+The current corrected cold-reopen core SHA256 is
+`5b948215404f7bbe1f5b2195cf5cf4453ac72d570a04d7a90cb8f770041c5d92`.
+It includes the target-drive insertion guard and preemptible FAT mapping, in
+addition to the earlier media protection, drive isolation and native About work.
+A new disposable copy of the saved card booted this core; after Open, MacPaint
+completed 24 workspace writes and returned to its normal arrow outside the
+comparison area. At 1,183,961,024 cycles the complete drawing again matched all
+691 black pixels with zero differences. The secondary test service was stopped
+only after storage/input were idle; its output card was preserved and hashed.
+
+This was **not an identical-binary save/restart**. Current hashes, the exact
+snapshot and pixel comparison are in
+[evidence/rtl-macpaint-corrected-acceptance.json](evidence/rtl-macpaint-corrected-acceptance.json).
+The earlier independent cold-reopen result on core `970784c…` remains in
 [evidence/rtl-macpaint-acceptance.json](evidence/rtl-macpaint-acceptance.json).
 
 No physical board test or multi-disk menu acceptance is implied. Those are
