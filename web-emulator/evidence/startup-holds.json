@@ -1,0 +1,30 @@
+[
+  {
+    "model": "128K",
+    "screen": "happy-mac",
+    "started_ms": 570.2999999523163,
+    "ended_ms": 4572.299999952316,
+    "hold_ms": 4002
+  },
+  {
+    "model": "128K",
+    "screen": "welcome",
+    "started_ms": 4637.599999904633,
+    "ended_ms": 8641.900000095367,
+    "hold_ms": 4004.300000190735
+  },
+  {
+    "model": "512K",
+    "screen": "happy-mac",
+    "started_ms": 579.8000001907349,
+    "ended_ms": 4580.5,
+    "hold_ms": 4000.699999809265
+  },
+  {
+    "model": "512K",
+    "screen": "welcome",
+    "started_ms": 4655.200000047684,
+    "ended_ms": 8659,
+    "hold_ms": 4003.7999999523163
+  }
+]

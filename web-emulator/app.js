@@ -405,21 +405,43 @@ document.addEventListener('click',()=>requestAnimationFrame(()=>{
  $('host-cursor').hidden=!hostArrow || !target?.closest('#host-menus,#help-window,#error-panel');
 }),true);
 
-// Hold the real Happy Mac framebuffer, not a substitute image. Reuse the
-// core's stopped-clock path so resuming cannot cause a catch-up burst.
-let startupHoldState='waiting',startupHoldStarted=0,startupHoldEnded=0;
-fetch('assets/startup-signature.json').then(r=>r.json()).then(signature=>{
+// Pause two real guest startup frames. Signatures only recognize pixels;
+// they are never rendered. The core stops its clock without a catch-up burst.
+let startupHoldState='waiting',startupHoldScreen=null,startupHoldStarted=0,startupHoldEnded=0;
+const startupHolds=[
+ {id:'happy-mac',asset:'assets/startup-signature.json',state:'waiting'},
+ {id:'welcome',asset:'assets/welcome-signature.json',state:'waiting'}
+];
+Promise.all(startupHolds.map(async screen=>{
+ const response=await fetch(screen.asset);if(!response.ok)throw Error('Startup signature unavailable');
+ screen.signature=await response.json();
+})).then(()=>{
  const probe=document.createElement('canvas');probe.width=512;probe.height=342;
  const ctx=probe.getContext('2d',{willReadFrequently:true});
  const deadline=Date.now()+30000;
  const timer=setInterval(()=>{
-  if(Date.now()>deadline || startupHoldState!=='waiting'){clearInterval(timer);return;}
+  if(startupHoldState==='holding')return;
+  if(Date.now()>deadline || startupHolds.every(screen=>screen.state==='finished')){
+   clearInterval(timer);startupHoldState='finished';
+   for(const screen of startupHolds)if(screen.state==='waiting')screen.state='not-seen';
+   return;
+  }
   if(!running)return;
   ctx.drawImage($('canvas'),0,0,512,342);
-  const pixels=ctx.getImageData(signature.x,signature.y,signature.width,signature.height).data;
-  for(let i=0;i<signature.bits.length;i++)if((pixels[i*4]<128?'1':'0')!==signature.bits[i])return;
-  clearInterval(timer);startupHoldState='holding';startupHoldStarted=performance.now();
-  Module.ccall('BrowserSetStartupHold',null,['number'],[1]);
-  setTimeout(()=>{Module.ccall('BrowserSetStartupHold',null,['number'],[0]);startupHoldState='finished';startupHoldEnded=performance.now();},4000);
- },50);
+  for(const screen of startupHolds){
+   if(screen.state!=='waiting')continue;
+   const sig=screen.signature,pixels=ctx.getImageData(sig.x,sig.y,sig.width,sig.height).data;
+   let matches=true;
+   for(let i=0;i<sig.bits.length;i++)if((pixels[i*4]<128?'1':'0')!==sig.bits[i]){matches=false;break;}
+   if(!matches)continue;
+   screen.state='holding';startupHoldState='holding';startupHoldScreen=screen.id;
+   screen.started=startupHoldStarted=performance.now();
+   Module.ccall('BrowserSetStartupHold',null,['number'],[1]);
+   setTimeout(()=>{
+    Module.ccall('BrowserSetStartupHold',null,['number'],[0]);
+    screen.ended=startupHoldEnded=performance.now();screen.state='finished';startupHoldState='waiting';
+   },4000);
+   break;
+  }
+ },16);
 }).catch(()=>{startupHoldState='unavailable';});

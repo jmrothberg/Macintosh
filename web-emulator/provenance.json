@@ -160,7 +160,8 @@
     "assets/enterprise.webp": "ad361a3c65fcc8e14411eb0e0a4795f9f673b5bef60f4d8e2aeb0a9e658083a7",
     "assets/finder-about-signature.json": "a79203c73f50bff15f187946a2f7f1fd95ee27e3599184f9977b5b072a82db20",
     "assets/mac-arrow.json": "17e30111ec44ee060cb19e19bc4d0ba424eead76b9a036595a0b426dd4be3ddc",
-    "assets/startup-signature.json": "b6f98716dd58195d2bda410d9dc59eb5ce43b19d786a26fcc403db5b3cf6baa3"
+    "assets/startup-signature.json": "b6f98716dd58195d2bda410d9dc59eb5ce43b19d786a26fcc403db5b3cf6baa3",
+    "assets/welcome-signature.json": "3a264a0f7d5910bd9c9f3ac51c545de1afba3a7051768a2ea2f38278309cfd90"
   },
   "models": {
     "128K": "-t lx64 -api sd2 -m 128K",
@@ -175,5 +176,13 @@
       "assets/chicago-12.ttf": "d160ad547ed3d8e08a705f89a40a1f0060eec569b99876e3b195a003388a4858",
       "assets/chicago-12.json": "fe76a3f64508cfcaafc641901cc62a0f02d6e43222d0c00a37112b4f5e596ec7"
     }
+  },
+  "startup_presentation": {
+    "hold_ms_per_screen": 4000,
+    "screens": [
+      "Real Happy Mac",
+      "Real Welcome to Macintosh"
+    ],
+    "implementation": "Read-only framebuffer recognition plus existing BrowserSetStartupHold stopped-clock API; no replacement startup artwork."
   }
 }
