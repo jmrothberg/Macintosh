@@ -2,8 +2,13 @@
 """Build native menu unit simulation on a saved real guest raster (not full-system acceptance)."""
 from pathlib import Path
 import subprocess
+import re
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[1]
+# Packed strings must contain exactly 55 bytes; longer strings silently lose
+# leading characters in RTL, shorter strings shift their text right.
+menu=(ROOT/'rtl/board/mac_disk_menu.sv').read_text().split('function automatic [439:0] line_text',1)[1].split('endfunction',1)[0]
+assert all(len(text)==55 for text in re.findall(r'"([^"\n]*)"',menu)), 'Menu text must be padded to exactly 55 characters'
 OUT=ROOT/'build/native-menu-test';OUT.mkdir(parents=True,exist_ok=True)
 raw=OUT/'guest.raw'
 raw.write_bytes(Image.open(ROOT/'web-emulator/evidence/native-menu-guest.png').convert('L').tobytes())

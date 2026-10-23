@@ -1,0 +1,1661 @@
+Copyright 1986-2022 Xilinx, Inc. All Rights Reserved. Copyright 2022-2026 Advanced Micro Devices, Inc. All Rights Reserved.
+---------------------------------------------------------------------------------------------------------------------------------------------
+| Tool Version : Vivado v.2026.1 (lin64) Build 6511674 Tue Jun 16 11:01:26 MDT 2026
+| Date         : Fri Oct 23 13:27:54 2026
+| Host         : LittleBoy running 64-bit Ubuntu 26.04.1 LTS
+| Command      : report_timing_summary -delay_type min_max -report_unconstrained -file timing.rpt
+| Design       : top_macintosh_a100t
+| Device       : 7a100t-csg324
+| Speed File   : -1  PRODUCTION 1.23 2018-06-13
+| Design State : Routed
+---------------------------------------------------------------------------------------------------------------------------------------------
+
+Timing Summary Report
+
+------------------------------------------------------------------------------------------------
+| Timer Settings
+| --------------
+------------------------------------------------------------------------------------------------
+
+  Enable Multi Corner Analysis               :  Yes
+  Enable Pessimism Removal                   :  Yes
+  Pessimism Removal Resolution               :  Nearest Common Node
+  Enable Input Delay Default Clock           :  No
+  Enable Preset / Clear Arcs                 :  No
+  Disable Flight Delays                      :  No
+  Ignore I/O Paths                           :  No
+  Timing Early Launch at Borrowing Latches   :  No
+  Borrow Time for Max Delay Exceptions       :  Yes
+  Merge Timing Exceptions                    :  Yes
+  Inter-SLR Compensation                     :  Conservative
+
+  Corner  Analyze    Analyze    
+  Name    Max Paths  Min Paths  
+  ------  ---------  ---------  
+  Slow    Yes        Yes        
+  Fast    Yes        Yes        
+
+
+------------------------------------------------------------------------------------------------
+| Report Methodology
+| ------------------
+------------------------------------------------------------------------------------------------
+
+No report available as report_methodology has not been run prior. Run report_methodology on the current design for the summary of methodology violations.
+
+
+
+check_timing report
+
+Table of Contents
+-----------------
+1. checking no_clock (0)
+2. checking constant_clock (0)
+3. checking pulse_width_clock (0)
+4. checking unconstrained_internal_endpoints (0)
+5. checking no_input_delay (3)
+6. checking no_output_delay (5)
+7. checking multiple_clock (0)
+8. checking generated_clocks (0)
+9. checking loops (0)
+10. checking partial_input_delay (0)
+11. checking partial_output_delay (0)
+12. checking latch_loops (0)
+
+1. checking no_clock (0)
+------------------------
+ There are 0 register/latch pins with no clock.
+
+
+2. checking constant_clock (0)
+------------------------------
+ There are 0 register/latch pins with constant_clock.
+
+
+3. checking pulse_width_clock (0)
+---------------------------------
+ There are 0 register/latch pins which need pulse_width check
+
+
+4. checking unconstrained_internal_endpoints (0)
+------------------------------------------------
+ There are 0 pins that are not constrained for maximum delay.
+
+ There are 0 pins that are not constrained for maximum delay due to constant clock.
+
+
+5. checking no_input_delay (3)
+------------------------------
+ There are 0 input ports with no input delay specified.
+
+ There are 3 input ports with no input delay but user has a false path constraint. (MEDIUM)
+
+
+6. checking no_output_delay (5)
+-------------------------------
+ There are 0 ports with no output delay specified.
+
+ There are 5 ports with no output delay but user has a false path constraint (MEDIUM)
+
+ There are 0 ports with no output delay but with a timing clock defined on it or propagating through it
+
+
+7. checking multiple_clock (0)
+------------------------------
+ There are 0 register/latch pins with multiple clocks.
+
+
+8. checking generated_clocks (0)
+--------------------------------
+ There are 0 generated clocks that are not connected to a clock source.
+
+
+9. checking loops (0)
+---------------------
+ There are 0 combinational loops in the design.
+
+
+10. checking partial_input_delay (0)
+------------------------------------
+ There are 0 input ports with partial input delay specified.
+
+
+11. checking partial_output_delay (0)
+-------------------------------------
+ There are 0 ports with partial output delay specified.
+
+
+12. checking latch_loops (0)
+----------------------------
+ There are 0 combinational latch loops in the design through latch input
+
+
+
+------------------------------------------------------------------------------------------------
+| Design Timing Summary
+| ---------------------
+------------------------------------------------------------------------------------------------
+
+    WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+    -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+      0.441        0.000                      0                55986        0.036        0.000                      0                55986       14.135        0.000                       0                 18331  
+
+
+All user specified timing constraints are met.
+
+
+------------------------------------------------------------------------------------------------
+| Clock Summary
+| -------------
+------------------------------------------------------------------------------------------------
+
+Clock            Waveform(ns)       Period(ns)      Frequency(MHz)
+-----            ------------       ----------      --------------
+sys_clk          {0.000 20.000}     40.000          25.000          
+  core_raw       {0.000 15.385}     30.769          32.500          
+  fb             {0.000 20.000}     40.000          25.000          
+  mac_core_clk   {0.000 15.385}     30.769          32.500          
+  mac_pixel_clk  {0.000 20.000}     40.000          25.000          
+  pixel_raw      {0.000 20.000}     40.000          25.000          
+
+
+------------------------------------------------------------------------------------------------
+| Intra Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+Clock                WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints     WPWS(ns)     TPWS(ns)  TPWS Failing Endpoints  TPWS Total Endpoints  
+-----                -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------     --------     --------  ----------------------  --------------------  
+sys_clk                                                                                                                                                           15.000        0.000                       0                     1  
+  core_raw                                                                                                                                                        28.614        0.000                       0                     2  
+  fb                                                                                                                                                              37.845        0.000                       0                     3  
+  mac_core_clk         0.720        0.000                      0                55199        0.036        0.000                      0                55199       14.135        0.000                       0                 18285  
+  mac_pixel_clk       18.178        0.000                      0                  190        0.122        0.000                      0                  190       19.500        0.000                       0                    38  
+  pixel_raw                                                                                                                                                       37.845        0.000                       0                     2  
+
+
+------------------------------------------------------------------------------------------------
+| Inter Clock Table
+| -----------------
+------------------------------------------------------------------------------------------------
+
+From Clock     To Clock           WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------     --------           -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+mac_core_clk   mac_pixel_clk        0.441        0.000                      0                    1        0.176        0.000                      0                    1  
+
+
+------------------------------------------------------------------------------------------------
+| Other Path Groups Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group         From Clock         To Clock               WNS(ns)      TNS(ns)  TNS Failing Endpoints  TNS Total Endpoints      WHS(ns)      THS(ns)  THS Failing Endpoints  THS Total Endpoints  
+----------         ----------         --------               -------      -------  ---------------------  -------------------      -------      -------  ---------------------  -------------------  
+**async_default**  mac_core_clk       mac_core_clk             8.412        0.000                      0                  596        0.610        0.000                      0                  596  
+
+
+------------------------------------------------------------------------------------------------
+| User Ignored Path Table
+| -----------------------
+------------------------------------------------------------------------------------------------
+
+Path Group     From Clock     To Clock     
+----------     ----------     --------     
+(none)                                       
+(none)         mac_core_clk                  
+(none)                        mac_core_clk   
+(none)                        mac_pixel_clk  
+
+
+------------------------------------------------------------------------------------------------
+| Unconstrained Path Table
+| ------------------------
+------------------------------------------------------------------------------------------------
+
+Path Group     From Clock     To Clock     
+----------     ----------     --------     
+(none)         mac_pixel_clk                 
+(none)                        mac_core_clk   
+(none)                        mac_pixel_clk  
+
+
+------------------------------------------------------------------------------------------------
+| Timing Details
+| --------------
+------------------------------------------------------------------------------------------------
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  sys_clk
+  To Clock:  sys_clk
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       15.000ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         sys_clk
+Waveform(ns):       { 0.000 20.000 }
+Period(ns):         40.000
+Sources:            { SYS_CLK }
+
+Check Type        Corner  Lib Pin            Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period        n/a     MMCME2_ADV/CLKIN1  n/a            1.249         40.000      38.751     MMCME2_ADV_X1Y1  clocks/CLKIN1
+Max Period        n/a     MMCME2_ADV/CLKIN1  n/a            100.000       40.000      60.000     MMCME2_ADV_X1Y1  clocks/CLKIN1
+Low Pulse Width   Slow    MMCME2_ADV/CLKIN1  n/a            5.000         20.000      15.000     MMCME2_ADV_X1Y1  clocks/CLKIN1
+High Pulse Width  Slow    MMCME2_ADV/CLKIN1  n/a            5.000         20.000      15.000     MMCME2_ADV_X1Y1  clocks/CLKIN1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  core_raw
+  To Clock:  core_raw
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       28.614ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         core_raw
+Waveform(ns):       { 0.000 15.385 }
+Period(ns):         30.769
+Sources:            { clocks/CLKOUT0 }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     BUFG/I              n/a            2.155         30.769      28.614     BUFGCTRL_X0Y1    core_buffer/I
+Max Period  n/a     MMCME2_ADV/CLKOUT0  n/a            213.360       30.769      182.591    MMCME2_ADV_X1Y1  clocks/CLKOUT0
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  fb
+  To Clock:  fb
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       37.845ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         fb
+Waveform(ns):       { 0.000 20.000 }
+Period(ns):         40.000
+Sources:            { clocks/CLKFBOUT }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     BUFG/I              n/a            2.155         40.000      37.845     BUFGCTRL_X0Y2    feedback/I
+Max Period  n/a     MMCME2_ADV/CLKFBIN  n/a            100.000       40.000      60.000     MMCME2_ADV_X1Y1  clocks/CLKFBIN
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mac_core_clk
+  To Clock:  mac_core_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.720ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.036ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       14.135ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.720ns  (required time - arrival time)
+  Source:                 mac/native_menu.menu/capture_y_reg[2]_rep__1/C
+                            (rising edge-triggered cell FDRE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            video/framebuffer_reg_2/DIADI[0]
+                            (rising edge-triggered cell RAMB36E1 clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             mac_core_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            30.769ns  (mac_core_clk rise@30.769ns - mac_core_clk rise@0.000ns)
+  Data Path Delay:        29.126ns  (logic 12.348ns (42.395%)  route 16.778ns (57.605%))
+  Logic Levels:           40  (CARRY4=21 LUT1=1 LUT2=3 LUT3=3 LUT4=4 LUT5=4 LUT6=3 MUXF7=1)
+  Clock Path Skew:        -0.003ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.253ns = ( 29.516 - 30.769 ) 
+    Source Clock Delay      (SCD):    -0.682ns
+    Clock Pessimism Removal (CPR):    0.568ns
+  Clock Uncertainty:      0.183ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.359ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.502     1.502 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.735    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.085    -4.350 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.719    -2.631    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.096    -2.535 r  core_buffer/O
+                         net (fo=18289, routed)       1.852    -0.682    mac/native_menu.menu/core_clk
+    SLICE_X79Y8          FDRE                                         r  mac/native_menu.menu/capture_y_reg[2]_rep__1/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X79Y8          FDRE (Prop_fdre_C_Q)         0.456    -0.226 r  mac/native_menu.menu/capture_y_reg[2]_rep__1/Q
+                         net (fo=122, routed)         0.488     0.261    mac/native_menu.menu/capture_y_reg[2]_rep__1_n_0
+    SLICE_X80Y8          LUT2 (Prop_lut2_I0_O)        0.124     0.385 r  mac/native_menu.menu/capture_y[6]_i_2/O
+                         net (fo=18, routed)          1.042     1.427    mac/native_menu.menu/capture_y[6]_i_2_n_0
+    SLICE_X79Y15         LUT6 (Prop_lut6_I3_O)        0.124     1.551 r  mac/native_menu.menu/framebuffer_reg_0_i_988/O
+                         net (fo=49, routed)          1.072     2.623    mac/native_menu.menu/framebuffer_reg_0_i_1060_n_0
+    SLICE_X73Y27         LUT3 (Prop_lut3_I1_O)        0.118     2.741 r  mac/native_menu.menu/framebuffer_reg_0_i_994/O
+                         net (fo=8, routed)           0.980     3.722    mac/native_menu.menu/framebuffer_reg_0_i_994_n_0
+    SLICE_X71Y29         LUT4 (Prop_lut4_I0_O)        0.326     4.048 r  mac/native_menu.menu/framebuffer_reg_0_i_1135/O
+                         net (fo=1, routed)           0.000     4.048    mac/native_menu.menu/framebuffer_reg_0_i_1135_n_0
+    SLICE_X71Y29         CARRY4 (Prop_carry4_S[2]_CO[3])
+                                                      0.398     4.446 r  mac/native_menu.menu/framebuffer_reg_0_i_1058/CO[3]
+                         net (fo=1, routed)           0.000     4.446    mac/native_menu.menu/framebuffer_reg_0_i_1058_n_0
+    SLICE_X71Y30         CARRY4 (Prop_carry4_CI_CO[2])
+                                                      0.228     4.674 r  mac/native_menu.menu/framebuffer_reg_0_i_958/CO[2]
+                         net (fo=46, routed)          0.809     5.483    mac/native_menu.menu/framebuffer_reg_0_i_958_n_1
+    SLICE_X70Y34         CARRY4 (Prop_carry4_CYINIT_CO[3])
+                                                      0.784     6.267 r  mac/native_menu.menu/framebuffer_reg_0_i_766/CO[3]
+                         net (fo=6, routed)           0.667     6.934    mac/native_menu.menu/framebuffer_reg_0_i_766_n_0
+    SLICE_X68Y34         CARRY4 (Prop_carry4_CYINIT_O[1])
+                                                      0.598     7.532 r  mac/native_menu.menu/framebuffer_reg_0_i_926/O[1]
+                         net (fo=3, routed)           0.917     8.449    mac/native_menu.menu/framebuffer_reg_0_i_926_n_6
+    SLICE_X72Y38         LUT2 (Prop_lut2_I1_O)        0.303     8.752 r  mac/native_menu.menu/framebuffer_reg_0_i_929/O
+                         net (fo=1, routed)           0.000     8.752    mac/native_menu.menu/framebuffer_reg_0_i_929_n_0
+    SLICE_X72Y38         CARRY4 (Prop_carry4_S[0]_CO[2])
+                                                      0.536     9.288 r  mac/native_menu.menu/framebuffer_reg_0_i_732/CO[2]
+                         net (fo=40, routed)          1.332    10.620    mac/native_menu.menu/framebuffer_reg_0_i_732_n_1
+    SLICE_X68Y35         LUT5 (Prop_lut5_I4_O)        0.338    10.958 r  mac/native_menu.menu/framebuffer_reg_0_i_1019/O
+                         net (fo=2, routed)           0.675    11.632    mac/native_menu.menu/framebuffer_reg_0_i_1019_n_0
+    SLICE_X69Y35         LUT5 (Prop_lut5_I4_O)        0.332    11.964 r  mac/native_menu.menu/framebuffer_reg_0_i_1023/O
+                         net (fo=1, routed)           0.000    11.964    mac/native_menu.menu/framebuffer_reg_0_i_1023_n_0
+    SLICE_X69Y35         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    12.514 r  mac/native_menu.menu/framebuffer_reg_0_i_901/CO[3]
+                         net (fo=1, routed)           0.000    12.514    mac/native_menu.menu/framebuffer_reg_0_i_901_n_0
+    SLICE_X69Y36         CARRY4 (Prop_carry4_CI_O[0])
+                                                      0.222    12.736 r  mac/native_menu.menu/framebuffer_reg_0_i_720/O[0]
+                         net (fo=6, routed)           0.614    13.350    mac/native_menu.menu/framebuffer_reg_0_i_720_n_7
+    SLICE_X67Y37         LUT2 (Prop_lut2_I1_O)        0.299    13.649 r  mac/native_menu.menu/framebuffer_reg_0_i_1043/O
+                         net (fo=1, routed)           0.000    13.649    mac/native_menu.menu/framebuffer_reg_0_i_1043_n_0
+    SLICE_X67Y37         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    14.199 r  mac/native_menu.menu/framebuffer_reg_0_i_943/CO[3]
+                         net (fo=1, routed)           0.000    14.199    mac/native_menu.menu/framebuffer_reg_0_i_943_n_0
+    SLICE_X67Y38         CARRY4 (Prop_carry4_CI_O[1])
+                                                      0.334    14.533 r  mac/native_menu.menu/framebuffer_reg_0_i_744/O[1]
+                         net (fo=3, routed)           0.800    15.334    mac/native_menu.menu/framebuffer_reg_0_i_744_n_6
+    SLICE_X65Y36         LUT3 (Prop_lut3_I2_O)        0.303    15.637 r  mac/native_menu.menu/framebuffer_reg_0_i_941/O
+                         net (fo=1, routed)           0.000    15.637    mac/native_menu.menu/framebuffer_reg_0_i_941_n_0
+    SLICE_X65Y36         CARRY4 (Prop_carry4_S[1]_CO[3])
+                                                      0.550    16.187 r  mac/native_menu.menu/framebuffer_reg_0_i_735/CO[3]
+                         net (fo=1, routed)           0.000    16.187    mac/native_menu.menu/framebuffer_reg_0_i_735_n_0
+    SLICE_X65Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    16.301 r  mac/native_menu.menu/framebuffer_reg_0_i_505/CO[3]
+                         net (fo=1, routed)           0.000    16.301    mac/native_menu.menu/framebuffer_reg_0_i_505_n_0
+    SLICE_X65Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.114    16.415 r  mac/native_menu.menu/framebuffer_reg_0_i_342/CO[3]
+                         net (fo=1, routed)           0.000    16.415    mac/native_menu.menu/framebuffer_reg_0_i_342_n_0
+    SLICE_X65Y39         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.271    16.686 f  mac/native_menu.menu/framebuffer_reg_0_i_260/CO[0]
+                         net (fo=35, routed)          1.106    17.792    mac/native_menu.menu/framebuffer_reg_0_i_260_n_3
+    SLICE_X66Y36         LUT3 (Prop_lut3_I0_O)        0.373    18.165 r  mac/native_menu.menu/framebuffer_reg_0_i_339/O
+                         net (fo=18, routed)          0.623    18.788    mac/native_menu.menu/framebuffer_reg_0_i_339_n_0
+    SLICE_X63Y34         LUT6 (Prop_lut6_I4_O)        0.124    18.912 r  mac/native_menu.menu/framebuffer_reg_0_i_1170/O
+                         net (fo=1, routed)           0.000    18.912    mac/native_menu.menu/framebuffer_reg_0_i_1170_n_0
+    SLICE_X63Y34         CARRY4 (Prop_carry4_S[3]_CO[3])
+                                                      0.401    19.313 r  mac/native_menu.menu/framebuffer_reg_0_i_1095/CO[3]
+                         net (fo=1, routed)           0.000    19.313    mac/native_menu.menu/framebuffer_reg_0_i_1095_n_0
+    SLICE_X63Y35         CARRY4 (Prop_carry4_CI_O[3])
+                                                      0.313    19.626 f  mac/native_menu.menu/framebuffer_reg_0_i_1008/O[3]
+                         net (fo=2, routed)           0.612    20.238    mac/native_menu.menu/selected2[8]
+    SLICE_X62Y34         LUT1 (Prop_lut1_I0_O)        0.306    20.544 r  mac/native_menu.menu/framebuffer_reg_0_i_1012/O
+                         net (fo=1, routed)           0.000    20.544    mac/native_menu.menu/framebuffer_reg_0_i_1012_n_0
+    SLICE_X62Y34         CARRY4 (Prop_carry4_S[0]_CO[3])
+                                                      0.513    21.057 r  mac/native_menu.menu/framebuffer_reg_0_i_891/CO[3]
+                         net (fo=1, routed)           0.000    21.057    mac/native_menu.menu/framebuffer_reg_0_i_891_n_0
+    SLICE_X62Y35         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    21.174 r  mac/native_menu.menu/framebuffer_reg_0_i_691/CO[3]
+                         net (fo=1, routed)           0.000    21.174    mac/native_menu.menu/framebuffer_reg_0_i_691_n_0
+    SLICE_X62Y36         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    21.291 r  mac/native_menu.menu/framebuffer_reg_0_i_472/CO[3]
+                         net (fo=1, routed)           0.000    21.291    mac/native_menu.menu/framebuffer_reg_0_i_472_n_0
+    SLICE_X62Y37         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    21.408 r  mac/native_menu.menu/framebuffer_reg_0_i_323/CO[3]
+                         net (fo=1, routed)           0.000    21.408    mac/native_menu.menu/framebuffer_reg_0_i_323_n_0
+    SLICE_X62Y38         CARRY4 (Prop_carry4_CI_CO[3])
+                                                      0.117    21.525 r  mac/native_menu.menu/framebuffer_reg_0_i_253/CO[3]
+                         net (fo=1, routed)           0.000    21.525    mac/native_menu.menu/framebuffer_reg_0_i_253_n_0
+    SLICE_X62Y39         CARRY4 (Prop_carry4_CI_CO[0])
+                                                      0.254    21.779 r  mac/native_menu.menu/framebuffer_reg_0_i_173/CO[0]
+                         net (fo=1, routed)           1.247    23.027    mac/native_menu.menu/framebuffer_reg_0_i_173_n_3
+    SLICE_X60Y32         LUT4 (Prop_lut4_I1_O)        0.393    23.420 f  mac/native_menu.menu/framebuffer_reg_0_i_107/O
+                         net (fo=1, routed)           0.764    24.184    mac/native_menu.menu/selected0
+    SLICE_X69Y26         LUT4 (Prop_lut4_I3_O)        0.348    24.532 r  mac/native_menu.menu/framebuffer_reg_0_i_58/O
+                         net (fo=2, routed)           0.746    25.278    mac/native_menu.menu/framebuffer_reg_0_i_58_n_0
+    SLICE_X73Y23         LUT5 (Prop_lut5_I3_O)        0.124    25.402 r  mac/native_menu.menu/framebuffer_reg_0_i_62/O
+                         net (fo=1, routed)           0.000    25.402    mac/native_menu.menu/framebuffer_reg_0_i_62_n_0
+    SLICE_X73Y23         MUXF7 (Prop_muxf7_I0_O)      0.212    25.614 r  mac/native_menu.menu/framebuffer_reg_0_i_33/O
+                         net (fo=1, routed)           0.433    26.048    mac/native_menu.menu/framebuffer_reg_0_i_33_n_0
+    SLICE_X73Y23         LUT6 (Prop_lut6_I2_O)        0.299    26.347 r  mac/native_menu.menu/framebuffer_reg_0_i_21/O
+                         net (fo=1, routed)           0.338    26.684    mac/native_menu.menu/framebuffer_reg_0_i_21_n_0
+    SLICE_X74Y24         LUT5 (Prop_lut5_I1_O)        0.124    26.808 r  mac/native_menu.menu/framebuffer_reg_0_i_15/O
+                         net (fo=1, routed)           0.568    27.377    mac/native_menu.menu/framebuffer_reg_0_i_15_n_0
+    SLICE_X73Y21         LUT4 (Prop_lut4_I3_O)        0.124    27.501 r  mac/native_menu.menu/framebuffer_reg_0_i_11/O
+                         net (fo=6, routed)           0.943    28.444    video/DIADI[0]
+    RAMB36_X2Y2          RAMB36E1                                     r  video/framebuffer_reg_2/DIADI[0]
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                     30.769    30.769 r  <hidden>
+    T5                                                0.000    30.769 r  SYS_CLK
+                         net (fo=0)                   0.000    30.769    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431    32.200 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162    33.362    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.338    26.025 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.639    27.664    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.091    27.755 r  core_buffer/O
+                         net (fo=18289, routed)       1.761    29.516    video/core_clk
+    RAMB36_X2Y2          RAMB36E1                                     r  video/framebuffer_reg_2/CLKARDCLK
+                         clock pessimism              0.568    30.084    <hidden>
+                         clock uncertainty           -0.183    29.901    <hidden>
+    RAMB36_X2Y2          RAMB36E1 (Setup_ramb36e1_CLKARDCLK_DIADI[0])
+                                                     -0.737    29.164    video/framebuffer_reg_2
+  -------------------------------------------------------------------
+                         required time                         29.164    <hidden>
+                         arrival time                         -28.444    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.720    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.036ns  (arrival time - required time)
+  Source:                 mac/dc0/pram/cmd_reg[2]/C
+                            (rising edge-triggered cell FDRE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            mac/dc0/pram/ram_reg_0_31_0_5/RAMA/WADR0
+                            (rising edge-triggered cell RAMD32 clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             mac_core_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_core_clk rise@0.000ns - mac_core_clk rise@0.000ns)
+  Data Path Delay:        0.359ns  (logic 0.141ns (39.235%)  route 0.218ns (60.765%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.013ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.726ns
+    Source Clock Delay      (SCD):    -0.490ns
+    Clock Pessimism Removal (CPR):    -0.249ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.269     0.269 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.709    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.382    -1.673 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.499    -1.174    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026    -1.148 r  core_buffer/O
+                         net (fo=18289, routed)       0.658    -0.490    mac/dc0/pram/core_clk
+    SLICE_X3Y27          FDRE                                         r  mac/dc0/pram/cmd_reg[2]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X3Y27          FDRE (Prop_fdre_C_Q)         0.141    -0.349 r  mac/dc0/pram/cmd_reg[2]/Q
+                         net (fo=18, routed)          0.218    -0.131    mac/dc0/pram/ram_reg_0_31_0_5/ADDRD0
+    SLICE_X2Y27          RAMD32                                       r  mac/dc0/pram/ram_reg_0_31_0_5/RAMA/WADR0
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.167    -2.230 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.544    -1.686    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  core_buffer/O
+                         net (fo=18289, routed)       0.932    -0.726    mac/dc0/pram/ram_reg_0_31_0_5/WCLK
+    SLICE_X2Y27          RAMD32                                       r  mac/dc0/pram/ram_reg_0_31_0_5/RAMA/CLK
+                         clock pessimism              0.249    -0.477    <hidden>
+    SLICE_X2Y27          RAMD32 (Hold_ramd32_CLK_WADR0)
+                                                      0.310    -0.167    mac/dc0/pram/ram_reg_0_31_0_5/RAMA
+  -------------------------------------------------------------------
+                         required time                          0.167    <hidden>
+                         arrival time                          -0.131    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.036    <hidden>
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         mac_core_clk
+Waveform(ns):       { 0.000 15.385 }
+Period(ns):         30.769
+Sources:            { core_buffer/O }
+
+Check Type        Corner  Lib Pin      Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location      Pin
+Min Period        n/a     DSP48E1/CLK  n/a            3.884         30.769      26.885     DSP48_X0Y16   mac/dc0/disk_pwm_duty_inst/scaled_reg/CLK
+Low Pulse Width   Slow    RAMD64E/CLK  n/a            1.250         15.385      14.135     SLICE_X14Y15  keyboard/reports_reg_0_63_15_17/RAMA/CLK
+High Pulse Width  Slow    RAMD64E/CLK  n/a            1.250         15.385      14.135     SLICE_X14Y15  keyboard/reports_reg_0_63_15_17/RAMA/CLK
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mac_pixel_clk
+  To Clock:  mac_pixel_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack       18.178ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.122ns,  Total Violation        0.000ns
+PW    :            0  Failing Endpoints,  Worst Slack       19.500ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             18.178ns  (required time - arrival time)
+  Source:                 video/framebuffer_reg_0/CLKBWRCLK
+                            (rising edge-triggered cell RAMB36E1 clocked by mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Destination:            VGA_B1
+                            (output port clocked by mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             mac_pixel_clk
+  Path Type:              Max at Slow Process Corner
+  Requirement:            40.000ns  (mac_pixel_clk rise@40.000ns - mac_pixel_clk rise@0.000ns)
+  Data Path Delay:        14.749ns  (logic 6.983ns (47.345%)  route 7.766ns (52.655%))
+  Logic Levels:           3  (LUT6=1 OBUF=1 RAMB36E1=1)
+  Output Delay:           5.000ns
+  Clock Path Skew:        -1.882ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -3.015ns = ( 36.985 - 40.000 ) 
+    Source Clock Delay      (SCD):    -0.653ns
+    Clock Pessimism Removal (CPR):    0.480ns
+  Clock Uncertainty:      0.191ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.502     1.502 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.735    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -7.085    -4.350 r  clocks/CLKOUT1
+                         net (fo=1, routed)           1.719    -2.631    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096    -2.535 r  pixel_buffer/O
+                         net (fo=39, routed)          1.882    -0.653    video/PIXEL_CLK_OBUF
+    RAMB36_X2Y4          RAMB36E1                                     r  video/framebuffer_reg_0/CLKBWRCLK
+  -------------------------------------------------------------------    -------------------
+    RAMB36_X2Y4          RAMB36E1 (Prop_ramb36e1_CLKBWRCLK_CASCADEOUTB)
+                                                      2.872     2.219 r  video/framebuffer_reg_0/CASCADEOUTB
+                         net (fo=1, routed)           0.065     2.285    video/framebuffer_reg_0_n_1
+    RAMB36_X2Y5          RAMB36E1 (Prop_ramb36e1_CASCADEINB_DOBDO[0])
+                                                      0.425     2.710 r  video/framebuffer_reg_1/DOBDO[0]
+                         net (fo=1, routed)           1.550     4.259    video/framebuffer_reg_1_n_67
+    SLICE_X71Y14         LUT6 (Prop_lut6_I0_O)        0.124     4.383 r  video/VGA_R0_OBUF_inst_i_1/O
+                         net (fo=12, routed)          6.151    10.534    VGA_B3_OBUF
+    U1                   OBUF (Prop_obuf_I_O)         3.562    14.096 r  VGA_B1_OBUF_inst/O
+                         net (fo=0)                   0.000    14.096    VGA_B1
+    U1                                                                r  VGA_B1
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                     40.000    40.000 r  <hidden>
+    T5                                                0.000    40.000 r  SYS_CLK
+                         net (fo=0)                   0.000    40.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431    41.431 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162    42.593    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -7.338    35.255 r  clocks/CLKOUT1
+                         net (fo=1, routed)           1.639    36.894    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    36.985 r  pixel_buffer/O
+                         clock pessimism              0.480    37.465    <hidden>
+                         clock uncertainty           -0.191    37.274    <hidden>
+                         output delay                -5.000    32.274    <hidden>
+  -------------------------------------------------------------------
+                         required time                         32.274    <hidden>
+                         arrival time                         -14.096    <hidden>
+  -------------------------------------------------------------------
+                         slack                                 18.178    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.122ns  (arrival time - required time)
+  Source:                 video/completed_sync_reg[0]/C
+                            (rising edge-triggered cell FDRE clocked by mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Destination:            video/completed_sync_reg[1]/D
+                            (rising edge-triggered cell FDRE clocked by mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             mac_pixel_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_pixel_clk rise@0.000ns - mac_pixel_clk rise@0.000ns)
+  Data Path Delay:        0.197ns  (logic 0.141ns (71.611%)  route 0.056ns (28.389%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.000ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.751ns
+    Source Clock Delay      (SCD):    -0.517ns
+    Clock Pessimism Removal (CPR):    -0.234ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.269     0.269 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.709    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -2.382    -1.673 r  clocks/CLKOUT1
+                         net (fo=1, routed)           0.499    -1.174    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026    -1.148 r  pixel_buffer/O
+                         net (fo=39, routed)          0.631    -0.517    video/PIXEL_CLK_OBUF
+    SLICE_X71Y9          FDRE                                         r  video/completed_sync_reg[0]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X71Y9          FDRE (Prop_fdre_C_Q)         0.141    -0.376 r  video/completed_sync_reg[0]/Q
+                         net (fo=1, routed)           0.056    -0.320    video/completed_sync[0]
+    SLICE_X71Y9          FDRE                                         r  video/completed_sync_reg[1]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.167    -2.230 r  clocks/CLKOUT1
+                         net (fo=1, routed)           0.544    -1.686    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  pixel_buffer/O
+                         net (fo=39, routed)          0.907    -0.751    video/PIXEL_CLK_OBUF
+    SLICE_X71Y9          FDRE                                         r  video/completed_sync_reg[1]/C
+                         clock pessimism              0.234    -0.517    <hidden>
+    SLICE_X71Y9          FDRE (Hold_fdre_C_D)         0.075    -0.442    video/completed_sync_reg[1]
+  -------------------------------------------------------------------
+                         required time                          0.442    <hidden>
+                         arrival time                          -0.320    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.122    <hidden>
+
+
+
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         mac_pixel_clk
+Waveform(ns):       { 0.000 20.000 }
+Period(ns):         40.000
+Sources:            { pixel_buffer/O }
+
+Check Type        Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location     Pin
+Min Period        n/a     RAMB36E1/CLKBWRCLK  n/a            2.892         40.000      37.108     RAMB36_X2Y4  video/framebuffer_reg_0/CLKBWRCLK
+Low Pulse Width   Slow    FDRE/C              n/a            0.500         20.000      19.500     SLICE_X72Y4  pixel_reset_reg/C
+High Pulse Width  Slow    FDRE/C              n/a            0.500         20.000      19.500     SLICE_X72Y4  pixel_reset_reg/C
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  pixel_raw
+  To Clock:  pixel_raw
+
+Setup :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+Hold  :           NA  Failing Endpoints,  Worst Slack           NA  ,  Total Violation           NA
+PW    :            0  Failing Endpoints,  Worst Slack       37.845ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Pulse Width Checks
+--------------------------------------------------------------------------------------
+Clock Name:         pixel_raw
+Waveform(ns):       { 0.000 20.000 }
+Period(ns):         40.000
+Sources:            { clocks/CLKOUT1 }
+
+Check Type  Corner  Lib Pin             Reference Pin  Required(ns)  Actual(ns)  Slack(ns)  Location         Pin
+Min Period  n/a     BUFG/I              n/a            2.155         40.000      37.845     BUFGCTRL_X0Y0    pixel_buffer/I
+Max Period  n/a     MMCME2_ADV/CLKOUT1  n/a            213.360       40.000      173.360    MMCME2_ADV_X1Y1  clocks/CLKOUT1
+
+
+
+---------------------------------------------------------------------------------------------------
+From Clock:  mac_core_clk
+  To Clock:  mac_pixel_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        0.441ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.176ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.441ns  (required time - arrival time)
+  Source:                 video/completed_reg/C
+                            (rising edge-triggered cell FDRE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            video/completed_sync_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             mac_pixel_clk
+  Path Type:              Setup (Max at Slow Process Corner)
+  Requirement:            3.077ns  (mac_pixel_clk rise@280.000ns - mac_core_clk rise@276.923ns)
+  Data Path Delay:        2.016ns  (logic 0.456ns (22.622%)  route 1.560ns (77.378%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.214ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.343ns = ( 278.657 - 280.000 ) 
+    Source Clock Delay      (SCD):    -0.734ns = ( 276.189 - 276.923 ) 
+    Clock Pessimism Removal (CPR):    0.395ns
+  Clock Uncertainty:      0.311ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                    276.923   276.923 r  <hidden>
+    T5                                                0.000   276.923 r  SYS_CLK
+                         net (fo=0)                   0.000   276.923    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.502   278.425 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.233   279.658    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.085   272.573 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.719   274.292    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.096   274.388 r  core_buffer/O
+                         net (fo=18289, routed)       1.800   276.189    video/core_clk
+    SLICE_X65Y12         FDRE                                         r  video/completed_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y12         FDRE (Prop_fdre_C_Q)         0.456   276.645 r  video/completed_reg/Q
+                         net (fo=2, routed)           1.560   278.205    video/completed
+    SLICE_X71Y9          FDRE                                         r  video/completed_sync_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                    280.000   280.000 r  <hidden>
+    T5                                                0.000   280.000 r  SYS_CLK
+                         net (fo=0)                   0.000   280.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431   281.431 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162   282.593    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -7.338   275.255 r  clocks/CLKOUT1
+                         net (fo=1, routed)           1.639   276.894    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091   276.985 r  pixel_buffer/O
+                         net (fo=39, routed)          1.672   278.657    video/PIXEL_CLK_OBUF
+    SLICE_X71Y9          FDRE                                         r  video/completed_sync_reg[0]/C
+                         clock pessimism              0.395   279.052    <hidden>
+                         clock uncertainty           -0.311   278.741    <hidden>
+    SLICE_X71Y9          FDRE (Setup_fdre_C_D)       -0.095   278.646    video/completed_sync_reg[0]
+  -------------------------------------------------------------------
+                         required time                        278.646    <hidden>
+                         arrival time                        -278.205    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.441    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.176ns  (arrival time - required time)
+  Source:                 video/completed_reg/C
+                            (rising edge-triggered cell FDRE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            video/completed_sync_reg[0]/D
+                            (rising edge-triggered cell FDRE clocked by mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             mac_pixel_clk
+  Path Type:              Hold (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_pixel_clk rise@0.000ns - mac_core_clk rise@0.000ns)
+  Data Path Delay:        0.858ns  (logic 0.141ns (16.438%)  route 0.717ns (83.562%))
+  Logic Levels:           0  
+  Clock Path Skew:        0.325ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.751ns
+    Source Clock Delay      (SCD):    -0.519ns
+    Clock Pessimism Removal (CPR):    -0.557ns
+  Clock Uncertainty:      0.311ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.120ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.269     0.269 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.709    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.382    -1.673 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.499    -1.174    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026    -1.148 r  core_buffer/O
+                         net (fo=18289, routed)       0.629    -0.519    video/core_clk
+    SLICE_X65Y12         FDRE                                         r  video/completed_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X65Y12         FDRE (Prop_fdre_C_Q)         0.141    -0.378 r  video/completed_reg/Q
+                         net (fo=2, routed)           0.717     0.339    video/completed
+    SLICE_X71Y9          FDRE                                         r  video/completed_sync_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.167    -2.230 r  clocks/CLKOUT1
+                         net (fo=1, routed)           0.544    -1.686    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  pixel_buffer/O
+                         net (fo=39, routed)          0.907    -0.751    video/PIXEL_CLK_OBUF
+    SLICE_X71Y9          FDRE                                         r  video/completed_sync_reg[0]/C
+                         clock pessimism              0.557    -0.194    <hidden>
+                         clock uncertainty            0.311     0.117    <hidden>
+    SLICE_X71Y9          FDRE (Hold_fdre_C_D)         0.046     0.163    video/completed_sync_reg[0]
+  -------------------------------------------------------------------
+                         required time                         -0.163    <hidden>
+                         arrival time                           0.339    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.176    <hidden>
+
+
+
+
+
+---------------------------------------------------------------------------------------------------
+Path Group:  **async_default**
+From Clock:  mac_core_clk
+  To Clock:  mac_core_clk
+
+Setup :            0  Failing Endpoints,  Worst Slack        8.412ns,  Total Violation        0.000ns
+Hold  :            0  Failing Endpoints,  Worst Slack        0.610ns,  Total Violation        0.000ns
+---------------------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             8.412ns  (required time - arrival time)
+  Source:                 reset_reg/C
+                            (rising edge-triggered cell FDRE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            mac/dc0/resetDelay_reg[12]/PRE
+                            (recovery check against rising-edge clock mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             **async_default**
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Requirement:            30.769ns  (mac_core_clk rise@30.769ns - mac_core_clk rise@0.000ns)
+  Data Path Delay:        21.572ns  (logic 0.456ns (2.114%)  route 21.116ns (97.886%))
+  Logic Levels:           0  
+  Clock Path Skew:        -0.244ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.413ns = ( 29.356 - 30.769 ) 
+    Source Clock Delay      (SCD):    -0.681ns
+    Clock Pessimism Removal (CPR):    0.488ns
+  Clock Uncertainty:      0.183ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.071ns
+    Discrete Jitter          (DJ):    0.359ns
+    Phase Error              (PE):    0.000ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.502     1.502 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.735    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.085    -4.350 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.719    -2.631    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.096    -2.535 r  core_buffer/O
+                         net (fo=18289, routed)       1.853    -0.681    core_clk
+    SLICE_X73Y4          FDRE                                         r  reset_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X73Y4          FDRE (Prop_fdre_C_Q)         0.456    -0.225 f  reset_reg/Q
+                         net (fo=5006, routed)       21.116    20.890    mac/dc0/reset
+    SLICE_X4Y50          FDPE                                         f  mac/dc0/resetDelay_reg[12]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                     30.769    30.769 r  <hidden>
+    T5                                                0.000    30.769 r  SYS_CLK
+                         net (fo=0)                   0.000    30.769    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431    32.200 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162    33.362    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.338    26.025 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.639    27.664    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.091    27.755 r  core_buffer/O
+                         net (fo=18289, routed)       1.601    29.356    mac/dc0/core_clk
+    SLICE_X4Y50          FDPE                                         r  mac/dc0/resetDelay_reg[12]/C
+                         clock pessimism              0.488    29.844    <hidden>
+                         clock uncertainty           -0.183    29.661    <hidden>
+    SLICE_X4Y50          FDPE (Recov_fdpe_C_PRE)     -0.359    29.302    mac/dc0/resetDelay_reg[12]
+  -------------------------------------------------------------------
+                         required time                         29.302    <hidden>
+                         arrival time                         -20.890    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  8.412    <hidden>
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack (MET) :             0.610ns  (arrival time - required time)
+  Source:                 mac/dc0/resetDelay_reg[13]/C
+                            (rising edge-triggered cell FDPE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            mac/dc0/i/floppyInt/diskImageData_reg[1]/CLR
+                            (removal check against rising-edge clock mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             **async_default**
+  Path Type:              Removal (Min at Fast Process Corner)
+  Requirement:            0.000ns  (mac_core_clk rise@0.000ns - mac_core_clk rise@0.000ns)
+  Data Path Delay:        0.853ns  (logic 0.231ns (27.082%)  route 0.622ns (72.918%))
+  Logic Levels:           2  (LUT5=1 LUT6=1)
+  Clock Path Skew:        0.335ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.716ns
+    Source Clock Delay      (SCD):    -0.547ns
+    Clock Pessimism Removal (CPR):    -0.504ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.269     0.269 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.709    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.382    -1.673 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.499    -1.174    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026    -1.148 r  core_buffer/O
+                         net (fo=18289, routed)       0.602    -0.547    mac/dc0/core_clk
+    SLICE_X4Y50          FDPE                                         r  mac/dc0/resetDelay_reg[13]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X4Y50          FDPE (Prop_fdpe_C_Q)         0.141    -0.406 f  mac/dc0/resetDelay_reg[13]/Q
+                         net (fo=2, routed)           0.148    -0.257    mac/dc0/i/floppyExt/enc/resetDelay_reg[13]
+    SLICE_X5Y50          LUT5 (Prop_lut5_I3_O)        0.045    -0.212 f  mac/dc0/i/floppyExt/enc/pswCcr[4]_i_4/O
+                         net (fo=1, routed)           0.143    -0.070    mac/dc0/i/floppyExt/enc/pswCcr[4]_i_4_n_0
+    SLICE_X5Y48          LUT6 (Prop_lut6_I4_O)        0.045    -0.025 f  mac/dc0/i/floppyExt/enc/pswCcr[4]_i_1/O
+                         net (fo=679, routed)         0.331     0.306    mac/dc0/i/floppyInt/ejectIndicatorTimer_reg[0]_0
+    SLICE_X5Y39          FDCE                                         f  mac/dc0/i/floppyInt/diskImageData_reg[1]/CLR
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.167    -2.230 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.544    -1.686    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  core_buffer/O
+                         net (fo=18289, routed)       0.942    -0.716    mac/dc0/i/floppyInt/core_clk
+    SLICE_X5Y39          FDCE                                         r  mac/dc0/i/floppyInt/diskImageData_reg[1]/C
+                         clock pessimism              0.504    -0.212    <hidden>
+    SLICE_X5Y39          FDCE (Remov_fdce_C_CLR)     -0.092    -0.304    mac/dc0/i/floppyInt/diskImageData_reg[1]
+  -------------------------------------------------------------------
+                         required time                          0.304    <hidden>
+                         arrival time                           0.306    <hidden>
+  -------------------------------------------------------------------
+                         slack                                  0.610    <hidden>
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocks/LOCKED
+                            (internal pin)
+  Destination:            STAT0
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.917ns  (logic 3.691ns (53.362%)  route 3.226ns (46.638%))
+  Logic Levels:           2  (LUT2=1 OBUF=1)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y1      MMCME2_ADV                   0.000     0.000 r  clocks/LOCKED
+                         net (fo=2, routed)           1.371     1.371    locked
+    SLICE_X89Y52         LUT2 (Prop_lut2_I0_O)        0.124     1.495 r  STAT0_OBUF_inst_i_1/O
+                         net (fo=1, routed)           1.855     3.350    STAT0_OBUF
+    V9                   OBUF (Prop_obuf_I_O)         3.567     6.917 r  STAT0_OBUF_inst/O
+                         net (fo=0)                   0.000     6.917    STAT0
+    V9                                                                r  STAT0
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocks/LOCKED
+                            (internal pin)
+  Destination:            STAT0
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        2.262ns  (logic 1.313ns (58.039%)  route 0.949ns (41.961%))
+  Logic Levels:           2  (LUT2=1 OBUF=1)
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y1      MMCME2_ADV                   0.000     0.000 r  clocks/LOCKED
+                         net (fo=2, routed)           0.532     0.532    locked
+    SLICE_X89Y52         LUT2 (Prop_lut2_I0_O)        0.045     0.577 r  STAT0_OBUF_inst_i_1/O
+                         net (fo=1, routed)           0.417     0.994    STAT0_OBUF
+    V9                   OBUF (Prop_obuf_I_O)         1.268     2.262 r  STAT0_OBUF_inst/O
+                         net (fo=0)                   0.000     2.262    STAT0
+    V9                                                                r  STAT0
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  mac_core_clk
+  To Clock:  
+
+Max Delay             5 Endpoints
+Min Delay             5 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 reset_reg/C
+                            (rising edge-triggered cell FDRE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            STAT0
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        27.561ns  (logic 4.147ns (15.048%)  route 23.414ns (84.952%))
+  Logic Levels:           2  (LUT2=1 OBUF=1)
+  Clock Uncertainty:      0.501ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.359ns
+    Phase Error              (PE):    0.320ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.502     1.502 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.233     2.735    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.085    -4.350 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.719    -2.631    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.096    -2.535 r  core_buffer/O
+                         net (fo=18289, routed)       1.853    -0.681    core_clk
+    SLICE_X73Y4          FDRE                                         r  reset_reg/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X73Y4          FDRE (Prop_fdre_C_Q)         0.456    -0.225 f  reset_reg/Q
+                         net (fo=5006, routed)       21.559    21.334    reset
+    SLICE_X89Y52         LUT2 (Prop_lut2_I1_O)        0.124    21.458 r  STAT0_OBUF_inst_i_1/O
+                         net (fo=1, routed)           1.855    23.313    STAT0_OBUF
+    V9                   OBUF (Prop_obuf_I_O)         3.567    26.880 r  STAT0_OBUF_inst/O
+                         net (fo=0)                   0.000    26.880    STAT0
+    V9                                                                r  STAT0
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 audio_out/accumulator_reg[11]/C
+                            (rising edge-triggered cell FDRE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Destination:            AUD_PWM
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        2.347ns  (logic 1.410ns (60.085%)  route 0.937ns (39.915%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.501ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.359ns
+    Phase Error              (PE):    0.320ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.269     0.269 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.709    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -2.382    -1.673 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.499    -1.174    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.026    -1.148 r  core_buffer/O
+                         net (fo=18289, routed)       0.632    -0.516    audio_out/core_clk
+    SLICE_X16Y32         FDRE                                         r  audio_out/accumulator_reg[11]/C
+  -------------------------------------------------------------------    -------------------
+    SLICE_X16Y32         FDRE (Prop_fdre_C_Q)         0.141    -0.375 r  audio_out/accumulator_reg[11]/Q
+                         net (fo=1, routed)           0.937     0.562    AUD_PWM_OBUF
+    V11                  OBUF (Prop_obuf_I_O)         1.269     1.831 r  AUD_PWM_OBUF_inst/O
+                         net (fo=0)                   0.000     1.831    AUD_PWM
+    V11                                                               r  AUD_PWM
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  mac_core_clk
+
+Max Delay             5 Endpoints
+Min Delay             5 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 RESET_N
+                            (input port)
+  Destination:            core_rst_reg[0]/PRE
+                            (recovery check against rising-edge clock mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        8.462ns  (logic 1.630ns (19.261%)  route 6.832ns (80.739%))
+  Logic Levels:           2  (IBUF=1 LUT2=1)
+  Clock Path Skew:        -1.292ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.292ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.501ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.359ns
+    Phase Error              (PE):    0.320ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    T11                                               0.000     0.000 r  RESET_N
+                         net (fo=0)                   0.000     0.000    RESET_N
+    T11                  IBUF (Prop_ibuf_I_O)         1.506     1.506 r  RESET_N_IBUF_inst/O
+                         net (fo=2, routed)           4.255     5.761    RESET_N_IBUF
+    SLICE_X88Y51         LUT2 (Prop_lut2_I0_O)        0.124     5.885 f  core_rst[2]_i_1/O
+                         net (fo=6, routed)           2.577     8.462    core_rst[2]_i_1_n_0
+    SLICE_X74Y4          FDPE                                         f  core_rst_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431     1.431 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     2.593    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.338    -4.745 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.639    -3.106    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.091    -3.015 r  core_buffer/O
+                         net (fo=18289, routed)       1.723    -1.292    core_clk
+    SLICE_X74Y4          FDPE                                         r  core_rst_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 UART_RX
+                            (input port)
+  Destination:            keyboard/sync_reg[0]/D
+                            (rising edge-triggered cell FDSE clocked by mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             (none)
+  Path Type:              Hold (Min at Fast Process Corner)
+  Data Path Delay:        2.000ns  (logic 0.281ns (14.049%)  route 1.719ns (85.951%))
+  Logic Levels:           1  (IBUF=1)
+  Clock Path Skew:        -0.757ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.757ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    U9                                                0.000     0.000 r  UART_RX
+                         net (fo=0)                   0.000     0.000    UART_RX
+    U9                   IBUF (Prop_ibuf_I_O)         0.281     0.281 r  UART_RX_IBUF_inst/O
+                         net (fo=1, routed)           1.719     2.000    keyboard/rx
+    SLICE_X46Y12         FDSE                                         r  keyboard/sync_reg[0]/D
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.167    -2.230 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.544    -1.686    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  core_buffer/O
+                         net (fo=18289, routed)       0.901    -0.757    keyboard/core_clk
+    SLICE_X46Y12         FDSE                                         r  keyboard/sync_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  mac_pixel_clk
+
+Max Delay             3 Endpoints
+Min Delay             3 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 RESET_N
+                            (input port)
+  Destination:            pixel_rst_reg[0]/PRE
+                            (recovery check against rising-edge clock mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        8.462ns  (logic 1.630ns (19.261%)  route 6.832ns (80.739%))
+  Logic Levels:           2  (IBUF=1 LUT2=1)
+  Clock Path Skew:        -1.292ns (DCD - SCD + CPR)
+    Destination Clock Delay (DCD):    -1.292ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    0.000ns
+  Clock Uncertainty:      0.509ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.320ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    T11                                               0.000     0.000 r  RESET_N
+                         net (fo=0)                   0.000     0.000    RESET_N
+    T11                  IBUF (Prop_ibuf_I_O)         1.506     1.506 r  RESET_N_IBUF_inst/O
+                         net (fo=2, routed)           4.255     5.761    RESET_N_IBUF
+    SLICE_X88Y51         LUT2 (Prop_lut2_I0_O)        0.124     5.885 f  core_rst[2]_i_1/O
+                         net (fo=6, routed)           2.577     8.462    core_rst[2]_i_1_n_0
+    SLICE_X75Y4          FDPE                                         f  pixel_rst_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431     1.431 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     2.593    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -7.338    -4.745 r  clocks/CLKOUT1
+                         net (fo=1, routed)           1.639    -3.106    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    -3.015 r  pixel_buffer/O
+                         net (fo=39, routed)          1.723    -1.292    PIXEL_CLK_OBUF
+    SLICE_X75Y4          FDPE                                         r  pixel_rst_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 RESET_N
+                            (input port)
+  Destination:            pixel_rst_reg[0]/PRE
+                            (removal check against rising-edge clock mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        3.346ns  (logic 0.318ns (9.518%)  route 3.027ns (90.482%))
+  Logic Levels:           2  (IBUF=1 LUT2=1)
+  Clock Path Skew:        -0.730ns (DCD - SCD - CPR)
+    Destination Clock Delay (DCD):    -0.730ns
+    Source Clock Delay      (SCD):    0.000ns
+    Clock Pessimism Removal (CPR):    -0.000ns
+  Timing Exception:       False Path
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    T11                                               0.000     0.000 r  RESET_N
+                         net (fo=0)                   0.000     0.000    RESET_N
+    T11                  IBUF (Prop_ibuf_I_O)         0.273     0.273 r  RESET_N_IBUF_inst/O
+                         net (fo=2, routed)           1.911     2.185    RESET_N_IBUF
+    SLICE_X88Y51         LUT2 (Prop_lut2_I0_O)        0.045     2.230 f  core_rst[2]_i_1/O
+                         net (fo=6, routed)           1.116     3.346    core_rst[2]_i_1_n_0
+    SLICE_X75Y4          FDPE                                         f  pixel_rst_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.167    -2.230 r  clocks/CLKOUT1
+                         net (fo=1, routed)           0.544    -1.686    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  pixel_buffer/O
+                         net (fo=39, routed)          0.928    -0.730    PIXEL_CLK_OBUF
+    SLICE_X75Y4          FDPE                                         r  pixel_rst_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  mac_pixel_clk
+  To Clock:  
+
+Max Delay             1 Endpoint
+Min Delay             1 Endpoint
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pixel_buffer/O
+                            (clock source 'mac_pixel_clk'  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Destination:            PIXEL_CLK
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Max at Slow Process Corner
+  Data Path Delay:        6.560ns  (logic 3.550ns (54.118%)  route 3.010ns (45.882%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.509ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.320ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_pixel_clk fall edge)
+                                                     20.000    20.000 f  <hidden>
+    T5                                                0.000    20.000 f  SYS_CLK
+                         net (fo=0)                   0.000    20.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.502    21.502 f  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.233    22.735    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -7.085    15.650 f  clocks/CLKOUT1
+                         net (fo=1, routed)           1.719    17.369    pixel_raw
+  -------------------------------------------------------------------    -------------------
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.096    17.465 f  pixel_buffer/O
+                         net (fo=39, routed)          3.010    20.475    PIXEL_CLK_OBUF
+    A1                   OBUF (Prop_obuf_I_O)         3.550    24.025 f  PIXEL_CLK_OBUF_inst/O
+                         net (fo=0)                   0.000    24.025    PIXEL_CLK
+    A1                                                                f  PIXEL_CLK
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 pixel_buffer/O
+                            (clock source 'mac_pixel_clk'  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Destination:            PIXEL_CLK
+                            (output port)
+  Path Group:             (none)
+  Path Type:              Min at Fast Process Corner
+  Data Path Delay:        2.001ns  (logic 1.251ns (62.499%)  route 0.750ns (37.501%))
+  Logic Levels:           1  (OBUF=1)
+  Clock Uncertainty:      0.509ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.320ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.269     0.269 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.440     0.709    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -2.382    -1.673 r  clocks/CLKOUT1
+                         net (fo=1, routed)           0.499    -1.174    pixel_raw
+  -------------------------------------------------------------------    -------------------
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.026    -1.148 r  pixel_buffer/O
+                         net (fo=39, routed)          0.750    -0.398    PIXEL_CLK_OBUF
+    A1                   OBUF (Prop_obuf_I_O)         1.251     0.853 r  PIXEL_CLK_OBUF_inst/O
+                         net (fo=0)                   0.000     0.853    PIXEL_CLK
+    A1                                                                r  PIXEL_CLK
+  -------------------------------------------------------------------    -------------------
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  mac_core_clk
+
+Max Delay             3 Endpoints
+Min Delay             3 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocks/LOCKED
+                            (internal pin)
+  Destination:            core_rst_reg[0]/PRE
+                            (recovery check against rising-edge clock mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        3.945ns  (logic 0.124ns (3.143%)  route 3.821ns (96.857%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Uncertainty:      0.501ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.359ns
+    Phase Error              (PE):    0.320ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y1      MMCME2_ADV                   0.000     0.000 r  clocks/LOCKED
+                         net (fo=2, routed)           1.244     1.244    locked
+    SLICE_X88Y51         LUT2 (Prop_lut2_I1_O)        0.124     1.368 f  core_rst[2]_i_1/O
+                         net (fo=6, routed)           2.577     3.945    core_rst[2]_i_1_n_0
+    SLICE_X74Y4          FDPE                                         f  core_rst_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431     1.431 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     2.593    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -7.338    -4.745 r  clocks/CLKOUT0
+                         net (fo=1, routed)           1.639    -3.106    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.091    -3.015 r  core_buffer/O
+                         net (fo=18289, routed)       1.723    -1.292    core_clk
+    SLICE_X74Y4          FDPE                                         r  core_rst_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocks/LOCKED
+                            (internal pin)
+  Destination:            core_rst_reg[0]/PRE
+                            (removal check against rising-edge clock mac_core_clk  {rise@0.000ns fall@15.385ns period=30.769ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        1.611ns  (logic 0.045ns (2.793%)  route 1.566ns (97.207%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Uncertainty:      0.501ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.359ns
+    Phase Error              (PE):    0.320ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y1      MMCME2_ADV                   0.000     0.000 r  clocks/LOCKED
+                         net (fo=2, routed)           0.450     0.450    locked
+    SLICE_X88Y51         LUT2 (Prop_lut2_I1_O)        0.045     0.495 f  core_rst[2]_i_1/O
+                         net (fo=6, routed)           1.116     1.611    core_rst[2]_i_1_n_0
+    SLICE_X74Y4          FDPE                                         f  core_rst_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_core_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT0)
+                                                     -3.167    -2.230 r  clocks/CLKOUT0
+                         net (fo=1, routed)           0.544    -1.686    core_raw
+    BUFGCTRL_X0Y1        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  core_buffer/O
+                         net (fo=18289, routed)       0.928    -0.730    core_clk
+    SLICE_X74Y4          FDPE                                         r  core_rst_reg[0]/C
+
+
+
+
+
+--------------------------------------------------------------------------------------
+Path Group:  (none)
+From Clock:  
+  To Clock:  mac_pixel_clk
+
+Max Delay             3 Endpoints
+Min Delay             3 Endpoints
+--------------------------------------------------------------------------------------
+
+
+Max Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocks/LOCKED
+                            (internal pin)
+  Destination:            pixel_rst_reg[0]/PRE
+                            (recovery check against rising-edge clock mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             (none)
+  Path Type:              Recovery (Max at Slow Process Corner)
+  Data Path Delay:        3.945ns  (logic 0.124ns (3.143%)  route 3.821ns (96.857%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Uncertainty:      0.509ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.320ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y1      MMCME2_ADV                   0.000     0.000 r  clocks/LOCKED
+                         net (fo=2, routed)           1.244     1.244    locked
+    SLICE_X88Y51         LUT2 (Prop_lut2_I1_O)        0.124     1.368 f  core_rst[2]_i_1/O
+                         net (fo=6, routed)           2.577     3.945    core_rst[2]_i_1_n_0
+    SLICE_X75Y4          FDPE                                         f  pixel_rst_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         1.431     1.431 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           1.162     2.593    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -7.338    -4.745 r  clocks/CLKOUT1
+                         net (fo=1, routed)           1.639    -3.106    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.091    -3.015 r  pixel_buffer/O
+                         net (fo=39, routed)          1.723    -1.292    PIXEL_CLK_OBUF
+    SLICE_X75Y4          FDPE                                         r  pixel_rst_reg[0]/C
+
+
+
+
+
+Min Delay Paths
+--------------------------------------------------------------------------------------
+Slack:                    inf
+  Source:                 clocks/LOCKED
+                            (internal pin)
+  Destination:            pixel_rst_reg[0]/PRE
+                            (removal check against rising-edge clock mac_pixel_clk  {rise@0.000ns fall@20.000ns period=40.000ns})
+  Path Group:             (none)
+  Path Type:              Removal (Min at Fast Process Corner)
+  Data Path Delay:        1.611ns  (logic 0.045ns (2.793%)  route 1.566ns (97.207%))
+  Logic Levels:           1  (LUT2=1)
+  Clock Uncertainty:      0.509ns  ((TSJ^2 + DJ^2)^1/2) / 2 + PE
+    Total System Jitter     (TSJ):    0.050ns
+    Discrete Jitter          (DJ):    0.376ns
+    Phase Error              (PE):    0.320ns
+
+    Location             Delay type                Incr(ns)  Path(ns)    Netlist Resource(s)
+  -------------------------------------------------------------------    -------------------
+    MMCME2_ADV_X1Y1      MMCME2_ADV                   0.000     0.000 r  clocks/LOCKED
+                         net (fo=2, routed)           0.450     0.450    locked
+    SLICE_X88Y51         LUT2 (Prop_lut2_I1_O)        0.045     0.495 f  core_rst[2]_i_1/O
+                         net (fo=6, routed)           1.116     1.611    core_rst[2]_i_1_n_0
+    SLICE_X75Y4          FDPE                                         f  pixel_rst_reg[0]/PRE
+  -------------------------------------------------------------------    -------------------
+
+                         (clock mac_pixel_clk rise edge)
+                                                      0.000     0.000 r  <hidden>
+    T5                                                0.000     0.000 r  SYS_CLK
+                         net (fo=0)                   0.000     0.000    SYS_CLK
+    T5                   IBUF (Prop_ibuf_I_O)         0.457     0.457 r  SYS_CLK_IBUF_inst/O
+                         net (fo=1, routed)           0.480     0.937    SYS_CLK_IBUF
+    MMCME2_ADV_X1Y1      MMCME2_ADV (Prop_mmcme2_adv_CLKIN1_CLKOUT1)
+                                                     -3.167    -2.230 r  clocks/CLKOUT1
+                         net (fo=1, routed)           0.544    -1.686    pixel_raw
+    BUFGCTRL_X0Y0        BUFG (Prop_bufg_I_O)         0.029    -1.657 r  pixel_buffer/O
+                         net (fo=39, routed)          0.928    -0.730    PIXEL_CLK_OBUF
+    SLICE_X75Y4          FDPE                                         r  pixel_rst_reg[0]/C
+
+
+
+
+

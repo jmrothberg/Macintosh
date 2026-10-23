@@ -1,0 +1,22 @@
+{
+  "board": "JMR A100T D3 / C3 trackball",
+  "bitstream": "hardware/keyboard/keybaord_w_trackball/build/Macintosh-JMR-A100T-D3-Trackball-Menus.bit",
+  "sha256": "e97bac941ca7028c7c6f2bb98e13a74f60de970fc082fe88ecb78601b4276783",
+  "source_changes_since_hardware_confirmed_two_slot": [
+    "rtl/board/mac_disk_menu.sv"
+  ],
+  "test": "python3 tests/test_native_menu.py",
+  "native_raster_test": "passed; all five pages, round trips, disabled boundaries, catalog paging, input isolation and original raster checks",
+  "hardware_tested": false,
+  "setup_slack_ns": 0.441,
+  "hold_slack_ns": 0.036,
+  "drc_errors": 0,
+  "dsp_pipeline_advisories": 11,
+  "cdc_unsafe": 0,
+  "cdc_unknown": 0,
+  "unconstrained_internal_endpoints": 0,
+  "lut": 21294,
+  "registers": 16147,
+  "bram_tiles": 64.5,
+  "original_and_two_slot_bitstreams_unchanged": true
+}

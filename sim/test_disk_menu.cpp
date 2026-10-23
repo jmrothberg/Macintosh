@@ -16,7 +16,18 @@ int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::
  for(int y=0;y<342;y++)for(int x=0;x<512;x++)if(!(x>=448&&x<506&&y<19)&&!(x>=268&&x<508&&y>=20&&y<324))assert(screen[y*512+x]==guest[y*512+x]);
  click(300,30);assert(!d.media_cmd);click(300,50);assert(d.media_cmd==2 && d.media_index==1 && d.media_drive==1);tick(20);assert(d.media_cmd==2);d.media_ready=1;tick();assert(!d.media_cmd);d.media_ready=0;d.media_done=1;tick();d.media_done=0;assert(!d.menu_open);
  click(470,9);d.media_inserted=3;click(300,30);assert(!d.media_cmd && d.menu_open);d.media_inserted=1;click(450,272);tick(20);click(300,30);assert(d.media_cmd==2 && d.media_index==12);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
- click(470,9);click(300,290);assert(!d.menu_open);tick(700000);frame();save("/tmp/mac-native-menu-help.pgm");click(94,83);
+ click(470,9);click(300,290);assert(!d.menu_open);tick(700000);frame();save("/tmp/mac-native-menu-help.pgm");
+ std::vector<std::vector<unsigned char>> pages;
+ mouse(200,330,false);frame();pages.push_back(screen);
+ for(int i=1;i<5;i++){click(435,290);tick(1000000);mouse(200,330,false);frame();assert(screen!=pages.back());pages.push_back(screen);save(("/tmp/mac-native-menu-help-page"+std::to_string(i+1)+".pgm").c_str());}
+ click(435,290);tick(1000000);mouse(200,330,false);frame();assert(screen==pages[4]);
+ for(int i=3;i>=0;i--){click(80,290);tick(1000000);mouse(200,330,false);frame();assert(screen==pages[i]);}
+ click(80,290);tick(1000000);mouse(200,330,false);frame();assert(screen==pages[0]);
+ click(46,55);
+ // A one-page catalog has no misleading Previous/Next row.
+ d.catalog_count=8;click(470,9);tick(700000);mouse(200,320,false);frame();
+ for(int y=262;y<280;y++)for(int x=278;x<500;x++)assert(screen[y*512+x]==255);
+ click(470,9);
  click(470,9);d.media_inserted=0;click(300,312);assert(d.media_cmd==1);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
  frame(false);frame(false);frame(false);assert(!d.menu_present);mouse(470,9,true);assert(d.filtered_mouse&1);mouse(470,9,false);
  // Recognize both genuine text regions and render only the shared190x95 logo.

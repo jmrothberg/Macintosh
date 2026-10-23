@@ -47,6 +47,7 @@ module mac_disk_menu(
   end
  end
  reg [2:0] page;
+ reg [2:0] help_page;
  reg [3:0] load_row;
  reg [215:0] labels[0:11];reg [4:0] lengths[0:11];reg [1:0] mounted[0:11];
  wire [6:0] scan_index=7'(page)*12+{3'b0,load_row};
@@ -66,7 +67,7 @@ module mac_disk_menu(
   if(reset)begin
    capture_x<=0;capture_y<=0;previous_h<=0;previous_v<=0;
    top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;seen_frames<=0;absent_frames<=0;menu_present<=0;
-   page<=0;load_row<=0;mouse_toggle<=0;last_button<=0;owned<=0;help_open<=0;menu_open<=0;
+   page<=0;help_page<=0;load_row<=0;mouse_toggle<=0;last_button<=0;owned<=0;help_open<=0;menu_open<=0;
    filtered_mouse<=0;media_cmd<=0;media_drive<=0;media_index<=0;waiting_ack<=0;message<=0;
    for(n=0;n<12;n=n+1)begin labels[n]<=0;lengths[n]<=0;mounted[n]<=0;end
   end else begin
@@ -101,7 +102,13 @@ module mac_disk_menu(
    end
    if(press && capture_press)begin
     owned<=1;
-    if(help_open)begin if(cursor_x>=88 && cursor_x<102 && cursor_y>=77 && cursor_y<91)help_open<=0;end
+    if(help_open)begin
+     if(cursor_x>=40 && cursor_x<53 && cursor_y>=49 && cursor_y<62)help_open<=0;
+     else if(cursor_y>=280 && cursor_y<302)begin
+      if(cursor_x>=48 && cursor_x<129 && help_page!=0)help_page<=help_page-1'b1;
+      else if(cursor_x>=408 && cursor_x<465 && help_page<4)help_page<=help_page+1'b1;
+     end
+    end
     else if(title_hit)begin menu_open<=!menu_open;message<=0;end
     else if(!panel_hit)menu_open<=0;
    end
@@ -115,7 +122,7 @@ module mac_disk_menu(
      end else if(cursor_y>=262 && cursor_y<282)begin
       if(cursor_x<388 && page!=0)page<=page-1'b1;
       else if(cursor_x>=388 && (7'(page)+1)*12<catalog_count)page<=page+1'b1;
-     end else if(cursor_y>=282 && cursor_y<302)begin menu_open<=0;help_open<=1;end
+     end else if(cursor_y>=282 && cursor_y<302)begin menu_open<=0;help_open<=1;help_page<=0;end
      else if(cursor_y>=302 && media_inserted==0)begin media_cmd<=1;media_drive<=0;media_index<=0;message<=2;end
     end
    end
@@ -127,50 +134,122 @@ module mac_disk_menu(
  reg text_pixel,text_read_valid,text_ready,dirty;
  reg [2:0] render_state;
  reg [17:0] clear_address;
+ reg [2:0] last_help_page;
  reg last_open,last_help;reg [2:0] last_page;reg [2:0] last_message;
  reg [6:0] last_count;
  reg render_help,render_menu;
- reg [4:0] render_line,render_last,render_char;
- reg [215:0] render_text;
+ reg [4:0] render_line,render_last;reg [5:0] render_char;
+ reg [439:0] render_text;
  reg [9:0] render_x,render_start_x;
  reg [8:0] render_y;
  reg [3:0] glyph_row,glyph_column;
- wire [7:0] render_character=render_text[215:208];
+ wire [7:0] render_character=render_text[439:432];
  wire [15:0] render_bits=menu_font_row(render_character,glyph_row);
  wire [4:0] render_advance=menu_font_advance(render_character);
  wire [17:0] render_address=18'(render_y+9'(glyph_row))*512+18'(render_x+10'(glyph_column));
- function automatic [215:0] line_text(input [4:0] line_number);
+ function automatic [439:0] line_text(input [4:0] line_number);
  integer q;
  begin
   case(line_number)
-   0:line_text="Disks                      ";
-   13:line_text="Previous          Next     ";
-   14:line_text="Instructions / credits     ";
+   0:line_text="Disks                                                  ";
+   13:begin
+    if(catalog_count<=12)line_text="                                                       ";
+    else if(page==0)line_text="                  Next                                 ";
+    else if((7'(page)+1)*12>=catalog_count)line_text="Previous                                               ";
+    else line_text="Previous          Next                                 ";
+   end
+   14:line_text="Instructions / credits                                 ";
    15:case(message)
-    1:line_text="Eject software disk first  ";
-    2:line_text="Opening disk...            ";
-    3:line_text="Disk operation failed      ";
-    4:line_text="Already inserted           ";
-    default:line_text="Rescan (eject both disks)  ";
+    1:line_text="Eject software disk first                              ";
+    2:line_text="Opening disk...                                        ";
+    3:line_text="Disk operation failed                                  ";
+    4:line_text="Already inserted                                       ";
+    default:line_text="Rescan (eject both disks)                              ";
    endcase
-   16:line_text="Instructions / credits     ";
-   17:line_text="Select a disk from Disks.  ";
-   18:line_text="Quit app; File > Eject to  ";
-   19:line_text="replace its software disk. ";
-   20:line_text="Save inside the Macintosh. ";
-   21:line_text="JMR FPGA integration.      ";
-   22:line_text="Apple ROM, System, Chicago ";
-   23:line_text="fx68k / MacPlus / MiSTer   ";
-   24:line_text="github.com/jmrothberg/     ";
-   25:line_text="Macintosh                  ";
+   16:line_text="Instructions / Credits                                 ";
+   26:line_text="Previous                                               ";
+   27:line_text="Next                                                   ";
+   28:case(help_page)
+    0:line_text="1 of 5                                                 ";
+    1:line_text="2 of 5                                                 ";
+    2:line_text="3 of 5                                                 ";
+    3:line_text="4 of 5                                                 ";
+    4:line_text="5 of 5                                                 ";
+    default:line_text="                                                       ";
+   endcase
+   17,18,19,20,21,22,23,24,25:begin
+    line_text="                                                       ";
+    case(help_page)
+     0:case(line_number)
+      17:line_text="Using your Macintosh                                   ";
+      18:line_text="                                                       ";
+      19:line_text="Double-click a disk, then an application to open it.   ";
+      20:line_text="Choose File > Quit to return to Finder.                ";
+      21:line_text="Closing a MacPaint document leaves its tools open.     ";
+      22:line_text="                                                       ";
+      23:line_text="Use the keyboard and trackball to control the Mac.     ";
+      24:line_text="Alt is Command. Windows/Meta is Option.                ";
+      default:;
+     endcase
+     1:case(line_number)
+      17:line_text="Changing disks                                         ";
+      18:line_text="                                                       ";
+      19:line_text="Keep Write & Paint, the startup disk, inserted.        ";
+      20:line_text="Choose a game from Disks to use the second drive.      ";
+      21:line_text="                                                       ";
+      22:line_text="To change games, quit the application first.           ";
+      23:line_text="Select its disk in Finder and choose File > Eject.     ";
+      24:line_text="Then choose another game from Disks.                   ";
+      default:;
+     endcase
+     2:case(line_number)
+      17:line_text="Saving your work                                       ";
+      18:line_text="                                                       ";
+      19:line_text="Save documents normally inside the Macintosh.          ";
+      20:line_text="Changes go into the disk image on the microSD.         ";
+      21:line_text="Wait for saving to finish before powering off.         ";
+      22:line_text="                                                       ";
+      23:line_text="Power off before removing the physical card.           ";
+      24:line_text="Add disk images with scripts/copy_disks.py on a PC.    ";
+      25:line_text="Reinsert the card and boot to see the new disks.       ";
+      default:;
+     endcase
+     3:case(line_number)
+      17:line_text="JMR's Macintosh on FPGA                                ";
+      18:line_text="                                                       ";
+      19:line_text="JMR integration: FPGA boards, SD card storage,         ";
+      20:line_text="disk selection, trackball input and native menus.      ";
+      21:line_text="                                                       ";
+      22:line_text="Original ROM, System, Finder, applications and         ";
+      23:line_text="Chicago font: Apple and their respective authors.      ";
+      24:line_text="                                                       ";
+      25:line_text="These added menus are custom FPGA overlays.            ";
+      default:;
+     endcase
+     4:case(line_number)
+      17:line_text="Core credits                                           ";
+      18:line_text="                                                       ";
+      19:line_text="68000 processor: fx68k.                                ";
+      20:line_text="Macintosh hardware: MacPlus / MiSTer components.       ";
+      21:line_text="Verilator runs the same circuit in simulation.         ";
+      22:line_text="                                                       ";
+      23:line_text="Source code and full license notices:                  ";
+      24:line_text="github.com/jmrothberg/Macintosh                        ";
+      25:line_text="See THIRD_PARTY.md and the source licenses.            ";
+      default:;
+     endcase
+     default:;
+    endcase
+   end
    default:begin
-    line_text=labels[line_number-1];
-    for(q=0;q<27;q=q+1)if(q>=lengths[line_number-1])line_text[215-q*8 -: 8]=8'h20;
+    line_text={labels[line_number-1],{28{8'h20}}};
+    for(q=0;q<27;q=q+1)if(q>=lengths[line_number-1])line_text[439-q*8 -: 8]=8'h20;
    end
   endcase
  end endfunction
  // Explicit single write port allows clear/render addresses to share BRAM.
- wire render_inside=render_x+10'(glyph_column)<render_start_x+228 && render_x+10'(glyph_column)<506 && render_y+9'(glyph_row)<342;
+ wire [9:0] render_width=render_help ? (render_line>=26 ? (render_line==26 ? 80 : 50) : 408) : 228;
+ wire render_inside=render_x+10'(glyph_column)<render_start_x+render_width && render_x+10'(glyph_column)<506 && render_y+9'(glyph_row)<342;
  wire text_write=!reset && (render_state==1 || (render_state==3 && render_inside));
  wire [17:0] text_write_address=render_state==1 ? clear_address : render_address;
  wire text_write_data=render_state==1 ? 1'b0 : render_bits[15-glyph_column];
@@ -184,15 +263,15 @@ module mac_disk_menu(
  always @(posedge clk)begin
   if(reset)begin
    render_state<=0;clear_address<=0;text_ready<=0;dirty<=1;
-   last_open<=0;last_help<=0;last_page<=0;last_message<=0;last_count<=0;
+   last_help_page<=0;last_open<=0;last_help<=0;last_page<=0;last_message<=0;last_count<=0;
    render_help<=0;render_menu<=0;render_line<=0;render_last<=0;render_char<=0;
    render_text<=0;render_x<=0;render_start_x<=0;render_y<=0;glyph_row<=0;glyph_column<=0;
   end else begin
-   last_open<=menu_open;last_help<=help_open;last_page<=page;last_message<=message;last_count<=catalog_count;
+   last_help_page<=help_page;last_open<=menu_open;last_help<=help_open;last_page<=page;last_message<=message;last_count<=catalog_count;
    case(render_state)
     0:if(dirty)begin
      dirty<=0;text_ready<=0;clear_address<=0;render_state<=1;
-     render_help<=help_open;render_menu<=menu_open;render_line<=0;render_last<=help_open?25:menu_open?15:0;
+     render_help<=help_open;render_menu<=menu_open;render_line<=0;render_last<=help_open?28:menu_open?15:0;
     end
     1:begin
      if(clear_address==175103)render_state<=2;else clear_address<=clear_address+1'b1;
@@ -201,16 +280,19 @@ module mac_disk_menu(
      render_text<=line_text(render_line);render_char<=0;glyph_row<=0;glyph_column<=0;
      if(render_line==0)begin render_x<=456;render_start_x<=456;render_y<=1;end
      else if(render_line<16)begin render_x<=278;render_start_x<=278;render_y<=9'(22+(32'(render_line)-1)*20);end
-     else if(render_line==16)begin render_x<=110;render_start_x<=110;render_y<=76;end
-     else begin render_x<=94;render_start_x<=94;render_y<=9'(108+(32'(render_line)-17)*20);end
+     else if(render_line==28)begin render_x<=237;render_start_x<=237;render_y<=283;end
+     else if(render_line==27)begin render_x<=421;render_start_x<=421;render_y<=283;end
+     else if(render_line==26)begin render_x<=60;render_start_x<=60;render_y<=283;end
+     else if(render_line==16)begin render_x<=184;render_start_x<=184;render_y<=48;end
+     else begin render_x<=50;render_start_x<=50;render_y<=9'(80+(32'(render_line)-17)*20);end
      render_state<=3;
     end
     3:begin
      if(glyph_column+1>=render_advance || glyph_column==15)begin
       glyph_column<=0;
       if(glyph_row==14)begin
-       glyph_row<=0;render_x<=render_x+10'(render_advance);render_text<={render_text[207:0],8'h20};
-       if(render_char==26 || render_x+10'(render_advance)>=render_start_x+228 || render_x+10'(render_advance)>=506)begin
+       glyph_row<=0;render_x<=render_x+10'(render_advance);render_text<={render_text[431:0],8'h20};
+       if(render_char==54 || render_x+10'(render_advance)>=render_start_x+render_width || render_x+10'(render_advance)>=506)begin
         if(render_line==render_last)begin text_ready<=1;render_state<=0;end
         else begin render_line<=render_line==0 && render_help ? 16 : render_line+1'b1;render_state<=2;end
        end else render_char<=render_char+1'b1;
@@ -219,7 +301,7 @@ module mac_disk_menu(
     end
     default:render_state<=0;
    endcase
-   if(last_open!=menu_open || last_help!=help_open || last_page!=page || last_message!=message || last_count!=catalog_count ||
+   if(last_help_page!=help_page || last_open!=menu_open || last_help!=help_open || last_page!=page || last_message!=message || last_count!=catalog_count ||
       (scan_index<catalog_count && labels[load_row]!=catalog_label))dirty<=1;
   end
  end
@@ -247,12 +329,26 @@ module mac_disk_menu(
         (px==275 && (py-22)%20==8) || (px==276 && (py-22)%20==7)))pixel=selected;
 
    end
-   if(help_open && px>=80 && px<432 && py>=70 && py<312)begin
+   if(help_open && px>=32 && px<480 && py>=42 && py<310)begin
     overlay=1;pixel=1;
-    if(px==80 || px==431 || py==70 || py==311 || py==98)pixel=0;
-    if(px>=88 && px<=101 && py>=77 && py<=90 && (px==88 || px==101 || py==77 || py==90))pixel=0;
+    if(px==32 || px==479 || py==42 || py==309 || py==67 || py==272)pixel=0;
+    // Macintosh document-window title stripes, interrupted by close box/title.
+    if(py>=47 && py<=63 && (py-47)%4==0 && px>=36 && px<476 &&
+       !(px>=38 && px<=55) && !(px>=176 && px<=335))pixel=0;
+    if(px>=40 && px<=52 && py>=49 && py<=61 && (px==40 || px==52 || py==49 || py==61))pixel=0;
+    // Rounded one-pixel button outlines, with a white inset at each corner.
+    if(py>=280 && py<=301)begin
+     if(((px>=51 && px<=125) || (px>=411 && px<=461)) && (py==280 || py==301))pixel=0;
+     if((px==48 || px==128 || px==408 || px==464) && py>=282 && py<=299)pixel=0;
+     if((px==49 || px==127 || px==409 || px==463) && (py==281 || py==300))pixel=0;
+     if((px==50 || px==126 || px==410 || px==462) && (py==280 || py==301))pixel=0;
+    end
    end
-   if(overlay && text_ready && text_read_valid && text_pixel)pixel=selected ? 1'b1 : 1'b0;
+   if(overlay && text_ready && text_read_valid && text_pixel)begin
+    pixel=selected ? 1'b1 : 1'b0;
+    if(help_open && py>=283 && py<299 &&
+       ((px>=57 && px<125 && help_page==0) || (px>=419 && px<460 && help_page==4)))pixel=px[0]^py[0];
+   end
    // Draw the original ROM arrow only where our overlay covered guest pixels.
    ax=32'(px)-32'(cursor_x)+1;ay=32'(py)-32'(cursor_y)+1;
    if(overlay && ax>=0 && ax<16 && ay>=0 && ay<16)begin

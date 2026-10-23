@@ -29,3 +29,7 @@ Logs, U3 manifest and generated files are under `build/`. The Artix build has it
 Routed setup/hold slack: +0.243/+0.026 ns. Zero DRC errors, zero unsafe/unknown CDC endpoints and zero unconstrained internal endpoints. Eleven DSP pipeline advisories remain. Utilization: 20,703 LUTs, 15,955 registers and 64.5/135 block RAM tiles. Asynchronous/constant board I/O exceptions retain the existing board constraints and require physical acceptance. These reports establish implementation checks, not operation of a real trackball or a physical board.
 
 `build/artix-manifest.json` records exact source/ROM hashes. `build/artix-*.rpt` contains the full routed reports; [validation.json](validation.json) records the summary and checksums. The two prior packaged board images remain unchanged.
+
+## Native help menu update
+
+The Menus variant changes only `rtl/board/mac_disk_menu.sv` relative to the hardware-confirmed TwoSlot source manifest. Its five-page instructions/credits window is a custom overlay styled after the browser version; it does not use the guest Macintosh Window Manager. `python3 tests/test_native_menu.py` verifies all five pages, forward/backward round trips and boundaries, exact text widths, single-page disk-list navigation hiding and the existing native input/rendering checks. Actual raster screenshots and behavior are documented in [FPGA menus](../../../docs/FPGA_MENUS.md). The owner's TwoSlot hardware confirmation does not constitute a hardware test of this new menu layout.
