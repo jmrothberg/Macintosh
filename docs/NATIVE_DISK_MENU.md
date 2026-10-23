@@ -20,3 +20,23 @@ Standalone Vivado 2026.1 synthesis estimated 4,400 LUTs, 3,139 registers, 6 bloc
 Run `python3 tests/test_native_menu.py` with Verilator, a C++ compiler and Pillow installed. It uses a saved actual Finder raster, drives the native module, and tests menu recognition, relative-motion preservation, withheld guest clicks, mounted/occupied-drive refusal, pagination, ready/done handshakes, rescan, help and full-screen hiding. It also checks that pixels outside the overlay remain identical to the guest. Test images are unit-renderer evidence; integrated ROM/Finder disk-switching and physical joystick/VGA acceptance are separate gates.
 
 The bar detector is a pixel heuristic, not a universal guest-OS API. Mouse coordinates depend on classic Macintosh low-memory behavior. Menu selection does not make an incompatible program run on 128K. Full-system synthesis/timing and application save/reopen acceptance must be repeated after integration before generating a board bitstream.
+
+## Finder About artwork
+
+The circuit recognizes the two actual customized Finder About text lines in the
+raw guest raster, excluding the CPU-tracked cursor rectangle. Only that dialog
+gets the shared 190×95 monochrome Enterprise bitmap; the original ROM arrow
+retains priority above it. No guest RAM changes or substitute desktop are made.
+`generate_about_logo.py` derives the PNG and RTL row lookups from the existing
+artwork and recognition signatures. The browser uses the same PNG and suppresses
+its HTML logo when the native circuit provides it. Signature mismatch removes
+the overlay on the next frame. Unit tests use a real About screenshot with host
+decorations removed and verify exact output, negative signatures and cursor
+priority. Full application/storage acceptance remains a separate gate.
+
+Standalone synthesis with the About overlay uses 4,983 LUTs, 3,171 registers,
+6 BRAM tiles and no DSPs. This is 583 additional LUTs and 32 registers versus
+the menu alone, with no extra BRAM. Pre-route internal timing slack is +20.673 ns
+at 32.5 MHz; full-board routed timing is a separate check.
+
+![Native RTL overlay component raster](../web-emulator/evidence/native-about-overlay.png)

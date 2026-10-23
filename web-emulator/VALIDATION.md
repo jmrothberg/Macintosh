@@ -14,7 +14,7 @@ Other verified browser behaviors:
 - Keyboard menu navigation, Escape, outside-click closing, live library refresh and isolation of host controls from guest clicks/keys.
 - Exact desktop-pixel comparison at device pixel ratios1,1.25,1.5 and2, including odd physical3× scaling, resizing and narrow-window native-resolution scrolling. See [pixel results](evidence/integer-display-results.json).
 - Five-page in-screen help, navigation/closing and exact GPL/third-party notice downloads; no extra help tab. Right corner pixels mirror their left counterparts. The original ROM-arrow layer appears over host controls and disappears outside the display.
-- The requested About wording appears in the actual served Finder dialog. The Enterprise artwork layer appears only while both recognized About text lines are present and disappears when the guest dismisses the dialog. This layer is browser-specific.
+- The requested About wording appears in the actual served Finder dialog. The Enterprise artwork layer appears only while both recognized About text lines are present and disappears when the guest dismisses the dialog. The browser and native circuit use the same monochrome bitmap; the RTL backend suppresses the HTML image. Native component tests check both signature matches, rejection after mismatches, exact bitmap output, unchanged surrounding guest pixels and ROM cursor priority. This component check is separate from full-system application acceptance.
 
 ![Finder with screen-only interface](evidence/screen-only-finder.png)
 ![Full-screen Alice with host menus hidden](evidence/screen-only-alice.png)

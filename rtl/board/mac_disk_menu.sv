@@ -13,6 +13,7 @@ module mac_disk_menu(
  output reg menu_present,output reg menu_open
 );
  `include "mac_menu_font.vh"
+ `include "mac_about_logo.vh"
  reg [10:0] capture_x,capture_y;
  reg previous_h,previous_v;
  wire sample=previous_h && hactive && vactive && capture_x>=4 && capture_x<516 && capture_y<684;
@@ -21,6 +22,30 @@ module mac_disk_menu(
  reg [9:0] top_white,bottom_white,rule_black,ink;
  reg [1:0] seen_frames,absent_frames;
  wire valid_bar=top_white>340 && bottom_white>340 && rule_black>475 && ink>5 && ink<170;
+ // Recognize only the real patched Finder About text, excluding its cursor.
+ // One row ROM is reused as the raster scans; no guest-memory modification.
+ reg [5:0] about_bad0,about_bad1;
+ reg about_visible;
+ wire sig0=px>=171 && px<351 && py>=70 && py<82;
+ wire sig1=px>=166 && px<346 && py>=196 && py<208;
+ wire [6:0] sig_row=sig0 ? 7'(py-70) : 7'(32'(py)-184);
+ wire [8:0] sig_x=sig0 ? 9'(px-171) : 9'(px-166);
+ wire [179:0] sig_bits=about_signature_row(sig_row);
+ wire over_cursor=(16'(px)+1>=cursor_x && 16'(px)<cursor_x+15 &&
+                   {7'b0,py}+1>=cursor_y && {7'b0,py}<cursor_y+15);
+ wire [189:0] logo_bits=about_logo_row(7'(py-91));
+ always @(posedge clk)begin
+  if(reset)begin about_bad0<=0;about_bad1<=0;about_visible<=0;end
+  else begin
+   if(vactive && !previous_v)begin about_bad0<=0;about_bad1<=0;end
+   if(sample && !capture_y[0] && !over_cursor && (sig0 || sig1) &&
+      raw_pixel==sig_bits[179-sig_x])begin
+    if(sig0 && about_bad0<63)about_bad0<=about_bad0+1'b1;
+    if(sig1 && about_bad1<63)about_bad1<=about_bad1+1'b1;
+   end
+   if(!vactive && previous_v)about_visible<=about_bad0<6 && about_bad1<6;
+  end
+ end
  reg [2:0] page;
  reg [3:0] load_row;
  reg [215:0] labels[0:11];reg [4:0] lengths[0:11];reg [1:0] mounted[0:11];
@@ -204,6 +229,9 @@ module mac_disk_menu(
  always @*begin
   pixel=raw_pixel;overlay=0;selected=0;arrow_data=0;arrow_mask=0;ax=0;ay=0;row=0;
   if(sample && menu_present)begin
+   if(about_visible && px>=161 && px<351 && py>=91 && py<186)begin
+    overlay=1;pixel=!logo_bits[189-(px-161)];
+   end
    if(px>=448 && px<506 && py<19)begin overlay=1;selected=menu_open;pixel=!selected;end
    if(menu_open && px>=268 && px<508 && py>=20 && py<324)begin
     overlay=1;pixel=1;

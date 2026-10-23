@@ -366,7 +366,7 @@ fetch('assets/finder-about-signature.json').then(r=>r.ok?r.json():null).then(s=>
 const aboutProbe=document.createElement('canvas');aboutProbe.width=512;aboutProbe.height=342;
 const aboutContext=aboutProbe.getContext('2d',{willReadFrequently:true});
 function syncFinderLogo(){
- let visible=running && !!aboutSignature;
+ let visible=running && !!aboutSignature && !(window.rtlBackend && window.rtlBackend.coreMenu());
  if(visible){
   aboutContext.drawImage($('canvas'),0,0,512,342);
   visible=aboutSignature.regions.every(r=>{

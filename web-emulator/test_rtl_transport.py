@@ -28,7 +28,7 @@ with sync_playwright() as p:
  with page.expect_download() as download:page.evaluate("document.getElementById('save').onclick()")
  assert Path(download.value.path()).stat().st_size==409600
  assert media[0]=={'action':'insert','index':1,'drive':1},media
- state['core_menu']=True;page.wait_for_timeout(2200);assert page.locator('#host-menus').is_hidden()
+ state['core_menu']=True;page.wait_for_timeout(2200);assert page.locator('#host-menus').is_hidden();assert page.locator('#finder-logo').is_hidden()
  assert not errors,errors
  print('PASS RTL mock transport: shared startup, catalogue, insertion, keyboard/mouse, disk download; no page errors')
  b.close()

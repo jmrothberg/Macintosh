@@ -1,6 +1,6 @@
 # JMR's Macintosh in your Browser
 
-Run original Macintosh software in a browser using the Mini vMac 68000 software emulator compiled to WebAssembly. The default machine has128 KiB RAM, a64 KiB ROM, two400K floppy drives and a512×342 monochrome display. This is separate from the FPGA RTL simulator: browser success does not establish FPGA readiness.
+Run original Macintosh software in a browser using the Mini vMac 68000 software emulator compiled to WebAssembly. The default machine has 128 KiB RAM, a 64 KiB ROM, two 400K floppy drives and a 512×342 monochrome display. This is separate from the FPGA RTL simulator: browser success does not establish FPGA readiness.
 
 ## Start
 
@@ -28,36 +28,36 @@ The additional **Disks** and **Downloads** menus appear only while the guest has
 
 - **Disks → a game disk** inserts it into the second drive without restarting. Keep the startup disk inserted.
 - To replace a game disk, quit its application, select its icon in Finder and choose **File → Eject**, then choose another disk from Disks. The browser never forces an eject. An ejected working copy remains available for reinsertion.
-- **Disks → Load disk file…** inserts a raw400K `.dsk` or `.img` from your computer. Files are read locally, not uploaded.
+- **Disks → Load disk file…** inserts a raw 400K `.dsk` or `.img` from your computer. Files are read locally, not uploaded.
 - Save and quit inside the Mac application before downloading. **Downloads** exports the selected working disk or all working disks in one ZIP. Load the downloaded disk next time to recover your documents.
 
 Working disks exist in browser memory only. Closing or refreshing the page without downloading loses changes; downloading cannot save an unsaved application document. Original files remain unchanged. There is no automatic local-storage persistence.
 
-Add valid400K disk images to the project's `games/` folder to extend the local library; Disks refreshes it when opened. See [the game library instructions](../games/README.md). The hosted edition's library changes when its static package is rebuilt.
+Add valid 400K disk images to the project's `games/` folder to extend the local library; Disks refreshes it when opened. See [the game library instructions](../games/README.md). The hosted edition's library changes when its static package is rebuilt.
 
 ## Help and display
 
 **Downloads → Instructions/credits** opens a five-page Macintosh-style help window inside the display. Previous/Next, its close box and Escape navigate or close it. The credits page links to project source and downloads the GPL and third-party notices.
 
-The display scales by whole physical pixels to preserve the original checkerboard without moiré. Unused space is black; resize the window to change scale. A viewport narrower than512 physical pixels scrolls at native resolution instead of resampling. The right corner presentation mirrors the original left corners without altering guest memory.
+The display scales by whole physical pixels to preserve the original checkerboard without moiré. Unused space is black; resize the window to change scale. A viewport narrower than 512 physical pixels scrolls at native resolution instead of resampling. The right corner presentation mirrors the original left corners without altering guest memory.
 
-The served copy of the known Finder1.0 has the requested JMR About wording. Original disks and unknown Finder versions are not patched. The supplied Enterprise artwork appears only over that real About dialog. This browser-only presentation does not change the original software's authorship or licensing.
+The served copy of the known Finder 1.0 has the requested JMR About wording. Original disks and unknown Finder versions are not patched. The supplied Enterprise artwork appears only over that real About dialog. The browser and native FPGA overlay use the same 190×95 monochrome bitmap; the RTL mode displays the circuit's pixels without adding a duplicate browser image. This presentation does not change the original software's authorship or licensing.
 
 ## Compatibility
 
-The default is128K; compatible software needing more RAM can use `512.html`, which boots the same64 KiB ROM with512 KiB RAM. Download work before changing machines. Neither configuration is a Macintosh Plus or a universal emulator for later Mac software. Dark Castle is not accepted in this128K configuration.
+The default is 128K; compatible software needing more RAM can use `512.html`, which boots the same 64 KiB ROM with 512 KiB RAM. Download work before changing machines. Neither configuration is a Macintosh Plus or a universal emulator for later Mac software. Dark Castle is not accepted in this 128K configuration.
 
-The core normally runs at its8× speed setting, subject to host performance. Application, disk, input and display checks are documented in [VALIDATION.md](VALIDATION.md). Full sound fidelity, every keyboard layout, every browser and every old program are not guaranteed.
+The core normally runs at its 8× speed setting, subject to host performance. Application, disk, input and display checks are documented in [VALIDATION.md](VALIDATION.md). Full sound fidelity, every keyboard layout, every browser and every old program are not guaranteed.
 
 ## Files, source and rebuilding
 
 `index.html` / `512.html`, `launch.js` and `app.js` are the entry pages, loader and browser integration. `serve.py` serves the local ROM/library; `assets/` contains the font, cursor, About artwork and recognition signatures. `vendor/mac128.*` and `vendor/mac512.*` are the two runnable cores. `vendor/src`, `vendor/setup`, and `vendor/cfg*` retain corresponding source and model configurations. `test_*.py` and `evidence/` are validation material, not runtime dependencies.
 
-The pinned core is [yksoft1/minivmac-em](https://github.com/yksoft1/minivmac-em), commit `c8561015d9679572c507b276eec78eb29474f1f3`, based on Paul C. Pratt's Mini vMac36.04. JMR integration adds the library/menus, input handling, working-copy downloads, display presentation, startup holds and tests. Local core adaptations support modern Asyncify sleeps, completed-write flushing, drive insertion/status and the stopped-clock startup hold.
+The pinned core is [yksoft1/minivmac-em](https://github.com/yksoft1/minivmac-em), commit `c8561015d9679572c507b276eec78eb29474f1f3`, based on Paul C. Pratt's Mini vMac 36.04. JMR integration adds the library/menus, input handling, working-copy downloads, display presentation, startup holds and tests. Local core adaptations support modern Asyncify sleeps, completed-write flushing, drive insertion/status and the stopped-clock startup hold.
 
 Emulator code is GPL-2.0-only; preserve [LICENSE](LICENSE), corresponding source and upstream notices. ROMs, System/Finder, applications, the original font/cursor and supplied artwork retain their own rights and are not relicensed as GPL. See [THIRD_PARTY.md](THIRD_PARTY.md) and [provenance.json](provenance.json).
 
-Prebuilt cores are included. To rebuild, activate Emscripten3.1.74 and run from this directory:
+Prebuilt cores are included. To rebuild, activate Emscripten 3.1.74 and run from this directory:
 
 ```bash
 ./build.sh       #128K

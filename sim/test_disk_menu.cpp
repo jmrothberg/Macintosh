@@ -19,4 +19,18 @@ int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::
  click(470,9);click(300,290);assert(!d.menu_open);tick(700000);frame();save("/tmp/mac-native-menu-help.pgm");click(94,83);
  click(470,9);d.media_inserted=0;click(300,312);assert(d.media_cmd==1);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
  frame(false);frame(false);frame(false);assert(!d.menu_present);mouse(470,9,true);assert(d.filtered_mouse&1);mouse(470,9,false);
+ // Recognize both genuine text regions and render only the shared190x95 logo.
+ std::ifstream af(argv[2],std::ios::binary);af.read((char*)guest.data(),guest.size());
+ std::vector<unsigned char> logo(190*95);std::ifstream lf(argv[3],std::ios::binary);lf.read((char*)logo.data(),logo.size());
+ mouse(10,250,false);frame();frame();frame();
+ for(int y=0;y<342;y++)for(int x=0;x<512;x++){
+  if(x>=161&&x<351&&y>=91&&y<186)assert(screen[y*512+x]==logo[(y-91)*190+x-161]);
+  else if(!(x>=448&&x<506&&y<19))assert(screen[y*512+x]==guest[y*512+x]);
+ }
+ save("/tmp/mac-native-about.pgm");
+ // Guest pointer remains visible above the decoration.
+ mouse(200,120,false);frame();assert(screen[120*512+200]==0);assert(screen[119*512+199]==255);
+ // More than the permitted signature mismatches removes the overlay.
+ mouse(10,250,false);for(int x=171;x<191;x++)guest[70*512+x]^=255;
+ frame();frame();for(int y=91;y<186;y++)for(int x=161;x<351;x++)assert(screen[y*512+x]==guest[y*512+x]);
  puts("PASS genuine raster detection, exact-font rendering, input isolation/motion, pagination, occupied refusal, ready/done handshake, help/rescan, fullscreen hiding");}
