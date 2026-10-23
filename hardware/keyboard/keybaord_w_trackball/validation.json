@@ -1,0 +1,27 @@
+{
+  "variant": "keybaord_w_trackball",
+  "board": "repaired JMR A100T D3 / C3",
+  "hardware_tested": false,
+  "u3_sha256": "e57d16dc9b35c693ed47ec7c10f9657480a8c6d14f7a6598f8772c2a4427d87f",
+  "artix_sha256": "6a6509491a4060d5e5f6e14a2c2281f571acce80d9d95d57211a8e6ed605ed0d",
+  "artix_source_manifest_sha256": "390fcd2010e9abbc0fe78125db693a023c78787128693e0108c41150c7d073c7",
+  "setup_slack_ns": 0.243,
+  "hold_slack_ns": 0.026,
+  "drc_errors": 0,
+  "dsp_pipeline_advisories": 11,
+  "cdc_unsafe": 0,
+  "cdc_unknown": 0,
+  "unconstrained_internal_endpoints": 0,
+  "lut": 20703,
+  "registers": 15955,
+  "bram_tiles": 64.5,
+  "bram_available": 135,
+  "original_files_verified_unchanged": 20,
+  "reports": {
+    "artix-drc-route.rpt": "eed808e4124b297de4c572ff14b0fc85cb626a3155fac51e7f78ed90dc2ab5a9",
+    "artix-utilization-route.rpt": "9dde6976a384455059203196b3d5a3b3fdd8a0318f9cf1b9046cee2711b2db53",
+    "artix-check-timing.rpt": "35551ab2cdfcc9ef7c32b87443d727e5e3aabcf2b9d776b7965f08978d7214d4",
+    "artix-cdc.rpt": "2e175b9ed3ac0698d155950f97aa0c98e089bee272867bbd250c8170033e9055",
+    "artix-timing.rpt": "15f0829dc942a79149ab404acd9284bc4db406a261e3b5d260aa4baffc047bc0"
+  }
+}

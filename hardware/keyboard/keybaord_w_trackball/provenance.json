@@ -1,0 +1,25 @@
+{
+  "sources": {
+    "hardware/keyboard/c3-trackball-preparation/mac_keyboard_trackball.sv": "a8bbd617debc3ff7bfae8acef665e4cbd3e619eaa520c8c5400aa3235161ec48",
+    "hardware/keyboard/c3-mac-reports/keyboard_reports.sv": "efe5cc85e30a9e522becf74ff13bd54c51285cb432b99c612263a6c1855d8b48",
+    "hardware/keyboard/c3-mac-reports/keyboard_reports.lpf": "034a88c500ce9cdd7182631f125af198b956f76e020e6ef35c9226cedda6cfd0",
+    "rtl/board/top_macintosh_a100t.sv": "ed6b68449cac62f23688004a1e15159300c86d46c8f69b41d35fa02be3fae94d",
+    "rtl/board/mac_keyboard.sv": "5ef2ea8e795013b319d0c017466512b504357146756ce015672888c2b577868f",
+    "scripts/build_fpga.py": "71e43795d6aa1be5d6fde8b7110390669c22d2dad136dc30ae1e4dcf4dafbf3d",
+    "scripts/build_fpga.tcl": "6600f1ad125d62d09361bed06e00f212abf102b9a652b3790f0307e0fb0720d2",
+    "sim/test_keyboard.cpp": "5daff9a36f27fcdc23fbc37de3d7a66cb2867b4ec46f989abf5d8cb99de0032e"
+  },
+  "research": [
+    {
+      "title": "WCH CH9350L V2.3 manufacturer datasheet",
+      "url": "https://www.wch-ic.com/downloads/CH9350DS.PDF.html?type=en",
+      "readable_mirror": "https://wiki.kamamilabs.com/images/b/bf/CH9350DS.pdf",
+      "sections": [
+        "3 revision V2.3 hub support",
+        "7.2 state 2",
+        "7 data frames relative mouse and keyboard"
+      ]
+    }
+  ],
+  "scope": "Separate U3 forwarding firmware and custom-board Artix decoder/top variant. Original board defaults untouched."
+}
