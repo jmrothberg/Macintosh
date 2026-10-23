@@ -55,3 +55,7 @@ The fixture tool creates a regular file using `mkfs.fat`; it never formats a phy
 ## Validation boundary
 
 FAT32 and two-drive cache tests cover fragmentation, labels, mount/unmount, rejected selections, sector write/readback and isolation of the other disk and FAT metadata. Native menu tests cover selection, mounted checks, paging, help and startup visibility. MacPaint saved through the RTL SD path and reopened on a cold start of the final core with an exact pixel match ([evidence](RTL_MACPAINT_ACCEPTANCE.md)). Full guest game eject/reinsert and physical card operation remain acceptance gates; see [FPGA completion](FPGA_COMPLETION.md).
+
+## Disk exchange and saves
+
+Inserting into an ejected, stopped drive does not require the other drive’s motor to stop. The controller retains the other drive’s cached track. A save arriving during a FAT mapping walk gets priority at the next completed SD read; the controller commits the save and retries insertion. Invalid candidate cluster chains leave the existing boot mapping usable. Physical SD transport failures still stop storage until reset; the controller does not promise power-loss recovery.

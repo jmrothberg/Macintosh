@@ -66,6 +66,8 @@ python3 -m unittest discover -s tests -q
 python3 build.py --test-cache --test-fat32 --test-video --test-mouse --test-audio
 python3 scripts/test_board_inputs.py
 python3 scripts/test_iwm.py
+python3 scripts/test_media_guard.py
+python3 scripts/test_multidisk_cache.py
 ```
 
 `build.py` produces the simulator, not a bitstream. Board build instructions and release limits are in [FPGA readiness](docs/FPGA_READINESS.md). No build script flashes hardware.

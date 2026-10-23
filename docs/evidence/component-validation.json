@@ -1,22 +1,22 @@
 {
   "date": "2026-10-23",
   "hardware_tested": false,
-  "scope": "Component tests and builds; application evidence is recorded separately in rtl-macpaint-acceptance.json. No physical board claim.",
+  "scope": "Component tests and builds; actual guest application and disk-exchange evidence are recorded separately. No physical board claim.",
   "checks": [
     {
       "name": "python",
       "result": "passed",
-      "log_sha256": "baab0ed174fcaffc84a2a975527ddfe2cbf9c190f932ddf237b40ff418d3a55f",
+      "log_sha256": "90076c13c2da807ba4545551a867d2c6137dae3d9ca3731f351e052299e43bf1",
       "summary": [
         "PASS genuine raster detection, exact-font rendering, input isolation/motion, pagination, occupied refusal, ready/done handshake, help/rescan, fullscreen hiding",
-        "Ran 29 tests in 0.365s",
+        "Ran 29 tests in 0.348s",
         "OK"
       ]
     },
     {
       "name": "fat32",
       "result": "passed",
-      "log_sha256": "d7549f9678812cb40a2b0590295ce166a157934be229087e2a039b9dc1a8f3cf",
+      "log_sha256": "3f4b1b16a86ceccdd2c6dfe1791b2a2c3315fd477c802aa18a8efbc4f0a4323c",
       "summary": [
         "PASS fragmented FAT32 spc=1 reads/writes/remount, metadata unchanged",
         "PASS fragmented FAT32 spc=8 reads/writes/remount, metadata unchanged",
@@ -35,15 +35,15 @@
         "PASS reject overflow",
         "PASS reject catalog-boot-overflow",
         "PASS reject readonly",
-        "PASS FAT32 SPI suite cycles=179149010"
+        "PASS FAT32 SPI suite cycles=184371023"
       ]
     },
     {
       "name": "two-drive-cache",
       "result": "passed",
-      "log_sha256": "60fc93ad6ecb8e545ea1847108b3c12586430f1779d38a041905d959e6a96564",
+      "log_sha256": "c10acc94d230ab83b5e7670f38606295bf6fec87916033477519d2554064cd24",
       "summary": [
-        "PASS two-drive track cache: empty probe, mount, switching, sector save, cache readback and other-disk isolation; cycles=85507147"
+        "PASS two-drive track cache: concurrent save preempts mapping, live-cache-preserving unmap/reinsert, empty probe, mount, switching, sector save, cache readback and other-disk isolation; cycles=127038693"
       ]
     },
     {
@@ -110,6 +110,14 @@
       "summary": [
         "PASS: 256 UART bytes, idle, break and partial frame preserved",
         "Built experimental Mac report image: /home/jonathan/Macintosh/build/keyboard-image/keyboard_reports.bit"
+      ]
+    },
+    {
+      "name": "media-guard",
+      "result": "passed",
+      "log_sha256": "14d95ea3b8baef831e969755551dcfb31c089333208c84ba8d49e481f67337ea",
+      "summary": [
+        "PASS media guard: old defect reproduced; 1024 exhaustive cases and timer/rescan transitions"
       ]
     }
   ]
