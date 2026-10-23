@@ -342,3 +342,84 @@ $('help-window').addEventListener('keydown',e=>{if(e.key==='Escape'){e.preventDe
 const cornerContext=$('screen-corners').getContext('2d');cornerContext.imageSmoothingEnabled=false;
 function syncScreenCorners(){const layer=$('screen-corners');layer.hidden=$('host-menus').hidden;if(layer.hidden)return;cornerContext.clearRect(0,0,512,342);cornerContext.save();cornerContext.translate(512,0);cornerContext.scale(-1,1);for(const y of [0,334])cornerContext.drawImage($('canvas'),0,y,8,8,0,y,8,8);cornerContext.restore();}
 setInterval(syncScreenCorners,100);
+
+// The supplied artwork is a browser presentation layer over the real guest
+// About dialog. Match both guest-drawn text lines so it never covers games,
+// startup or another application's window; clicks still reach the Mac.
+let aboutSignature=null;
+fetch('assets/finder-about-signature.json').then(r=>r.ok?r.json():null).then(s=>{aboutSignature=s;}).catch(()=>{});
+const aboutProbe=document.createElement('canvas');aboutProbe.width=512;aboutProbe.height=342;
+const aboutContext=aboutProbe.getContext('2d',{willReadFrequently:true});
+function syncFinderLogo(){
+ let visible=running && !!aboutSignature;
+ if(visible){
+  aboutContext.drawImage($('canvas'),0,0,512,342);
+  visible=aboutSignature.regions.every(r=>{
+   const pixels=aboutContext.getImageData(r.x,r.y,r.width,r.height).data;
+   let mismatch=0;
+   const box=$('canvas').getBoundingClientRect();
+   const px=hostPointer?Math.floor((hostPointer.x-box.left)*512/box.width)-1:-100;
+   const py=hostPointer?Math.floor((hostPointer.y-box.top)*342/box.height)-1:-100;
+   for(let i=0;i<r.bits.length;i++){
+    const x=r.x+i%r.width,y=r.y+Math.floor(i/r.width);
+    if(x>=px && x<px+16 && y>=py && y<py+16)continue;
+    if((pixels[i*4]<128?'1':'0')!==r.bits[i])mismatch++;
+   }
+   return mismatch<6;
+  });
+ }
+ $('finder-logo').hidden=!visible;
+}
+setInterval(syncFinderLogo,100);
+
+// Keep the ROM's own arrow on host controls, at the same native-pixel scale.
+// The operating-system pointer is used only outside the Macintosh screen.
+let hostArrow=null,hostPointer=null;
+fetch('assets/mac-arrow.json').then(r=>r.json()).then(arrow=>{
+ hostArrow=arrow;const ctx=$('host-cursor').getContext('2d');
+ for(let y=0;y<16;y++)for(let x=0;x<16;x++){
+  const bit=1<<(15-x);if(!(arrow.mask[y]&bit) && !(arrow.data[y]&bit))continue;
+  ctx.fillStyle=(arrow.data[y]&bit)?'black':'white';ctx.fillRect(x,y,1,1);
+ }
+}).catch(()=>{});
+document.addEventListener('mousemove',event=>{
+ hostPointer={x:event.clientX,y:event.clientY};
+ if(event.target===$('canvas')){$('host-cursor').hidden=true;return;}
+ const host=event.target.closest && event.target.closest('#host-menus,#help-window,#error-panel');
+ const cursor=$('host-cursor');cursor.hidden=!host || !hostArrow;
+ if(cursor.hidden)return;
+ const box=$('canvas').getBoundingClientRect();
+ const x=Math.floor((event.clientX-box.left)*512/box.width),y=Math.floor((event.clientY-box.top)*342/box.height);
+ cursor.style.left=((x-hostArrow.hotX)*100/512)+'%';cursor.style.top=((y-hostArrow.hotY)*100/342)+'%';
+ // Move only the guest pointer under the host surface; never forward clicks.
+ $('canvas').dispatchEvent(new MouseEvent('mousemove',{clientX:event.clientX,clientY:event.clientY,bubbles:true,buttons:0}));
+ cursor.hidden=false;
+},true);
+document.querySelector('.screen').addEventListener('mouseleave',()=>{$('host-cursor').hidden=true;});
+
+// Closing a menu or dialog can expose the guest without another mouse move.
+// Re-evaluate the surface under the pointer after those DOM changes.
+document.addEventListener('click',()=>requestAnimationFrame(()=>{
+ if(!hostPointer)return;
+ const target=document.elementFromPoint(hostPointer.x,hostPointer.y);
+ $('host-cursor').hidden=!hostArrow || !target?.closest('#host-menus,#help-window,#error-panel');
+}),true);
+
+// Hold the real Happy Mac framebuffer, not a substitute image. Reuse the
+// core's stopped-clock path so resuming cannot cause a catch-up burst.
+let startupHoldState='waiting',startupHoldStarted=0,startupHoldEnded=0;
+fetch('assets/startup-signature.json').then(r=>r.json()).then(signature=>{
+ const probe=document.createElement('canvas');probe.width=512;probe.height=342;
+ const ctx=probe.getContext('2d',{willReadFrequently:true});
+ const deadline=Date.now()+30000;
+ const timer=setInterval(()=>{
+  if(Date.now()>deadline || startupHoldState!=='waiting'){clearInterval(timer);return;}
+  if(!running)return;
+  ctx.drawImage($('canvas'),0,0,512,342);
+  const pixels=ctx.getImageData(signature.x,signature.y,signature.width,signature.height).data;
+  for(let i=0;i<signature.bits.length;i++)if((pixels[i*4]<128?'1':'0')!==signature.bits[i])return;
+  clearInterval(timer);startupHoldState='holding';startupHoldStarted=performance.now();
+  Module.ccall('BrowserSetStartupHold',null,['number'],[1]);
+  setTimeout(()=>{Module.ccall('BrowserSetStartupHold',null,['number'],[0]);startupHoldState='finished';startupHoldEnded=performance.now();},4000);
+ },50);
+}).catch(()=>{startupHoldState='unavailable';});

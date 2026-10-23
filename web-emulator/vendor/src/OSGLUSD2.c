@@ -375,8 +375,14 @@ LOCALFUNC blnr Sony_Insert1(char *drivepath, blnr silentfail)
 	return falseblnr;
 }
 
+LOCALVAR blnr BrowserStartupHold = falseblnr;
+
 /* Browser operations never force-eject a disk. Guest Eject closes/flushed files. */
 #ifdef EMSCRIPTEN
+EMSCRIPTEN_KEEPALIVE void BrowserSetStartupHold(int hold)
+{
+    BrowserStartupHold = hold ? trueblnr : falseblnr;
+}
 EMSCRIPTEN_KEEPALIVE int BrowserDiskDrive(const char *path)
 {
     tDrive i;
@@ -3923,7 +3929,7 @@ LOCALPROC CheckForSavedTasks(void)
 		}
 	}
 
-	if (CurSpeedStopped != (SpeedStopped ||
+	if (CurSpeedStopped != (SpeedStopped || BrowserStartupHold ||
 		(gBackgroundFlag && ! RunInBackground
 #if EnableAutoSlow && 0
 			&& (QuietSubTicks >= 4092)

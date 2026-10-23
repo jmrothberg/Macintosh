@@ -20,7 +20,9 @@ class FinderPersonalizationTests(unittest.TestCase):
             if before.name(old) == 'Finder':
                 self.assertIn(TITLE.encode(), b)
                 self.assertIn(COPYRIGHT.encode(), b)
-                self.assertEqual(a[:35412], b[:35412])
+                self.assertEqual(a[:35408], b[:35408])
+                self.assertEqual(b[35408:35410], bytes.fromhex('00dd'))
+                self.assertEqual(a[35410:35412], b[35410:35412])
                 self.assertEqual(a[35488:35546], b[35488:35546])
                 self.assertEqual(a[35548:], b[35548:])
             else:

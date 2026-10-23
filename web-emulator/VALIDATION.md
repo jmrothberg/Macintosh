@@ -100,3 +100,10 @@ Direct file launches of index.html and 512.html were checked: both show the loca
 ## Cursor and downloadable notices — 2026-10-23
 
 The host buttons and links use the default arrow cursor, including Disks and Downloads. The help-window test checks computed cursor styles, downloads the GPL and third-party notices, compares their exact bytes to the source files, and verifies that no additional browser tab opens. The requested personalized-wording sentence is removed. Credits were checked against the pinned Mini vMac source, license files, provenance and static/local asset loaders; the stale claim that the hosted build contains no ROM/disks was corrected.
+
+
+## About logo, ROM cursor and readable startup — 2026-10-23
+
+The requested Enterprise logo fits between the actual Finder About text lines. `test_finder_logo.py` checks that it appears only with that dialog and disappears when the Mac dismisses it. Host cursor tests now check the ROM-arrow layer over controls and its removal outside the screen, with pointer movement forwarded but clicks isolated.
+
+`test_startup_hold.py` passed in both 128K and 512K: the real boot framebuffer remains unchanged during the four-second pause, host menus remain hidden, and Finder appears after automatic resume. Measured holds were 4005 ms and 4003 ms. The core was rebuilt for both models with the pinned Emscripten SDK; asset and binary hashes were refreshed in provenance.json.

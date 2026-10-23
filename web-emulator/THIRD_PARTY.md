@@ -12,3 +12,8 @@ JMR integration includes the default library, live disk menus and retained worki
 ### Original Macintosh Chicago12 font
 
 `assets/chicago-12.ttf` and `assets/chicago-12.json` reproduce the original System FONT12 bitmap as pixel outlines/bitmap data. This is Apple’s original font artwork, not new GPL-licensed emulator code; the project does not claim a GPL license or grant redistribution rights to that artwork. The parent project’s extraction script records the local source and conversion. The host Disks/Downloads menus use it at12 native Macintosh pixels, scaled with the display; glyph shapes already include their original weight, so no synthetic bold is applied.
+
+
+### About artwork and cursor
+
+`assets/enterprise.webp` is the user's supplied NCC-1701 / U.S.S. Enterprise artwork, preserved byte-for-byte. It is not part of the emulator's GPL code. `assets/mac-arrow.json` records the original ROM's 16×16 cursor data/mask and hotspot from offset 0x58DE of the installed 64 KiB ROM; the browser draws that same cursor on host menus. The cursor artwork retains its original authorship.

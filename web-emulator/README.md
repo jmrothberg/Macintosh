@@ -85,3 +85,10 @@ The display uses whole physical pixels at the current browser zoom/display densi
 The browser-served copy of the known Finder 1.0 displays “JMR's Macintosh Finder” and “(c) 1984 JMR Enterprises” in its actual About dialog. `software/personalize_finder.py` applies this requested cosmetic customization to copies only; unknown Finder versions and original master disks remain untouched. This personalized text does not change authorship or licensing: the original Finder is Apple's software, and original/upstream credits remain in [THIRD_PARTY.md](THIRD_PARTY.md).
 
 The right screen corners mirror the original left corner pixels. This prevents the host menu from squaring off the upper-right corner and matches the lower-right curve without resampling the desktop.
+
+
+The real Happy Mac startup frame remains on screen for four extra seconds before boot continues. The core uses its existing stopped-clock path during that pause.
+
+About the Finder includes the supplied Enterprise logo between the JMR title and copyright text. The browser displays the original supplied asset as a monochrome presentation layer only when both text lines of the real guest About dialog match; clicking still reaches the Mac and dismisses the dialog. This logo layer is browser-specific, not embedded into the FPGA's disk image.
+
+Host menus and help use the original ROM arrow at native display scale. Mouse movement updates the guest cursor beneath host controls; clicks on those controls stay with the host UI. The computer pointer returns outside the Macintosh screen.

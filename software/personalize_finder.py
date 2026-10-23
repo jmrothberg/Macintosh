@@ -2,7 +2,8 @@
 
 Only the pinned original Finder resource fork is supported. Two inline Pascal
 strings and their drawing positions are replaced in the same CODE allocation;
-one PC-relative reference follows the relocated second string. All other forks
+one PC-relative reference follows the relocated second string. The existing
+About window is enlarged to fit the browser logo between the text lines. All other forks
 and machine instructions remain unchanged. Original Apple provenance is retained
 in THIRD_PARTY.md; this display customization does not change software ownership.
 """
@@ -28,8 +29,11 @@ def personalize_disk(data):
     assert fork[35416:35462] == b'\x2dThe Macintosh Finder, Version 1.0 (18 Jan 84)'
     assert fork[35466:35488] == b'\x15\xa91984 Apple Computer '
     # Reuse the existing 76-byte inline-data area; leave the code at35488 fixed.
+    # Enlarge the existing About window to leave room for the supplied logo.
+    assert fork[35404:35412] == bytes.fromhex('00330047009901b9')
+    struct.pack_into('>H', fork, 35408, 221)
     fork[35412:35488] = bytes(76)
-    for offset, y, x, text in [(35412, 34, 100, TITLE), (35454, 66, 95, COPYRIGHT)]:
+    for offset, y, x, text in [(35412, 28, 100, TITLE), (35454, 154, 95, COPYRIGHT)]:
         encoded = text.encode('mac_roman')
         record = struct.pack('>HHB', y, x, len(encoded)) + encoded
         fork[offset:offset + len(record)] = record
