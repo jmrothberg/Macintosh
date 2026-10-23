@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from mac_software import installed_disks, disk_path, library
+from software.personalize_finder import personalize_disk
 
 def prepare(output, url):
     output = Path(output)
@@ -25,7 +26,7 @@ def prepare(output, url):
     catalog = {'default': library()[0], 'disks': []}
     for entry in entries:
         name = entry['id'] + '.dsk'
-        shutil.copyfile(disk_path(entry['id']), output / 'local-disks' / name)
+        (output / 'local-disks' / name).write_bytes(personalize_disk(disk_path(entry['id']).read_bytes()))
         catalog['disks'].append({**entry, 'url': 'local-disks/' + name})
     (output / 'local-library.json').write_text(json.dumps(catalog, indent=2)+'\n')
     shutil.copyfile(ROOT / 'build/boot.png', output / 'social-startup.png')
@@ -34,7 +35,7 @@ def prepare(output, url):
         p = output / name
         canonical = base + ('/' if name == 'index.html' else '/512.html')
         tags = '\n'.join(f'<meta property="{key}" content="{html.escape(value, quote=True)}">' for key,value in {
-            'og:title': "Jonathan’s Macintosh",
+            'og:title': "JMR’s Macintosh in your Browser",
             'og:description': 'Run the original Macintosh in your browser. MacPaint, MacWrite and classic games.',
             'og:type': 'website', 'og:url': canonical,
             'og:image': base+'/social-startup.png',

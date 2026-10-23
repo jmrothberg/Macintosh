@@ -81,3 +81,10 @@ Checks passed in Chrome/Playwright: automatic boot; actual HappyMac capture; Fin
 Screenshots: [Finder](evidence/screen-only-finder.png), [Alice without host menus](evidence/screen-only-alice.png), [returned Finder](evidence/screen-only-return-finder.png). The disk chooser is now **Disks → Load disk file…**; selected files insert automatically. Missing assets/errors use an accessible in-screen dialog. Source disks remain unchanged; guest writes remain in private browser-memory copies until downloaded.
 
 `test_file_loading.py` also passed: a simulated missing-ROM response opened the in-screen recovery dialog; choosing the local ROM recovered into Finder, and **Disks → Load disk file…** inserted a second local disk while the machine continued running.
+
+
+## JMR About customization — 2026-10-23
+
+The served default disk booted successfully into Finder, and its Apple → About the Finder command displayed both requested JMR lines in the real guest dialog (see [screenshot](evidence/jmr-finder-about.png)). The transformation is guarded by the original Finder resource-fork SHA256; unit checks verify equal disk size, unchanged directory/data forks and other resource forks, unchanged code outside the single relative reference, idempotence, and unchanged master media.
+
+The scaling regression `test_integer_display.py` compares the desktop checkerboard against the native framebuffer pixel for pixel. It passed at display density 1, 1.25, 1.5 and 2, including a three-physical-pixel scale, resizing, and narrow-window scrolling. It also verifies the exact persistent browser title and the Instructions/credits menu opening a separate tab. Evidence: [results](evidence/integer-display-results.json).

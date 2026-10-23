@@ -1,4 +1,4 @@
-# Macintosh in your browser
+# JMR's Macintosh in your Browser
 
 A fast **software emulator**, separate from the FPGA's RTL simulator. It runs an actual 68000 Macintosh 128K with your original 64 KiB ROM and 400K disk images. HTML and JavaScript provide the interface; Mini vMac compiled to WebAssembly executes the Macintosh. It is not an RTL translation and does not validate the FPGA hardware.
 
@@ -76,3 +76,10 @@ Rebuild it with `./build.sh 512`; the default `./build.sh` builds 128K. Both con
 ![Two disks in Finder, compact desktop interface](evidence/live-disks-desktop.png)
 
 The **Disks** menu combines the installed library and this session’s working copies. **Downloads** exports the selected disk or all working copies. Both menus sit over the right end of the Mac display’s menu bar; they are browser controls, not patches to Finder. Original guest menus remain on the left. Load a downloaded working disk through **Disks → Load disk file…**. Help and source credits are in this README rather than around the display. Disks refreshes the local library on every opening, so valid images added to the project’s `games/` folder appear without rebooting. A hosted static catalog updates when the site is republished. Arrow keys navigate these menus; Escape or clicking outside closes them. If an already-open session still shows the old Write/Paint names, download your work and refresh once to load the corrected master images. Routine software disk changes do not require refresh.
+
+
+## Display and personalized About box
+
+The display uses whole physical pixels at the current browser zoom/display density. This preserves the original black-and-white checkerboard that appears gray, without fractional-scaling bands. Resize the window to choose the largest whole-pixel scale that fits. On screens narrower than 512 physical pixels the native display scrolls instead of resampling. **Downloads → Instructions/credits** opens this document in another tab.
+
+The browser-served copy of the known Finder 1.0 displays “JMR's Macintosh Finder” and “(c) 1984 JMR Enterprises” in its actual About dialog. `software/personalize_finder.py` applies this requested cosmetic customization to copies only; unknown Finder versions and original master disks remain untouched. This personalized text does not change authorship or licensing: the original Finder is Apple's software, and original/upstream credits remain in [THIRD_PARTY.md](THIRD_PARTY.md).

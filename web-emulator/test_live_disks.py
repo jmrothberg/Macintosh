@@ -27,7 +27,7 @@ async def main():
   await page.route('**/local-library.json',added)
   await page.locator('#disks-toggle').click();await page.locator('#disks-menu').get_by_text('Newly added test disk').wait_for();await page.keyboard.press('Escape');await page.unroute('**/local-library.json',added);await page.locator('#library option[value="/test-added.dsk"]').evaluate('(el)=>el.remove()')
   await page.screenshot(path='/tmp/menus-desktop.png');await page.set_viewport_size({'width':390,'height':844});await page.locator('#disks-toggle').click();await page.locator('#disks-menu').wait_for(state='visible');await page.screenshot(path='/tmp/menus-narrow.png',full_page=True)
-  assert await page.evaluate('document.documentElement.scrollWidth<=innerWidth');assert not errors,errors
-  print('PASS menus, second drive insert/eject/reinsert, ZIP, keyboard Escape/arrows, outside close, no page errors or narrow overflow')
+  assert await page.evaluate('Math.abs(document.querySelector("canvas").getBoundingClientRect().width*devicePixelRatio/512-Math.round(document.querySelector("canvas").getBoundingClientRect().width*devicePixelRatio/512))<0.001');assert not errors,errors
+  print('PASS menus, second drive insert/eject/reinsert, ZIP, keyboard Escape/arrows, outside close, no page errors and integer pixels at narrow widths')
   await b.close()
 asyncio.run(main())

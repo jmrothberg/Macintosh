@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 if (ROOT.parent / 'mac_software.py').exists():
     from mac_software import disk_path, installed_disks, library
+    from software.personalize_finder import personalize_disk
 else:
     def library(): return '', []
     def installed_disks(): return []
@@ -43,7 +44,7 @@ class Handler(SimpleHTTPRequestHandler):
                         raise ValueError('Local ROM must be 64 KiB')
                 else:
                     key = path.removeprefix('/local-disks/').removesuffix('.dsk')
-                    data = disk_path(key).read_bytes()
+                    data = personalize_disk(disk_path(key).read_bytes())
                     if len(data) != 409600 or data[1024:1026] != bytes.fromhex('d2d7'):
                         raise ValueError('Expected a raw 400K MFS disk')
             except (OSError, ValueError, KeyError):

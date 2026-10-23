@@ -285,3 +285,35 @@ function syncHostMenuVisibility() {
 }
 setInterval(syncHostMenuVisibility,100);
 autoBoot();
+
+// Fractional fullscreen scaling resamples the Mac's one-pixel dither into
+// stripes. Fit whole physical display pixels, including on HiDPI screens.
+function fitMacDisplay() {
+  const ratio=window.devicePixelRatio || 1;
+  const availableWidth=Math.floor(window.innerWidth*ratio);
+  const availableHeight=Math.floor(window.innerHeight*ratio);
+  const scale=Math.max(1,Math.floor(Math.min(availableWidth/512,availableHeight/342)));
+  const screen=document.querySelector('.screen');
+  screen.style.width=(512*scale/ratio)+'px';
+  // Some compositors snap a half-CSS-pixel origin before device scaling.
+  // Align the origin to both CSS and physical pixels, not just one grid.
+  let originStep=1;
+  while(originStep<100 && Math.abs(originStep*ratio-Math.round(originStep*ratio))>0.0001) originStep++;
+  const alignedOrigin=space=>Math.max(0,Math.floor(space/(2*ratio*originStep))*originStep);
+  screen.style.left=alignedOrigin(availableWidth-512*scale)+'px';
+  screen.style.top=alignedOrigin(availableHeight-342*scale)+'px';
+  screen.dataset.physicalScale=scale;
+}
+window.addEventListener('resize',fitMacDisplay);
+function watchDisplayDensity() {
+  const density=matchMedia('(resolution: '+(window.devicePixelRatio || 1)+'dppx)');
+  density.addEventListener('change',()=>{ fitMacDisplay(); watchDisplayDensity(); },{once:true});
+}
+fitMacDisplay(); watchDisplayDensity();
+$('instructions').onclick=()=>{ closeMenus(); window.open('README.md','_blank','noopener,noreferrer'); };
+
+// SDL updates the window title during startup; keep the browser product title.
+const browserTitle="JMR's Macintosh in your Browser";
+new MutationObserver(()=>{ if(document.title!==browserTitle) document.title=browserTitle; })
+  .observe(document.querySelector('title'),{childList:true,subtree:true,characterData:true});
+document.title=browserTitle;
