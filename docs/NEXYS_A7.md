@@ -50,6 +50,6 @@ Observed PASS: serial make/break, extended make/break, stable queued head while 
 
 ## Routed implementation
 
-The shared native-menu/two-drive source passes implementation on Nexys with 19,207 LUTs, 15,406 registers and 64.5 block RAM tiles. Worst setup slack is +0.605 ns and hold slack +0.048 ns. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipelining advisories remain. These are source-specific implementation results, not physical testing.
+The shared native-menu/two-drive source passes implementation on Nexys with 19,288 LUTs, 15,410 registers and 64.5 block RAM tiles. Worst setup slack is +0.696 ns and hold slack +0.044 ns. There are no DRC errors or unconstrained internal endpoints; eleven DSP pipelining advisories remain. These are source-specific implementation results, not physical testing.
 
 [Two-board evidence](evidence/two-board-implementation.json) records the complete source hashes and local report paths. The local package is `build/bitstreams/Macintosh-Nexys-A7-100T.bit`, with matching reports and checksums. RTL MacPaint persistence passes; full guest game eject/reinsert and physical-board acceptance remain separate checks.
