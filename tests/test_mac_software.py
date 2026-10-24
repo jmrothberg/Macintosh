@@ -39,6 +39,15 @@ class GameDiscovery(unittest.TestCase):
     def test_catalog_path_escape_rejected(self):
         (self.root/'software/catalog-games.json').write_text(json.dumps({'disks':[{'id':'bad','image':'../outside.dsk'}]}))
         with self.assertRaises(ValueError):mac_software.library()
+    def test_disk_512k_is_browser_only(self):
+        folder=self.root/'DISK_512K'; folder.mkdir()
+        data=bytearray(409600); data[1024:1026]=bytes.fromhex('d2d7'); data[1060:1072]=b'\x0bDark Castle'
+        (folder/'dark-castle.dsk').write_bytes(bytes(data))
+        self.assertEqual(mac_software.installed_disks(), [])
+        extra=mac_software.browser_disks()
+        self.assertEqual(len(extra), 1)
+        self.assertEqual(extra[0]['label'], 'Dark Castle')
+        self.assertTrue(extra[0]['browser_only'])
     def test_slug_collisions_have_distinct_ids(self):
         self.disk('a b.dsk');self.disk('a-b.dsk')
         self.assertEqual(len({e['id'] for e in mac_software.installed_disks()}),2)

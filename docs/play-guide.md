@@ -2,7 +2,7 @@
 
 **[Play in your browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site)** · **[Back to the project](../README.md)**
 
-The disk files are in `disks/`, together with the Write & Paint startup disk. They are 400K MFS disks for the original 64K ROM and **128K RAM**. The browser, the RTL simulator and the microSD copy all use these same files.
+The disk files are in `disks/`, together with the Write & Paint startup disk. They are 400K MFS disks for the original 64K ROM and **128K RAM**. The browser, the RTL simulator and the microSD copy all use these same files. The browser itself starts with 512K RAM. Floppy images in `DISK_512K/` appear in the browser Disks menu only; `scripts/copy_disks.py` does not put them on the FPGA card.
 
 ## Start here
 
@@ -66,6 +66,6 @@ All supplied disks fit the existing 400K image interface. The owner has run this
 
 [play-manifest.json](play-manifest.json) records exact disk hashes, source downloads, transformations and test limits. Original game/application forks were preserved; disk names and inherited Finder layout were normalized. Screenshots are in this folder. The disk files are in `disks/`.
 
-**Not included:** the tested Sargon III preservation image repeatedly returned to Finder instead of opening the chessboard on 128K. Prince of Persia, Dark Castle and other larger-memory games are outside this collection. No 512K fallback was used to qualify a game.
+**Not in the 128K set:** the tested Sargon III preservation image repeatedly returned to Finder instead of opening the chessboard on 128K. Prince of Persia and other larger-memory games are outside this collection. Dark Castle images live in `DISK_512K/` for the browser. No 512K fallback was used to qualify a 128K game.
 
 These archival games retain their original copyrights. This folder does not claim they are all freeware or relicense Apple/System/game media under the emulator's GPL. Missile is GPLv2; Orion retains its original shareware notice and terms.

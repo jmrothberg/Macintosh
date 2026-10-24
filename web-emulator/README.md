@@ -37,7 +37,7 @@ The additional **Disks** and **Downloads** menus appear only while the guest has
 
 Working disks exist in browser memory only. Closing or refreshing the page without downloading loses changes; downloading cannot save an unsaved application document. Original files remain unchanged. There is no automatic local-storage persistence.
 
-Add valid 400K disk images to `disks/` to extend the local library; Disks refreshes it when opened. The RTL simulator and microSD copy use that same folder. See [the play guide](../docs/play-guide.md). The hosted edition's library changes when its static package is rebuilt.
+Add valid 400K disk images to `disks/` to extend the local library; Disks refreshes it when opened. The RTL simulator and microSD copy use that same folder. Images placed in `DISK_512K/` are added to the browser Disks menu only, including 800K images, and are not copied to the FPGA card. See [the play guide](../docs/play-guide.md). The hosted edition's library changes when its static package is rebuilt.
 
 ## Help and display
 
@@ -49,7 +49,7 @@ The served copy of the known Finder 1.0 has the requested JMR About wording. Ori
 
 ## Compatibility
 
-The default is 128K; compatible software needing more RAM can use `512.html`, which boots the same 64 KiB ROM with 512 KiB RAM. Download work before changing machines. Neither configuration is a Macintosh Plus or a universal emulator for later Mac software. Dark Castle is not accepted in this 128K configuration.
+The browser opens as a 512K Macintosh: the same 64 KiB ROM with 512 KiB RAM. `?ram=128` still starts the 128K core. The FPGA stays 128K. Neither configuration is a Macintosh Plus or a universal emulator for later Mac software.
 
 The core normally runs at its 8× speed setting, subject to host performance. Application, disk, input and display checks are documented in [VALIDATION.md](VALIDATION.md). Full sound fidelity, every keyboard layout, every browser and every old program are not guaranteed.
 

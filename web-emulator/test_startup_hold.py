@@ -7,7 +7,7 @@ async def main():
  output=Path(os.environ.get('MAC_TEST_OUTPUT','/tmp/mac-startup-hold'));output.mkdir(parents=True,exist_ok=True)
  async with async_playwright() as p:
   browser=await p.chromium.launch(executable_path=os.environ.get('CHROME','/usr/bin/google-chrome'),headless=True,args=['--no-sandbox'])
-  for model,suffix in [('128K',''),('512K','/512.html')]:
+  for model,suffix in [('128K','/?ram=128'),('512K','/')]:
    page=await browser.new_page();errors=[];page.on('pageerror',lambda e:errors.append(str(e)))
    await page.goto(os.environ.get('MAC_WEB_URL','http://127.0.0.1:8088').rstrip('/')+suffix)
    for screen in ['happy-mac','welcome']:

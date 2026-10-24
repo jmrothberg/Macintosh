@@ -13,12 +13,12 @@ import sys
 ROOT = Path(__file__).resolve().parent
 sys.path.insert(0, str(ROOT.parent))
 if (ROOT.parent / 'mac_software.py').exists():
-    from mac_software import disk_path, installed_disks, library
+    from mac_software import browser_disk_path, browser_disks, library
     from software.personalize_finder import personalize_disk
 else:
     def library(): return '', []
-    def installed_disks(): return []
-    def disk_path(key): raise ValueError('No local disk library')
+    def browser_disks(): return []
+    def browser_disk_path(key): raise ValueError('No local disk library')
 DEFAULT_ROM = ROOT.parent / 'roms/Macintosh-128K-28BA61CE.rom'
 
 class Handler(SimpleHTTPRequestHandler):
@@ -42,7 +42,8 @@ class Handler(SimpleHTTPRequestHandler):
                 if path == '/local-library.json':
                     default, _ = library()
                     disks = [{'id': e['id'], 'label': e['label'], 'programs': e.get('programs', []),
-                              'url': '/local-disks/' + e['id'] + '.dsk'} for e in installed_disks()]
+                              'boot': bool(e.get('boot')),
+                              'url': '/local-disks/' + e['id'] + '.dsk'} for e in browser_disks()]
                     data = json.dumps({'default': default, 'disks': disks}).encode()
                     content_type = 'application/json'
                 elif path == '/local-default.rom':
@@ -51,9 +52,12 @@ class Handler(SimpleHTTPRequestHandler):
                         raise ValueError('Local ROM must be 64 KiB')
                 else:
                     key = path.removeprefix('/local-disks/').removesuffix('.dsk')
-                    data = personalize_disk(disk_path(key).read_bytes())
-                    if len(data) != 409600 or data[1024:1026] != bytes.fromhex('d2d7'):
-                        raise ValueError('Expected a raw 400K MFS disk')
+                    data = browser_disk_path(key).read_bytes()
+                    # Finder personalization is 400K MFS only. 800K disks pass through.
+                    if len(data) == 409600 and data[1024:1026] == bytes.fromhex('d2d7'):
+                        data = personalize_disk(data)
+                    elif len(data) != 819200:
+                        raise ValueError('Expected a raw 400K or 800K disk')
             except (OSError, ValueError, KeyError):
                 self.send_error(404, 'Local default unavailable; use the file picker')
                 return None

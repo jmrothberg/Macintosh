@@ -45,6 +45,11 @@ __pycache__/
 !/disks/
 !/disks/**
 !/disks/**/*.dsk
+
+# 512K images are for the browser only. The FPGA copy does not use this folder.
+!/DISK_512K/
+!/DISK_512K/**
+!/DISK_512K/**/*.dsk
 !/disks/**/*.img
 !/disks/**/*.image
 

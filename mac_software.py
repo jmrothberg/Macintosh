@@ -50,3 +50,48 @@ def disk_path(key=None):
 
 def installed_disks():
     return [entry for entry in library()[1] if (ROOT / entry['image']).is_file()]
+
+def _disk_512k_dir():
+    # Browser-only. The FPGA and microSD copy stay on disks/.
+    for path in ROOT.iterdir():
+        if path.is_dir() and path.name.lower() == 'disk_512k':
+            return path
+    return None
+
+def _volume_label(data, fallback):
+    if len(data) > 1061 and data[1024:1026] in (bytes.fromhex('d2d7'), b'BD'):
+        length = data[1060]
+        if 0 < length <= 27:
+            return data[1061:1061 + length].decode('mac_roman')
+    return fallback
+
+def browser_disks():
+    """HTML/JS library: disks/ plus every floppy image in DISK_512K."""
+    entries = list(installed_disks())
+    known = {entry['id'] for entry in entries}
+    known_paths = {(ROOT / entry['image']).resolve() for entry in entries}
+    folder = _disk_512k_dir()
+    if folder is None:
+        return entries
+    for path in sorted(folder.glob('*.dsk')):
+        if not path.is_file() or path.resolve() in known_paths:
+            continue
+        data = path.read_bytes()
+        # 400K MFS or 800K. Anything else is not a disk this emulator can insert.
+        if len(data) not in (409600, 819200):
+            continue
+        slug = re.sub('[^a-z0-9]+', '-', path.stem.lower()).strip('-') or 'disk'
+        key = 'game-' + slug + '-' + hashlib.sha256(path.name.encode()).hexdigest()[:6]
+        if key in known:
+            continue
+        known.add(key)
+        entries.append({'id': key, 'label': _volume_label(data, path.stem),
+                        'image': str(path.relative_to(ROOT)), 'programs': [],
+                        'tested_128k': False, 'discovered': True, 'browser_only': True})
+    return entries
+
+def browser_disk_path(key):
+    for entry in browser_disks():
+        if entry['id'] == key:
+            return (ROOT / entry['image']).resolve()
+    raise ValueError('Unknown software disk: ' + key)

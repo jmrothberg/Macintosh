@@ -1,7 +1,7 @@
 // SPDX-License-Identifier: GPL-2.0-only
 'use strict';
 const rtlBackend = window.rtlBackend || null;
-const machine = location.pathname.endsWith('512.html') ? '512K' : '128K';
+const machine = /(?:128|rtl)\.html$/.test(location.pathname) || new URLSearchParams(location.search).get('ram')==='128' ? '128K' : '512K';
 const $ = id => document.getElementById(id);
 // Keep the last guest frame readable between SDL renders. Otherwise WebGL may
 // discard it and a menu probe would mistake that transient blank for a game.
@@ -91,7 +91,7 @@ async function selectedDisk() {
     bytes = new Uint8Array(await response.arrayBuffer());
     name = $('library').selectedOptions[0].dataset.name || $('library').selectedOptions[0].textContent;
   }
-  if (bytes.length !== 409600) throw Error('Use a raw 400K (409600-byte) disk image.');
+  if (bytes.length !== 409600 && bytes.length !== 819200) throw Error('Use a raw 400K or 800K disk image.');
   const disk = {key, name, path:'/working-'+(++diskSerial)+'.dsk', bytes};
   Module.FS.writeFile(disk.path, bytes);
   workingDisks.push(disk);
@@ -111,7 +111,9 @@ function refreshDrives() {
     if (!option.dataset.name) option.dataset.name=option.textContent;
     const disk=workingDisks.find(d=>d.key===(option.value.startsWith('file:')?option.value:'library:'+option.value));
     const drive=disk?driveOf(disk):-1;
-    option.textContent=option.dataset.name+(drive>=0 ? (disk.boot?' · boot disk':' · inserted') : disk?' · working copy':'');
+    // Keep the Boot marker. refresh would otherwise hide it, and a boot pick
+    // restarts the Mac instead of using the free drive.
+    option.textContent=option.dataset.name+(drive>=0 ? (disk.boot?' · boot disk':' · inserted') : disk?' · working copy':(option.dataset.boot==='1'?' - Boot':''));
   }
   const disk=currentDisk(), drive=disk?driveOf(disk):-1;
   $('working').value=disk?disk.path:'';
@@ -155,10 +157,12 @@ $('start').onclick = async () => {
     $('canvas').focus();
     Module.callMain(['--rom', '/Mac128K.ROM', disk.path]);
     refreshDrives();
-    // A boot game always gets the save disk in the other drive. The restart
-    // already dropped whatever was there. Saved progress on that disk is kept
-    // across the restart in this tab.
-    await mountSaveDisk();
+    // Save Games is only for a disk that actually boots a game. A refresh keeps
+    // game-boot in this tab after that one-shot boot disk was already used, and
+    // mounting Save Games then fills drive 2 while Finder still shows only
+    // Write & Paint. A normal game then has no free drive.
+    if ($('library').selectedOptions[0] && $('library').selectedOptions[0].dataset.boot==='1') scheduleSaveDisk();
+    else sessionStorage.removeItem('game-boot');
   } catch (error) { showError(error.message); }
   finally { loading = false; if (!running) $('start').disabled = !ready; }
 };
@@ -215,6 +219,19 @@ function stashSaveDisk() {
   if (!disk) return;
   try { sessionStorage.setItem(saveDiskStorage, bytesToBase64(Module.FS.readFile(disk.path))); } catch (_) {}
 }
+// Insert after the Mac is running. An insert at callMain is recorded by the
+// emulator but never drawn, so Finder shows one disk while both drives are full.
+function scheduleSaveDisk() {
+  const started=Date.now();
+  const timer=setInterval(()=>{
+    if (!running || sessionStorage.getItem('game-boot')!=='1') { clearInterval(timer); return; }
+    const happy=startupHolds.find(screen=>screen.id==='happy-mac');
+    const ready=startupHoldState==='finished' || startupHoldState==='unavailable' || (happy && happy.state==='finished') || guestHasMenuBar() || Date.now()-started>12000;
+    if (!ready || startupHoldState==='holding') return;
+    clearInterval(timer);
+    mountSaveDisk();
+  }, 250);
+}
 async function mountSaveDisk() {
   if (sessionStorage.getItem('game-boot')!=='1') return;
   const option=[...$('library').options].find(o=>o.dataset.save==='1');
@@ -238,8 +255,8 @@ async function mountSaveDisk() {
   }
   disk.save=true;
   if (driveOf(disk)>=0) return;
-  // Choosing the boot game already restarted the Macintosh, which ejects every
-  // disk except the game. The save disk takes the drive that restart freed.
+  // The boot restart left this drive empty. Insert now, after startup, so the
+  // Macintosh actually mounts the save disk.
   Module.ccall('BrowserInsertDisk','number',['string'],[disk.path]);
   refreshDrives();
 }

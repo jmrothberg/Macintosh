@@ -8,7 +8,7 @@ import sys
 from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from mac_software import installed_disks, disk_path, library
+from mac_software import browser_disk_path, browser_disks, library
 from software.personalize_finder import personalize_disk
 
 def prepare(output, url):
@@ -16,7 +16,7 @@ def prepare(output, url):
     rom = ROOT / 'roms/Macintosh-128K-28BA61CE.rom'
     if rom.stat().st_size != 65536:
         raise ValueError('Expected original 64 KiB Macintosh ROM')
-    entries = installed_disks()
+    entries = browser_disks()
     if not entries or library()[0] not in [e['id'] for e in entries]:
         raise ValueError('Default software disk is missing')
     shutil.copytree(ROOT / 'web-emulator', output,
@@ -26,7 +26,11 @@ def prepare(output, url):
     catalog = {'default': library()[0], 'disks': []}
     for entry in entries:
         name = entry['id'] + '.dsk'
-        (output / 'local-disks' / name).write_bytes(personalize_disk(disk_path(entry['id']).read_bytes()))
+        raw = browser_disk_path(entry['id']).read_bytes()
+        # 800K images are browser-only and are not Finder-personalized.
+        if len(raw) == 409600 and raw[1024:1026] == bytes.fromhex('d2d7'):
+            raw = personalize_disk(raw)
+        (output / 'local-disks' / name).write_bytes(raw)
         catalog['disks'].append({**entry, 'url': 'local-disks/' + name})
     (output / 'local-library.json').write_text(json.dumps(catalog, indent=2)+'\n')
     shutil.copyfile(ROOT / 'build/boot.png', output / 'social-startup.png')
