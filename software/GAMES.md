@@ -1,10 +1,10 @@
 # Game library sources and assembly
 
-The current five-disk collection, controls and compatibility evidence are in [the play guide](../docs/play-guide.md). The disk files, including Write & Paint, are in `disks/`. The browser, the simulator and `scripts/copy_disks.py` all use that folder.
+The current collection, controls and compatibility evidence are in [the play guide](../docs/play-guide.md). The disk files, including Write & Paint, are in `disks/`, named for the game. The browser, the simulator and `scripts/copy_disks.py` all use that folder. `DISK_512K/` is browser-only.
 
 ## Source records
 
-`game-sources.json` records the Missile and Orion download URLs, licenses and hashes. `catalog-games.json` records the two base images produced by `build_games.py`; `build_128k_library.py` assembles the numbered collection from verified inputs. Source media and author-page records are retained under `downloads/games/`.
+`game-sources.json` records the Missile and Orion download URLs, licenses and hashes. `catalog-games.json` records the two base images produced by `build_games.py`; `build_128k_library.py` assembles the shared game disks from verified inputs. Source media and author-page records are retained under `downloads/games/`.
 
 - [Missile](https://www.mrob.com/pub/comp/missile20.html): Robert P. Munafo's mouse-controlled missile-defense game. Its [source release](https://www.mrob.com/pub/source/missile.html) is GPLv2. Actual 128K browser testing covers launch, falling missiles, firing and ammunition change.
 - [Orion](https://www.mrob.com/pub/comp/orion.html): Robert P. Munafo's space-flight simulator. Its original shareware notice remains intact; it is not relabeled as GPL or freeware. Actual 128K browser testing covers launch, thrust, changing speed and the moving star field.
@@ -25,10 +25,10 @@ python3 software/build_128k_library.py
 
 The builders verify known input/output hashes, preserve data and resource forks, update MFS allocation and directory metadata, and check retained forks byte-for-byte. They are constrained assemblers for known inputs, not general filesystem repair tools. Existing differing outputs are refused; preserve saves before intentionally replacing an output. Normal play does not rebuild library masters.
 
-The base outputs are `disks/Write & Paint.dsk` and `disks/games-128k.dsk`. Both are raw 409600-byte MFS images with distinct Macintosh volume names. The numbered game images are written into `disks/`. The shared catalogue chooses the default boot image and discovers disks placed directly in that folder.
+The base outputs are `disks/Write & Paint.dsk` and `disks/games-128k.dsk`. Both are raw 409600-byte MFS images with distinct Macintosh volume names. `games-128k.dsk` is the Missile & Orion build input and is not shown in the menu. The shared game images are written into `disks/` under the game’s name. The shared catalogue chooses the default startup image and discovers disks placed directly in that folder.
 
 ## Use and test scope
 
 Keep Write & Paint in the startup drive. Insert a game through Disks, quit its application before ejecting, and use Finder File → Eject before replacing its volume. Browser working copies must be downloaded to preserve saves; FPGA saves persist directly inside the SD image.
 
-The browser's launch/control evidence is game-specific. [RTL disk-exchange acceptance](../docs/RTL_DISK_EXCHANGE_ACCEPTANCE.md) verifies native insertion, Finder eject and reinsertion; it is not full RTL game playtesting. Physical joystick, SD, display and audio acceptance remain pending. Dark Castle and Prince of Persia are outside the 128K collection.
+The browser's launch/control evidence is game-specific. [RTL disk-exchange acceptance](../docs/RTL_DISK_EXCHANGE_ACCEPTANCE.md) verifies native insertion, Finder eject and reinsertion; it is not full RTL game playtesting. Physical joystick, SD, display and audio acceptance remain pending. Dark Castle is in `DISK_512K/` for the browser. Prince of Persia is outside this collection.

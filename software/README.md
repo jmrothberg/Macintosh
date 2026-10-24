@@ -1,13 +1,13 @@
 # Software library tools
 
-The playable 128K disks are in [games/](../games/README.md). The default boot image and shared catalogue are selected by `library.json` and `mac_software.py`. Use `./run_browser.sh` for fast play or `./run_gui.sh` for actual RTL simulation.
+The playable 128K disks are in `disks/`. [The play guide](../docs/play-guide.md) describes them. A file there is the game’s name, plus `BOOT` when the game must start the Mac. `library.json` and `mac_software.py` select the default startup disk and the shared catalogue. The browser, `./run_gui.sh` and the microSD copy all use that folder. Images in `DISK_512K/` are added to the browser menu only.
 
-Copy all installed images directly into a mounted FAT32 card root with:
+Copy those images onto a mounted FAT32 card with:
 
 ```bash
-python3 scripts/copy_disks.py /media/jonathan/YOUR_CARD
+python3 scripts/copy_disks.py
 ```
 
 Existing images containing saves are preserved. No formatting or raw-device writes occur. See [microSD workflow](../docs/MICROSD.md).
 
-`build_games.py` and `build_128k_library.py` are source-image assembly tools, not launchers. They preserve resource forks and verify known input/output hashes. `personalize_finder.py` changes only the recognized Finder resources on copies. Downloaded inputs live in `downloads/`; generated and working media stay outside Git except the curated numbered game images.
+`build_games.py` and `build_128k_library.py` are source-image assembly tools, not launchers. They preserve resource forks and verify known input/output hashes. `personalize_finder.py` changes only the recognized Finder resources on copies. Downloaded inputs live in `downloads/`. The shared disks live in `disks/`. The simulator's writable card is `disks/write-paint-missile.card.img`, in that same folder.

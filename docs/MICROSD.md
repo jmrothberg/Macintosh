@@ -19,7 +19,7 @@ To add another compatible image manually, copy it into the card root with an unu
 
 `BOOT.DSK` starts the Mac automatically as Write & Paint. Disks lists the actual card catalogue, twelve names per page, and marks mounted images. Select an unmounted image for an empty drive. Eject a software disk inside Finder before replacing it; leave the boot disk available. A writable image cannot be mounted twice. Selection waits for the storage controller to be idle.
 
-Files whose 8.3 name starts with `Z` are marked **- Boot**. Choosing one restarts the Mac onto that disk and leaves drive 2 mounted. Power off and on to return to Write & Paint; the card's `BOOT.DSK` is not changed. `disks/save-games.dsk` is a blank volume named **Save Games**. Mount it in drive 2 before a `- Boot` pick when a game asks for a separate save disk. `scripts/copy_disks.py` adds it and keeps existing files, including later saves inside that image.
+Files whose 8.3 name starts with `Z` are marked **- Boot**. Choosing one restarts the Mac onto that disk and leaves drive 2 mounted. Power off and on to return to Write & Paint; the card's `BOOT.DSK` is not changed. `disks/Save Games.dsk` is a blank volume named **Save Games**. Mount it in drive 2 before a `- Boot` pick when a game asks for a separate save disk. `scripts/copy_disks.py` adds it and keeps existing files, including later saves inside that image.
 
 Normal Macintosh Save updates sectors **inside the existing image on SD**. The FPGA therefore has no Downloads menu. Browser Mini vMac copies instead live in browser memory and still need Downloads. The RTL browser frontend writes its simulated card file automatically; those writes do not modify the original library images.
 

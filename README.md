@@ -2,7 +2,28 @@
 
 **[Run Macintosh in your browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site/)**
 
-Original Macintosh 128K software, running either in the fast browser emulator or on the custom **A100T D3 / C3 FPGA with a keyboard and trackball**.
+Original Macintosh 128K software. There are two separate systems. They run the same ROM and disks. They are not the same program.
+
+- **Browser.** `./run_browser.sh` runs Mini vMac in the browser. This is the fast one.
+- **FPGA circuit.** `./run_gui.sh` runs that circuit on this computer. It is slow. Loading `fpga/Macintosh.bit` runs the same circuit on the custom A100T card in the C3 motherboard.
+
+## Rebuild the printed boards
+
+Copy this whole directory to the other computer. The board files are already in it. Open [board-reference/pcb/README.md](board-reference/pcb/README.md). KiCad's standard libraries must be installed before the projects will open. The custom footprints are inside each board folder.
+
+**C3 motherboard**, the one in use now:
+
+- KiCad project: [board-reference/pcb/asic_carrier_m2_c3/jmr_carrier_c3.kicad_pro](board-reference/pcb/asic_carrier_m2_c3/jmr_carrier_c3.kicad_pro)
+- Factory Gerbers: [board-reference/pcb/asic_carrier_m2_c3/manufacturing/JMR_C3_GERBERS.zip](board-reference/pcb/asic_carrier_m2_c3/manufacturing/JMR_C3_GERBERS.zip)
+- Parts and placement: [BOM.csv](board-reference/pcb/asic_carrier_m2_c3/manufacturing/assembly/BOM.csv) and [CPL.csv](board-reference/pcb/asic_carrier_m2_c3/manufacturing/assembly/CPL.csv)
+
+**D4 M.2 FPGA card**, the reorder with the core-power wires corrected. Do not reorder the older D3 card. D3 left the regulator U2 pins 4 and 5 swapped. D4 connects pin 4 to 3.3 V and pin 5 to the feedback divider. J2 on this card is 3.3 V only.
+
+- KiCad project: [board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/jmr_a100t_m2_plug.kicad_pro](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/jmr_a100t_m2_plug.kicad_pro)
+- Factory Gerbers: [board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/JMR_A100T_D4_3V3_U2VIN_gerbers.zip](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/JMR_A100T_D4_3V3_U2VIN_gerbers.zip)
+- Parts and placement: [jlc-bom.csv](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/jlc-bom.csv) and [jlc-cpl.csv](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/jlc-cpl.csv)
+
+These files make the printed boards. The Macintosh program for a finished card is [fpga/Macintosh.bit](fpga/Macintosh.bit).
 
 ## Current FPGA setup
 
@@ -11,11 +32,15 @@ Everything to program the current hardware is in **[fpga/](fpga/README.md)**:
 - **[Macintosh.bit](fpga/Macintosh.bit)** — the Artix FPGA computer, including trackball input, two disk slots and five-page instructions/credits.
 - **[keyboard-trackball.bit](fpga/keyboard-trackball.bit)** — the motherboard’s Lattice U3 USB-report forwarder. If your keyboard and trackball already work, leave U3 alone.
 
-The owner has confirmed boot, MacPaint, keyboard/trackball and the corrected disk operation on the custom FPGA. The current image adds the help-menu refinement, which passes simulation and routed timing checks; that menu layout still needs a visual check on the board. These images are for the custom board, not Nexys.
+The owner has confirmed boot, MacPaint, keyboard/trackball, the five-page help menu, `- Boot` game disks and disk-list paging on the custom FPGA (2026-10-23). These images are for the custom board, not Nexys. `fpga/Macintosh.bit` is the image now stored in the board's flash.
 
 ### Load the Macintosh
 
-Use the existing external FT2232 JTAG adapter, channel B. Disconnect the motherboard’s micro-USB data cable while that adapter is connected; keep USB-C power connected. JP1 must be on pins **1–2** for keyboard/trackball input. See the [power, wiring and programming guide](hardware/programming/README.md) for the complete setup.
+Leave the FPGA card in the motherboard. USB-C power stays on. Unplug the motherboard micro-USB while the external JTAG adapter is connected. JP1 stays on pins **1–2** for the keyboard and trackball. The picture shows the JTAG wire colors. The bitstream name in the black box of the picture is old. Use `fpga/Macintosh.bit`.
+
+![JTAG wires from the FT2232 adapter to card J3](docs/program-fpga-jtag.png)
+
+The [programming guide](hardware/programming/README.md) has the same pictures, the J2 power wires, and the keyboard console check.
 
 ```bash
 cd /home/jonathan/Macintosh
@@ -33,7 +58,9 @@ Do not interrupt a flash write. No project build or test command programs hardwa
 
 ### Set up U3 only if needed
 
-Skip this if the keyboard and trackball already work. Otherwise power off and remove the FPGA card, then follow the [U3 procedure](hardware/programming/README.md#1-keyboard-and-trackball-u3).
+Skip this if the keyboard and trackball already work. Otherwise power off and remove the FPGA card. The picture shows which cables to use. The commands in the black box of the picture are old. Use the commands under the picture.
+
+![Program U3 from the motherboard micro-USB](docs/program-usb-controller.png)
 
 ```bash
 python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --check
@@ -53,7 +80,9 @@ python3 scripts/copy_disks.py
 
 Follow its prompts, safely eject the card, insert it into the board, then boot. See [microSD instructions](docs/MICROSD.md) for card layout and saved files.
 
-Keep **Write & Paint** mounted in the first slot. Choose a game from **Disks** for the second slot. Quit its application and eject only that game disk in Finder before choosing another. Short hexadecimal `.DSK` filenames on the card are intentional; the menu displays the Macintosh volume names.
+Ordinary games go in the second slot: keep **Write & Paint** mounted, choose the game from **Disks**, and eject only that game in Finder before choosing another. On the FPGA the menu reads the name written inside the floppy and adds **- Boot** when that game has to start the Mac. Choosing it restarts onto that disk. `BOOT.DSK` on the card stays Write & Paint, so **power off and on** to leave a booted game. The Disks list shows twelve names per page; **Next** and **Previous** change pages and highlight when the cursor is over them.
+
+Games that refuse to save onto their own disk need **Save Games** in the second drive *before* the `- Boot` pick. Run `python3 scripts/copy_disks.py` once so that blank disk is on the card. Drive 2 stays mounted across the restart. Short hexadecimal `.DSK` filenames on the card are intentional; the menu displays the Macintosh volume names.
 
 Save normally inside Macintosh applications. Changes are written into disk images on the microSD, so the FPGA needs no Downloads menu. Power off before physically removing the card. **Disks → Instructions / credits** opens the five-page help window.
 
@@ -64,32 +93,49 @@ Save normally inside Macintosh applications. Changes are written into disk image
 ./run_gui.sh                 # Slower Verilator circuit simulator
 ```
 
-Or double-click **Start Macintosh.desktop** for the browser. Use the launcher rather than opening HTML files directly. The ROM and Write & Paint startup disk are selected automatically.
+Or double-click **Start Macintosh.desktop** for the browser. Use the launcher rather than opening HTML files directly. The ROM and Write & Paint startup disk are selected automatically. The browser starts as a 512K Macintosh. The FPGA stays 128K. Both use the same 64 KiB ROM.
 
-In the browser, **Downloads** saves working disk images to your computer; use **Disks → Load disk file…** to reopen them. Save/download before closing or refreshing. Browser disk changes stay separate from the FPGA microSD.
+In Finder, **Disks** and **Downloads** are at the top of the screen. They are hidden once a game is running. A disk name is the game’s name. **BOOT** at the end means that game has to start the Macintosh, so choosing it restarts. A second disk of the same game ends in **2** and is inserted in the other drive. There is no extra note after the name. **Downloads** saves the disks from this browser tab; use **Disks → Load disk file…** to reopen one. Save or download before closing or refreshing. Browser disk changes stay separate from the FPGA microSD.
 
 The RTL simulator runs the hardware circuit and is much slower. Its native Disks/help overlay is shared with the FPGA. The browser emulator is useful for quick software and interface experiments, but is not a circuit validation.
 
-## Build the current hardware
+## Rebuild the chip image
+
+Loading the board uses the file already at `fpga/Macintosh.bit`. The commands below make a replacement for that file. They stay on this computer. They do not talk to the JTAG adapter.
+
+**Check the menu.** This runs the Disks and help screens in simulation and stops if those screens fail. It creates no bitstream.
 
 ```bash
 python3 tests/test_native_menu.py
+```
+
+**Make the new chip file.** Vivado turns the circuit into one new `.bit` file. It puts that file in a new time-stamped folder under `hardware/keyboard/keybaord_w_trackball/build/fpga/runs/bitstream/` and prints the folder path. It does not change `fpga/Macintosh.bit`. A failed compile stays in that folder.
+
+```bash
 python3 hardware/keyboard/keybaord_w_trackball/build_fpga.py --bitstream
+```
+
+**Copy that new file over `fpga/Macintosh.bit`.** The load command reads `fpga/Macintosh.bit`. The file Vivado just made is sitting in the time-stamped folder, so the board still loads the old one until this copy happens. This command checks the new file, moves the old `fpga/` folder into `archive/`, and copies the new file to `fpga/Macintosh.bit`. `RUN_DIRECTORY` is the folder path the command above printed. Paste that path in place of the words `RUN_DIRECTORY`.
+
+```bash
 python3 hardware/keyboard/keybaord_w_trackball/package_fpga.py RUN_DIRECTORY
 ```
 
-Use the successful run directory printed by the build. Packaging validates source/image hashes, moves the previous `fpga/` release into `archive/`, and publishes the current images in `fpga/`. To rebuild U3 first, run `bash hardware/keyboard/keybaord_w_trackball/build.sh`. Vivado builds Artix; the OSS CAD suite builds U3. Neither flow accesses a programmer.
+Make the file first. Copy it only after that command prints a folder and finishes without an error. Copying an older folder would put that older file back into `fpga/Macintosh.bit`.
+
+The small U3 keyboard image is a different chip. Rebuild it, before the Artix file, with `bash hardware/keyboard/keybaord_w_trackball/build.sh`. Vivado makes the Artix file. The OSS CAD suite makes the U3 file. The copy command puts both into `fpga/`.
 
 ## Where things belong
 
-- **`fpga/`** — current programming images, checksums and reports.
-- **`archive/`** — superseded releases and recovery material, retained until the new release is confirmed. Not the normal setup path.
-- **`hardware/`** — current trackball sources and programming tools.
-- **`rtl/`, `sim/`** — shared circuit and simulator sources.
-- **`web-emulator/`** — fast browser emulator and interface.
-- **`disks/`, `roms/`, `software/`** — Macintosh media and library tools.
-- **`docs/`** — operating guides and validation evidence.
-- **`build/`** — generated simulator/test output; not a release-selection folder.
-- **`source/`, `reference/`, `board-reference/`** — dependencies and technical reference sources.
+- **`fpga/`** — the two chip files you can load now.
+- **`web-emulator/`** — the fast browser.
+- **`rtl/`** and **`sim/`** — the circuit, and the PC program that runs that circuit.
+- **`scripts/`** and **`tests/`** — the copy-to-SD tool and the checks. Each folder has a README that says what the files are.
+- **`disks/`** — the floppy images shared by the FPGA and the browser. A file is the game’s name, plus `BOOT` when that game must start the Mac, or `2` for the second disk of a set. **`DISK_512K/`** — extra images for the browser only. The FPGA card does not get that folder. **`roms/`** — the Macintosh ROM. **`downloads/`** — the original archives those were built from.
+- **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, and the programming steps.
+- **`constraints/`** — which pin is which wire.
+- **`build/`** — leftover output from compiles and tests. Ignore it.
+- **`board-reference/pcb/`** — the C3 motherboard and the D4 M.2 card, with the files a factory needs. See [board-reference/pcb/README.md](board-reference/pcb/README.md).
+- **`source/`**, **`reference/`** — other people's code we kept. **`archive/`** — old images and old write-ups.
 
 [Architecture](system_architecture.md) · [FPGA menus and screenshots](docs/FPGA_MENUS.md) · [Code origins](docs/CODE_ORIGINS.md) · [Third-party notices](THIRD_PARTY.md)

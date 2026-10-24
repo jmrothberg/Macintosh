@@ -7,9 +7,10 @@ CURRENT FPGA — keyboard and trackball:
 Start with README.md for the current setup and programming commands.
 Older releases are in archive/ only. Do not pick a bitstream from build outputs.
 
-LOCAL BROWSER:
+LOCAL BROWSER (512K; the FPGA stays 128K):
   ./run_browser.sh
 Or double-click Start Macintosh.desktop. ROM and startup disk are automatic.
+Disks and Downloads are on screen in Finder and hidden while a game is running.
 
 CIRCUIT SIMULATOR (much slower):
   ./run_gui.sh

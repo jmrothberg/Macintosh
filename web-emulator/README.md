@@ -1,6 +1,6 @@
 # JMR's Macintosh in your Browser
 
-Run original Macintosh software in a browser using the Mini vMac 68000 software emulator compiled to WebAssembly. The default machine has 128 KiB RAM, a 64 KiB ROM, two 400K floppy drives and a 512×342 monochrome display. This is separate from the FPGA RTL simulator: browser success does not establish FPGA readiness.
+Run original Macintosh software in a browser using the Mini vMac 68000 software emulator compiled to WebAssembly. The default machine has 512 KiB RAM, a 64 KiB ROM, two 400K floppy drives and a 512×342 monochrome display. `?ram=128` starts the 128K core. The FPGA stays 128K. This is separate from the FPGA RTL simulator: browser success does not establish FPGA readiness.
 
 ## Start
 
@@ -24,20 +24,20 @@ Click the display to use the mouse and keyboard. Hold the left mouse button to d
 
 In Finder, open **Write & Paint**, then MacPaint or MacWrite. MacPaint's Close command closes a document while retaining its tools; **File → Quit** returns to Finder.
 
-The additional **Disks** and **Downloads** menus appear only while the guest has its menu bar. They disappear during startup and full-screen games. Their Chicago font and arrow cursor come from the original Macintosh assets. Menu visibility uses guest-pixel recognition, not a modification to the guest operating system.
+The additional **Disks** and **Downloads** menus appear only in Finder. They are hidden during startup and while a game is showing its own menus. Their Chicago font and arrow cursor come from the original Macintosh assets. Menu visibility uses guest-pixel recognition of Finder’s Special menu, not a modification to the guest operating system.
 
 ## Disks and saved work
 
-- **Disks → a game disk** inserts it into the second drive without restarting. Keep the startup disk inserted.
-- A name ending in **- Boot** restarts the Macintosh onto that disk and the game starts. Leaving the game, or choosing **Disks → Finder**, restarts again onto Write & Paint. The browser does not ask you to leave the page.
-- A **- Boot** game also mounts **Save Games** in the other drive. Any disk that was already there is ejected by the restart. Saved games on that disk stay in this browser tab. On the FPGA, mount Save Games yourself before the boot pick.
-- To replace an ordinary game disk, quit its application, select its icon in Finder and choose **File → Eject**, then choose another disk from Disks. The browser never forces an eject. An ejected working copy remains available for reinsertion.
+- **Disks → a game disk** inserts it into the second drive without restarting. Keep the startup disk inserted. The menu is alphabetical and shows the game’s name only.
+- A name ending in **BOOT** restarts the Macintosh onto that disk and the game starts. Leaving the game, or choosing **Disks → Finder**, restarts again onto Write & Paint. The browser does not ask you to leave the page. A System folder on the disk is not enough to mark it BOOT. Brickles and Chipwits run from the second drive.
+- A two-disk game mounts the disk named **2** in the other drive. Any other boot game mounts **Save Games** there. A disk that was already in that drive is ejected by the restart. Saved games stay in this browser tab. On the FPGA, mount Save Games yourself before the boot pick. The FPGA menu adds **- Boot** after the name written inside the floppy.
+- To replace an ordinary game disk, quit its application, select its icon in Finder and choose **File → Eject**, then choose another disk from Disks. The browser never forces an eject. An ejected disk from this tab remains available for reinsertion.
 - **Disks → Load disk file…** inserts a raw 400K `.dsk` or `.img` from your computer. Files are read locally, not uploaded.
 - Save and quit inside the Mac application before downloading. **Downloads** exports the selected working disk or all working disks in one ZIP. Load the downloaded disk next time to recover your documents.
 
 Working disks exist in browser memory only. Closing or refreshing the page without downloading loses changes; downloading cannot save an unsaved application document. Original files remain unchanged. There is no automatic local-storage persistence.
 
-Add valid 400K disk images to `disks/` to extend the local library; Disks refreshes it when opened. The RTL simulator and microSD copy use that same folder. Images placed in `DISK_512K/` are added to the browser Disks menu only, including 800K images, and are not copied to the FPGA card. See [the play guide](../docs/play-guide.md). The hosted edition's library changes when its static package is rebuilt.
+Add valid 400K MFS disk images to `disks/` to extend the local library; Disks refreshes it when opened. The RTL simulator and microSD copy use that same folder. Images placed in `DISK_512K/` are added to the browser Disks menu only and are not copied to the FPGA card. An HFS image is skipped, because this ROM cannot mount it. See [the play guide](../docs/play-guide.md). The hosted edition's library changes when its static package is rebuilt.
 
 ## Help and display
 
@@ -49,7 +49,7 @@ The served copy of the known Finder 1.0 has the requested JMR About wording. Ori
 
 ## Compatibility
 
-The browser opens as a 512K Macintosh: the same 64 KiB ROM with 512 KiB RAM. `?ram=128` still starts the 128K core. The FPGA stays 128K. Neither configuration is a Macintosh Plus or a universal emulator for later Mac software.
+Neither the 512K browser nor the 128K FPGA is a Macintosh Plus or a universal emulator for later Mac software.
 
 The core normally runs at its 8× speed setting, subject to host performance. Application, disk, input and display checks are documented in [VALIDATION.md](VALIDATION.md). Full sound fidelity, every keyboard layout, every browser and every old program are not guaranteed.
 
