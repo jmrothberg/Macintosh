@@ -60,6 +60,18 @@
       "label": "Millionaire BOOT",
       "image": "disks/Millionaire BOOT.dsk",
       "boot": true
+    },
+    {
+      "id": "game-ground-zero-boot-f5c085",
+      "label": "Ground Zero BOOT",
+      "image": "disks/Ground Zero BOOT.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-fokker-triplane-boot-6aeca8",
+      "label": "Fokker Triplane BOOT",
+      "image": "disks/Fokker Triplane BOOT.dsk",
+      "boot": true
     }
   ]
 }

@@ -64,7 +64,7 @@ Al Evans's charming 1986 arcade-adventure: scavenge a planet to repair your ship
 
 The original cave-crawling text adventure — the 350-point Crowther & Woods Colossal Cave, ported by James Associates of Boulder. Not yet playtested.
 
-The rest of `disks/`, in menu order: Adventure, Airborne BOOT, Cap'n Magneto, Championship Boxing BOOT, Classics, Enchanted Scepters BOOT, FltSim BOOT, Frogger BOOT, GATO BOOT, Harrier Strike Mission BOOT, Hitchhiker, MacTris, Millionaire BOOT, Planetfall, Proving Grounds, Save Games, System, The QUEST BOOT, Transylvania BOOT, Write & Paint, Write/Paint, and Zork 1. `games-128k.dsk` and `Write Paint-macpaint.dsk` stay in the folder and out of the menu.
+The rest of `disks/`, in menu order: Adventure, Airborne BOOT, Cap'n Magneto, Championship Boxing BOOT, Classics, Enchanted Scepters BOOT, FltSim BOOT, Fokker Triplane BOOT, Frogger BOOT, GATO BOOT, Ground Zero BOOT, Harrier Strike Mission BOOT, Hitchhiker, MacTris, Millionaire BOOT, Planetfall, Proving Grounds, Save Games, System, The QUEST BOOT, Transylvania BOOT, Write & Paint, Write/Paint, and Zork 1. `games-128k.dsk` and `Write Paint-macpaint.dsk` stay in the folder and out of the menu.
 
 ## Browser-only disks
 
