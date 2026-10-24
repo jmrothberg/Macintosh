@@ -21,7 +21,7 @@
     },
     {
       "id": "game-flight-simulator-1-02-f1050f",
-      "label": "FltSim Backup",
+      "label": "FltSim",
       "image": "disks/flight-simulator-1.02.dsk",
       "boot": true
     },
