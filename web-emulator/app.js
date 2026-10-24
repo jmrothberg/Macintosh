@@ -583,6 +583,24 @@ Promise.all(startupHolds.map(async screen=>{
    break;
   }
  },16);
+ // Quit Millionaire restarts the Mac in place. The startup disk is already
+ // gone, so the happy Mac never continues. After the real startup has left
+ // that screen, a second one means the player quit: reload to Write & Paint.
+ const happy=startupHolds.find(screen=>screen.id==='happy-mac');
+ let leftHappy=false,happyAgain=0;
+ setInterval(()=>{
+  if(!running||navigating||!happy||!happy.signature)return;
+  if(happy.state!=='finished'&&happy.state!=='not-seen')return;
+  if(sessionStorage.getItem('game-boot')!=='1'){leftHappy=false;happyAgain=0;return;}
+  ctx.drawImage($('canvas'),0,0,512,342);
+  const sig=happy.signature,pixels=ctx.getImageData(sig.x,sig.y,sig.width,sig.height).data;
+  let matches=true;
+  for(let i=0;i<sig.bits.length;i++)if((pixels[i*4]<128?'1':'0')!==sig.bits[i]){matches=false;break;}
+  if(!matches){leftHappy=true;happyAgain=0;return;}
+  if(!leftHappy)return;
+  if(++happyAgain<5)return;
+  restartMacintosh(null);
+ },100);
 }).catch(()=>{startupHoldState='unavailable';});
 
 if(rtlBackend){ready=true;autoBoot();setInterval(()=>loadLibrary().catch(error=>showError(error.message)),1500);}
