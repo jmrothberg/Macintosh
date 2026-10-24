@@ -13,6 +13,10 @@ let running = false, ready = false, diskName = 'Macintosh-working.dsk';
 let defaultRom = null;
 const workingDisks = [];
 let diskSerial = 0;
+// The hidden disk select can be restored by the browser to the last game the
+// player chose. That game must not become the startup disk. Only the catalog
+// default, or an explicit - Boot pick, is stored here.
+let pinnedStartup='';
 function showReady() {
   const option=$('library').selectedOptions[0]; $('boot-disk').textContent=option && option.value ? option.textContent : 'Choose a boot disk from Disks';
   if (ready && !running) $('status').textContent = defaultRom
@@ -61,6 +65,9 @@ async function loadLibrary(initial=false) {
     if (pendingBoot) { sessionStorage.removeItem('boot-disk'); if ([...$('library').options].some(o=>o.value===pendingBoot)) $('library').value=pendingBoot; }
     if (!initial && selected) $('library').value=selected;
     if (!$('library').value && catalog.disks.length) $('library').selectedIndex=1;
+    // Opening Disks later selects a game to insert. That choice must not
+    // replace the disk this page is allowed to boot.
+    if (initial) pinnedStartup=$('library').value;
   } catch (_) { if (initial) $('custom-files').open=true; }
   showReady();
 }
@@ -142,6 +149,8 @@ $('start').onclick = async () => {
     loading = true; $('start').disabled = true;
     if(rtlBackend){await rtlBackend.start($('canvas'));running=true;$('boot-overlay').hidden=true;$('start').hidden=true;$('status').textContent='';await loadLibrary();return;}
     await diskLibraryLoaded;
+    // Ignore a restored menu choice. Chessmaster stays an ordinary disk.
+    if (pinnedStartup) $('library').value=pinnedStartup;
     const romFile = $('rom').files[0], diskFile = $('disk').files[0];
     if (!diskFile && !$('library').value) throw Error('Choose a boot disk.');
     if (!romFile) await defaultRomLoaded;
@@ -397,8 +406,41 @@ function guestHasMenuBar() {
   return top>340 && bottom>340 && rule>475 && ink>5 && ink<170;
 }
 let menuPresentSamples=0,menuAbsentSamples=0;
+// "Special" in Chicago 12, as Finder draws it on the menu bar. Games do not
+// have that menu, so Disks and Downloads stay off while a game is in front.
+const finderSpecial={y:2,rows:[
+'0000000000000000000000000000000000000000000000',
+'0000000000000000000000000000000000000000000000',
+'0000000000000000000000000000000000000000000000',
+'0011100000000000000000000000000110000000000110',
+'0110010000000000000000000000000000000000000110',
+'0110000011111000011110000111000110001111000110',
+'0111000011001100110011001100100110010001100110',
+'0011100011001100110011001100000110001111100110',
+'0001110011001100111111001100000110011001100110',
+'0000110011001100110000001100000110011001100110',
+'0100110011001100110001001100100110011001100110',
+'0011100011111000011110000111000110001111100110',
+'0000000011000000000000000000000000000000000000',
+'0000000011000000000000000000000000000000000000',
+'0000000000000000000000000000000000000000000000']};
+function guestInFinder() {
+  if (!guestHasMenuBar()) return false;
+  const pixels=menuProbeContext.getImageData(0,0,512,20).data;
+  const dark=(x,y)=>pixels[(y*512+x)*4]<128;
+  const rows=finderSpecial.rows, y0=finderSpecial.y, width=rows[0].length;
+  for (let x=40; x<420; x++) {
+    let miss=0;
+    for (let row=0; row<rows.length && miss<=24; row++) {
+      const bits=rows[row];
+      for (let col=0; col<width; col++) if ((bits[col]==='1')!==dark(x+col,y0+row) && ++miss>24) break;
+    }
+    if (miss<=24) return true;
+  }
+  return false;
+}
 function syncHostMenuVisibility() {
-  const present=guestHasMenuBar();
+  const present=guestInFinder();
   menuPresentSamples=present?menuPresentSamples+1:0;
   menuAbsentSamples=present?0:menuAbsentSamples+1;
   if ((present && menuPresentSamples<2) || (!present && menuAbsentSamples<3)) return;
@@ -606,6 +648,10 @@ Promise.all(startupHolds.map(async screen=>{
   }
   const onQuestion=odd<20;
   if(!onHappy&&!onQuestion){leftDesktop=true;stuckAgain=0;return;}
+  // Chessmaster and other inserted games stay mounted. Only a quit that
+  // ejected the startup disk, such as Shanghai, is stuck on this screen.
+  const startup=workingDisks.find(d=>d.boot);
+  if(startup && driveOf(startup)>=0){stuckAgain=0;return;}
   if(!leftDesktop)return;
   if(++stuckAgain<5)return;
   restartMacintosh(null);

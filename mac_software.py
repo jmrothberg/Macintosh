@@ -88,15 +88,31 @@ def browser_disks():
         entries.append({'id': key, 'label': _volume_label(data, path.stem),
                         'image': str(path.relative_to(ROOT)), 'programs': [],
                         'tested_128k': False, 'discovered': True, 'browser_only': True})
-    # "Dark Castle 1" is the startup disk. "Dark Castle 2" belongs in the other
-    # drive. The FPGA list never includes these entries.
+    # A filename pair such as uninvited.dsk and uninvited-2.dsk boots from the
+    # first disk and puts the second in the other drive. "Name 1" / "Name 2"
+    # labels do the same. Chessmaster is not a pair and is not a boot disk.
+    # Balance of Power and Ancient Art's own System disk only run at startup.
+    # The rebuilt Ancient Art image bombs, so that one stays insert-only.
     by_label = {entry['label']: entry for entry in entries if entry.get('browser_only')}
+    by_stem = {}
     for entry in entries:
-        label = entry.get('label', '')
-        if entry.get('browser_only') and label.endswith(' 1') and label[:-1] + '2' in by_label:
+        if entry.get('browser_only'):
+            by_stem[Path(entry['image']).stem] = entry
+    for entry in entries:
+        if not entry.get('browser_only'):
+            continue
+        stem = Path(entry['image']).stem
+        if stem in ('balance-of-power', 'ancient-art-of-war-own-system'):
             entry['boot'] = True
-            entry['companion'] = by_label[label[:-1] + '2']['id']
+        second = by_stem.get(stem + '-2')
+        label = entry.get('label', '')
+        if second is None and label.endswith(' 1'):
+            second = by_label.get(label[:-1] + '2')
+        if second is not None and second is not entry:
+            entry['boot'] = True
+            entry['companion'] = second['id']
     return entries
+
 
 def browser_disk_path(key):
     for entry in browser_disks():
