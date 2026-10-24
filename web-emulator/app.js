@@ -121,7 +121,7 @@ function refreshDrives() {
     const drive=disk?driveOf(disk):-1;
     // Keep the Boot marker. refresh would otherwise hide it, and a boot pick
     // restarts the Mac instead of using the free drive.
-    option.textContent=option.dataset.name+(drive>=0 ? (disk.boot?' · boot disk':' · inserted') : disk?' · working copy':(option.dataset.boot==='1'?' - Boot':''));
+    option.textContent=option.dataset.name+(drive>=0 ? (disk.boot?' - Boot':' · inserted') : disk?' · working copy':(option.dataset.boot==='1'?' - Boot':''));
   }
   const disk=currentDisk(), drive=disk?driveOf(disk):-1;
   $('working').value=disk?disk.path:'';
