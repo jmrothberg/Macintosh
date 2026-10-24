@@ -117,7 +117,9 @@ def browser_disks():
         # "Dark Castle BOOT.dsk" pairs with "Dark Castle 2.dsk". The older
         # dark-castle.dsk / dark-castle-2.dsk names still pair the same way.
         base = stem[:-5] if stem.endswith(' BOOT') else stem
-        if base in ('balance-of-power', 'Balance of Power', 'Ancient Art of War 1985'):
+        # A file named "Game BOOT" starts the Macintosh, so the game disk is
+        # the internal drive. Ancient Art asks for itself there when saving.
+        if stem.endswith(' BOOT') or base in ('balance-of-power', 'Balance of Power', 'Ancient Art of War 1985'):
             entry['boot'] = True
         second = by_stem.get(base + ' 2') or by_stem.get(base + '-2')
         label = entry.get('label', '')
