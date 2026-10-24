@@ -38,6 +38,14 @@ const defaultRomLoaded = (async () => {
   }
   showReady();
 })();
+// The FPGA menu stores the game name in the floppy and adds " - Boot".
+// Show that same phrase here. Catalogue labels still end in " BOOT".
+function menuLabel(label, boot) {
+  let name = String(label||'');
+  if (name.endsWith(' BOOT')) name = name.slice(0, -5);
+  if (boot && !name.endsWith(' - Boot')) name += ' - Boot';
+  return name;
+}
 function sortDiskOptions() {
   const selected=$('library').value;
   const blank=[], named=[];
@@ -51,7 +59,7 @@ async function loadLibrary(initial=false) {
     if(rtlBackend){
       const state=await rtlBackend.status();
       const selected=$('library').value; $('library').replaceChildren();workingDisks.length=0;
-      for(const disk of state.disks){const option=document.createElement('option');option.value='rtl:'+disk.index;option.dataset.name=disk.name;option.dataset.boot=disk.boot?'1':'';option.textContent=disk.name+(disk.boot&&!String(disk.name).endsWith(' BOOT')?' BOOT':'');$('library').append(option);workingDisks.push({...disk,key:'library:'+option.value,path:option.value,boot:disk.drive===0});}
+      for(const disk of state.disks){const option=document.createElement('option');option.value='rtl:'+disk.index;option.dataset.boot=disk.boot?'1':'';option.dataset.name=menuLabel(disk.name, disk.boot);option.textContent=option.dataset.name;$('library').append(option);workingDisks.push({...disk,key:'library:'+option.value,path:option.value,boot:disk.drive===0});}
       if([...$('library').options].some(o=>o.value===selected))$('library').value=selected;
       refreshDrives();return;
     }
@@ -61,10 +69,11 @@ async function loadLibrary(initial=false) {
     for (const disk of catalog.disks) {
       let option=[...$('library').options].find(o=>o.value===disk.url);
       if (!option) { option=document.createElement('option'); option.value=disk.url; $('library').append(option); }
-      option.dataset.name=disk.label; option.dataset.boot=disk.boot?'1':''; option.dataset.home=disk.id===catalog.default?'1':'';
+      option.dataset.boot=disk.boot?'1':''; option.dataset.home=disk.id===catalog.default?'1':'';
       option.dataset.companion=disk.companion||'';
       option.dataset.save=(disk.label==='Save Games' || String(disk.id).includes('save-games'))?'1':'';
-      option.textContent=disk.label;
+      option.dataset.name=menuLabel(disk.label, disk.boot);
+      option.textContent=option.dataset.name;
       if (initial && disk.id===catalog.default) option.selected=true;
     }
     sortDiskOptions();

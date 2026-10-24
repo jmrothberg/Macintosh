@@ -80,7 +80,7 @@ python3 scripts/copy_disks.py
 
 Follow its prompts, safely eject the card, insert it into the board, then boot. See [microSD instructions](docs/MICROSD.md) for card layout and saved files.
 
-Ordinary games go in the second slot: keep **Write & Paint** mounted, choose the game from **Disks**, and eject only that game in Finder before choosing another. On the FPGA the menu reads the name written inside the floppy and adds **- Boot** when that game has to start the Mac. Choosing it restarts onto that disk. `BOOT.DSK` on the card stays Write & Paint, so **power off and on** to leave a booted game. The Disks list shows twelve names per page; **Next** and **Previous** change pages and highlight when the cursor is over them.
+Ordinary games go in the second slot: keep **Write & Paint** mounted, choose the game from **Disks**, and eject only that game in Finder before choosing another. `scripts/copy_disks.py` writes the game’s name into the floppy, and the menu adds **- Boot** when that game has to start the Mac. Choosing it restarts onto that disk. The browser menu uses those same words. `BOOT.DSK` on the card stays Write & Paint, so **power off and on** to leave a booted game. The Disks list shows twelve names per page; **Next** and **Previous** change pages and highlight when the cursor is over them.
 
 Games that refuse to save onto their own disk need **Save Games** in the second drive *before* the `- Boot` pick. Run `python3 scripts/copy_disks.py` once so that blank disk is on the card. Drive 2 stays mounted across the restart. Short hexadecimal `.DSK` filenames on the card are intentional; the menu displays the Macintosh volume names.
 
@@ -95,7 +95,7 @@ Save normally inside Macintosh applications. Changes are written into disk image
 
 Or double-click **Start Macintosh.desktop** for the browser. Use the launcher rather than opening HTML files directly. The ROM and Write & Paint startup disk are selected automatically. The browser starts as a 512K Macintosh. The FPGA stays 128K. Both use the same 64 KiB ROM.
 
-In Finder, **Disks** and **Downloads** are at the top of the screen. They are hidden once a game is running. A disk name is the game’s name. **BOOT** at the end means that game has to start the Macintosh, so choosing it restarts. A second disk of the same game ends in **2** and is inserted in the other drive. There is no extra note after the name. **Downloads** saves the disks from this browser tab; use **Disks → Load disk file…** to reopen one. Save or download before closing or refreshing. Browser disk changes stay separate from the FPGA microSD.
+In Finder, **Disks** and **Downloads** are at the top of the screen. They are hidden once a game is running. A disk name is the game’s name. **BOOT** on the file means that game has to start the Macintosh. Both menus show that as **Name - Boot**. A second disk of the same game ends in **2** and is inserted in the other drive. **Downloads** saves the disks from this browser tab; use **Disks → Load disk file…** to reopen one. Save or download before closing or refreshing. Browser disk changes stay separate from the FPGA microSD.
 
 The RTL simulator runs the hardware circuit and is much slower. Its native Disks/help overlay is shared with the FPGA. The browser emulator is useful for quick software and interface experiments, but is not a circuit validation.
 

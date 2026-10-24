@@ -4,14 +4,14 @@
 
 The disk files are in `disks/`, together with the Write & Paint startup disk. They are 400K MFS disks for the original 64K ROM. The FPGA has **128K RAM**. The browser starts with **512K RAM** and can also open the extra images in `DISK_512K/`. The browser, the RTL simulator and the microSD copy all use `disks/`. `scripts/copy_disks.py` does not put `DISK_512K/` on the FPGA card.
 
-A file is named for the game. **BOOT** means that game has to start the Macintosh. **2** is the second disk of a set. The browser Disks menu is those names, in alphabetical order, with no note after the name. The FPGA Disks menu reads the name written inside the floppy and adds **- Boot** when the game has to start the Mac. Those two names differ when the floppy still has an older title: Airborne!, Enchanted Scepters, GATO 1.42, Harrier Strike Mission, The QUEST, PENGUIN for Transylvania, and $$$$$ for Millionaire. Balance of Power’s floppy says BOP, so the browser shows BOP BOOT. Shanghai’s floppy says Shanghai 1.0, and that is its browser name too.
+A file is named for the game. **BOOT** means that game has to start the Macintosh. **2** is the second disk of a set. Both Disks menus show a startup disk as **Name - Boot**, in alphabetical order. `scripts/copy_disks.py` writes that game name into the floppy. The FPGA then adds **- Boot**. Balance of Power’s floppy says BOP, so its browser name is BOP - Boot. Shanghai’s floppy says Shanghai 1.0, and that is its browser name too.
 
 ## Start here
 
 1. Open the browser emulator and let the Macintosh boot automatically. In Finder, open **Disks** and select a game disk. Disks and Downloads are hidden once a game is running.
 2. Open that disk in Finder, then double-click the game. Keep the startup disk mounted; ordinary games use the second drive.
 3. To change ordinary game disks, quit the game, select its disk icon in Finder, choose **File → Eject**, then choose another disk from **Disks**. No restart is needed.
-4. A name ending in **BOOT** restarts the Macintosh and the game starts. Quit the game, or choose **Disks → Finder**, and it returns to the Write & Paint Finder. Picking another BOOT name restarts into that game. A System folder does not by itself make a disk BOOT. Brickles and Chipwits run from the second drive.
+4. A name ending in **- Boot** restarts the Macintosh and the game starts. Quit the game, or choose **Disks → Finder**, and it returns to the Write & Paint Finder. Picking another **- Boot** name restarts into that game. A System folder does not by itself make a disk boot. Brickles and Chipwits run from the second drive.
 5. Save within the game first, then use **Downloads** to keep that disk before closing the browser. A two-disk game mounts the disk named **2** in the other drive. Any other BOOT game mounts **Save Games** there and ejects whatever else was in that drive. Those saved games stay in this browser tab.
 
 For local play, run `./run_browser.sh` from the project folder. It opens `http://127.0.0.1:8088` with the default ROM and disk already selected. Keep the terminal running. Do not open `index.html` directly.

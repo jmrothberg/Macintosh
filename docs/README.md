@@ -5,7 +5,7 @@ Guides and the pictures that prove a test passed. Start with [How the Macintosh 
 Use these when you are doing that job:
 
 - [MICROSD.md](MICROSD.md) — copy disks to the card.
-- [play-guide.md](play-guide.md) — which game disk is which. File names are the game, plus `BOOT` or `2`. The browser menu matches those names. The FPGA menu uses the name inside the floppy and adds `- Boot`.
+- [play-guide.md](play-guide.md) — which game disk is which. File names are the game, plus `BOOT` or `2`. Both menus show a startup disk as `Name - Boot`.
 - [FPGA_MENUS.md](FPGA_MENUS.md) — the on-screen Disks and help menu.
 - [KEYBOARD_AND_BOARDS.md](KEYBOARD_AND_BOARDS.md) and [JOYSTICK.md](JOYSTICK.md) — input on the custom board.
 - [NEXYS_A7.md](NEXYS_A7.md) — the other board. Do not load its file on the custom card.
