@@ -29,13 +29,15 @@ The additional **Disks** and **Downloads** menus appear only while the guest has
 ## Disks and saved work
 
 - **Disks → a game disk** inserts it into the second drive without restarting. Keep the startup disk inserted.
-- To replace a game disk, quit its application, select its icon in Finder and choose **File → Eject**, then choose another disk from Disks. The browser never forces an eject. An ejected working copy remains available for reinsertion.
+- A name ending in **- Boot** restarts the Macintosh onto that disk and the game starts. Leaving the game, or choosing **Disks → Finder**, restarts again onto Write & Paint. The browser does not ask you to leave the page.
+- **Save Games** is a blank disk in the library. Choosing it inserts the second drive. A `- Boot` restart starts a new session, so mount it again after the game has started if the game asks for a save disk and its menu bar is visible. On the FPGA, drive 2 stays mounted across that restart.
+- To replace an ordinary game disk, quit its application, select its icon in Finder and choose **File → Eject**, then choose another disk from Disks. The browser never forces an eject. An ejected working copy remains available for reinsertion.
 - **Disks → Load disk file…** inserts a raw 400K `.dsk` or `.img` from your computer. Files are read locally, not uploaded.
 - Save and quit inside the Mac application before downloading. **Downloads** exports the selected working disk or all working disks in one ZIP. Load the downloaded disk next time to recover your documents.
 
 Working disks exist in browser memory only. Closing or refreshing the page without downloading loses changes; downloading cannot save an unsaved application document. Original files remain unchanged. There is no automatic local-storage persistence.
 
-Add valid 400K disk images to the project's `games/` folder to extend the local library; Disks refreshes it when opened. See [the game library instructions](../games/README.md). The hosted edition's library changes when its static package is rebuilt.
+Add valid 400K disk images to `disks/` to extend the local library; Disks refreshes it when opened. The RTL simulator and microSD copy use that same folder. See [the play guide](../docs/play-guide.md). The hosted edition's library changes when its static package is rebuilt.
 
 ## Help and display
 
@@ -80,5 +82,4 @@ The corrected RTL core also passed native insertion, Finder eject/reinsertion,
 and opening the game disk to show its application icons, with the startup disk
 retained and no reset. That exchange used a previously interrupted disposable
 card repaired by Finder; it is not a clean-card or power-loss guarantee.
-These results are independent of the software-emulator tests. Physical FPGA and
-microSD operation still require board testing; browser success is not a substitute.
+These results are independent of the software-emulator tests. The owner has since run the same disk library on the custom FPGA microSD. Browser success is still not a substitute for a new circuit change.

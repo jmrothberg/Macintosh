@@ -1,4 +1,65 @@
 {
   "default": "write-paint-missile",
-  "disks": []
+  "disks": [
+    {
+      "id": "game-frogger-cc79e6",
+      "label": "SIERRA",
+      "image": "disks/frogger.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-airborne-5b9cf1",
+      "label": "Airborne!",
+      "image": "disks/airborne.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-harrier-strike-mission-fd67df",
+      "label": "HARRIER STRIKE MISSION\u2122",
+      "image": "disks/harrier-strike-mission.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-flight-simulator-1-02-f1050f",
+      "label": "FltSim Backup",
+      "image": "disks/flight-simulator-1.02.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-the-quest-ef7fb9",
+      "label": "The QUEST\u2122",
+      "image": "disks/the-quest.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-enchanted-scepters-46c0ec",
+      "label": "Enchanted Scepters\u2122",
+      "image": "disks/enchanted-scepters.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-transylvania-582876",
+      "label": "PENGUIN",
+      "image": "disks/transylvania.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-championship-boxing-3779db",
+      "label": "SIERRA",
+      "image": "disks/championship-boxing.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-gato-982970",
+      "label": "GATO  1.42",
+      "image": "disks/gato.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-millionaire-2ccef1",
+      "label": "$$$$$",
+      "image": "disks/millionaire.dsk",
+      "boot": true
+    }
+  ]
 }

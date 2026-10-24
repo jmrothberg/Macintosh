@@ -39,7 +39,7 @@ async function loadLibrary(initial=false) {
     if(rtlBackend){
       const state=await rtlBackend.status();
       const selected=$('library').value; $('library').replaceChildren();workingDisks.length=0;
-      for(const disk of state.disks){const option=document.createElement('option');option.value='rtl:'+disk.index;option.dataset.name=disk.name;option.textContent=disk.name;$('library').append(option);workingDisks.push({...disk,key:'library:'+option.value,path:option.value,boot:disk.drive===0});}
+      for(const disk of state.disks){const option=document.createElement('option');option.value='rtl:'+disk.index;option.dataset.name=disk.name;option.dataset.boot=disk.boot?'1':'';option.textContent=disk.name+(disk.boot?' - Boot':'');$('library').append(option);workingDisks.push({...disk,key:'library:'+option.value,path:option.value,boot:disk.drive===0});}
       if([...$('library').options].some(o=>o.value===selected))$('library').value=selected;
       refreshDrives();return;
     }
@@ -49,9 +49,14 @@ async function loadLibrary(initial=false) {
     for (const disk of catalog.disks) {
       let option=[...$('library').options].find(o=>o.value===disk.url);
       if (!option) { option=document.createElement('option'); option.value=disk.url; $('library').append(option); }
-      option.dataset.name=disk.label; option.textContent=disk.label;
+      option.dataset.name=disk.label; option.dataset.boot=disk.boot?'1':''; option.dataset.home=disk.id===catalog.default?'1':'';
+      option.textContent=disk.label+(disk.boot?' - Boot':'');
       if (initial && disk.id===catalog.default) option.selected=true;
     }
+    // A boot pick reloads once onto that disk. The key is consumed here so the
+    // next reload, after the player leaves the game, starts Write & Paint.
+    const pendingBoot=sessionStorage.getItem('boot-disk');
+    if (pendingBoot) { sessionStorage.removeItem('boot-disk'); if ([...$('library').options].some(o=>o.value===pendingBoot)) $('library').value=pendingBoot; }
     if (!initial && selected) $('library').value=selected;
     if (!$('library').value && catalog.disks.length) $('library').selectedIndex=1;
   } catch (_) { if (initial) $('custom-files').open=true; }
@@ -176,7 +181,15 @@ $('reinsert').onclick = async () => {
 $('working').onchange = refreshDrives;
 setInterval(refreshDrives, 1000);
 $('canvas').onclick = () => $('canvas').focus();
-window.addEventListener('beforeunload', event => { if (running) { event.preventDefault(); event.returnValue = ''; } });
+// A boot restart and the return to Finder reload this page on purpose.
+// That must not raise the browser's "leave site" prompt.
+let navigating=false;
+window.addEventListener('beforeunload', event => { if (running && !navigating) { event.preventDefault(); event.returnValue = ''; } });
+function restartMacintosh(bootUrl) {
+  if (bootUrl) { sessionStorage.setItem('boot-disk', bootUrl); sessionStorage.setItem('game-boot','1'); }
+  else { sessionStorage.removeItem('boot-disk'); sessionStorage.removeItem('game-boot'); }
+  navigating=true; location.reload();
+}
 
 // An uncompressed ZIP keeps every working image in a single browser download.
 function storedZip(files) {
@@ -224,10 +237,23 @@ function buildDiskMenu() {
     button.textContent=(option.value===$('library').value?'✓ ':'  ')+option.textContent;
     button.onclick=async()=>{
       $('library').value=option.value; $('library').onchange(); closeMenus();
-      if (running) { const disk=currentDisk(); if (!disk || driveOf(disk)<0) await $('change').onclick(); }
-      else showReady();
+      if (!running) { showReady(); return; }
+      // A boot disk becomes the startup disk and the game starts immediately.
+      // Write & Paint, while a game is the startup disk, is the way back to Finder.
+      if (option.dataset.boot) {
+        if (rtlBackend) { const disk=currentDisk(); if (disk) { try { await rtlBackend.boot(disk.index); } catch(error) { showError(error.message); } } }
+        else restartMacintosh(option.value);
+      } else if (!rtlBackend && option.dataset.home && sessionStorage.getItem('game-boot')==='1') {
+        restartMacintosh(null);
+      } else {
+        const disk=currentDisk(); if (!disk || driveOf(disk)<0) await $('change').onclick();
+      }
     };
     menu.append(button);
+  }
+  if (!rtlBackend && sessionStorage.getItem('game-boot')==='1') {
+    const back=document.createElement('button'); back.type='button'; back.setAttribute('role','menuitem'); back.textContent='Finder';
+    back.onclick=()=>{ closeMenus(); restartMacintosh(null); }; menu.append(back);
   }
   menu.append(document.createElement('hr'));
   const load=document.createElement('button'); load.type='button'; load.setAttribute('role','menuitem'); load.textContent=rtlBackend?'Rescan card (eject both disks first)':'Load disk file…'; load.onclick=async()=>{closeMenus();if(rtlBackend){try{await rtlBackend.rescan();await loadLibrary();}catch(error){showError(error.message);}}else $('disk').click();}; menu.append(load);
@@ -298,6 +324,21 @@ function syncHostMenuVisibility() {
   $('host-menus').hidden=!visible;
 }
 setInterval(syncHostMenuVisibility,100);
+// A booted game hides the menu bar. When that bar comes back, the player has
+// left the game, so restart onto Write & Paint. The first 20s cover the real
+// Happy Mac and Welcome screens, which also have no menu bar.
+let gameExit={since:0,hidden:0,sawBar:false};
+setInterval(()=>{
+  if (rtlBackend || navigating || sessionStorage.getItem('game-boot')!=='1' || !running) return;
+  const bar=guestHasMenuBar();
+  gameExit.since++;
+  if (gameExit.since<200) { if (bar) gameExit.sawBar=true; return; }
+  if (!bar) gameExit.hidden++;
+  else {
+    if ((gameExit.sawBar && gameExit.hidden>=15) || (!gameExit.sawBar && gameExit.hidden>=20)) restartMacintosh(null);
+    gameExit.sawBar=true; gameExit.hidden=0;
+  }
+},100);
 autoBoot();
 
 // Fractional fullscreen scaling resamples the Mac's one-pixel dither into
@@ -336,7 +377,7 @@ document.title=browserTitle;
 // to the running guest. Paging keeps text legible at native display size.
 const helpPages=[
  ['Using your Macintosh', '<p>Click the screen to use mouse and keyboard. Double-click a disk or application to open it. File → Quit returns to Finder.</p><p>iPhone/iPad: tap a Mac text field, then Downloads → Show keyboard… . Dismiss the keyboard to resume pointing. Attached keyboards work normally.</p><p>Alt is Command; Windows/Meta is Option. Control opens emulator controls.</p>'],
- ['Changing disks', '<p>Choose a game from Disks. It opens in the second drive without restarting the Macintosh.</p><p>Keep Write & Paint, the startup disk, inserted. To replace a game disk, quit its application, select its disk icon in Finder and choose File → Eject.</p><p>Choose another disk from Disks. Ejected working copies stay available in that menu.</p>'],
+ ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
  ['Saving your work', '<p>Save your document and quit its application inside the Mac first.</p><p>Downloads saves the selected working disk, or all working disks as a ZIP, to your computer.</p><p>Use Disks → Load disk file… to reopen a downloaded disk. Changes stay in browser memory until downloaded: save before closing or refreshing this page.</p>'],
  ["JMR’s Macintosh in your Browser", '<p>JMR integration: software library, disk selection, downloads, menus, display fitting and personalized About text.</p><p>Original ROM, System, Finder, applications and Chicago font: Apple and their respective authors.</p><p>This software emulator does not validate the FPGA circuit.</p>'],
  ['Emulator credits', '<p>Mini vMac 36.04: Paul C. Pratt and contributors. SDL2/Emscripten fork: yksoft1. GNU GPL v2.</p><p>Emscripten: MIT and Illinois/NCSA licenses. SDL2: zlib license.</p><p>Sources and full notices: <a href="https://github.com/jmrothberg/Macintosh" target="_blank" rel="noopener noreferrer">Project source</a> · <a href="LICENSE" download="Macintosh-GPL-2.0.txt">Full GPL license</a> · <a href="THIRD_PARTY.md" download="Macintosh-third-party-notices.md">Full third-party notices</a></p>']
