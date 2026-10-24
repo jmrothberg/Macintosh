@@ -88,6 +88,14 @@ def browser_disks():
         entries.append({'id': key, 'label': _volume_label(data, path.stem),
                         'image': str(path.relative_to(ROOT)), 'programs': [],
                         'tested_128k': False, 'discovered': True, 'browser_only': True})
+    # "Dark Castle 1" is the startup disk. "Dark Castle 2" belongs in the other
+    # drive. The FPGA list never includes these entries.
+    by_label = {entry['label']: entry for entry in entries if entry.get('browser_only')}
+    for entry in entries:
+        label = entry.get('label', '')
+        if entry.get('browser_only') and label.endswith(' 1') and label[:-1] + '2' in by_label:
+            entry['boot'] = True
+            entry['companion'] = by_label[label[:-1] + '2']['id']
     return entries
 
 def browser_disk_path(key):

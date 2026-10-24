@@ -41,9 +41,12 @@ class Handler(SimpleHTTPRequestHandler):
             try:
                 if path == '/local-library.json':
                     default, _ = library()
+                    entries = browser_disks()
+                    urls = {e['id']: '/local-disks/' + e['id'] + '.dsk' for e in entries}
                     disks = [{'id': e['id'], 'label': e['label'], 'programs': e.get('programs', []),
                               'boot': bool(e.get('boot')),
-                              'url': '/local-disks/' + e['id'] + '.dsk'} for e in browser_disks()]
+                              'companion': urls.get(e.get('companion'), ''),
+                              'url': urls[e['id']]} for e in entries]
                     data = json.dumps({'default': default, 'disks': disks}).encode()
                     content_type = 'application/json'
                 elif path == '/local-default.rom':

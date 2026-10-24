@@ -48,6 +48,19 @@ class GameDiscovery(unittest.TestCase):
         self.assertEqual(len(extra), 1)
         self.assertEqual(extra[0]['label'], 'Dark Castle')
         self.assertTrue(extra[0]['browser_only'])
+        self.assertFalse(extra[0].get('boot'))
+    def test_numbered_512k_pair_boots_the_first_disk(self):
+        folder=self.root/'DISK_512K'; folder.mkdir()
+        def image(name, label):
+            data=bytearray(409600); data[1024:1026]=bytes.fromhex('d2d7')
+            raw=label.encode(); data[1060]=len(raw); data[1061:1061+len(raw)]=raw
+            (folder/name).write_bytes(bytes(data))
+        image('dark-castle.dsk','Dark Castle 1'); image('dark-castle-2.dsk','Dark Castle 2')
+        extra={e['label']:e for e in mac_software.browser_disks()}
+        self.assertTrue(extra['Dark Castle 1']['boot'])
+        self.assertEqual(extra['Dark Castle 1']['companion'], extra['Dark Castle 2']['id'])
+        self.assertNotIn('boot', extra['Dark Castle 2'])
+        self.assertEqual(mac_software.installed_disks(), [])
     def test_slug_collisions_have_distinct_ids(self):
         self.disk('a b.dsk');self.disk('a-b.dsk')
         self.assertEqual(len({e['id'] for e in mac_software.installed_disks()}),2)

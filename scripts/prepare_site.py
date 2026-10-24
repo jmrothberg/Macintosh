@@ -31,7 +31,11 @@ def prepare(output, url):
         if len(raw) == 409600 and raw[1024:1026] == bytes.fromhex('d2d7'):
             raw = personalize_disk(raw)
         (output / 'local-disks' / name).write_bytes(raw)
-        catalog['disks'].append({**entry, 'url': 'local-disks/' + name})
+        item = {**entry, 'url': 'local-disks/' + name}
+        # The menu uses the served file, not the catalog id.
+        if entry.get('companion'):
+            item['companion'] = 'local-disks/' + entry['companion'] + '.dsk'
+        catalog['disks'].append(item)
     (output / 'local-library.json').write_text(json.dumps(catalog, indent=2)+'\n')
     shutil.copyfile(ROOT / 'build/boot.png', output / 'social-startup.png')
     base = url.rstrip('/')
