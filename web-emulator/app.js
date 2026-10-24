@@ -457,8 +457,15 @@ function guestInFinder() {
   }
   return false;
 }
+function driveIsFree() {
+  return workingDisks.filter(disk=>driveOf(disk)>=0).length<2;
+}
+// A game emptied a drive and is waiting. Finder ejects stay manual.
+function gameNeedsDisk() {
+  return running && !rtlBackend && !guestInFinder() && driveIsFree() && workingDisks.some(disk=>disk.seenInDrive && driveOf(disk)<0);
+}
 function syncHostMenuVisibility() {
-  const present=guestInFinder();
+  const present=guestInFinder() || gameNeedsDisk();
   menuPresentSamples=present?menuPresentSamples+1:0;
   menuAbsentSamples=present?0:menuAbsentSamples+1;
   if ((present && menuPresentSamples<2) || (!present && menuAbsentSamples<3)) return;
@@ -467,6 +474,46 @@ function syncHostMenuVisibility() {
   $('host-menus').hidden=!visible;
 }
 setInterval(syncHostMenuVisibility,100);
+// Any game, not only boot games. The first eject wants that same disk back
+// ("please insert the disk" plus its name). A second eject means the game
+// refused it and wants a different disk, so the other drive gets disk 2 or
+// Save Games. Finder is left alone.
+let satisfyingDisk=false;
+async function insertOtherDisk(refused) {
+  const selected=$('library').selectedOptions[0];
+  const companion=selected && selected.dataset.companion ? [...$('library').options].find(option=>option.value===selected.dataset.companion) : null;
+  const save=[...$('library').options].find(option=>option.dataset.save==='1');
+  const choice=[companion, save].find(option=>option && !option.dataset.boot && option.value!==refused);
+  if (!choice) return false;
+  const already=workingDisks.find(disk=>disk.key==='library:'+choice.value);
+  if (already && driveOf(already)>=0) return false;
+  $('library').value=choice.value;
+  await insertWorking(await selectedDisk());
+  return true;
+}
+async function satisfyEject(disk) {
+  if (satisfyingDisk || guestInFinder() || !driveIsFree()) return;
+  satisfyingDisk=true;
+  try {
+    // Let the eject finish. An insert in the same moment is missed.
+    await new Promise(resolve=>setTimeout(resolve,400));
+    if (guestInFinder() || !driveIsFree()) return;
+    const again=disk.returnedAt && Date.now()-disk.returnedAt<12000;
+    if (again) await insertOtherDisk(disk.key.startsWith('library:')?disk.key.slice(8):'');
+    else { await insertWorking(disk); disk.returnedAt=Date.now(); }
+  } catch (_) {}
+  finally { satisfyingDisk=false; }
+}
+setInterval(()=>{
+  if (!running || rtlBackend || loading || navigating) return;
+  for (const disk of workingDisks) {
+    const inDrive=driveOf(disk)>=0;
+    if (inDrive) { disk.seenInDrive=true; disk.out=false; continue; }
+    if (!disk.seenInDrive || disk.out || guestInFinder()) continue;
+    disk.out=true;
+    satisfyEject(disk);
+  }
+},400);
 // A booted game hides the menu bar. When that bar comes back, the player has
 // left the game, so restart onto Write & Paint. The first 20s cover the real
 // Happy Mac and Welcome screens, which also have no menu bar.
@@ -520,7 +567,7 @@ document.title=browserTitle;
 // to the running guest. Paging keeps text legible at native display size.
 const helpPages=[
  ['Using your Macintosh', '<p>Click the screen to use mouse and keyboard. Double-click a disk or application to open it. File → Quit returns to Finder.</p><p>iPhone/iPad: tap a Mac text field, then Downloads → Show keyboard… . Dismiss the keyboard to resume pointing. Attached keyboards work normally.</p><p>Alt is Command; Windows/Meta is Option. Control opens emulator controls.</p>'],
- ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. Dark Castle puts disk 2 in the other drive. Other boot games get the save disk there. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
+ ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. Dark Castle puts disk 2 in the other drive. Other boot games get the save disk there. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>If a game asks for a disk, that disk is put back. If it asks again, disk 2 or Save Games is put in the empty drive. Disks stays available while a drive is empty.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
  ['Saving your work', '<p>Save your document and quit its application inside the Mac first.</p><p>Downloads saves the selected working disk, or all working disks as a ZIP, to your computer.</p><p>Use Disks → Load disk file… to reopen a downloaded disk. Changes stay in browser memory until downloaded: save before closing or refreshing this page.</p>'],
  ["JMR’s Macintosh in your Browser", '<p>JMR integration: software library, disk selection, downloads, menus, display fitting and personalized About text.</p><p>Original ROM, System, Finder, applications and Chicago font: Apple and their respective authors.</p><p>This software emulator does not validate the FPGA circuit.</p>'],
  ['Emulator credits', '<p>Mini vMac 36.04: Paul C. Pratt and contributors. SDL2/Emscripten fork: yksoft1. GNU GPL v2.</p><p>Emscripten: MIT and Illinois/NCSA licenses. SDL2: zlib license.</p><p>Sources and full notices: <a href="https://github.com/jmrothberg/Macintosh" target="_blank" rel="noopener noreferrer">Project source</a> · <a href="LICENSE" download="Macintosh-GPL-2.0.txt">Full GPL license</a> · <a href="THIRD_PARTY.md" download="Macintosh-third-party-notices.md">Full third-party notices</a></p>']
