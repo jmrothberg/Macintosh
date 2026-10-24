@@ -103,8 +103,8 @@ def browser_disks():
     # A filename pair such as uninvited.dsk and uninvited-2.dsk boots from the
     # first disk and puts the second in the other drive. "Name 1" / "Name 2"
     # labels do the same. Chessmaster is not a pair and is not a boot disk.
-    # Balance of Power and Ancient Art's own System disk only run at startup.
-    # The rebuilt Ancient Art image bombs, so that one stays insert-only.
+    # Balance of Power and both Ancient Art copies only run when the Mac starts
+    # from that disk. The rebuilt Ancient Art images bomb, so those stay insert-only.
     by_label = {entry['label']: entry for entry in entries if entry.get('browser_only')}
     by_stem = {}
     for entry in entries:
@@ -117,9 +117,8 @@ def browser_disks():
         # "Dark Castle BOOT.dsk" pairs with "Dark Castle 2.dsk". The older
         # dark-castle.dsk / dark-castle-2.dsk names still pair the same way.
         base = stem[:-5] if stem.endswith(' BOOT') else stem
-        # Ancient Art v101 runs when inserted. Starting the Mac from its own
-        # System does not. Only the 1985 copy is a startup disk.
-        if base in ('balance-of-power', 'Balance of Power', 'Ancient Art of War 1985'):
+        # v101 and the 1985 copy are each a complete startup disk.
+        if base in ('balance-of-power', 'Balance of Power', 'Ancient Art of War 1985', 'Ancient Art of War v101'):
             entry['boot'] = True
         second = by_stem.get(base + ' 2') or by_stem.get(base + '-2')
         label = entry.get('label', '')

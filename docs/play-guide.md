@@ -70,7 +70,7 @@ The rest of `disks/`, in menu order: Adventure, Airborne BOOT, Cap'n Magneto, Ch
 
 `DISK_512K/` is added to the browser menu and is not copied to the FPGA card. Pairs are the BOOT disk plus the disk named 2: Dark Castle, Déjà Vu, Shadowgate, and Uninvited. Balance of Power BOOT, Chessmaster 2000, and Shanghai are single disks. Chessmaster is inserted like any other game. It is not a startup disk.
 
-Ancient Art of War 1985 BOOT and Ancient Art of War v101 are separate images. `ancient-art-of-war.dsk` and `ancient-art-of-war-own-system.dsk` still use the old file names. Both of those crash with system error 3 and are not marked BOOT.
+Ancient Art of War 1985 BOOT and Ancient Art of War v101 BOOT are separate startup disks. `ancient-art-of-war.dsk` and `ancient-art-of-war-own-system.dsk` still use the old file names. Both of those crash with system error 3 and are not marked BOOT.
 
 ## Add another disk
 
