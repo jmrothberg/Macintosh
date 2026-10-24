@@ -583,22 +583,31 @@ Promise.all(startupHolds.map(async screen=>{
    break;
   }
  },16);
- // Quit Millionaire restarts the Mac in place. The startup disk is already
- // gone, so the happy Mac never continues. After the real startup has left
- // that screen, a second one means the player quit: reload to Write & Paint.
+ // Quit can restart the Mac after the startup disk is already gone.
+ // Millionaire stops on the happy Mac. Shanghai stops on the question-mark
+ // disk. After the desktop has been up, either screen reloads Write & Paint.
  const happy=startupHolds.find(screen=>screen.id==='happy-mac');
- let leftHappy=false,happyAgain=0;
+ let leftDesktop=false,stuckAgain=0;
  setInterval(()=>{
   if(!running||navigating||!happy||!happy.signature)return;
   if(happy.state!=='finished'&&happy.state!=='not-seen')return;
-  if(sessionStorage.getItem('game-boot')!=='1'){leftHappy=false;happyAgain=0;return;}
   ctx.drawImage($('canvas'),0,0,512,342);
   const sig=happy.signature,pixels=ctx.getImageData(sig.x,sig.y,sig.width,sig.height).data;
-  let matches=true;
-  for(let i=0;i<sig.bits.length;i++)if((pixels[i*4]<128?'1':'0')!==sig.bits[i]){matches=false;break;}
-  if(!matches){leftHappy=true;happyAgain=0;return;}
-  if(!leftHappy)return;
-  if(++happyAgain<5)return;
+  let onHappy=true;
+  for(let i=0;i<sig.bits.length;i++)if((pixels[i*4]<128?'1':'0')!==sig.bits[i]){onHappy=false;break;}
+  // Question-mark disk: the gray checkerboard, with the icon only in the center.
+  // A menu bar, a disk icon, or a game picture makes this count large.
+  const frame=ctx.getImageData(0,0,512,342).data;
+  let odd=0;
+  for(let y=0;y<342;y+=2)for(let x=0;x<512;x+=2){
+    if(x>=180&&x<332&&y>=100&&y<250)continue;
+    const dark=frame[(y*512+x)*4]<128;
+    if(dark!==((x+y)%2===0))odd++;
+  }
+  const onQuestion=odd<20;
+  if(!onHappy&&!onQuestion){leftDesktop=true;stuckAgain=0;return;}
+  if(!leftDesktop)return;
+  if(++stuckAgain<5)return;
   restartMacintosh(null);
  },100);
 }).catch(()=>{startupHoldState='unavailable';});
