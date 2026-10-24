@@ -9,7 +9,7 @@ from fontTools.pens.ttGlyphPen import TTGlyphPen
 ROOT=Path(__file__).resolve().parents[1]
 sys.path.insert(0,str(ROOT))
 from software.build_games import MFS,u16,u32
-volume=MFS((ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk').read_bytes())
+volume=MFS((ROOT/'disks/Write Paint.dsk').read_bytes())
 entry=next(e for e in volume.entries if volume.name(e)=='System')
 r=volume.fork(entry,True);data,mapoff,_,_=struct.unpack_from('>IIII',r)
 types=mapoff+u16(r,mapoff+24);b=None

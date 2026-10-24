@@ -42,6 +42,26 @@ A fast arcade game similar to Centipede. This disk also starts the game directly
 
 **Orion 1.82:** a small space-flight simulator. Use its forward/stop/reverse controls and Help; thrust, speed changes and moving stars were tested.
 
+**ChipWits**
+
+Program a robot with icon logic to eat pie and zap zappers. The original 1984 400K disk, complete with its own System/Finder and every mission pack (Boomtown, ChipWit Caves, Doom Rooms, Greedville, Memory Lanes, Mystery Matrix, Octopus Garden, Peace Paths). Boots on its own or launches from Finder as an ordinary app. Not yet playtested.
+
+**Brickles**
+
+Breakout with spinning and oddball angled bricks — Brickles 7.0, © 1985–88 Ken Winograd, the authentic original on its own bootable 400K disk. Not yet playtested.
+
+**Classics**
+
+Two 1984 hits on one System disk. **Megaroids ][** is the authorized LightSpeed C rebuild of the slick Megamax Asteroids clone. **Strategic Conquest** 1.2 is Peter Merrill's conquer-the-globe wargame, copied app-and-files intact from its copy-protected original (the original's unreadable protection track cannot exist in a raw image; if the app re-checks it at launch it may refuse to run). Not yet playtested.
+
+**Cap'n Magneto**
+
+Al Evans's charming 1986 arcade-adventure: scavenge a planet to repair your ship. All three worlds, the instructions and the speech extras, with disk room left for saved games. Not yet playtested.
+
+**Adventure**
+
+The original cave-crawling text adventure — the 350-point Crowther & Woods Colossal Cave, ported by James Associates of Boulder. Not yet playtested.
+
 ## Add another disk
 
 Put a valid raw **400K `.dsk`** image directly in `disks/`. Open **Disks** again: the local server discovers it automatically, without a catalog edit or a Macintosh restart. Its Finder volume name becomes the menu label. Run `python3 scripts/copy_disks.py` again to add that same file to the microSD. Files already on the card are kept, so saves stay. Newly added files are **not automatically certified as 128K compatible**.
@@ -58,7 +78,7 @@ python3 scripts/copy_disks.py
 
 An empty card is formatted as MBR FAT32. A card that already has files is left alone. With one FAT32 card mounted, that card is used. When several are mounted, the script asks which one. This copies every disk in `disks/` to the card root and keeps files already there, including saves. Safely eject afterward. The native FPGA **Disks** menu discovers these actual files and their Macintosh volume names. Keep the startup disk mounted for ordinary games, and eject in Finder before selecting a replacement. A **- Boot** name restarts the Mac onto that disk; power off and on to return to Write & Paint. Mount **Save Games** in drive 2 before that restart when the game wants a separate save disk. Ordinary Save writes directly to the image on SD, so there is no FPGA Downloads step.
 
-For the same two-drive controller in RTL simulation, run `./run_gui.sh`. It builds its card from `disks/` as well. To boot directly from a particular game image, use `./run_gui.sh --disk disks/02-Lode-Runner.dsk`. See [microSD instructions](MICROSD.md) for supported image/card formats and safe copying.
+For the same two-drive controller in RTL simulation, run `./run_gui.sh`. It builds its card from `disks/` as well. To boot directly from a particular game image, use `./run_gui.sh --disk disks/Lode Runner.dsk`. See [microSD instructions](MICROSD.md) for supported image/card formats and safe copying.
 
 All supplied disks fit the existing 400K image interface. The owner has run this library from the microSD on the custom FPGA. Browser tests still do not by themselves prove a new disk image.
 
@@ -66,6 +86,6 @@ All supplied disks fit the existing 400K image interface. The owner has run this
 
 [play-manifest.json](play-manifest.json) records exact disk hashes, source downloads, transformations and test limits. Original game/application forks were preserved; disk names and inherited Finder layout were normalized. Screenshots are in this folder. The disk files are in `disks/`.
 
-**Not in the 128K set:** the tested Sargon III preservation image repeatedly returned to Finder instead of opening the chessboard on 128K. Prince of Persia and other larger-memory games are outside this collection. Dark Castle images live in `DISK_512K/` for the browser. No 512K fallback was used to qualify a 128K game.
+**Not in the 128K set:** the tested Sargon III preservation image repeatedly returned to Finder instead of opening the chessboard on 128K. Prince of Persia and other larger-memory games are outside this collection. Mac Tetris 1.2 is 800K HFS, which the 64K ROM cannot mount, so its image stays in `downloads/games/candidates/` rather than `DISK_512K/`. Dark Castle images live in `DISK_512K/` for the browser. No 512K fallback was used to qualify a 128K game.
 
 These archival games retain their original copyrights. This folder does not claim they are all freeware or relicense Apple/System/game media under the emulator's GPL. Missile is GPLv2; Orion retains its original shareware notice and terms.

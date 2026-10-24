@@ -84,10 +84,10 @@ def main():
    p.parent.mkdir(parents=True,exist_ok=True);p.write_bytes(data)
   if not p.exists():raise SystemExit('Missing '+str(p)+'; run with --download')
   if hashlib.sha256(p.read_bytes()).hexdigest()!=item['sha256']:raise ValueError('Input hash mismatch: '+str(p))
- original=(ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk').read_bytes()
+ original=(ROOT/'disks/Write Paint.dsk').read_bytes()
  if hashlib.sha256(original).hexdigest()!=manifest['original_disk_sha256']:raise ValueError('Unexpected original disk; preserve it and use the documented original')
- (ROOT/'disks/library').mkdir(parents=True,exist_ok=True)
- for label,remove,bins,out in [('Write & Paint',['DeskTop'],['missile-23.bin'],'write-paint-missile.dsk'),('Missile & Orion',['DeskTop','MacPaint','MacWrite','Font Mover','Sample Memo'],['missile-23.bin','orion-1.82.bin'],'games-128k.dsk')]:
+ (ROOT/'disks').mkdir(parents=True,exist_ok=True)
+ for label,remove,bins,out in [('Write & Paint',['DeskTop'],['missile-23.bin'],'Write & Paint.dsk'),('Missile & Orion',['DeskTop','MacPaint','MacWrite','Font Mover','Sample Memo'],['missile-23.bin','orion-1.82.bin'],'games-128k.dsk')]:
   v=MFS(original);v.remove(remove)
   for f in bins:v.addbin(ROOT/'downloads/games'/f)
   result=v.finish(label);check=MFS(result);orig=MFS(original)
@@ -96,7 +96,7 @@ def main():
    if n not in remove:
     new=next(x for x in check.entries if check.name(x)==n)
     assert check.fork(new)==orig.fork(e) and check.fork(new,True)==orig.fork(e,True)
-  p=ROOT/'disks/library'/out
+  p=ROOT/'disks'/out
   if p.exists() and p.read_bytes()!=result and not args.force:raise FileExistsError(str(p)+' differs; preserve it or use --force')
   p.write_bytes(result)
   print(p, 'free',check.fat.count(0)*check.bs,'files',[check.name(e) for e in check.entries],hashlib.sha256(result).hexdigest())

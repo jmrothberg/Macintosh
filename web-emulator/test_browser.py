@@ -7,7 +7,7 @@ from PIL import Image
 from playwright.async_api import async_playwright
 ROOT=Path(__file__).resolve().parent
 ROM=Path(os.environ.get('MAC_ROM',ROOT.parent/'roms/Macintosh-128K-28BA61CE.rom'))
-DISK=Path(os.environ.get('MAC_DISK',ROOT.parent/'disks/MacWrite-1.0-MacPaint-1.0.dsk'))
+DISK=Path(os.environ.get('MAC_DISK',ROOT.parent/'disks/Write Paint.dsk'))
 OUTPUT=Path(os.environ.get('MAC_TEST_OUTPUT','/tmp/mac-browser-test'));OUTPUT.mkdir(parents=True,exist_ok=True)
 URL=os.environ.get('MAC_URL','http://127.0.0.1:8088')
 async def main():

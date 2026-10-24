@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Reproduce the curated raw disks from checksum-pinned local source media.
 
-Normal users use games/*.dsk directly. Source media stays under downloads/;
+Normal users use disks/*.dsk directly. Source media stays under downloads/;
 manifest.json records downloads and extraction. Existing differing output is
 never overwritten, so saved game disks cannot be silently replaced.
 """
@@ -37,7 +37,7 @@ def finalize(source,label,target):
     return hashlib.sha256(result).hexdigest()
 
 def build(output):
-    manifest=json.loads((ROOT/'games/manifest.json').read_text())
+    manifest=json.loads((ROOT/'docs/play-manifest.json').read_text())
     for name,expected in manifest['input_sha256'].items():
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
             raise ValueError('Source hash mismatch: '+name)
@@ -46,16 +46,16 @@ def build(output):
     dc42=(candidates/'MouseStampede4amMacCrack.dc42').read_bytes()
     if u32(dc42,64)!=409600 or len(dc42)!=84+u32(dc42,64)+u32(dc42,68):
         raise ValueError('Unexpected DC42 geometry')
-    arcade=MFS((ROOT/'disks/MacWrite-1.0-MacPaint-1.0.dsk').read_bytes())
+    arcade=MFS((ROOT/'disks/Write Paint.dsk').read_bytes())
     arcade.remove([arcade.name(e) for e in arcade.entries if arcade.name(e) not in ('System','Finder')])
     arcade.addbin(candidates/'daleks-0.3.bin')
     arcade.addbin(candidates/'stuntcopter-1.0.bin')
     rows=[
-        ((candidates/'Through the Looking Glass.dsk').read_bytes(),'Alice & Amazing','01-Alice-and-Amazing.dsk'),
-        ((candidates/'lode-runner.dsk').read_bytes(),'Lode Runner','02-Lode-Runner.dsk'),
-        (dc42[84:84+409600],'Mouse Stampede','03-Mouse-Stampede.dsk'),
-        (arcade.finish('Daleks & StuntCopter'),'Daleks & StuntCopter','04-Daleks-and-StuntCopter.dsk'),
-        ((ROOT/'disks/library/games-128k.dsk').read_bytes(),'Missile & Orion','05-Missile-and-Orion.dsk')]
+        ((candidates/'Through the Looking Glass.dsk').read_bytes(),'Alice & Amazing','Alice & Amazing.dsk'),
+        ((candidates/'lode-runner.dsk').read_bytes(),'Lode Runner','Lode Runner.dsk'),
+        (dc42[84:84+409600],'Mouse Stampede','Mouse Stampede.dsk'),
+        (arcade.finish('Daleks & StuntCopter'),'Daleks & StuntCopter','Daleks & StuntCopter.dsk'),
+        ((ROOT/'disks/games-128k.dsk').read_bytes(),'Missile & Orion','Missile & Orion.dsk')]
     expected={d['file']:d['sha256'] for d in manifest['disks']}
     for source,label,name in rows:
         digest=finalize(source,label,output/name)
@@ -64,5 +64,5 @@ def build(output):
 
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--output',type=Path,default=ROOT/'games')
+    parser.add_argument('--output',type=Path,default=ROOT/'disks')
     build(parser.parse_args().output)

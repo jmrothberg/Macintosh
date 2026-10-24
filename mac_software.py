@@ -6,9 +6,19 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 
+# Build input for Missile & Orion. Same games, so it is not mounted again.
+_SKIP = {'games-128k.dsk'}
+
+def _library_dir():
+    # The one disk folder for the browser, the RTL simulator and the microSD copy.
+    return ROOT / 'disks'
+
 def _allowed(path):
     path = path.resolve()
-    return path.suffix.lower() == '.dsk' and any(path.is_relative_to((ROOT / folder).resolve()) for folder in ('disks', 'games'))
+    # Only files directly in disks/. A *-macpaint.dsk file is the simulator's startup copy.
+    name = path.name
+    return (path.suffix.lower() == '.dsk' and path.parent == _library_dir().resolve()
+            and name not in _SKIP and not name.endswith('-macpaint.dsk'))
 
 def library():
     config = json.loads((ROOT / 'software/library.json').read_text())
@@ -17,8 +27,8 @@ def library():
     if catalog.exists():
         entries.extend(json.loads(catalog.read_text())['disks'])
     known_paths = {(ROOT / entry['image']).resolve() for entry in entries}
-    # Only discover the shallow games folder, never saved working disks.
-    for path in sorted((ROOT / 'games').glob('*.dsk')):
+    # Files placed directly in disks/. Subfolders are not part of the shared set.
+    for path in sorted(_library_dir().glob('*.dsk')):
         if path.resolve() in known_paths or not _allowed(path):
             continue
         data = path.read_bytes()
@@ -37,7 +47,7 @@ def library():
             raise ValueError('Invalid or duplicate software ID: ' + key)
         seen.add(key)
         if not _allowed(ROOT / entry['image']):
-            raise ValueError('Library images must be .dsk files inside disks/ or games/')
+            raise ValueError('Library images must be .dsk files directly inside disks/')
     return config['default'], entries
 
 def disk_path(key=None):
@@ -77,8 +87,10 @@ def browser_disks():
         if not path.is_file() or path.resolve() in known_paths:
             continue
         data = path.read_bytes()
-        # 400K MFS or 800K. Anything else is not a disk this emulator can insert.
-        if len(data) not in (409600, 819200):
+        # 400K or 800K MFS only. The 64K ROM cannot mount HFS ('BD'), so an HFS
+        # image would appear in this menu but fail to insert as "not a Macintosh
+        # disk" (happened with Mac Tetris 1.2, 2026-10-24). Skip it here instead.
+        if len(data) not in (409600, 819200) or data[1024:1026] != bytes.fromhex('d2d7'):
             continue
         slug = re.sub('[^a-z0-9]+', '-', path.stem.lower()).strip('-') or 'disk'
         key = 'game-' + slug + '-' + hashlib.sha256(path.name.encode()).hexdigest()[:6]
@@ -102,17 +114,23 @@ def browser_disks():
         if not entry.get('browser_only'):
             continue
         stem = Path(entry['image']).stem
-        if stem in ('balance-of-power', 'ancient-art-of-war-own-system'):
+        # "Dark Castle BOOT.dsk" pairs with "Dark Castle 2.dsk". The older
+        # dark-castle.dsk / dark-castle-2.dsk names still pair the same way.
+        base = stem[:-5] if stem.endswith(' BOOT') else stem
+        if base in ('balance-of-power', 'Balance of Power', 'Ancient Art of War 1985'):
             entry['boot'] = True
-        second = by_stem.get(stem + '-2')
+        second = by_stem.get(base + ' 2') or by_stem.get(base + '-2')
         label = entry.get('label', '')
         if second is None and label.endswith(' 1'):
             second = by_label.get(label[:-1] + '2')
         if second is not None and second is not entry:
             entry['boot'] = True
             entry['companion'] = second['id']
+        if entry.get('boot') and label.endswith(' 1'):
+            entry['label'] = label[:-2] + ' BOOT'
+        elif entry.get('boot') and not entry['label'].endswith(' BOOT'):
+            entry['label'] = entry['label'] + ' BOOT'
     return entries
-
 
 def browser_disk_path(key):
     for entry in browser_disks():

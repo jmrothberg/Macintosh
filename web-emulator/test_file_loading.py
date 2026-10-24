@@ -10,7 +10,7 @@ async def main():
   await page.wait_for_function('running && !document.querySelector("#host-menus").hidden')
   await page.locator('#disks-toggle').click()
   async with page.expect_file_chooser() as info:await page.locator('#disks-menu').get_by_text('Load disk file…',exact=True).click()
-  await (await info.value).set_files('/home/jonathan/Macintosh/games/05-Missile-and-Orion.dsk')
+  await (await info.value).set_files('/home/jonathan/Macintosh/disks/Missile & Orion.dsk')
   await page.wait_for_function('workingDisks.filter(d=>driveOf(d)>=0).length===2')
   assert not await page.locator('#error-panel').is_visible()
   print('PASS missing-ROM in-screen recovery and Disks Load disk file automatic live insertion')

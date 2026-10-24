@@ -38,12 +38,20 @@ const defaultRomLoaded = (async () => {
   }
   showReady();
 })();
+function sortDiskOptions() {
+  const selected=$('library').value;
+  const blank=[], named=[];
+  for (const option of [...$('library').options]) (option.value?named:blank).push(option);
+  named.sort((a,b)=>(a.dataset.name||a.textContent).localeCompare(b.dataset.name||b.textContent, undefined, {sensitivity:'base'}));
+  $('library').replaceChildren(...blank, ...named);
+  if ([...$('library').options].some(option=>option.value===selected)) $('library').value=selected;
+}
 async function loadLibrary(initial=false) {
   try {
     if(rtlBackend){
       const state=await rtlBackend.status();
       const selected=$('library').value; $('library').replaceChildren();workingDisks.length=0;
-      for(const disk of state.disks){const option=document.createElement('option');option.value='rtl:'+disk.index;option.dataset.name=disk.name;option.dataset.boot=disk.boot?'1':'';option.textContent=disk.name+(disk.boot?' - Boot':'');$('library').append(option);workingDisks.push({...disk,key:'library:'+option.value,path:option.value,boot:disk.drive===0});}
+      for(const disk of state.disks){const option=document.createElement('option');option.value='rtl:'+disk.index;option.dataset.name=disk.name;option.dataset.boot=disk.boot?'1':'';option.textContent=disk.name+(disk.boot&&!String(disk.name).endsWith(' BOOT')?' BOOT':'');$('library').append(option);workingDisks.push({...disk,key:'library:'+option.value,path:option.value,boot:disk.drive===0});}
       if([...$('library').options].some(o=>o.value===selected))$('library').value=selected;
       refreshDrives();return;
     }
@@ -56,9 +64,10 @@ async function loadLibrary(initial=false) {
       option.dataset.name=disk.label; option.dataset.boot=disk.boot?'1':''; option.dataset.home=disk.id===catalog.default?'1':'';
       option.dataset.companion=disk.companion||'';
       option.dataset.save=(disk.label==='Save Games' || String(disk.id).includes('save-games'))?'1':'';
-      option.textContent=disk.label+(disk.boot?' - Boot':'');
+      option.textContent=disk.label;
       if (initial && disk.id===catalog.default) option.selected=true;
     }
+    sortDiskOptions();
     // A boot pick reloads once onto that disk. The key is consumed here so the
     // next reload, after the player leaves the game, starts Write & Paint.
     const pendingBoot=sessionStorage.getItem('boot-disk');
@@ -121,7 +130,7 @@ function refreshDrives() {
     const drive=disk?driveOf(disk):-1;
     // Keep the Boot marker. refresh would otherwise hide it, and a boot pick
     // restarts the Mac instead of using the free drive.
-    option.textContent=option.dataset.name+(drive>=0 ? (disk.boot?' - Boot':' · inserted') : disk?' · working copy':(option.dataset.boot==='1'?' - Boot':''));
+    option.textContent=option.dataset.name;
   }
   const disk=currentDisk(), drive=disk?driveOf(disk):-1;
   $('working').value=disk?disk.path:'';
@@ -326,7 +335,7 @@ function buildDiskMenu() {
   for (const option of $('library').options) {
     if (!option.value) continue;
     const button=document.createElement('button'); button.type='button'; button.setAttribute('role','menuitem');
-    button.textContent=(option.value===$('library').value?'✓ ':'  ')+option.textContent;
+    button.textContent=option.dataset.name||option.textContent;
     button.onclick=async()=>{
       $('library').value=option.value; $('library').onchange(); closeMenus();
       if (!running) { showReady(); return; }

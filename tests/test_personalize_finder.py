@@ -5,7 +5,7 @@ from software.personalize_finder import personalize_disk, TITLE, COPYRIGHT
 
 class FinderPersonalizationTests(unittest.TestCase):
     def test_known_disk_changes_only_expected_finder_bytes(self):
-        source = Path(__file__).resolve().parents[1] / 'disks/library/write-paint-missile.dsk'
+        source = Path(__file__).resolve().parents[1] / 'disks/Write & Paint.dsk'
         if not source.exists():
             self.skipTest('Original local disk not installed')
         original = source.read_bytes()

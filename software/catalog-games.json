@@ -3,7 +3,7 @@
     {
       "id": "write-paint-missile",
       "label": "Write & Paint",
-      "image": "disks/library/write-paint-missile.dsk",
+      "image": "disks/Write & Paint.dsk",
       "programs": [
         "MacPaint 1.0",
         "MacWrite 1.0",
@@ -27,60 +27,60 @@
     {
       "id": "alice-amazing",
       "label": "Alice & Amazing",
-      "image": "games/01-Alice-and-Amazing.dsk",
+      "image": "disks/Alice & Amazing.dsk",
       "programs": [
         "Through the Looking Glass",
         "Amazing"
       ],
       "tested_128k": true,
       "sha256": "46bdbc1220e27373699429e3c1dd9fbf4ef4c1a2da3ce0adbd242793fd9bc026",
-      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See docs/play-guide.md. PhysicalFPGA untested."
     },
     {
       "id": "lode-runner",
       "label": "Lode Runner",
-      "image": "games/02-Lode-Runner.dsk",
+      "image": "disks/Lode Runner.dsk",
       "programs": [
         "Lode Runner"
       ],
       "tested_128k": true,
       "sha256": "6ab731940f62afeeba2f2ed6ee8ed9f6e4f61f95935bbbab5b98a9935fdad910",
-      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See docs/play-guide.md. PhysicalFPGA untested."
     },
     {
       "id": "mouse-stampede",
       "label": "Mouse Stampede",
-      "image": "games/03-Mouse-Stampede.dsk",
+      "image": "disks/Mouse Stampede.dsk",
       "programs": [
         "Mouse Stampede 1.00"
       ],
       "tested_128k": true,
       "sha256": "da9a8a737f5f3ab20070964d922098595717194f33e269c16afadcad1ec10153",
-      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See docs/play-guide.md. PhysicalFPGA untested."
     },
     {
       "id": "daleks-stuntcopter",
       "label": "Daleks & StuntCopter",
-      "image": "games/04-Daleks-and-StuntCopter.dsk",
+      "image": "disks/Daleks & StuntCopter.dsk",
       "programs": [
         "Daleks 0.3",
         "StuntCopter 1.0"
       ],
       "tested_128k": true,
       "sha256": "ed5887b90d5133038ad1e7a852d1f4243f4a0bd8e70749d848edc43284b27454",
-      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See docs/play-guide.md. PhysicalFPGA untested."
     },
     {
       "id": "games-128k",
       "label": "Missile & Orion",
-      "image": "games/05-Missile-and-Orion.dsk",
+      "image": "disks/Missile & Orion.dsk",
       "programs": [
         "Missile 2.3",
         "Orion 1.82"
       ],
       "tested_128k": true,
       "sha256": "3df942aaf35c908711188def5597d4ee440b415e06f0fdac6959f749024c6eb4",
-      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See games/README.md. PhysicalFPGA untested."
+      "validation": "Original128K browser launch/input evidence; Amazing launch/menu only. See docs/play-guide.md. PhysicalFPGA untested."
     }
   ]
 }

@@ -4,20 +4,22 @@ The FPGA uses a normal **MBR-partitioned FAT32 microSD card**. Each root-level `
 
 ## Copy the installed library
 
-Stop the FPGA, mount the card on your computer, then run:
+Stop the FPGA, insert the card, then run:
 
 ```bash
 cd /home/jonathan/Macintosh
-python3 scripts/copy_disks.py /media/jonathan/YOUR_CARD
+python3 scripts/copy_disks.py
 ```
 
-Use the actual mounted directory. The script does not format a card. It validates installed images, adds `BOOT.DSK` and stable eight-character `.DSK` names, and prints their labels. Existing names are preserved, including saves. Safely eject the card before moving it to the board. An existing staging directory also works.
+The source is `disks/`, the same files the browser and RTL simulator use. With one FAT32 card mounted, that card is used. When several are mounted, the script asks which one. You can still pass a folder. An empty card is formatted as MBR FAT32. A card that already has files is left alone. The script validates installed images, adds `BOOT.DSK` and stable eight-character `.DSK` names, and prints their labels. Existing names are preserved, including saves. Safely eject the card before moving it to the board. An existing staging directory also works.
 
 To add another compatible image manually, copy it into the card root with an unused 8.3 `.DSK` filename. It must be a raw 409,600-byte MFS image. Its Macintosh volume name appears in Disks; it need not match the PC filename. Archives, DC42 headers, HFS/800K images and loose application files are not supported. Merely renaming an archive does not convert it.
 
 ## Use the disks
 
-`BOOT.DSK` starts the Mac automatically. Disks lists the actual card catalogue and marks mounted images. Select an unmounted image for an empty drive. Eject a software disk inside Finder before replacing it; leave the boot disk available. A writable image cannot be mounted twice. Selection waits for the storage controller to be idle.
+`BOOT.DSK` starts the Mac automatically as Write & Paint. Disks lists the actual card catalogue, twelve names per page, and marks mounted images. Select an unmounted image for an empty drive. Eject a software disk inside Finder before replacing it; leave the boot disk available. A writable image cannot be mounted twice. Selection waits for the storage controller to be idle.
+
+Files whose 8.3 name starts with `Z` are marked **- Boot**. Choosing one restarts the Mac onto that disk and leaves drive 2 mounted. Power off and on to return to Write & Paint; the card's `BOOT.DSK` is not changed. `disks/save-games.dsk` is a blank volume named **Save Games**. Mount it in drive 2 before a `- Boot` pick when a game asks for a separate save disk. `scripts/copy_disks.py` adds it and keeps existing files, including later saves inside that image.
 
 Normal Macintosh Save updates sectors **inside the existing image on SD**. The FPGA therefore has no Downloads menu. Browser Mini vMac copies instead live in browser memory and still need Downloads. The RTL browser frontend writes its simulated card file automatically; those writes do not modify the original library images.
 
@@ -40,13 +42,13 @@ GPT, exFAT, FAT16, long-filename-only lookup, subfolders, card hot-swap and powe
 ./run_gui.sh
 ```
 
-The launcher creates a persistent FAT32 card file under `disks/working/` on first use and opens the RTL display at port 8089. Subsequent runs preserve it. Use `--card /absolute/path/card.img` for another existing card file. `--macpaint` chooses a separate application-startup working card. Boot is much slower than Mini vMac because every FPGA clock is simulated.
+The launcher creates a persistent FAT32 card file at `disks/write-paint-missile.card.img` on first use and opens the RTL display at port 8089. Subsequent runs preserve it. Use `--card /absolute/path/card.img` for another existing card file. `--macpaint` chooses a separate application-startup working card. Boot is much slower than Mini vMac because every FPGA clock is simulated.
 
 For an explicit new fixture:
 
 ```bash
-python3 scripts/make_sim_card.py --boot disks/library/write-paint-missile.dsk \
-  --disk games/05-Missile-and-Orion.dsk --output build/test-card.img
+python3 scripts/make_sim_card.py --boot "disks/Write & Paint.dsk" \
+  --disk "disks/Missile & Orion.dsk" --output build/test-card.img
 python3 GUI.py --card build/test-card.img
 ```
 
@@ -54,7 +56,7 @@ The fixture tool creates a regular file using `mkfs.fat`; it never formats a phy
 
 ## Validation boundary
 
-FAT32 and two-drive cache tests cover fragmentation, labels, mount/unmount, rejected selections, sector write/readback and isolation of the other disk and FAT metadata. Native menu tests cover selection, mounted checks, paging, help and startup visibility. MacPaint saved through the RTL SD path and reopened on a cold start of the final core with an exact pixel match ([evidence](RTL_MACPAINT_ACCEPTANCE.md)). Actual native-menu insertion, Finder eject and reinsertion also pass on a disposable repaired card ([evidence](RTL_DISK_EXCHANGE_ACCEPTANCE.md)). Physical card operation remains untested; see [FPGA completion](FPGA_COMPLETION.md).
+FAT32 and two-drive cache tests cover fragmentation, labels, mount/unmount, rejected selections, sector write/readback and isolation of the other disk and FAT metadata. Native menu tests cover selection, mounted checks, paging, help and startup visibility. MacPaint saved through the RTL SD path and reopened on a cold start of the final core with an exact pixel match ([evidence](RTL_MACPAINT_ACCEPTANCE.md)). Actual native-menu insertion, Finder eject and reinsertion also pass on a disposable repaired card ([evidence](RTL_DISK_EXCHANGE_ACCEPTANCE.md)). Physical card operation confirmed on the custom board 2026-10-23: owner copied the library with `scripts/copy_disks.py`, booted Write & Paint and launched games from the card; see [FPGA completion](FPGA_COMPLETION.md).
 
 ## Disk exchange and saves
 

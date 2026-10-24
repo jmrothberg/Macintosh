@@ -1,6 +1,6 @@
 # Game library sources and assembly
 
-The current five-disk collection, controls and compatibility evidence are in [games/README.md](../games/README.md). Use the numbered images in `games/` for normal play and `scripts/copy_disks.py` for microSD transfer.
+The current five-disk collection, controls and compatibility evidence are in [the play guide](../docs/play-guide.md). The disk files, including Write & Paint, are in `disks/`. The browser, the simulator and `scripts/copy_disks.py` all use that folder.
 
 ## Source records
 
@@ -12,7 +12,7 @@ The current five-disk collection, controls and compatibility evidence are in [ga
 ![Missile in the 128K browser](evidence/missile-game.png)
 ![Orion in the 128K browser](evidence/orion-game.png)
 
-The five curated `games/*.dsk` files are tracked in Git. Original ROMs, downloaded source media, generated base images in `disks/library/`, and working saves are ignored. Combined disk images retain the copyrights of their System, Finder and application contents; the project's source license does not relicense those programs. The hosted edition includes separately packaged default runtime assets. See [third-party notices](../THIRD_PARTY.md).
+The shared `disks/*.dsk` files are tracked in Git. `disks/games-128k.dsk` is the build input for the Missile & Orion disk, not a separate disk the programs mount. Combined disk images retain the copyrights of their System, Finder and application contents; the project's source license does not relicense those programs. The hosted edition includes separately packaged default runtime assets. See [third-party notices](../THIRD_PARTY.md).
 
 ## Rebuild
 
@@ -25,7 +25,7 @@ python3 software/build_128k_library.py
 
 The builders verify known input/output hashes, preserve data and resource forks, update MFS allocation and directory metadata, and check retained forks byte-for-byte. They are constrained assemblers for known inputs, not general filesystem repair tools. Existing differing outputs are refused; preserve saves before intentionally replacing an output. Normal play does not rebuild library masters.
 
-The base outputs are `disks/library/write-paint-missile.dsk` and `disks/library/games-128k.dsk`. Both are raw 409600-byte MFS images with distinct Macintosh volume names. The shared catalogue chooses the default boot image and discovers the numbered game images automatically.
+The base outputs are `disks/Write & Paint.dsk` and `disks/games-128k.dsk`. Both are raw 409600-byte MFS images with distinct Macintosh volume names. The numbered game images are written into `disks/`. The shared catalogue chooses the default boot image and discovers disks placed directly in that folder.
 
 ## Use and test scope
 
