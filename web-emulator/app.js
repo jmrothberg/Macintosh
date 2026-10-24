@@ -224,14 +224,22 @@ function stashSaveDisk() {
 // emulator but never drawn, so Finder shows one disk while both drives are full.
 function scheduleSaveDisk() {
   const started=Date.now();
+  let runningSince=0;
   const timer=setInterval(()=>{
     if (!running || sessionStorage.getItem('game-boot')!=='1') { clearInterval(timer); return; }
+    // An insert during Happy Mac is recorded by the emulator and missed by the
+    // disk driver. Dark Castle then asks for disk 2 even though the drive is full.
+    if (startupHoldState==='holding') { runningSince=0; return; }
     const happy=startupHolds.find(screen=>screen.id==='happy-mac');
-    const ready=startupHoldState==='finished' || startupHoldState==='unavailable' || (happy && happy.state==='finished') || guestHasMenuBar() || Date.now()-started>12000;
-    if (!ready || startupHoldState==='holding') return;
-    clearInterval(timer);
+    const pastBoot=startupHoldState==='finished' || startupHoldState==='unavailable' || (happy && happy.state==='finished') || guestHasMenuBar() || Date.now()-started>20000;
+    if (!pastBoot) return;
+    if (!runningSince) runningSince=Date.now();
+    if (Date.now()-runningSince<5000) return;
+    const companion=$('library').selectedOptions[0] && $('library').selectedOptions[0].dataset.companion;
     mountSaveDisk();
-  }, 250);
+    // A paired disk can be ejected by the game and asked for again. Put it back.
+    if (!companion) clearInterval(timer);
+  }, 500);
 }
 async function mountSaveDisk() {
   if (sessionStorage.getItem('game-boot')!=='1') return;
