@@ -30,7 +30,7 @@ The additional **Disks** and **Downloads** menus appear only while the guest has
 
 - **Disks → a game disk** inserts it into the second drive without restarting. Keep the startup disk inserted.
 - A name ending in **- Boot** restarts the Macintosh onto that disk and the game starts. Leaving the game, or choosing **Disks → Finder**, restarts again onto Write & Paint. The browser does not ask you to leave the page.
-- **Save Games** is a blank disk in the library. Choosing it inserts the second drive. A `- Boot` restart starts a new session, so mount it again after the game has started if the game asks for a save disk and its menu bar is visible. On the FPGA, drive 2 stays mounted across that restart.
+- A **- Boot** game also mounts **Save Games** in the other drive. Any disk that was already there is ejected by the restart. Saved games on that disk stay in this browser tab. On the FPGA, mount Save Games yourself before the boot pick.
 - To replace an ordinary game disk, quit its application, select its icon in Finder and choose **File → Eject**, then choose another disk from Disks. The browser never forces an eject. An ejected working copy remains available for reinsertion.
 - **Disks → Load disk file…** inserts a raw 400K `.dsk` or `.img` from your computer. Files are read locally, not uploaded.
 - Save and quit inside the Mac application before downloading. **Downloads** exports the selected working disk or all working disks in one ZIP. Load the downloaded disk next time to recover your documents.

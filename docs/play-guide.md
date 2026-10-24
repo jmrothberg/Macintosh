@@ -10,7 +10,7 @@ The disk files are in `disks/`, together with the Write & Paint startup disk. Th
 2. Open that disk in Finder, then double-click the game. Keep the startup disk mounted; ordinary games use the second drive.
 3. To change ordinary game disks, quit the game, select its disk icon in Finder, choose **File → Eject**, then choose another disk from **Disks**. No restart is needed.
 4. A name ending in **- Boot** restarts the Macintosh and the game starts. Quit the game, or choose **Disks → Finder**, and it returns to the Write & Paint Finder. Picking another `- Boot` name restarts into that game.
-5. Save within the game first, then use **Downloads** to keep your working disk before closing the browser. **Save Games** is a blank disk in the same list. Choosing it inserts the second drive. A `- Boot` restart reloads the page, so that second disk does not stay inserted the way it does on the FPGA.
+5. Save within the game first, then use **Downloads** to keep your working disk before closing the browser. A **- Boot** game mounts the **Save Games** disk by itself and ejects whatever else was in that drive. Those saved games stay in this browser tab.
 
 For local play, run `./run_browser.sh` from the project folder. It opens `http://127.0.0.1:8088` with the default ROM and disk already selected. Keep the terminal running. Do not open `index.html` directly.
 

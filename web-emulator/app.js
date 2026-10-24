@@ -50,6 +50,7 @@ async function loadLibrary(initial=false) {
       let option=[...$('library').options].find(o=>o.value===disk.url);
       if (!option) { option=document.createElement('option'); option.value=disk.url; $('library').append(option); }
       option.dataset.name=disk.label; option.dataset.boot=disk.boot?'1':''; option.dataset.home=disk.id===catalog.default?'1':'';
+      option.dataset.save=(disk.label==='Save Games' || String(disk.id).includes('save-games'))?'1':'';
       option.textContent=disk.label+(disk.boot?' - Boot':'');
       if (initial && disk.id===catalog.default) option.selected=true;
     }
@@ -154,6 +155,10 @@ $('start').onclick = async () => {
     $('canvas').focus();
     Module.callMain(['--rom', '/Mac128K.ROM', disk.path]);
     refreshDrives();
+    // A boot game always gets the save disk in the other drive. The restart
+    // already dropped whatever was there. Saved progress on that disk is kept
+    // across the restart in this tab.
+    await mountSaveDisk();
   } catch (error) { showError(error.message); }
   finally { loading = false; if (!running) $('start').disabled = !ready; }
 };
@@ -186,9 +191,57 @@ $('canvas').onclick = () => $('canvas').focus();
 let navigating=false;
 window.addEventListener('beforeunload', event => { if (running && !navigating) { event.preventDefault(); event.returnValue = ''; } });
 function restartMacintosh(bootUrl) {
+  stashSaveDisk();
   if (bootUrl) { sessionStorage.setItem('boot-disk', bootUrl); sessionStorage.setItem('game-boot','1'); }
   else { sessionStorage.removeItem('boot-disk'); sessionStorage.removeItem('game-boot'); }
   navigating=true; location.reload();
+}
+// The blank Save Games image is one 400K disk. Keep the working copy in this
+// tab so a later boot game still has the saved games.
+const saveDiskStorage='save-games-bytes';
+function bytesToBase64(bytes) {
+  let text='';
+  for (let i=0;i<bytes.length;i+=8192) text+=String.fromCharCode.apply(null, bytes.subarray(i, Math.min(i+8192, bytes.length)));
+  return btoa(text);
+}
+function base64ToBytes(text) {
+  const raw=atob(text), bytes=new Uint8Array(raw.length);
+  for (let i=0;i<raw.length;i++) bytes[i]=raw.charCodeAt(i);
+  return bytes;
+}
+function stashSaveDisk() {
+  if (!running) return;
+  const disk=workingDisks.find(d=>d.save);
+  if (!disk) return;
+  try { sessionStorage.setItem(saveDiskStorage, bytesToBase64(Module.FS.readFile(disk.path))); } catch (_) {}
+}
+async function mountSaveDisk() {
+  if (sessionStorage.getItem('game-boot')!=='1') return;
+  const option=[...$('library').options].find(o=>o.dataset.save==='1');
+  // The game disk itself stays in the startup drive. Never replace that one.
+  if (!option || option.value===$('library').value) return;
+  const key='library:'+option.value;
+  let disk=workingDisks.find(d=>d.key===key);
+  if (!disk) {
+    let bytes;
+    const saved=sessionStorage.getItem(saveDiskStorage);
+    if (saved) bytes=base64ToBytes(saved);
+    else {
+      const response=await fetch(option.value,{cache:'no-store'});
+      if (!response.ok) return;
+      bytes=new Uint8Array(await response.arrayBuffer());
+    }
+    if (bytes.length!==409600) return;
+    disk={key, name:option.dataset.name||'Save Games', path:'/working-'+(++diskSerial)+'.dsk', bytes, save:true};
+    Module.FS.writeFile(disk.path, bytes);
+    workingDisks.push(disk);
+  }
+  disk.save=true;
+  if (driveOf(disk)>=0) return;
+  // Choosing the boot game already restarted the Macintosh, which ejects every
+  // disk except the game. The save disk takes the drive that restart freed.
+  Module.ccall('BrowserInsertDisk','number',['string'],[disk.path]);
+  refreshDrives();
 }
 
 // An uncompressed ZIP keeps every working image in a single browser download.
@@ -377,7 +430,7 @@ document.title=browserTitle;
 // to the running guest. Paging keeps text legible at native display size.
 const helpPages=[
  ['Using your Macintosh', '<p>Click the screen to use mouse and keyboard. Double-click a disk or application to open it. File → Quit returns to Finder.</p><p>iPhone/iPad: tap a Mac text field, then Downloads → Show keyboard… . Dismiss the keyboard to resume pointing. Attached keyboards work normally.</p><p>Alt is Command; Windows/Meta is Option. Control opens emulator controls.</p>'],
- ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
+ ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. The save disk is put in the other drive automatically, replacing whatever was there. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
  ['Saving your work', '<p>Save your document and quit its application inside the Mac first.</p><p>Downloads saves the selected working disk, or all working disks as a ZIP, to your computer.</p><p>Use Disks → Load disk file… to reopen a downloaded disk. Changes stay in browser memory until downloaded: save before closing or refreshing this page.</p>'],
  ["JMR’s Macintosh in your Browser", '<p>JMR integration: software library, disk selection, downloads, menus, display fitting and personalized About text.</p><p>Original ROM, System, Finder, applications and Chicago font: Apple and their respective authors.</p><p>This software emulator does not validate the FPGA circuit.</p>'],
  ['Emulator credits', '<p>Mini vMac 36.04: Paul C. Pratt and contributors. SDL2/Emscripten fork: yksoft1. GNU GPL v2.</p><p>Emscripten: MIT and Illinois/NCSA licenses. SDL2: zlib license.</p><p>Sources and full notices: <a href="https://github.com/jmrothberg/Macintosh" target="_blank" rel="noopener noreferrer">Project source</a> · <a href="LICENSE" download="Macintosh-GPL-2.0.txt">Full GPL license</a> · <a href="THIRD_PARTY.md" download="Macintosh-third-party-notices.md">Full third-party notices</a></p>']
