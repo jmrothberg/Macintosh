@@ -49,7 +49,7 @@ module top_macintosh_a100t (
 
  wire core_clk,pixel_clk,locked,fb,fb_buf,core_raw,pixel_raw;
  MMCME2_BASE #(.CLKIN1_PERIOD(40.0),.CLKFBOUT_MULT_F(26.0),
- .DIVCLK_DIVIDE(1),.CLKOUT0_DIVIDE_F(20.0),.CLKOUT1_DIVIDE(26)) clocks(
+ .DIVCLK_DIVIDE(1),.CLKOUT0_DIVIDE_F(20.0),.CLKOUT1_DIVIDE(13)) clocks(
  .CLKIN1(SYS_CLK),.CLKFBIN(fb_buf),.CLKFBOUT(fb),.CLKOUT0(core_raw),
  .CLKOUT1(pixel_raw),.LOCKED(locked),.RST(!RESET_N),.PWRDWN(1'b0));
  BUFG feedback(.I(fb),.O(fb_buf));
@@ -71,17 +71,17 @@ module top_macintosh_a100t (
  .mouse(mouse),.mouse_valid(mouse_valid),.wheel(wheel));
  // Trackball is the sole pointer source; leave joystick bus released.
  assign I2C_SCL=1'bz;assign I2C_SDA=1'bz;
- wire pixel,ha,va,hs,vs,ready,halted;wire [10:0] sound;wire [7:0] storage;
+ wire pixel,ha,va,hs,vs,ready,halted,screen_wide;wire [10:0] sound;wire [7:0] storage;
  mac128_top #(.FAT32_CARD(1),.KEY_STREAM(1)) mac(
  .media_cmd(2'b0),.media_drive(1'b0),.media_index(6'd0),.catalog_index(6'd0),
  .clk_sys(core_clk),.reset(reset),.ps2_mouse(mouse),.ps2_key({1'b0,key_event}),
  .key_valid(key_valid),.key_ready(key_ready),.write_protect(1'b0),
  .sd_miso(SD_MISO),.sd_sck(SD_SCK),.sd_mosi(SD_MOSI),.sd_cs_n(SD_CS_N),
  .pixelOut(pixel),.hsync(hs),.vsync(vs),._hblank(ha),._vblank(va),
- .audio(sound),.cache_ready(ready),.storage_status(storage),.cpu_halted(halted));
+ .audio(sound),.cache_ready(ready),.storage_status(storage),.cpu_halted(halted),.screen_wide(screen_wide));
  wire [3:0] gray;
  mac_vga video(.core_clk(core_clk),.core_reset(reset),.mac_pixel(pixel),
- .mac_hactive(ha),.mac_vactive(va),.pixel_clk(pixel_clk),.pixel_reset(pixel_reset),
+ .mac_hactive(ha),.mac_vactive(va),.pixel_clk(pixel_clk),.pixel_reset(pixel_reset),.screen_wide(screen_wide),
  .hsync(VGA_HSYNC),.vsync(VGA_VSYNC),.de(VIDEO_DE),.gray(gray));
  assign {VGA_R3,VGA_R2,VGA_R1,VGA_R0}=gray;
  assign {VGA_G3,VGA_G2,VGA_G1,VGA_G0}=gray;

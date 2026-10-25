@@ -3,23 +3,24 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  input [10:0] ps2_key, input key_valid,output key_ready, input write_protect, input sd_miso, output sd_sck,sd_mosi,sd_cs_n,
  input [1:0] media_cmd,input media_drive,input [5:0] media_index,
  output media_ready,media_done,output [1:0] media_inserted,
- input [5:0] catalog_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,
+ input [5:0] catalog_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,output catalog_boot,
  output core_menu,output pixelOut,hsync,vsync, output _hblank,_vblank,
  output [23:0] cpuAddr, output [15:0] cpuDataOut,
  output [7:0] storage_status, output cache_ready, output [6:0] cache_track,
  output [31:0] cache_fills, output [1:0] diskMotor,
- output [10:0] audio, output cpu_halted, output debug_as,debug_lds,debug_rw,output [15:0] debug_din);
+ output [10:0] audio, output cpu_halted, output debug_as,debug_lds,debug_rw,output [15:0] debug_din, output screen_wide);
  assign debug_as=_cpuAS; assign debug_lds=_cpuLDS; assign debug_rw=_cpuRW; assign debug_din=dataControllerDataOut;
  localparam SCSI_DEVS=2, SCSI_CD_DEV=2;
  wire status_turbo=0, machineType=0, scsiPresent=0;
  wire [1:0] configROMSize=0,configRAMSize=0;
- wire n_reset = !reset;
+ // boot_hold restarts the guest onto a chosen disk without resetting the SD card.
+ reg boot_hold;
  assign core_menu=FPGA_MENU;
  wire guest_pixel;
  wire [24:0] guest_mouse;
  reg [15:0] cursor_x,cursor_y;
  wire [1:0] menu_command;
- wire menu_drive;
+ wire menu_drive,menu_boot;
  wire [5:0] menu_index,menu_catalog_index;
  wire [1:0] selected_command=media_cmd!=0 ? media_cmd : menu_command;
  wire selected_media_drive=media_cmd!=0 ? media_drive : menu_drive;
@@ -27,15 +28,20 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  generate if(FPGA_MENU) begin : native_menu
   mac_disk_menu menu(.clk(clk_sys),.reset(reset),.raw_pixel(guest_pixel),.hactive(_hblank),.vactive(_vblank),
    .mouse_in(ps2_mouse),.cursor_x(cursor_x),.cursor_y(cursor_y),
-   .catalog_count(catalog_count),.catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),
+   .catalog_count(catalog_count),.catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),
    .media_ready(media_ready && media_cmd==0),.media_done(media_done),.media_inserted(media_inserted),.storage_error(storage_status[2]),
    .pixel(pixelOut),.filtered_mouse(guest_mouse),.catalog_index(menu_catalog_index),
-   .media_cmd(menu_command),.media_drive(menu_drive),.media_index(menu_index),.menu_present(),.menu_open());
+   .media_cmd(menu_command),.media_drive(menu_drive),.media_index(menu_index),.media_boot(menu_boot),.menu_present(),.menu_open(),.screen_open(),.screen_wide(screen_wide));
  end else begin : host_menu
-  assign pixelOut=guest_pixel;assign guest_mouse=ps2_mouse;
-  assign menu_command=0;assign menu_drive=0;assign menu_index=0;assign menu_catalog_index=0;
+  assign pixelOut=guest_pixel;assign guest_mouse=ps2_mouse;assign screen_wide=0;
+  assign menu_command=0;assign menu_drive=0;assign menu_index=0;assign menu_boot=0;assign menu_catalog_index=0;
  end endgenerate
  wire _cpuReset,_cpuReset_o,_cpuRW,_cpuAS,_cpuUDS,_cpuLDS,_cpuVMA;
+ // The bomb dialog's Restart button is the 68000 RESET instruction. That
+ // instruction asserts oRESETn and is not followed by more code, so the CPU
+ // must be reset here or execution falls into the next bytes and the dialog
+ // is drawn again. Mounted disks and the SD card are left alone.
+ wire n_reset = !(reset || boot_hold || !_cpuReset_o);
  wire E_falling,E_rising; wire [2:0] cpuFC,_cpuIPL;
  assign cpuAddr[0]=0;
  wire _cpuVPA = cpuFC==7 ? 1'b0 : ~(!_cpuAS && cpuAddr[23:21]==7);
@@ -58,6 +64,8 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  // Keep the old mapping until every accepted sector has drained.
  wire unmap_request=(|unmap_pending) && !(|disk_commit_busy);
  reg [1:0] requested_command;
+ reg boot_arm;
+ reg [15:0] boot_wait;
  wire cache_media_ready,cache_media_done;
  wire [1:0] image_readonly;
  wire media_allowed;
@@ -68,7 +76,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  assign media_done=cache_media_done;
  assign media_inserted=disk_inserted;
  always @(posedge clk_sys) begin
-  if(reset) begin disk_inserted<=0;unmap_pending<=0;boot_inserted_once<=0;requested_drive<=0;requested_command<=0;end
+  if(reset) begin disk_inserted<=0;unmap_pending<=0;boot_inserted_once<=0;requested_drive<=0;requested_command<=0;boot_hold<=0;boot_arm<=0;boot_wait<=0;end
   else begin
    if(cache_ready && !boot_inserted_once && !cache_drive) begin disk_inserted[0]<=1;boot_inserted_once<=1;end
    if(unmap_request && cache_media_ready) begin
@@ -80,9 +88,25 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
     else if(requested_command==1) boot_inserted_once<=0;
    end
    // Eject is sticky until an explicit successful insertion, never undone
-   // simply because the track cache remains valid.
-   if(diskEject[0] && disk_inserted[0]) begin disk_inserted[0]<=0;unmap_pending[0]<=1;end
-   if(diskEject[1] && disk_inserted[1]) begin disk_inserted[1]<=0;unmap_pending[1]<=1;end
+   // simply because the track cache remains valid. A boot pick is not an eject.
+   if(!(FPGA_MENU && menu_command==2 && menu_boot)) begin
+    if(diskEject[0] && disk_inserted[0]) begin disk_inserted[0]<=0;unmap_pending[0]<=1;end
+    if(diskEject[1] && disk_inserted[1]) begin disk_inserted[1]<=0;unmap_pending[1]<=1;end
+   end
+   // Choosing a - Boot disk mounts it on drive 0 and restarts the Mac.
+   // BOOT.DSK on the card is unchanged, so the next power-on is Write & Paint.
+   // Save-disk support: only drive 0 is replaced. Drive 1 keeps its inserted
+   // flag and cached mapping, so a data disk mounted before the boot pick is
+   // still present for games that save to a second disk. The boot pick itself
+   // is always a Z-named disk, which the menu never mounts on drive 1, so the
+   // two drives can never hold the same image.
+   if(FPGA_MENU && menu_command==2 && menu_boot && !boot_arm) begin
+    boot_arm<=1;boot_hold<=1;boot_wait<=0;disk_inserted[0]<=0;
+   end
+   if(!(FPGA_MENU && menu_command==2 && menu_boot)) boot_arm<=0;
+   if(boot_hold && cache_media_done && storage_status[2]) begin boot_hold<=0;boot_wait<=0;end
+   else if(boot_hold && boot_wait==0 && cache_media_done && !storage_status[2] && requested_command==2) boot_wait<=16'd4000;
+   if(boot_wait!=0) begin boot_wait<=boot_wait-1;if(boot_wait==1) boot_hold<=0;end
   end
  end
  (* ram_style="block" *) reg [15:0] ram[0:65535];
@@ -143,7 +167,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  .wr_req(cache_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
  .media_cmd(unmap_request ? 2'd3 : media_ready ? selected_command : 2'b0),.media_drive(unmap_request ? unmap_drive : selected_media_drive),.media_index(selected_media_index),
  .media_ready(cache_media_ready),.media_done(cache_media_done),.image_readonly(image_readonly),
- .catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_index(catalog_index),.catalog_label_index(FPGA_MENU ? menu_catalog_index : catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),
+ .catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),.catalog_index(catalog_index),.catalog_label_index(FPGA_MENU ? menu_catalog_index : catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),
  .data(disk_byte),.ready(cache_ready),.status(storage_status),.fills(cache_fills),
  .sd_sck(sd_sck),.sd_mosi(sd_mosi),.sd_miso(sd_miso),.sd_cs_n(sd_cs_n));
 fx68k fx68k (
@@ -295,7 +319,7 @@ dataController_top #(.SCSI_DEVS(SCSI_DEVS), .SCSI_CD_DEV(SCSI_CD_DEV), .KEY_STRE
 	// serial uart
 	.serialIn(1'b1),
 	.serialOut(),
-	.serialCTS(1'b1),
+	.serialCTS(1'b0), // Always-ready virtual serial sink (no physical printer).
 	.serialRTS(),
 
 	// rtc unix ticks

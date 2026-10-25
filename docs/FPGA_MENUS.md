@@ -1,8 +1,8 @@
 # FPGA menus and instructions
 
-The FPGA adds one **Disks** menu. It has no Downloads menu: Macintosh applications save into their mounted disk images on the microSD card. The web emulator has separate browser controls and help content.
+The FPGA adds a **Disks** menu and a **Screen** menu. **Screen → 512 x 342** is the centered picture in 640×480. **Screen → 1024 x 600** fills a 1024×600 panel; the picture is slightly wider than the original Mac, and 84 of the 342 rows are one line shorter than the others. It has no Downloads menu: Macintosh applications save into their mounted disk images on the microSD card. The web emulator has separate browser controls and help content.
 
-Choose **Disks > Instructions / credits** for five pages: Using your Macintosh, Changing disks, Saving your work, JMR integration, and Core credits. Previous and Next buttons are inside that window; unavailable directions are drawn dimmed and do not respond. The centered footer shows the current page out of five. The upper-left close box returns to Finder. Reopening help starts at page one. Disk-list Previous/Next controls only appear when needed for more than twelve catalog entries; those controls page the disk list, not help.
+Choose **Disks > Instructions / credits** for five pages: Using your Macintosh, Changing disks, Saving your work, JMR integration, and Core credits. Previous and Next buttons are inside that window; unavailable directions are drawn dimmed and do not respond. The centered footer shows the current page out of five. The upper-left close box returns to Finder. Reopening help starts at page one. Disk-list Previous/Next controls only appear when the catalogue has more than twelve entries; those controls page the disk list, not help. The row highlights under the cursor, and the click split follows the drawn words (Previous on the left, Next on the right).
 
 ## Appearance and implementation
 
@@ -12,11 +12,11 @@ The overlay observes the guest menu bar, receives the guest cursor position, and
 
 ## Custom-board image
 
-Load [fpga/Macintosh.bit](../fpga/Macintosh.bit) using the existing custom-board JTAG procedure. U3 firmware and the microSD contents need no changes. The original and hardware-confirmed TwoSlot images remain available for rollback. This is for the custom A100T D3 / C3 board, not Nexys.
+Load [fpga/Macintosh.bit](../fpga/Macintosh.bit) using the existing custom-board JTAG procedure. U3 firmware needs no change when the keyboard and trackball already work. This is for the custom A100T D3 / C3 board, not Nexys.
 
-SHA256: `e97bac941ca7028c7c6f2bb98e13a74f60de970fc082fe88ecb78601b4276783`. Routed setup/hold slack is +0.441/+0.036 ns; zero DRC errors, unsafe/unknown CDC endpoints or unconstrained internal endpoints. Eleven existing DSP pipeline advisories remain. Reports and source hashes are in `fpga/macintosh-*`; [validation summary](evidence/fpga-menu-validation.json).
+SHA256 of the flashed image: `4a89449bd03d63758327601b83de40482b8c230274efc1e4b1045fabcbc85a2c`. The owner confirmed this image on the board on 2026-10-23: trackball, keyboard, five-page help, `- Boot` selection and disk-list paging. Older images remain in [archive](../archive/README.md).
 
-After loading, choose Disks > Instructions / credits. Check Next through all five pages, Previous back to the first, the disabled first/last buttons, and the close box. This new menu layout has not yet been physically retested. The underlying two-drive and trackball RTL matches the confirmed TwoSlot build.
+A catalogue name ending in **- Boot** mounts that image on drive 0 and restarts the guest. `BOOT.DSK` is not rewritten, so the next power-on is Write & Paint again. That is how you leave a booted game: power off and on. While the game hides the menu bar there is no Disks menu to pick another disk. Drive 1 is left mounted, so a disk already in the second drive (the blank **Save Games** image) is still there after the restart. Ordinary non-boot picks still use an empty drive and do not restart.
 
 Rebuild with `python3 hardware/keyboard/keybaord_w_trackball/build_fpga.py --bitstream`, then package with `python3 hardware/keyboard/keybaord_w_trackball/package_fpga.py RUN_DIRECTORY`.
 

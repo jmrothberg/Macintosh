@@ -13,7 +13,7 @@ module top_macintosh_nexys(
 );
  wire core_clk,pixel_clk,locked,fb,fb_buf,core_raw,pixel_raw;
  MMCME2_BASE #(.CLKIN1_PERIOD(10.0),.CLKFBOUT_MULT_F(6.5),
- .DIVCLK_DIVIDE(1),.CLKOUT0_DIVIDE_F(20.0),.CLKOUT1_DIVIDE(26)) clocks(
+ .DIVCLK_DIVIDE(1),.CLKOUT0_DIVIDE_F(20.0),.CLKOUT1_DIVIDE(13)) clocks(
  .CLKIN1(clk100),.CLKFBIN(fb_buf),.CLKFBOUT(fb),.CLKOUT0(core_raw),
  .CLKOUT1(pixel_raw),.LOCKED(locked),.RST(btnC),.PWRDWN(1'b0));
  BUFG feedback(.I(fb),.O(fb_buf));
@@ -34,17 +34,17 @@ module top_macintosh_nexys(
  wire [24:0] mouse;wire joy_present,joy_fault;
  mac_joystick joystick(.clk(core_clk),.reset(reset),.scl(joy_scl),.sda(joy_sda),
  .mouse(mouse),.present(joy_present),.fault(joy_fault));
- wire pixel,ha,va,hs,vs,ready,halted;wire [10:0] sound;wire [7:0] storage;
+ wire pixel,ha,va,hs,vs,ready,halted,screen_wide;wire [10:0] sound;wire [7:0] storage;
  mac128_top #(.FAT32_CARD(1),.KEY_STREAM(1)) mac(
  .clk_sys(core_clk),.reset(reset),.ps2_mouse(mouse),.ps2_key({1'b0,key_event}),
  .media_cmd(2'b0),.media_drive(1'b0),.media_index(6'b0),.catalog_index(6'b0),
  .key_valid(key_valid),.key_ready(key_ready),.write_protect(1'b0),
  .sd_miso(sd_miso),.sd_sck(sd_sck),.sd_mosi(sd_mosi),.sd_cs_n(sd_cs_n),
  .pixelOut(pixel),.hsync(hs),.vsync(vs),._hblank(ha),._vblank(va),
- .audio(sound),.cache_ready(ready),.storage_status(storage),.cpu_halted(halted));
+ .audio(sound),.cache_ready(ready),.storage_status(storage),.cpu_halted(halted),.screen_wide(screen_wide));
  wire [3:0] gray; wire video_de;
  mac_vga video(.core_clk(core_clk),.core_reset(reset),.mac_pixel(pixel),
- .mac_hactive(ha),.mac_vactive(va),.pixel_clk(pixel_clk),.pixel_reset(pixel_reset),
+ .mac_hactive(ha),.mac_vactive(va),.pixel_clk(pixel_clk),.pixel_reset(pixel_reset),.screen_wide(screen_wide),
  .hsync(vga_hs),.vsync(vga_vs),.de(video_de),.gray(gray));
  assign vga_r=gray; assign vga_g=gray; assign vga_b=gray;
  wire audio_pwm;

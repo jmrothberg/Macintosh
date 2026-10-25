@@ -153,9 +153,9 @@ set_property BITSTREAM.CONFIG.SPI_BUSWIDTH 1 [current_design]
 set_property BITSTREAM.CONFIG.CONFIGRATE 33 [current_design]
 set_property BITSTREAM.GENERAL.COMPRESS TRUE [current_design]
 
-# Explicit related domains: 25 MHz * 26 / 20 core and *26 /26 display.
+# Explicit related domains: 25 MHz * 26 / 20 core and *26 /13 display (50 MHz).
 create_generated_clock -name mac_core_clk -source [get_ports SYS_CLK] -multiply_by 13 -divide_by 10 [get_pins core_buffer/O]
-create_generated_clock -name mac_pixel_clk -source [get_ports SYS_CLK] -divide_by 1 [get_pins pixel_buffer/O]
+create_generated_clock -name mac_pixel_clk -source [get_ports SYS_CLK] -multiply_by 2 [get_pins pixel_buffer/O]
 # Async external signals stop at first synchronizer stages only. Remaining
 # stages retain normal timing; do not cut the whole keyboard/SD/I2C path.
 set_false_path -from [get_ports UART_RX] -to [get_pins -hier -regexp {keyboard/sync_reg\[0\]/D}]
@@ -165,6 +165,11 @@ set_false_path -from [get_ports I2C_SDA] -to [get_pins -hier -regexp {.*/sda_syn
 # RESET_N only asserts resets asynchronously. Each operating domain releases
 # through its own three-flop synchronizer after MMCM lock.
 set_false_path -from [get_ports RESET_N]
+# Screen size changes on a click. wide_sync is the pixel-clock synchronizer.
+set_false_path -from [get_cells -hier -regexp {.*screen_wide_reg}] -to [get_pins -hier -regexp {.*wide_sync_reg\[[0-9]+\]/D}]
+set_false_path -from [get_cells -hier -regexp {.*screen_wide_reg}] -to [get_pins -hier -regexp {.*use_wide_reg/D}]
+# One-way "frame captured" level into the 50 MHz pixel clock.
+set_false_path -from [get_cells -hier -regexp {.*video/completed_reg}] -to [get_pins -hier -regexp {.*completed_sync_reg\[0\]/D}]
 # Routing budgets, not a claim of measured peripheral/analogue timing.
 set_output_delay -clock mac_pixel_clk -max 5 [get_ports {VGA_* VIDEO_DE}]
 set_output_delay -clock mac_pixel_clk -min 0 [get_ports {VGA_* VIDEO_DE}]

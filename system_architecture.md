@@ -8,7 +8,7 @@ The FPGA target is an original **128 KiB Macintosh with a 64 KiB ROM**, on the o
 
 The RTL path uses fx68k and the adapted MiSTer/Plus Too peripheral logic. `GUI.py` launches the shared HTML shell with `scripts/serve_rtl.py`; the server displays genuine simulated video and supplies keyboard/mouse events to a persistent Verilator subprocess. The native Disks overlay is inside the RTL raster, before both simulator capture and hardware VGA. The current custom-board core is instantiated by `hardware/keyboard/keybaord_w_trackball/top_macintosh_a100t.sv`. Alternate board wrappers remain development sources; their older releases are archived. GHDL translates the VIA for simulation; Vivado reads its VHDL directly for hardware.
 
-The [fast browser path](web-emulator/README.md) uses Mini vMac's software 68000, compiled to WebAssembly, with an HTML/JavaScript interface. The browser and FPGA can use the same original ROM and raw 400K disk formats. Browser success tests software compatibility and the UI workflow; it does not prove RTL correctness. Optional browser 512K mode does not change FPGA RAM capacity.
+The [fast browser path](web-emulator/README.md) uses Mini vMac's software 68000, compiled to WebAssembly, with an HTML/JavaScript interface. The browser and FPGA can use the same original ROM and raw 400K disk formats. Browser success tests software compatibility and the UI workflow; it does not prove RTL correctness. The browser defaults to 512K RAM. That does not change FPGA RAM capacity.
 
 ## CPU, memory and peripherals
 
@@ -16,10 +16,10 @@ The [fast browser path](web-emulator/README.md) uses Mini vMac's software 68000,
 - **Memory:** 128 KiB RAM shared by guest code, display and sound; original reset ROM overlay and 64 KiB ROM. Separate synchronous RAM/ROM outputs preserve one-cycle memory latency while permitting Xilinx BRAM inference.
 - **VIA/SCC/RTC:** original register and interrupt behavior used by ROM/System. External serial/AppleTalk connectivity is outside initial bring-up. The original 128K has no ADB or SCSI.
 - **Disk:** original IWM/floppy/GCR logic consumes a small SD-backed track cache. Guests see a floppy, not FAT32. The FPGA does not need a full floppy image in BRAM.
-- **Video:** the original 512×342 raster is captured into a 21,888-byte monochrome framebuffer, then scanned at 640×480 VGA. One buffer permits tearing; no claim of exact original monitor timing is made.
+- **Video:** the original 512×342 raster is captured into a 21,888-byte monochrome framebuffer. Screen → 512 x 342 scans it centered in 640×480. Screen → 1024 x 600 draws each column as two pixels and shares the 342 rows across 600 lines. One buffer permits tearing; no claim of exact original monitor timing is made.
 - **Audio:** original sound sample feeds a pulse-density output on AUD_PWM with amplifier control AUD_SD. Digital polarity/density tests pass; analogue sound is untested.
 
-The carrier's 25 MHz input feeds an MMCM with a 650 MHz VCO, divided to 32.5 MHz core and 25 MHz pixel clocks. BUFGs distribute the clocks. Reset asserts on external reset or lost lock and releases through per-domain synchronizers, followed by synchronous memory-facing reset. The two clocks are related and constrained; asynchronous peripheral inputs use dedicated synchronizers.
+The carrier's 25 MHz input feeds an MMCM with a 650 MHz VCO, divided to 32.5 MHz core and 50 MHz pixel clocks. The 640×480 picture advances every other pixel clock. BUFGs distribute the clocks. Reset asserts on external reset or lost lock and releases through per-domain synchronizers, followed by synchronous memory-facing reset. The two clocks are related and constrained; asynchronous peripheral inputs use dedicated synchronizers.
 
 ## Memory budget and fit
 
@@ -42,6 +42,10 @@ Finder comes from disk because the original ROM contains startup and Toolbox/OS 
 Use `scripts/copy_disks.py` to add installed raw 409600-byte MFS images to an MBR/FAT32 card root, preserving existing saves, then safely eject. Loose PC application files are not imported automatically. Resource forks and System/Finder must already be intact inside the image. [Detailed workflow](docs/MICROSD.md).
 
 The RTL GUI uses a persistent writable FAT32 card file, `disks/write-paint-missile.card.img`. The browser uses private in-memory disks and requires Downloads after saving/quitting. Both support two drive mappings; RTL selection uses the synthesizable menu and actual FAT32 catalogue, with MacPaint cold-reopen and native Finder disk-exchange evidence recorded in the acceptance guides. Power-loss recovery is not implemented. The required shared experience and acceptance order are specified in [FPGA completion contract](docs/FPGA_COMPLETION.md).
+
+## Serial printer interface
+
+The shared SCC has two asynchronous transmit holding registers, UART serializers and buffer-empty interrupts. Both virtual serial ports advertise ready and consume output, allowing original synchronous print writes to finish. This is a virtual sink, not a connected ImageWriter: it does not produce paper, PDFs or files on SD. Mouse DCD interrupts remain separate. The source change is under full-application acceptance before release; see [printing validation](docs/PRINTING.md).
 
 ## Build and acceptance
 

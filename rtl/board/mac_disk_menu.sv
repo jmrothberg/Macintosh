@@ -5,12 +5,12 @@ module mac_disk_menu(
  input wire [24:0] mouse_in,
  input wire [15:0] cursor_x,cursor_y,
  input wire [6:0] catalog_count,input wire [1:0] catalog_mounted,
- input wire [215:0] catalog_label,input wire [4:0] catalog_label_length,
+ input wire [215:0] catalog_label,input wire [4:0] catalog_label_length,input wire catalog_boot,
  input wire media_ready,media_done,input wire [1:0] media_inserted,input wire storage_error,
  output reg pixel,output reg [24:0] filtered_mouse,
  output wire [5:0] catalog_index,
- output reg [1:0] media_cmd,output reg media_drive,output reg [5:0] media_index,
- output reg menu_present,output reg menu_open
+ output reg [1:0] media_cmd,output reg media_drive,output reg [5:0] media_index,output reg media_boot,
+ output reg menu_present,output reg menu_open,output reg screen_open,output reg screen_wide
 );
  `include "mac_menu_font.vh"
  `include "mac_about_logo.vh"
@@ -49,27 +49,30 @@ module mac_disk_menu(
  reg [2:0] page;
  reg [2:0] help_page;
  reg [3:0] load_row;
- reg [215:0] labels[0:11];reg [4:0] lengths[0:11];reg [1:0] mounted[0:11];
+ reg [215:0] labels[0:11];reg [4:0] lengths[0:11];reg [1:0] mounted[0:11];reg boot_row[0:11];
  wire [6:0] scan_index=7'(page)*12+{3'b0,load_row};
  assign catalog_index=scan_index[5:0];
  reg mouse_toggle,last_button,owned,help_open,waiting_ack;
  reg [2:0] message;
  wire title_hit=cursor_x>=448 && cursor_x<506 && cursor_y<19;
+ // Screen sits beside Disks. The disk list already ends at the bottom of the 342-line picture.
+ wire screen_title_hit=cursor_x>=388 && cursor_x<448 && cursor_y<19;
+ wire screen_panel_hit=cursor_x>=324 && cursor_x<448 && cursor_y>=20 && cursor_y<64;
  wire panel_hit=cursor_x>=268 && cursor_x<508 && cursor_y>=20 && cursor_y<324;
  wire [15:0] selected_row=(cursor_y-22)/20;
  wire event_now=mouse_in[24]!=mouse_toggle;
  wire press=event_now && mouse_in[0] && !last_button;
  wire release_button=event_now && !mouse_in[0] && last_button;
- wire capture_press=menu_present && (menu_open || help_open || title_hit);
+ wire capture_press=menu_present && (menu_open || screen_open || help_open || title_hit || screen_title_hit);
  wire [6:0] selected_index=7'(page)*12+7'(selected_row);
  integer n;
  always @(posedge clk)begin
   if(reset)begin
    capture_x<=0;capture_y<=0;previous_h<=0;previous_v<=0;
    top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;seen_frames<=0;absent_frames<=0;menu_present<=0;
-   page<=0;help_page<=0;load_row<=0;mouse_toggle<=0;last_button<=0;owned<=0;help_open<=0;menu_open<=0;
-   filtered_mouse<=0;media_cmd<=0;media_drive<=0;media_index<=0;waiting_ack<=0;message<=0;
-   for(n=0;n<12;n=n+1)begin labels[n]<=0;lengths[n]<=0;mounted[n]<=0;end
+   page<=0;help_page<=0;load_row<=0;mouse_toggle<=0;last_button<=0;owned<=0;help_open<=0;menu_open<=0;screen_open<=0;screen_wide<=0;
+   filtered_mouse<=0;media_cmd<=0;media_drive<=0;media_index<=0;media_boot<=0;waiting_ack<=0;message<=0;
+   for(n=0;n<12;n=n+1)begin labels[n]<=0;lengths[n]<=0;mounted[n]<=0;boot_row[n]<=0;end
   end else begin
    previous_h<=hactive;previous_v<=vactive;
    if(vactive && !previous_v)begin capture_y<=0;top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;end
@@ -91,9 +94,10 @@ module mac_disk_menu(
    mounted[load_row]<=scan_index<catalog_count ? catalog_mounted : 2'b0;
    labels[load_row]<=scan_index<catalog_count ? catalog_label : 216'd0;
    lengths[load_row]<=scan_index<catalog_count ? catalog_label_length : 5'd0;
+   boot_row[load_row]<=scan_index<catalog_count && catalog_boot;
    load_row<=load_row==11 ? 0 : load_row+1'b1;
-   if(!menu_present)begin menu_open<=0;help_open<=0;end
-   if(media_cmd!=0 && media_ready)begin media_cmd<=0;waiting_ack<=1;end
+   if(!menu_present)begin menu_open<=0;help_open<=0;screen_open<=0;end
+   if(media_cmd!=0 && media_ready)begin media_cmd<=0;media_boot<=0;waiting_ack<=1;end
    if(media_done && waiting_ack)begin waiting_ack<=0;message<=storage_error ? 3 : 0;if(!storage_error)menu_open<=0;end
    if(event_now)begin
     mouse_toggle<=mouse_in[24];last_button<=mouse_in[0];
@@ -109,19 +113,35 @@ module mac_disk_menu(
       else if(cursor_x>=408 && cursor_x<465 && help_page<4)help_page<=help_page+1'b1;
      end
     end
-    else if(title_hit)begin menu_open<=!menu_open;message<=0;end
+    else if(screen_title_hit)begin screen_open<=!screen_open;menu_open<=0;end
+    else if(title_hit)begin menu_open<=!menu_open;screen_open<=0;message<=0;end
+    else if(screen_open)begin if(!screen_panel_hit)screen_open<=0;end
     else if(!panel_hit)menu_open<=0;
    end
    if(release_button && owned)begin
     owned<=0;
-    if(menu_open && panel_hit && media_cmd==0 && !waiting_ack)begin
+    if(screen_open && screen_panel_hit)begin
+     // 512 x 342 keeps the centered 640x480 picture. 1024 x 600 fills that panel.
+     if(cursor_y>=22 && cursor_y<42)screen_wide<=0;
+     else if(cursor_y>=42 && cursor_y<62)screen_wide<=1;
+     screen_open<=0;
+    end else if(menu_open && panel_hit && media_cmd==0 && !waiting_ack)begin
      if(cursor_y>=22 && cursor_y<262 && selected_index<catalog_count)begin
-      if(mounted[selected_row[3:0]]!=0)message<=4;
+      // A Z-named disk only runs as the startup disk. Mount it on drive 0 and
+      // let mac128_top restart the Mac. Write & Paint stays BOOT.DSK on the card.
+      if(boot_row[selected_row[3:0]])begin
+       if(mounted[selected_row[3:0]][0])message<=4;
+       else begin media_index<=selected_index[5:0];media_drive<=0;media_cmd<=2;media_boot<=1;message<=2;end
+      end
+      else if(mounted[selected_row[3:0]]!=0)message<=4;
       else if(media_inserted==3)message<=1;
-      else begin media_index<=selected_index[5:0];media_drive<=media_inserted[0];media_cmd<=2;message<=2;end
+      else begin media_index<=selected_index[5:0];media_drive<=media_inserted[0];media_cmd<=2;media_boot<=0;message<=2;end
      end else if(cursor_y>=262 && cursor_y<282)begin
-      if(cursor_x<388 && page!=0)page<=page-1'b1;
-      else if(cursor_x>=388 && (7'(page)+1)*12<catalog_count)page<=page+1'b1;
+      // Zone split 345 matches the drawn text: "Previous" spans ~x278-335 and
+      // "Next" ~x350-412. The old 388 split put the visible "Next" word inside
+      // the Previous zone, so clicking it on page 0 did nothing.
+      if(cursor_x<345 && page!=0)page<=page-1'b1;
+      else if(cursor_x>=345 && (7'(page)+1)*12<catalog_count)page<=page+1'b1;
      end else if(cursor_y>=282 && cursor_y<302)begin menu_open<=0;help_open<=1;help_page<=0;end
      else if(cursor_y>=302 && media_inserted==0)begin media_cmd<=1;media_drive<=0;media_index<=0;message<=2;end
     end
@@ -135,9 +155,9 @@ module mac_disk_menu(
  reg [2:0] render_state;
  reg [17:0] clear_address;
  reg [2:0] last_help_page;
- reg last_open,last_help;reg [2:0] last_page;reg [2:0] last_message;
+ reg last_open,last_help,last_screen;reg [2:0] last_page;reg [2:0] last_message;
  reg [6:0] last_count;
- reg render_help,render_menu;
+ reg render_help,render_menu,render_screen;
  reg [4:0] render_line,render_last;reg [5:0] render_char;
  reg [439:0] render_text;
  reg [9:0] render_x,render_start_x;
@@ -159,6 +179,9 @@ module mac_disk_menu(
     else line_text="Previous          Next                                 ";
    end
    14:line_text="Instructions / credits                                 ";
+   29:line_text="512 x 342                                              ";
+   30:line_text="1024 x 600                                             ";
+   31:line_text="Screen                                                 ";
    15:case(message)
     1:line_text="Eject software disk first                              ";
     2:line_text="Opening disk...                                        ";
@@ -199,7 +222,7 @@ module mac_disk_menu(
       21:line_text="                                                       ";
       22:line_text="To change games, quit the application first.           ";
       23:line_text="Select its disk in Finder and choose File > Eject.     ";
-      24:line_text="Then choose another game from Disks.                   ";
+      24:line_text="A name ending in - Boot restarts the Mac on that disk. ";
       default:;
      endcase
      2:case(line_number)
@@ -244,11 +267,17 @@ module mac_disk_menu(
    default:begin
     line_text={labels[line_number-1],{28{8'h20}}};
     for(q=0;q<27;q=q+1)if(q>=lengths[line_number-1])line_text[439-q*8 -: 8]=8'h20;
+    // The seven bytes are space, hyphen, space, Boot. The row clips at the panel edge.
+    if(line_number>=1 && line_number<=12 && boot_row[line_number-1])begin
+     for(q=0;q<7;q=q+1)if(lengths[line_number-1]+q<55)
+      line_text[439-(lengths[line_number-1]+q)*8 -: 8]=(56'h202D20426F6F74>>(8*(6-q)));
+    end
    end
   endcase
  end endfunction
  // Explicit single write port allows clear/render addresses to share BRAM.
- wire [9:0] render_width=render_help ? (render_line>=26 ? (render_line==26 ? 80 : 50) : 408) : 228;
+ // Screen title stops before the Disks title. The wide item is 72 pixels.
+ wire [9:0] render_width=render_line>=29 ? (render_line==31 ? 10'd50 : 10'd80) : render_help ? (render_line>=26 ? (render_line==26 ? 80 : 50) : 408) : 10'd228;
  wire render_inside=render_x+10'(glyph_column)<render_start_x+render_width && render_x+10'(glyph_column)<506 && render_y+9'(glyph_row)<342;
  wire text_write=!reset && (render_state==1 || (render_state==3 && render_inside));
  wire [17:0] text_write_address=render_state==1 ? clear_address : render_address;
@@ -263,22 +292,25 @@ module mac_disk_menu(
  always @(posedge clk)begin
   if(reset)begin
    render_state<=0;clear_address<=0;text_ready<=0;dirty<=1;
-   last_help_page<=0;last_open<=0;last_help<=0;last_page<=0;last_message<=0;last_count<=0;
-   render_help<=0;render_menu<=0;render_line<=0;render_last<=0;render_char<=0;
+   last_help_page<=0;last_open<=0;last_help<=0;last_screen<=0;last_page<=0;last_message<=0;last_count<=0;
+   render_help<=0;render_menu<=0;render_screen<=0;render_line<=0;render_last<=0;render_char<=0;
    render_text<=0;render_x<=0;render_start_x<=0;render_y<=0;glyph_row<=0;glyph_column<=0;
   end else begin
-   last_help_page<=help_page;last_open<=menu_open;last_help<=help_open;last_page<=page;last_message<=message;last_count<=catalog_count;
+   last_help_page<=help_page;last_open<=menu_open;last_help<=help_open;last_screen<=screen_open;last_page<=page;last_message<=message;last_count<=catalog_count;
    case(render_state)
     0:if(dirty)begin
      dirty<=0;text_ready<=0;clear_address<=0;render_state<=1;
-     render_help<=help_open;render_menu<=menu_open;render_line<=0;render_last<=help_open?28:menu_open?15:0;
+     render_help<=help_open;render_menu<=menu_open;render_screen<=screen_open;render_line<=0;render_last<=31;
     end
     1:begin
      if(clear_address==175103)render_state<=2;else clear_address<=clear_address+1'b1;
     end
     2:begin
      render_text<=line_text(render_line);render_char<=0;glyph_row<=0;glyph_column<=0;
-     if(render_line==0)begin render_x<=456;render_start_x<=456;render_y<=1;end
+     if(render_line==31)begin render_x<=396;render_start_x<=396;render_y<=1;end
+     else if(render_line==30)begin render_x<=344;render_start_x<=344;render_y<=42;end
+     else if(render_line==29)begin render_x<=344;render_start_x<=344;render_y<=22;end
+     else if(render_line==0)begin render_x<=456;render_start_x<=456;render_y<=1;end
      else if(render_line<16)begin render_x<=278;render_start_x<=278;render_y<=9'(22+(32'(render_line)-1)*20);end
      else if(render_line==28)begin render_x<=237;render_start_x<=237;render_y<=283;end
      else if(render_line==27)begin render_x<=421;render_start_x<=421;render_y<=283;end
@@ -293,16 +325,22 @@ module mac_disk_menu(
       if(glyph_row==14)begin
        glyph_row<=0;render_x<=render_x+10'(render_advance);render_text<={render_text[431:0],8'h20};
        if(render_char==54 || render_x+10'(render_advance)>=render_start_x+render_width || render_x+10'(render_advance)>=506)begin
-        if(render_line==render_last)begin text_ready<=1;render_state<=0;end
-        else begin render_line<=render_line==0 && render_help ? 16 : render_line+1'b1;render_state<=2;end
+        // Disks, help, and Screen each skip the lines they do not draw. Line 31 is the Screen title.
+        if(render_line==31)begin text_ready<=1;render_state<=0;end
+        else begin
+         if(render_line==0) render_line<=render_help?16:render_menu?1:render_screen?29:31;
+         else if(render_line==15 || render_line==28 || render_line==30) render_line<=31;
+         else render_line<=render_line+1'b1;
+         render_state<=2;
+        end
        end else render_char<=render_char+1'b1;
       end else glyph_row<=glyph_row+1'b1;
      end else glyph_column<=glyph_column+1'b1;
     end
     default:render_state<=0;
    endcase
-   if(last_help_page!=help_page || last_open!=menu_open || last_help!=help_open || last_page!=page || last_message!=message || last_count!=catalog_count ||
-      (scan_index<catalog_count && labels[load_row]!=catalog_label))dirty<=1;
+   if(last_help_page!=help_page || last_open!=menu_open || last_help!=help_open || last_screen!=screen_open || last_page!=page || last_message!=message || last_count!=catalog_count ||
+      (scan_index<catalog_count && (labels[load_row]!=catalog_label || boot_row[load_row]!=catalog_boot)))dirty<=1;
   end
  end
  reg overlay,selected;
@@ -314,13 +352,31 @@ module mac_disk_menu(
    if(about_visible && px>=161 && px<351 && py>=91 && py<186)begin
     overlay=1;pixel=!logo_bits[189-(px-161)];
    end
+   if(px>=388 && px<448 && py<19)begin overlay=1;selected=screen_open;pixel=!selected;end
    if(px>=448 && px<506 && py<19)begin overlay=1;selected=menu_open;pixel=!selected;end
+   if(screen_open && px>=324 && px<448 && py>=20 && py<64)begin
+    overlay=1;pixel=1;
+    if(px==324 || px==447 || py==20 || py==63)pixel=0;
+    if(py>=22 && py<42)selected=screen_panel_hit && cursor_y>=22 && cursor_y<42;
+    else if(py>=42 && py<62)selected=screen_panel_hit && cursor_y>=42 && cursor_y<62;
+    if(selected && px>324 && px<447)pixel=0;
+    // Mark the size currently sent to the monitor.
+    if(px>=332 && px<=334 && ((screen_wide==0 && py>=30 && py<=32) || (screen_wide==1 && py>=50 && py<=52)))
+     pixel=selected?1'b1:1'b0;
+   end
    if(menu_open && px>=268 && px<508 && py>=20 && py<324)begin
     overlay=1;pixel=1;
     if(px==268 || px==507 || py==20 || py==323)pixel=0;
     if(py>=22 && py<262)begin
      row=(32'(py)-22)/20;
      selected=panel_hit && cursor_y>=22 && cursor_y<262 && 32'(selected_row)==row && (32'(page)*12+row)<32'(catalog_count);
+    end
+    // Hover feedback for the Previous/Next row, limited to the half whose
+    // action is available. Split 345 matches the click zones and drawn text.
+    if(py>=262 && py<282)begin
+     selected=panel_hit && cursor_y>=262 && cursor_y<282 &&
+      ((cursor_x<345 && page!=0 && px<345) ||
+       (cursor_x>=345 && (7'(page)+1)*12<catalog_count && px>=345));
     end
     if(selected && px>268 && px<507)pixel=0;
     if(py>=22 && py<262 && mounted[row]!=0 &&
