@@ -1,11 +1,22 @@
 # JMR’s Macintosh
 
-**[Run Macintosh in your browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site/)**
+**Play:** [open it in the browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site/). On this computer, from this folder:
 
-Original Macintosh 128K software. There are two separate systems. They run the same ROM and disks. They are not the same program.
+```bash
+./run_browser.sh
+```
 
-- **Browser.** `./run_browser.sh` runs Mini vMac in the browser. This is the fast one.
-- **FPGA circuit.** `./run_gui.sh` runs that circuit on this computer. It is slow. Loading `fpga/Macintosh.bit` runs the same circuit on the custom A100T card in the C3 motherboard.
+**Watch the circuit on this computer.** This is the slow one. Leave the terminal open. The browser stays connected and shows the screen the circuit is drawing.
+
+```bash
+./run_gui.sh
+```
+
+The page is [http://127.0.0.1:8089/rtl.html](http://127.0.0.1:8089/rtl.html).
+
+**On the board.** Load `fpga/Macintosh.bit`. The picture comes out of the VGA jack. The steps are under [Current FPGA setup](#current-fpga-setup).
+
+`archive/two-slot/` is the previous board image, from before the help menu. The current image is `fpga/Macintosh.bit`. The rest of `archive/` is old copies.
 
 ## Rebuild the printed boards
 
@@ -86,18 +97,19 @@ Games that refuse to save onto their own disk need **Save Games** in the second 
 
 Save normally inside Macintosh applications. Changes are written into disk images on the microSD, so the FPGA needs no Downloads menu. Power off before physically removing the card. **Disks → Instructions / credits** opens the five-page help window.
 
-## Run locally
+## See the screen
 
-```bash
-./run_browser.sh             # Fast HTML/JavaScript/WebAssembly emulator
-./run_gui.sh                 # Slower Verilator circuit simulator
-```
+The Macintosh picture is one 512×342 screen. These are the places it shows up.
 
-Or double-click **Start Macintosh.desktop** for the browser. Use the launcher rather than opening HTML files directly. The ROM and Write & Paint startup disk are selected automatically. The browser starts as a 512K Macintosh. The FPGA stays 128K. Both use the same 64 KiB ROM.
+**On this computer, fast.** `./run_browser.sh` opens it in the browser. Double-click **Start Macintosh.desktop** for the same page. Use the launcher. Opening the HTML file by itself skips the ROM and the startup disk. This page is Mini vMac, and it starts as a 512K Macintosh.
 
-In Finder, **Disks** and **Downloads** are at the top of the screen. They are hidden once a game is running. A disk name is the game’s name. **BOOT** on the file means that game has to start the Macintosh. Both menus show that as **Name - Boot**. A second disk of the same game ends in **2** and is inserted in the other drive. **Downloads** saves the disks from this browser tab; use **Disks → Load disk file…** to reopen one. Save or download before closing or refreshing. Browser disk changes stay separate from the FPGA microSD.
+**On this computer, from the circuit.** `./run_gui.sh` opens `http://127.0.0.1:8089/rtl.html`. Leave the terminal open. That is the connection: the browser keeps asking the circuit for the next frame and draws it in the page, so this computer shows the screen the circuit is drawing, including the Disks menu. The mouse and keyboard in that page go into the circuit. The first boot is slow because every clock of the circuit is simulated. `--tk` draws that same screen in a plain desktop window. The page is the one to use.
 
-The RTL simulator runs the hardware circuit and is much slower. Its native Disks/help overlay is shared with the FPGA. The browser emulator is useful for quick software and interface experiments, but is not a circuit validation.
+**On the board’s monitor.** With `fpga/Macintosh.bit` loaded and the microSD in the card, the VGA jack is that screen. The motherboard micro-USB carries the keyboard-cable check, with JP1 on pins 2–3. It does not carry the picture. The [programming guide](hardware/programming/README.md) has that check.
+
+The FPGA stays 128K. The two pages and the board use the same 64 KiB ROM.
+
+In Finder, **Disks** and **Downloads** are at the top of the screen. They are hidden once a game is running. A disk name is the game’s name. **BOOT** on the file means that game has to start the Macintosh. Both menus show that as **Name - Boot**. A second disk of the same game ends in **2** and is inserted in the other drive. **Downloads** saves the disks from this browser tab; use **Disks → Load disk file…** to reopen one. Save or download before closing or refreshing. Browser disk changes stay separate from the FPGA microSD. The fast page is for playing and for trying the menus. The circuit page is the one that matches the board.
 
 ## Rebuild the chip image
 
@@ -128,14 +140,14 @@ The small U3 keyboard image is a different chip. Rebuild it, before the Artix fi
 ## Where things belong
 
 - **`fpga/`** — the two chip files you can load now.
-- **`web-emulator/`** — the fast browser.
-- **`rtl/`** and **`sim/`** — the circuit, and the PC program that runs that circuit.
+- **`web-emulator/`** — the fast play page, and `rtl.html`, the page that shows the circuit’s screen.
+- **`rtl/`** and **`sim/`** — the circuit, and the PC program that sends that screen to the browser while `./run_gui.sh` stays open.
 - **`scripts/`** and **`tests/`** — the copy-to-SD tool and the checks. Each folder has a README that says what the files are.
 - **`disks/`** — the floppy images shared by the FPGA and the browser. A file is the game’s name, plus `BOOT` when that game must start the Mac, or `2` for the second disk of a set. **`DISK_512K/`** — extra images for the browser only. The FPGA card does not get that folder. **`roms/`** — the Macintosh ROM. **`downloads/`** — the original archives those were built from.
 - **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, and the programming steps.
 - **`constraints/`** — which pin is which wire.
 - **`build/`** — leftover output from compiles and tests. Ignore it.
 - **`board-reference/pcb/`** — the C3 motherboard and the D4 M.2 card, with the files a factory needs. See [board-reference/pcb/README.md](board-reference/pcb/README.md).
-- **`source/`**, **`reference/`** — other people's code we kept. **`archive/`** — old images and old write-ups.
+- **`source/`**, **`reference/`** — other people's code we kept. **`archive/two-slot/`** — the previous board image. The rest of `archive/` is old copies.
 
 [Architecture](system_architecture.md) · [FPGA menus and screenshots](docs/FPGA_MENUS.md) · [Code origins](docs/CODE_ORIGINS.md) · [Third-party notices](THIRD_PARTY.md)

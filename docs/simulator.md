@@ -1,8 +1,8 @@
 # Macintosh RTL simulator
 
-Run `./run_gui.sh` or `python3 GUI.py` from the project root. The launcher builds a stale/missing FAT32 backend, creates a persistent card file once, and opens `http://127.0.0.1:8089/rtl.html`. Keep the terminal open. `--macpaint` selects a separate application-startup working card; `--card PATH` uses an existing card file. `--tk` retains the raw single-image diagnostic frontend.
+`./run_gui.sh` is how this computer shows the circuit’s screen. From the project root it builds a stale or missing FAT32 backend, creates a persistent card file once, and opens `http://127.0.0.1:8089/rtl.html`. Keep the terminal open. That open terminal is the connection: the page keeps receiving frames and shows the screen the circuit is drawing, the same screen the board sends to its VGA monitor. `python3 GUI.py` is the same command. `--macpaint` selects a separate application-startup working card; `--card PATH` uses an existing card file. `--tk` draws that screen in a plain desktop window.
 
-The screen is real fx68k/peripheral RTL output. The shared HTML interface supplies input and displays frames; it does not substitute Mini vMac. Boot takes many minutes because Verilator executes every circuit clock. Use `./run_browser.sh` for fast software/UI experimentation instead.
+The pixels come from the fx68k circuit. The page is HTML, and it is this circuit’s screen, separate from the fast Mini vMac page. Boot takes many minutes because Verilator executes every circuit clock. Use `./run_browser.sh` to play.
 
 ## Input and display
 

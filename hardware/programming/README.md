@@ -1,10 +1,14 @@
 # Program the current keyboard/trackball Macintosh
 
-Target: repaired **JMR A100T D3 card on the C3 motherboard**. Current images are in [fpga/](../../fpga/README.md). Keyboard, trackball, boot, MacPaint and the two-drive correction have been reported working on this hardware. The latest five-page help layout still needs a visual board check.
+Target: repaired **JMR A100T D3 card on the C3 motherboard**. Current images are in [fpga/](../../fpga/README.md). Keyboard, trackball, boot, MacPaint, the two-drive correction, the five-page help menu and `- Boot` disk selection have been confirmed on this hardware (2026-10-23).
 
 ## 1. Keyboard and trackball U3
 
 Skip U3 programming if keyboard and trackball already work. CH9350L hosts USB devices; the programmable Lattice U3 forwards their reports. This programs U3, not the USB host or FTDI EEPROM.
+
+![Program U3 from the motherboard micro-USB](../../docs/program-usb-controller.png)
+
+The wiring in the picture is current. The commands in its black box are old. Use the commands below.
 
 1. Power off, disconnect cables and remove the FPGA card.
 2. Connect motherboard USB-C power, turn SW2 on, and connect a normal micro-USB data cable to **CONSOLE + PROGRAM**.
@@ -22,6 +26,10 @@ The programmer selects `fpga/keyboard-trackball.bit`, verifies the image and sou
 Power off before reinstalling the FPGA card. Set **JP1 pins 1–2** for keyboard/trackball input; pins 2–3 select the PC console.
 
 ## 2. Power and JTAG wiring
+
+![JTAG wires from the FT2232 adapter to card J3](../../docs/program-fpga-jtag.png)
+
+The wire colors in the picture are current. The bitstream name in its black box is old. Load `fpga/Macintosh.bit`.
 
 With power disconnected, seat the repaired D3 in the C3 M.2 socket. Connect **card J2 pin 1 to motherboard J11 pin 1 (3.3 V)** and **card J2 pin 2 to J11 pin 2 (ground)**. J2 is 3.3 V only. The socket carries the clock/video/input signals but does not power this card.
 
@@ -58,7 +66,25 @@ openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 -f fpga/Mac
 
 Wait for successful completion before disconnecting power. Power off before moving wires or the card. Never load the Lattice U3 image into Artix or use these custom-board images on Nexys.
 
-## 4. Start Macintosh
+## 4. Check keyboard feedback
+
+This checks the console cable. It does not program a chip. The bytes on this port are the keyboard-cable check. The board’s screen is the VGA monitor. To see that same screen on this computer, run `./run_gui.sh` and leave the terminal open. The browser at `http://127.0.0.1:8089/rtl.html` stays connected and shows the screen the circuit is drawing. That page is a second run of the circuit here. The VGA jack remains the board’s own screen.
+
+Unplug the external JTAG adapter so only the motherboard micro-USB is connected to **CONSOLE + PROGRAM**. Power off and move JP1 to pins **2–3**. Pins 1–2 are the keyboard, and the PC receives nothing in that position.
+
+```bash
+python3 -m serial.tools.list_ports -v
+```
+
+Open the port whose location ends in `.1`. On this machine that is often `/dev/ttyUSB1`:
+
+```bash
+python3 -c 'import serial; s=serial.Serial("/dev/ttyUSB1", 115200, timeout=1); print(s.read(64))'
+```
+
+Use the port name from the list if it is not `/dev/ttyUSB1`. Channel B of that micro-USB is 115200 8N1. Channel A is the U3 programming side. Power off and put JP1 back on pins 1–2 before using the keyboard.
+
+## 5. Start Macintosh
 
 Prepare the card with `python3 scripts/copy_disks.py`, insert it while powered off, and boot. Leave Write & Paint mounted and use the second slot for games. Save normally to microSD. See [the main README](../../README.md) and [menu instructions](../../docs/FPGA_MENUS.md).
 

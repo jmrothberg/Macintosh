@@ -9,7 +9,7 @@ Use these when you are doing that job:
 - [FPGA_MENUS.md](FPGA_MENUS.md) — the on-screen Disks and help menu.
 - [KEYBOARD_AND_BOARDS.md](KEYBOARD_AND_BOARDS.md) and [JOYSTICK.md](JOYSTICK.md) — input on the custom board.
 - [NEXYS_A7.md](NEXYS_A7.md) — the other board. Do not load its file on the custom card.
-- [simulator.md](simulator.md) — the slow PC circuit simulator.
+- [simulator.md](simulator.md) — `./run_gui.sh`, the circuit’s screen in the browser on this computer.
 - [CODE_ORIGINS.md](CODE_ORIGINS.md) — where each piece of code came from.
 
 `evidence/` and `diagrams/` are screenshots and drawings those guides link to. `program-usb-controller.png` and `program-fpga-jtag.png` are the wiring pictures. The commands drawn inside those pictures are old. Follow [the programming guide](../hardware/programming/README.md).
