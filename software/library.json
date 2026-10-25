@@ -66,12 +66,6 @@
       "label": "Ground Zero BOOT",
       "image": "disks/Ground Zero BOOT.dsk",
       "boot": true
-    },
-    {
-      "id": "game-fokker-triplane-boot-6aeca8",
-      "label": "Fokker Triplane BOOT",
-      "image": "disks/Fokker Triplane BOOT.dsk",
-      "boot": true
     }
   ]
 }
