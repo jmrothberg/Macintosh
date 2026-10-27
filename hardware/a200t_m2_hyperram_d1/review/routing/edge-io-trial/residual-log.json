@@ -1,0 +1,12 @@
+[
+  {
+    "net": "FPGA_3V3",
+    "accepted": false,
+    "errors": []
+  },
+  {
+    "net": "FPGA_3V3",
+    "accepted": false,
+    "errors": []
+  }
+]

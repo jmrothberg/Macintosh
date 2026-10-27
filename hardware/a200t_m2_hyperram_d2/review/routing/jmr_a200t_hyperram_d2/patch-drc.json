@@ -1,0 +1,257 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-27T08:36:31",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "jmr_a200t_hyperram_d2.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on F.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 20.5,
+                        "y": 22.5
+                    },
+                    "uuid": "5db8d07e-0d06-4b69-9cce-8973d0f5575d"
+                },
+                {
+                    "description": "Track [HR_DQ5] on F.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 34.5,
+                        "y": 27.5
+                    },
+                    "uuid": "93e25145-41aa-42a7-a7a9-4bc6cbfbf02b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        },
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 39.8,
+                        "y": 17.0
+                    },
+                    "uuid": "877a245b-9809-4255-9a8d-937d13795337"
+                },
+                {
+                    "description": "Track [HR_DQ5] on F.Cu, length 0.7071 mm",
+                    "pos": {
+                        "x": 34.5,
+                        "y": 27.5
+                    },
+                    "uuid": "93e25145-41aa-42a7-a7a9-4bc6cbfbf02b"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 26.025,
+                        "y": 24.43669
+                    },
+                    "uuid": "17cca73b-07d0-4f0a-a612-26a1911a1875"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 27.575,
+                        "y": 25.0
+                    },
+                    "uuid": "6fe0a706-2090-4576-b2f3-0f1bc27c0d9a"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 25.5
+                    },
+                    "uuid": "925f1b4f-d5f4-4c8d-be77-d9f7daa00c30"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ2] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 28.0,
+                        "y": 35.0
+                    },
+                    "uuid": "fe8095b1-722e-4b54-afcc-d4c842d8b251"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.5,
+                        "y": 26.5
+                    },
+                    "uuid": "0f583d75-7ed4-43c5-9563-abbc3c3c8345"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 22.115012,
+                        "y": 23.946446
+                    },
+                    "uuid": "b8c872b7-1ed2-4687-bfe1-382adf53ce60"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 35.0
+                    },
+                    "uuid": "bf0b177c-72df-4064-a4e7-f9d71cb72020"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 25.0625,
+                        "y": 25.35
+                    },
+                    "uuid": "c05b8bbf-6358-4c30-9460-6740ccceb839"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.5,
+                        "y": 27.5
+                    },
+                    "uuid": "50c68a49-b50e-4e55-bd16-9101a798f3a0"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 39.8,
+                        "y": 17.0
+                    },
+                    "uuid": "877a245b-9809-4255-9a8d-937d13795337"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.0,
+                        "y": 23.0
+                    },
+                    "uuid": "879ed0bf-fb1f-4391-a25b-1edf3eb9fb92"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        }
+    ]
+}

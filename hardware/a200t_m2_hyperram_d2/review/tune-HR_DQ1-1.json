@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "description": "Track [HR_DQ1] on In2.Cu",
+      "pos": {
+        "x": 29.0,
+        "y": 20.0
+      },
+      "uuid": "1ed253ef-aa68-4e6a-aeee-5b3f2d25f4be"
+    },
+    {
+      "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+      "pos": {
+        "x": 33.5,
+        "y": 26.5
+      },
+      "uuid": "4ec8ff54-7a7d-4daf-b767-6005881066c3"
+    }
+  ]
+}

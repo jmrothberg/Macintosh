@@ -1,0 +1,19 @@
+{
+  "source": "/tmp/a200t-independent-release-review/jmr_a200t_hyperram_d1.kicad_pcb",
+  "source_sha256": "e4905c6b340458383261a87915452802c97207d9cafd13b136af7d5dce7b41ff",
+  "nets": [
+    "HR_DQ0",
+    "HR_DQ2",
+    "HR_DQ3",
+    "HR_DQ5",
+    "HR_DQ6",
+    "HR_DQ7",
+    "HR_RWDS"
+  ],
+  "replaced_tracks": 427,
+  "imported_tracks": 489,
+  "all_vias_unchanged": true,
+  "all_placements_unchanged": true,
+  "all_other_copper_unchanged": true,
+  "note": "Replaces the interrupted shared-root RWDS candidate with the independently completed route; preserves the live mask and metadata."
+}

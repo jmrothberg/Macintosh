@@ -1,0 +1,19 @@
+{
+  "zip": "/home/jonathan/Downloads/002-32555RelSep2026.zip",
+  "zip_sha256": "53bf1293b85c8f7d0a169130acc2baef0942e708ca2c68fe981e5760418554c3",
+  "vendor_files": {
+    "README.pdf": "a9f508683be2e585f41fac7a969beac154cb38efce8c52ecddea5dea6478cbd7",
+    "HyperBusTestBench_simple.v": "754500385253369a073d11f60ad0ca9b95acad6cb2f60bc41244dade289afe3b",
+    "hbram_ctrl.v": "c7607af9ddaa3c698c7d02dabb95eb6c189103c4cf5125785d534ff74b48fb3e",
+    "tasks_simple.v": "84432fac2d7e2f540fddee4205d921d845fdd90d04e41cd458d2a712787b6618",
+    "s80ks5122.v": "ffad2fd6cf0a19035075f94a86edfa0fbfd00388c4cce54f970e8566b55df5a7"
+  },
+  "testbench_origin": "Adapted read-only from KU5P infineon_ram40_tb.sv to 50 MHz and differential clock mode; behavioral fixture, not synthesizable A200T controller",
+  "fixture_changes": [
+    "Complement CK# and configure both dies for differential mode",
+    "Use full 32-bit word address and die threshold 0x1000000",
+    "Per-byte RWDS mask array, including first byte",
+    "Sample read DQ 2 ns after RWDS and increment receive counter at 2.001 ns"
+  ],
+  "model_correction": "Local derivative s80ks5122_address37.v changes only HiAddrBit=36 to 37, matching datasheet CA[37:16] plus CA[2:0]. Original September 2026 vendor model is preserved and tested as a negative control."
+}

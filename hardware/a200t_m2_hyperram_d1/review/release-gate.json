@@ -1,0 +1,137 @@
+{
+  "revision": "D1",
+  "released_at_UTC": "2026-10-27T05:26:40.280251+00:00",
+  "pass_all": false,
+  "hardware_tested": false,
+  "order_submitted": false,
+  "native_boards": {
+    "card": "cef3820b21c30b2447de824fddfa3774079a3ddfde9ee6f64df2403738bed4a8",
+    "panel": "c1e00a902610a623779146004d98c38132e455fdcb806766255a90a4419a5c11"
+  },
+  "checks": {
+    "review/final-native-drc.json": {
+      "violations": 0,
+      "unconnected": 0,
+      "parity": 0,
+      "ignored_check_keys": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "pth_inside_courtyard",
+        "npth_inside_courtyard",
+        "footprint_type_mismatch"
+      ]
+    },
+    "review/final-panel-drc.json": {
+      "violations": 0,
+      "unconnected": 0,
+      "parity": 0,
+      "ignored_check_keys": [
+        "missing_courtyard",
+        "track_not_centered_on_via",
+        "tuning_profile_track_geometries",
+        "footprint_filters_mismatch",
+        "pth_inside_courtyard",
+        "npth_inside_courtyard",
+        "footprint_type_mismatch"
+      ]
+    },
+    "ERC": {
+      "sheets": 37,
+      "violations": 0,
+      "ignored_check_keys": [
+        "single_global_label",
+        "four_way_junction",
+        "simulation_model_issue",
+        "footprint_filter"
+      ]
+    },
+    "footprints": {
+      "records": 140,
+      "failures": 0
+    },
+    "card/land-aperture-audit": {
+      "apertures_checked": 2573
+    },
+    "card/fabrication-audit": {
+      "tracks": 7959,
+      "via_layer_flashes": 3248,
+      "zone_area_layers": 8,
+      "drills": 414,
+      "profile_elements": 18
+    },
+    "card/assembly": {
+      "populated": 137,
+      "SMT": 135,
+      "PTH": 2,
+      "omitted_parts": 0
+    },
+    "panel/land-aperture-audit": {
+      "apertures_checked": 2573
+    },
+    "panel/fabrication-audit": {
+      "tracks": 7959,
+      "via_layer_flashes": 3248,
+      "zone_area_layers": 8,
+      "drills": 441,
+      "profile_elements": 175,
+      "panel_fiducial_apertures": 12
+    },
+    "panel/assembly": {
+      "populated": 137,
+      "SMT": 135,
+      "PTH": 2,
+      "omitted_parts": 0
+    },
+    "integration": {
+      "D4_key_profile_elements": 11,
+      "D4_contacts": 67,
+      "panel_pad_transforms": 879,
+      "FPGA_power_and_dedicated_pins": 199,
+      "core_regulator_physical_pins": 17,
+      "assembly_centroids": 274,
+      "IPC_component_test_points": 1756,
+      "D4_baseline_hashes": 3,
+      "C3_preservation_hashes": 3
+    },
+    "DRC_exclusions": [],
+    "Vivado": {
+      "signal_ports": 58,
+      "checks": [
+        "BIVC-1",
+        "NSTD-1",
+        "UCIO-1"
+      ],
+      "violations": 0,
+      "scope": "Package/bank/IO voltage and drive; no implemented user design or timing closure"
+    },
+    "Hyperbus_estimate": {
+      "max_DQ_to_RWDS_equivalent_outer_mm": 1.1877339863514322,
+      "DQ_range_equivalent_outer_mm": 1.187721828151652,
+      "clock_pair_equivalent_outer_mismatch_mm": 0.15907468295296567,
+      "initial_bringup_clock_MHz": 50,
+      "hardware_timing_qualified": false
+    }
+  },
+  "evidence_sha256": {
+    "review/final-native-drc.json": "c9b77ca79d819f65d5060d4c07c3348c5d93a614d32c7652773bf5f4c5296930",
+    "review/final-panel-drc.json": "8ea33fbda9358d28b5febad5996d737bf0008a82fecb94a7604bfa7bca8a27af",
+    "review/final-native-erc.json": "9bd526a0753ddf54af88b74e448d44e5e822421f1f27819597c673f07440a64c",
+    "manufacturing/card/land-aperture-audit.json": "eb1385489d6d90231beadac355527932e8b44899acf5dc6d95b1ae8e6bc26fcd",
+    "manufacturing/card/fabrication-audit.json": "8f507e7fdac4a4ae8ba725e513fad9516778e2c6bb2cf3f38651368dd5a578e8",
+    "manufacturing/panel/land-aperture-audit.json": "965f9dfc411a3b85b7299f8e8f49c26a5acde021b056c09452402849996e39bc",
+    "manufacturing/panel/fabrication-audit.json": "3821fa5905b79353c92cb174681e3a847b1e7bf2ba572daf35d3f1f3f23cdbbc",
+    "review/integration-audit.json": "aa22b7181f395f1f42813cc34b531c6e7797b9c16414b4ea3c06abcd041d10ec",
+    "review/vivado-final-io-console.log": "b7657259830f1eb714ffc078b70076c924ae9ecdd58a5dd9aa662f12006a5dcf",
+    "evidence/vivado-io.rpt": "463c0d74cf8b392b183832fa0ce7115b6f0771c9936b1f7087bed11b6c9ccb95",
+    "evidence/vivado-io-drc.rpt": "87739d63000b0b3c1f21fd4e151a96778a497b20a05f40440f5acde748e75d0a",
+    "a200t_hyperram_pins.xdc": "b09b30bd77e9fbc6b716e8fb09e88d398e60a391d5e6a0fe346baf25be89db68",
+    "source/check_io.tcl": "d4b5b2899f125e2c2b63799be6c9e0caf4415330ba297e2f300e12f700552c3e",
+    "source/io_plan.json": "a417559d4de1a0908868085e973455da282f692e19bcdb36b7d9e589b3698413",
+    "review/footprint-audit.json": "d49fea17bb98a754c344ce01de4da42289020fb4d8a8cab5983c86b01e8b4f80"
+  },
+  "prior_cad_and_output_audit_pass_all": true,
+  "submission_status": "HOLD",
+  "submission_hold": "../manufacturing/SUBMISSION_HOLD.json"
+}

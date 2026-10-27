@@ -1,0 +1,154 @@
+{
+  "source": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/jmr_a200t_hyperram_d1.kicad_pcb",
+  "panel": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/M2_A200T_64MB_D1_panel.kicad_pcb",
+  "translation_mm": [
+    17,
+    20
+  ],
+  "rotation_degrees": 0,
+  "mirrored": false,
+  "outer_mm": [
+    70,
+    80
+  ],
+  "router_gap_mm": 2,
+  "profile_polygon_approximation_mm": 0.005,
+  "tab_width_mm": 5,
+  "tabs": [
+    {
+      "axis": "x",
+      "center": [
+        27,
+        11
+      ]
+    },
+    {
+      "axis": "x",
+      "center": [
+        49,
+        11
+      ]
+    },
+    {
+      "axis": "y",
+      "center": [
+        12,
+        35
+      ]
+    },
+    {
+      "axis": "y",
+      "center": [
+        58,
+        35
+      ]
+    }
+  ],
+  "mousebite_drill_mm": 0.5,
+  "mousebite_centers_mm": [
+    [
+      25,
+      11
+    ],
+    [
+      25.8,
+      11
+    ],
+    [
+      26.6,
+      11
+    ],
+    [
+      27.4,
+      11
+    ],
+    [
+      28.2,
+      11
+    ],
+    [
+      29,
+      11
+    ],
+    [
+      47,
+      11
+    ],
+    [
+      47.8,
+      11
+    ],
+    [
+      48.6,
+      11
+    ],
+    [
+      49.4,
+      11
+    ],
+    [
+      50.2,
+      11
+    ],
+    [
+      51,
+      11
+    ],
+    [
+      12,
+      33
+    ],
+    [
+      12,
+      33.8
+    ],
+    [
+      12,
+      34.6
+    ],
+    [
+      12,
+      35.4
+    ],
+    [
+      12,
+      36.2
+    ],
+    [
+      12,
+      37
+    ],
+    [
+      58,
+      33
+    ],
+    [
+      58,
+      33.8
+    ],
+    [
+      58,
+      34.6
+    ],
+    [
+      58,
+      35.4
+    ],
+    [
+      58,
+      36.2
+    ],
+    [
+      58,
+      37
+    ]
+  ],
+  "tooling_drill_mm": 2,
+  "fiducial_copper_mm": 1,
+  "fiducial_mask_mm": 3,
+  "gerber_aux_origin_mm": [
+    0,
+    80
+  ],
+  "assembly_component_count": 137
+}

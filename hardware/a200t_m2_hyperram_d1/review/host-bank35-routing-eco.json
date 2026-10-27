@@ -1,0 +1,160 @@
+{
+  "reason": "Direct south-edge exits avoid dense bank-34 escape congestion; all bank-35 VCCO pins already powered at 3.3 V.",
+  "connector_pinout_changed": false,
+  "changes": [
+    {
+      "net": "VGA_G0",
+      "old_ball": "AB7",
+      "new_ball": "A1",
+      "bank": 35,
+      "source_mm": [
+        0.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        0.5,
+        37.4
+      ]
+    },
+    {
+      "net": "VGA_B0",
+      "old_ball": "W7",
+      "new_ball": "B1",
+      "bank": 35,
+      "source_mm": [
+        1.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        1.5,
+        37.4
+      ]
+    },
+    {
+      "net": "VGA_HSYNC",
+      "old_ball": "T6",
+      "new_ball": "D1",
+      "bank": 35,
+      "source_mm": [
+        3.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        3.5,
+        37.4
+      ]
+    },
+    {
+      "net": "VGA_G3",
+      "old_ball": "R6",
+      "new_ball": "E1",
+      "bank": 35,
+      "source_mm": [
+        4.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        4.5,
+        37.4
+      ]
+    },
+    {
+      "net": "SD_MOSI",
+      "old_ball": "W5",
+      "new_ball": "F1",
+      "bank": 35,
+      "source_mm": [
+        5.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        5.5,
+        37.4
+      ]
+    },
+    {
+      "net": "VGA_R2",
+      "old_ball": "T5",
+      "new_ball": "G1",
+      "bank": 35,
+      "source_mm": [
+        6.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        6.5,
+        37.4
+      ]
+    },
+    {
+      "net": "SD_CS_N",
+      "old_ball": "T4",
+      "new_ball": "J1",
+      "bank": 35,
+      "source_mm": [
+        8.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        8.5,
+        37.4
+      ]
+    },
+    {
+      "net": "STAT0",
+      "old_ball": "AA4",
+      "new_ball": "K1",
+      "bank": 35,
+      "source_mm": [
+        9.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        9.5,
+        37.4
+      ]
+    },
+    {
+      "net": "STAT2",
+      "old_ball": "AA5",
+      "new_ball": "L1",
+      "bank": 35,
+      "source_mm": [
+        10.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        10.5,
+        37.4
+      ]
+    },
+    {
+      "net": "GPIO_OUT4",
+      "old_ball": "W1",
+      "new_ball": "M1",
+      "bank": 35,
+      "source_mm": [
+        11.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        11.5,
+        37.4
+      ]
+    },
+    {
+      "net": "GPIO_OUT6",
+      "old_ball": "R2",
+      "new_ball": "P1",
+      "bank": 35,
+      "source_mm": [
+        13.5,
+        35.5
+      ],
+      "escape_via_mm": [
+        13.5,
+        37.4
+      ]
+    }
+  ]
+}

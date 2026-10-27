@@ -1,0 +1,24 @@
+{
+  "revision": "D2",
+  "manufacturing_release": false,
+  "order_submitted": false,
+  "supplier_scope": "JLCPCB only",
+  "nominal_substrate": "0.8 mm FR-4",
+  "state": "CAD/ERC/parity, footprint, pin/polarity and independent Gerber checks passed. Memory model and conditional I/O timing probe passed. Physical memory routing and finished-thickness qualification remain open.",
+  "board_sha256": "006327c8b73208eaf75c580cc9fdddf37f8dd954c1d9d9317937ba5668e0f2c7",
+  "evidence_sha256": {
+    "review/final-native-drc.json": "246fd265132dda4f42dfd8e5385e1a76ab9e2d8048fb2fd29440f138921f1c72",
+    "review/final-native-erc.json": "753793896ad3441d1019b3d54f5588053dc6c9c65f3e2a65580fceca1a014ff4",
+    "review/final-panel-drc.json": "fa1cd62db31948e349454fad877774495992b7c8ca50e8340be73fe56b49fc1d",
+    "review/footprint-audit.json": "d2346ea03b8f346123b3d8b02db0b33107f2d182ddb7139ce75bfcf286db7e72",
+    "review/integration-audit.json": "aa22b7181f395f1f42813cc34b531c6e7797b9c16414b4ea3c06abcd041d10ec",
+    "manufacturing/card/land-aperture-audit.json": "c58e8992bbe979780f677fe66c66cb5e8701533dddc7a12a2f51ad1004668d92",
+    "manufacturing/panel/land-aperture-audit.json": "d60dc191c478c8fe139e160ba1d87bb6bb2a19fd70fb7b5a7e302657a7021f8d",
+    "manufacturing/card/fabrication-audit.json": "232b0293fd99ea98383e2b632245e970380442d1fe4327267cf1df9802360289",
+    "manufacturing/panel/fabrication-audit.json": "65b341c00fbaf996c5b5707f78da28aa9f586125dec3e86e73f11ea72b1218e3",
+    "review/ram50-verification.json": "de650a4916fc089e813fd072933dfda0038a10d1a686f2531b69c5a35aaee6fc",
+    "review/a200t-io50-verification.json": "fed028abc6de6489b18515ca0fdbe7ac6eb1c321f3c34b6347dfbc206cdd288c",
+    "review/d2-physical-routing-audit.json": "ee381f0a2e149e9bc5f7c0f701790f59804bb0074739082c745da57267ad74eb",
+    "review/d2-manufacturing-process.json": "c583854d8a48efd2e2988678708dbf5df0049c36f3177ec0e780a0ff8d97b543"
+  }
+}

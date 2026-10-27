@@ -1,0 +1,57 @@
+{
+  "name": "JLC08081H-1080",
+  "source": "https://cart.jlcpcb.com/quote",
+  "observed_date": "2026-10-26",
+  "nominal_finished_mm": 0.8,
+  "listed_copper_dielectric_sum_mm": 0.7566,
+  "outer_copper_mm": 0.035,
+  "inner_copper_mm": 0.0152,
+  "dielectrics": [
+    {
+      "material": "1080",
+      "type": "prepreg",
+      "thickness_mm": 0.0764,
+      "epsilon_r": 3.91
+    },
+    {
+      "material": "FR4 core",
+      "type": "core",
+      "thickness_mm": 0.075,
+      "epsilon_r": 3.99
+    },
+    {
+      "material": "2116",
+      "type": "prepreg",
+      "thickness_mm": 0.1088,
+      "epsilon_r": 4.16
+    },
+    {
+      "material": "FR4 core",
+      "type": "core",
+      "thickness_mm": 0.075,
+      "epsilon_r": 3.99
+    },
+    {
+      "material": "2116",
+      "type": "prepreg",
+      "thickness_mm": 0.1088,
+      "epsilon_r": 4.16
+    },
+    {
+      "material": "FR4 core",
+      "type": "core",
+      "thickness_mm": 0.075,
+      "epsilon_r": 3.99
+    },
+    {
+      "material": "1080",
+      "type": "prepreg",
+      "thickness_mm": 0.0764,
+      "epsilon_r": 3.91
+    }
+  ],
+  "mask_model_thickness_each_mm": 0.0217,
+  "mask_note": "Visualization allocation of nominal thickness remainder; actual mask process remains manufacturer controlled.",
+  "surface_finish": "ENIG",
+  "order_submitted": false
+}

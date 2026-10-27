@@ -1,0 +1,33 @@
+{
+  "method": "Actual manufacturer dimensioned drawing extracts visually inspected; original source PDFs retained in working evidence directory. Exact drawing/revision/dimension classifications, overlap and orientation are in footprint-audit.json. 3D body models are not package-fit evidence.",
+  "drawings": {
+    "bga-lands-337.png": "358ccfb76c4a4bc6df80a5e919b3f43a591a003aa953d686a85bbfcacc3d14c4",
+    "cap-0402-01.png": "2cc7fa3a22dac2a21d8d438031c95d1d187d563d9007e0b85489c24388e05bd1",
+    "cap-0603-1.png": "9d1aadacf777f4582dce8a93a342ef425dc4353a1824fd9dddfc480cb1806578",
+    "coilcraft-xal5030-4.png": "dd6dbccab1aa953c833e8df67feee80aa043d215113e578802bcba5aa95b67d6",
+    "fbg484-266.png": "1228ab9f23cd12e972bd339b0ce52cdd6ec3b75fbdc8398a15bac5d1ea90626e",
+    "flash-drawing-68.png": "a75bc1d3912b74b247af5ae68f24b907080363e926de792d02b055c46a02f5a1",
+    "header-body-2.png": "9260ae2d0410828e6ae8b7812ae06bd40a7d6d80d53164c893dca8ab0d71b823",
+    "header-land-1.png": "0eef62c914c99dc6f77a489779d844e3047f4d4bfc7a8f9cce828a23f75e9cd7",
+    "header-length-6.png": "acf23c2a32c4d48dd7a7f7e894f0c6e6d2864d3607027a4ade13e61844047e7f",
+    "hr-current-48.png": "b27006bcecc9d3daebbe3b921ceea8937a0e0751c48ad1763d1f2ffd9185e6c3",
+    "hr-current-49.png": "dd079cc290037a107aa213dd89f1487ee7bb7743608d9d240360492b049c01b0",
+    "ldo-package-44.png": "8d9ad28106ef647151b4c6ed516c0afadabee61216153d76dfa01a150e1c2d55",
+    "ldo-package-45.png": "4b8b478abb1a522b44324822e840bac343fa6ceebda338cf950d67d64f57a469",
+    "ldo-package-46.png": "79bc2f9fa76e56ab6f0a03afc2b48418e5ec765bfab46d521a66f11318101fb9",
+    "led-1.png": "b7b8559ef09f9b921fba9089b3ee19dcea9a0447ce2526c35198e4f88fcbab59",
+    "panasonic-tpf-1.png": "c74949636884b0de6186d0eef15329e32bba37de655a7491d3ed13530f511361",
+    "semco-10nf-1.png": "2af83c28c130000cbf3b4305c4e6de2fdb041c52235c784c214634650de12527",
+    "semco-470nf-1.png": "2d9e2e7dba67f62bbb4e7e1c0463b29dab062dc919c8f85d096766dc114d454b",
+    "semco-470pf-1.png": "67dc45c6a082fb1d35b616a8613b2051f01fba93d64e9abe9d80fc29f86dad21",
+    "semco-47uf-1.png": "6a6185c785f2d975cf125fbcdbeaf0df853113c2592a746dc91621a7db96cf48",
+    "semco-4u7-1.png": "4b71dc0168074780b56adac7547e55620203e2d5f165781760102b4156c1ba43",
+    "socket-drawing-1.png": "b12497f285821d17a4b785c12a601ef3a600408c601da213636eaa7dddf15d66",
+    "socket-drawing-2.png": "d7dc861c47689a2d8ff651994473697fa44bd18eb51b080ef56a8d38c9680496",
+    "socket-drawing-3.png": "bed6aaa20447dd2ca317c8b41bd63a16c17ed050d043ec64d7adf52122aa11e5",
+    "tps54618-package-41.png": "31bb363b72d93640cbf5f15568931ec05315bbbf6bb7d0e25d1af33a701a8ccc",
+    "tps54618-package-42.png": "bd28cee1a43a74d5f26154739aaf0a6dff08bc2b4bd1aea7bae542c011fc9d39",
+    "tps54618-package-43.png": "af829081f9c2bafdd04e42eb52822ba09abbacba0b6a39a39f61f7ab44462741",
+    "yageo-drawing-1.png": "335d60dd4fd6bb3a21b99552de3185c93ecd0f7a133aa67eb6fa63ea37f3416e"
+  }
+}

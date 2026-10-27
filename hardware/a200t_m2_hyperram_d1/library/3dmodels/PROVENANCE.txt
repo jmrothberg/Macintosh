@@ -1,0 +1,2 @@
+Standard STEP models copied from KiCad packages3D library installed on this computer or the existing local KiCad cache. KiCad library license: CC-BY-SA 4.0 with library exception. https://www.kicad.org/libraries/license/
+JMR/*.wrl: nominal dimensional visual envelopes created for this design from manufacturer package drawings. They do not qualify PCB land patterns.

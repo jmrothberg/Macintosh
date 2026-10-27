@@ -1,0 +1,30 @@
+{
+  "pass_all": false,
+  "checked_utc": "2026-10-27T12:46:05.415317+00:00",
+  "supplier": "JLCPCB",
+  "support_representative": "Kang Wei",
+  "stack": "JLC08081H-1080",
+  "required_finished_mating_edge_mm": [
+    0.72,
+    0.88
+  ],
+  "supplier_finished_thickness_mm": {
+    "nominal": 0.76,
+    "tolerance": 0.1
+  },
+  "supplier_guarantee": false,
+  "paid_preassembly_measurement_selection_available": false,
+  "evidence": [
+    "evidence/jlc-thickness-support-final.jpg",
+    "evidence/jlc-thickness-support.txt"
+  ],
+  "status": "JLCPCB explicitly declined the required thickness guarantee and inspection/selection service. Do not release for this manufacturing process.",
+  "supplier_scope": "JLCPCB only, explicitly directed by user on 2026-10-27; no alternate supplier contact authorized.",
+  "motherboard_socket": {
+    "reference": "U5",
+    "mpn": "2199230-4",
+    "manufacturer": "TE Connectivity",
+    "evidence": "board-reference/pcb/asic_carrier_m2_c3/manufacturing/assembly/BOM.csv",
+    "verification_limit": "Documented BOM, not physical inspection of fitted socket."
+  }
+}

@@ -1,0 +1,93 @@
+M2_A200T_64MB D1 — PRODUCTION INSTRUCTIONS — 2026-10-27
+
+FILES AND ORDER SETUP
+Use M2_A200T_64MB_D1_JLCPCB_FAB.zip as the single fabrication upload. It is
+ONE 70 x 80 mm assembly panel containing ONE 46 x 53 mm card. The panel
+BOM.csv / CPL.csv and orientation-audit.csv belong to this exact panel.
+Do not substitute the separate bare-card reference plots for the panel.
+KiCad 10.0.7 native files are included in the separate KICAD archive.
+No fabrication/assembly order or payment has been submitted.
+
+FABRICATION
+Eight layers, nominal finished thickness 0.80 mm, ENIG, green soldermask,
+white silkscreen. Mating-neck finished thickness acceptance: 0.80 +/-0.08 mm
+(0.72..0.88 mm); measure/select to this requirement. A general +/-0.10 mm
+thin-board tolerance alone does not guarantee the connector requirement.
+JLC08081H-1080 construction, outer Cu 0.035 mm, each inner Cu 0.0152 mm:
+F.Cu signal / In1.Cu GND / In2.Cu signal / In3.Cu FPGA core /
+In4.Cu 3V3 + separate HR_1V8 island / In5.Cu signal / In6.Cu GND / B.Cu signal.
+Dielectrics top to bottom: 0.0764 mm 1080 pp (Dk3.91), 0.075 core (Dk3.99),
+0.1088 mm 2116 pp (Dk4.16), 0.075 core (Dk3.99), 0.1088 mm 2116 pp,
+0.075 core, 0.0764 mm 1080 pp. Copper+dielectric sum 0.7566 mm.
+Native mask thickness is a nominal visualization allocation, not a
+requirement for an exact coating thickness. Preserve the specified stack.
+
+Resin-fill and copper-cap ALL 406 circuit vias (0.20/0.25 mm holes),
+including 12 intentional vias in solder lands: five in U2 exposed pad,
+six in C5/C122/C123 input pads, one in C45. No open via-in-pad holes.
+Tent ordinary vias per supplied mask. The eight 1.10 mm header PTH holes
+are NOT filled. The 27 panel NPTH holes are NOT filled. Card:414 total
+holes. Panel:441 total holes. No blind/buried/microvias are used.
+Minimum track/clearance 0.10/0.10 mm; minimum via 0.40/0.20 mm;
+hole-to-copper 0.25 mm; copper-to-profile 0.20 mm. Follow the supplied
+mask apertures 1:1. J1 unsoldered contacts have no paste, mask expansion
+0.02 mm and minimum mask web 0.10784 mm. Do not cover contact copper.
+Use the routed profile, 2 mm gaps, four 5 mm tabs with six mousebites each,
+and three 2 mm tooling holes. No V-cut, connector bevel or edge plating.
+Retain both-sided 1 mm copper / 3 mm mask fiducials. Perform 100% bare-board
+electrical test; supplied IPC-D356 netlist is in electrical-test.ipc.
+
+ASSEMBLY
+137 fitted components:135 SMT +2 through-hole headers. No DNP or optional
+omissions. Purchase the exact manufacturer part numbers in BOM.csv;
+unqualified distributor codes and substitutions are not authorized.
+Follow manufacturer moisture handling, baking and lead-free reflow limits.
+Support the thin board during both reflow passes; bottom passives first,
+top BGA/large parts second. Fit J2/J3 on TOP after SMT reflow. Trim their
+solder tails to <=0.6 mm below the PCB without damaging solder joints.
+Inspect per IPC-A-610 Class 2. X-ray U1/U6 BGA joints and U2 exposed pad;
+check solder bridging, voiding, component polarity and full population.
+Use the supplied paste shapes; U2 EP aperture is 1.51 x1.51 mm on a
+1.65 x1.65 mm copper pad (83.75% nominal area).
+
+CPL positions are millimetres from the panel lower-left drill/plot origin;
+X right, Y up. Both sides use UNMIRRORED XY; rotations are counterclockwise.
+J2/J3 coordinates are BODY centroids, not pin-1 anchors. Bottom assembly
+SVG/PNG drawings are mirrored for direct underside viewing only; do not
+mirror CPL data. Resolve each assembler library's zero rotation using
+orientation-audit.csv and actual physical pin-one/polarity, not a package
+name or generic 3D model. U1 A1 is card(0.5,35.5). U6 has NO A1 ball:
+missing A1 site is card(32,23); A2 ball is card(33,23). C84/C85 positive
+stripes face card +X. J2/J3 square pad is pin1. LEDs' marked end is cathode.
+Coordinates in this paragraph are native CARD X right / Y down.
+
+After assembly, support the board and cut all four tabs; finish tabs flush
+without stressing BGA joints or touching adjacent copper. No tab lies on
+the contact edge. Clean and inspect the contacts. Mount with tape as used
+for the working FPGA card. There is no FPGA retention screw/hole; the
+motherboard ASIC retention post is not part of this mounting scheme.
+
+POWER / FIRST ARTICLE
+Use the existing two-wire 3.3 V feed: J2 pin1=3V3, pin2=GND. Do not apply
+5 V. J1 uses the custom working C3/D4 pinout, not a standard host pinout;
+no card supply net is connected to J1. J3 is 3.3 V JTAG (1=3V3 sense,
+2=GND,3=TCK,4=TMS,5=TDI,6=TDO). Do not back-power through the programmer.
+First bench startup: current-limited 3.3 V, check for shorts and polarity,
+then verify 1.0 V core /1.8 V AUX /separate 1.8 V memory, power-good and
+PROGRAM_B timing before configuration. Scope ripple/startup/load steps;
+verify flash/JTAG, all motherboard signals and temperatures under load.
+C3 has a shared 2 A 3.3 V regulator and shared 1.1 A 5 V PTC input budget.
+The card's 6 A-rated core converter does NOT increase motherboard power.
+Validate the intended bitstream's power and cooling within that budget.
+Check final underside clearance/header-tail clearance in the real socket.
+
+U6 S80KS5122GABHI020 is 512 Mbit=64 MiB. Initialize BOTH 256 Mbit dies and
+split bursts at the 32 MiB boundary; test the entire 64 MiB including that
+boundary. Begin HyperRAM bring-up at 50 MHz. Supplied XDC is a checked
+board pin/bank map, not a completed controller/PHY implementation or timing
+closure. Adapt the FPGA design and PHY/constraints to XC7A200T; an A100T
+bitstream cannot be reused. No functional bitstream is included. U5 is
+128 Mbit configuration flash; A200T configuration is 77,845,216 bits.
+Hardware operation, complete PHY STA and operation at 200 MHz have not
+been qualified. Manufacture as first articles, then record these bench
+results before committing to volume production.

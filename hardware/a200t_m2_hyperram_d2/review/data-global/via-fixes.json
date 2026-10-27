@@ -1,0 +1,119 @@
+[
+  {
+    "net": "HR_DQ6",
+    "from_mm": [
+      33.0656,
+      26.5104
+    ],
+    "to_mm": [
+      33.135600000000004,
+      26.5104
+    ],
+    "errors_before": 54,
+    "errors_after": 44
+  },
+  {
+    "net": "HR_DQ7",
+    "from_mm": [
+      32.4131,
+      27.4584
+    ],
+    "to_mm": [
+      32.4331,
+      27.4384
+    ],
+    "errors_before": 44,
+    "errors_after": 38
+  },
+  {
+    "net": "HR_DQ7",
+    "from_mm": [
+      19.9521,
+      22.8971
+    ],
+    "to_mm": [
+      19.982100000000003,
+      22.937099999999997
+    ],
+    "errors_before": 38,
+    "errors_after": 33
+  },
+  {
+    "net": "HR_DQ5",
+    "from_mm": [
+      23.9208,
+      26.2776
+    ],
+    "to_mm": [
+      24.0308,
+      26.3276
+    ],
+    "errors_before": 33,
+    "errors_after": 29
+  },
+  {
+    "net": "HR_DQ1",
+    "from_mm": [
+      33.0875,
+      25.5024
+    ],
+    "to_mm": [
+      33.0875,
+      25.5224
+    ],
+    "errors_before": 29,
+    "errors_after": 27
+  },
+  {
+    "net": "HR_DQ0",
+    "from_mm": [
+      32.9063,
+      28.793
+    ],
+    "to_mm": [
+      32.926300000000005,
+      28.813
+    ],
+    "errors_before": 27,
+    "errors_after": 25
+  },
+  {
+    "net": "HR_DQ5",
+    "from_mm": [
+      33.7403,
+      27.4213
+    ],
+    "to_mm": [
+      33.7703,
+      27.461299999999998
+    ],
+    "errors_before": 25,
+    "errors_after": 23
+  },
+  {
+    "net": "HR_DQ0",
+    "from_mm": [
+      25.152,
+      28.6554
+    ],
+    "to_mm": [
+      25.202,
+      28.6654
+    ],
+    "errors_before": 23,
+    "errors_after": 22
+  },
+  {
+    "net": "HR_DQ3",
+    "from_mm": [
+      24.7415,
+      25.0258
+    ],
+    "to_mm": [
+      24.7415,
+      25.0758
+    ],
+    "errors_before": 22,
+    "errors_after": 21
+  }
+]

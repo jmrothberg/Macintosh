@@ -1,0 +1,20 @@
+{
+  "source": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/review/memory-direct-trial.kicad_pcb",
+  "destination": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/review/full-neck-trial.kicad_pcb",
+  "copper_items": 897,
+  "shortest_path_nets": [
+    "HR_CK_N",
+    "HR_CK_N_SRC",
+    "HR_CK_P",
+    "HR_CK_P_SRC",
+    "HR_DQ0",
+    "HR_DQ1",
+    "HR_DQ2",
+    "HR_DQ3",
+    "HR_DQ4",
+    "HR_DQ5",
+    "HR_DQ6",
+    "HR_DQ7",
+    "HR_RWDS"
+  ]
+}

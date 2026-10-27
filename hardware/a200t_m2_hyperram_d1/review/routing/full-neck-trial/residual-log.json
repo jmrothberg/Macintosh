@@ -1,0 +1,17 @@
+[
+  {
+    "net": "FPGA_3V3",
+    "accepted": false,
+    "errors": []
+  },
+  {
+    "net": "FPGA_3V3",
+    "accepted": false,
+    "errors": []
+  },
+  {
+    "net": "GPIO_IN0",
+    "accepted": true,
+    "remaining": 17
+  }
+]

@@ -1,0 +1,12 @@
+[
+  {
+    "net": "GND",
+    "accepted": true,
+    "remaining": 1
+  },
+  {
+    "net": "PROGRAM_B",
+    "accepted": true,
+    "remaining": 0
+  }
+]

@@ -1,0 +1,78 @@
+{
+  "parser": "Gerbonara 1.6.3, independent of KiCad",
+  "native_board_sha256": "c1e00a902610a623779146004d98c38132e455fdcb806766255a90a4419a5c11",
+  "checks": {
+    "tracks": 7959,
+    "via_layer_flashes": 3248,
+    "zone_area_layers": 8,
+    "drills": 441,
+    "profile_elements": 175,
+    "panel_fiducial_apertures": 12
+  },
+  "excellon_coordinate_grid_mm": 0.001,
+  "max_drill_coordinate_rounding_mm": 0.0005000000000023874,
+  "errors": [],
+  "pass_all": true,
+  "files": {
+    "F.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-F_Cu.gtl",
+      "sha256": "e30b1816e93376e088921008c6d2a831205dbb0dcd9f7480c816e6f111466182"
+    },
+    "In1.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-In1_Cu.g1",
+      "sha256": "7104a85a3cf37daf800764c1543aec6e9d7edc667e2ed15b91111ee8865fd666"
+    },
+    "In2.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-In2_Cu.g2",
+      "sha256": "81967d70405ba1545cfdc2e5269abed8ee707cf7243fe9c0cc7ffef8ab20d192"
+    },
+    "In3.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-In3_Cu.g3",
+      "sha256": "bf3e42d764be116ec67aeba810ac3160ad06b0aa68b6f18bcff2af39c6af5fd6"
+    },
+    "In4.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-In4_Cu.g4",
+      "sha256": "3438d3d895e09abd911ea6972754c41053923a7d50857f2aad7efd4c5fb9f827"
+    },
+    "In5.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-In5_Cu.g5",
+      "sha256": "dbe59ceec214a355f52652af1123e59ba16b1d22e6ddf0d4299c045ea3f9036f"
+    },
+    "In6.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-In6_Cu.g6",
+      "sha256": "ca428e21c1ebd32d6dcb97811e1e75c022e9876491302cff533dc75d6eb43eb2"
+    },
+    "B.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-B_Cu.gbl",
+      "sha256": "a2ac99e4d1e2f126e29f67f9f94a9115c963705beb9a81dad2928c1577b33644"
+    },
+    "M2_A200T_64MB_D1_panel-NPTH.drl": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-NPTH.drl",
+      "sha256": "4c445d51e4ce9968df0751c05fc01e6b438c02ac79b5722b4f00b1c61756bf14"
+    },
+    "M2_A200T_64MB_D1_panel-PTH.drl": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-PTH.drl",
+      "sha256": "14294e420d2ee96cefea67e9a737ce8502a80ddb8b01e88cc4c67d1accd7f818"
+    },
+    "Edge.Cuts": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-Edge_Cuts.gm1",
+      "sha256": "a1a98fd1b285b393d0796d66ae98fd79e54ca320090c9c4723549e921d983b7e"
+    },
+    "F.Mask": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-F_Mask.gts",
+      "sha256": "02db38f876ef24b19a4a91567dc96b6e0f0d498e1b28b565d43cf1095d44fba2"
+    },
+    "B.Mask": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-B_Mask.gbs",
+      "sha256": "ccceaa253a86e0a57b6dffc9014e42e42ad4cf9ad8b34eb518ed06b2f40b5132"
+    },
+    "F.Paste": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-F_Paste.gtp",
+      "sha256": "db80abe7304280c2664ca90c61ae854480e1f1c4939ccc00f6084cd6aadd2c10"
+    },
+    "B.Paste": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d1/manufacturing/panel/gerbers/M2_A200T_64MB_D1_panel-B_Paste.gbp",
+      "sha256": "ffdf4fa8ec7cf57d46bd43ed32165c92d768cdcb3d5179e27fc9f99de4995688"
+    }
+  }
+}

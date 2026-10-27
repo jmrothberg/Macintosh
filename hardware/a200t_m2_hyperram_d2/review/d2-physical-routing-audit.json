@@ -1,0 +1,25 @@
+{
+  "pass_all": false,
+  "board_sha256": "006327c8b73208eaf75c580cc9fdddf37f8dd954c1d9d9317937ba5668e0f2c7",
+  "native_drc_violations": 0,
+  "unconnected": 0,
+  "DQ_to_RWDS_equivalent_outer_mm": {
+    "HR_DQ0": 5.501116131708919,
+    "HR_DQ1": 4.138322154034007,
+    "HR_DQ2": 1.1396984139564772,
+    "HR_DQ3": 0.6030296583550445,
+    "HR_DQ4": 4.518647616398461,
+    "HR_DQ5": 1.2397172261312939,
+    "HR_DQ6": 1.2396410232617754,
+    "HR_DQ7": 5.443903266184744
+  },
+  "target_mm": 1.27,
+  "clock_pair_equivalent_mismatch_mm": 0.028957094076297096,
+  "max_DQ_RWDS_estimated_delay_difference_ps": 31.72968089920532,
+  "remaining": [
+    "DQ0/DQ1/DQ4/DQ7 exceed 1.27 mm matching target",
+    "Return-plane discontinuities and layer transitions require final qualification; see return-plane-screen.json",
+    "Clock uncoupled sections, fanouts and control-width exceptions require final impedance qualification"
+  ],
+  "limits": "Propagation estimate only. No package delay or analog SI. Existing DRC rules unchanged; alternate front routing trial rejected and not promoted."
+}

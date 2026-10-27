@@ -144,7 +144,7 @@ The small U3 keyboard image is a different chip. Rebuild it, before the Artix fi
 - **`rtl/`** and **`sim/`** — the circuit, and the PC program that sends that screen to the browser while `./run_gui.sh` stays open.
 - **`scripts/`** and **`tests/`** — the copy-to-SD tool and the checks. Each folder has a README that says what the files are.
 - **`disks/`** — the floppy images shared by the FPGA and the browser. A file is the game’s name, plus `BOOT` when that game must start the Mac, or `2` for the second disk of a set. **`DISK_512K/`** — extra images for the browser only. The FPGA card does not get that folder. **`roms/`** — the Macintosh ROM. **`downloads/`** — the original archives those were built from.
-- **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, and the programming steps.
+- **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, the programming steps, and the unreleased A200T M.2 card with 64 MB of HyperRAM. The current drawing is [hardware/a200t_m2_hyperram_d2](hardware/a200t_m2_hyperram_d2/README.txt). It is not ready to order. D1 is the earlier pass.
 - **`constraints/`** — which pin is which wire.
 - **`build/`** — leftover output from compiles and tests. Ignore it.
 - **`board-reference/pcb/`** — the C3 motherboard and the D4 M.2 card, with the files a factory needs. See [board-reference/pcb/README.md](board-reference/pcb/README.md).

@@ -1,0 +1,66 @@
+{
+  "reason": "Use spare powered 3.3 V bank-16 outer-edge pins and direct left-wing escapes; connector and memory pinouts unchanged.",
+  "changes": [
+    {
+      "net": "GPIO_OUT3",
+      "old_ball": "Y1",
+      "new_ball": "A13",
+      "bank": 16,
+      "escape_via_mm": [
+        -0.25,
+        23.3
+      ]
+    },
+    {
+      "net": "AUD_PWM",
+      "old_ball": "Y3",
+      "new_ball": "A14",
+      "bank": 16,
+      "escape_via_mm": [
+        -2.0,
+        23.1
+      ]
+    },
+    {
+      "net": "STAT1",
+      "old_ball": "AB5",
+      "new_ball": "A15",
+      "bank": 16,
+      "escape_via_mm": [
+        -0.25,
+        21.1
+      ]
+    },
+    {
+      "net": "UART_RX",
+      "old_ball": "Y4",
+      "new_ball": "A16",
+      "bank": 16,
+      "escape_via_mm": [
+        -0.5,
+        20.5
+      ]
+    },
+    {
+      "net": "UART_TX",
+      "old_ball": "W4",
+      "new_ball": "A18",
+      "bank": 16,
+      "escape_via_mm": [
+        -0.25,
+        18.1
+      ]
+    },
+    {
+      "net": "SD_SCK",
+      "old_ball": "U5",
+      "new_ball": "A19",
+      "bank": 16,
+      "escape_via_mm": [
+        -0.25,
+        17.5
+      ]
+    }
+  ],
+  "reopened_nets": []
+}

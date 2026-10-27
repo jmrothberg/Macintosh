@@ -1,0 +1,47 @@
+{
+  "pass_protocol": true,
+  "checks": 355,
+  "transactions": 101,
+  "clock_MHz": 50,
+  "data_rate_MT_s": 100,
+  "max_CS_low_ns": 659.5,
+  "independent_master_setup_checks": 3959,
+  "independent_master_hold_checks": 1406,
+  "stock_model_negative_control_rejected": true,
+  "invalid_setup_negative_control_rejected": true,
+  "source": "Infineon September 2026 vendor model, local one-line HiAddrBit 36->37 correction per datasheet Table5; original retained",
+  "vendor_issue_source": "https://community.infineon.com/t5/Hyper-RAM/S80KS5122-Verilog-Model-Bug/td-p/1255175",
+  "fixture": "Manufacturer behavioral bus master adapted for complete die address, differential clock, byte masks, 2 ns read sampling; not FPGA controller RTL",
+  "coverage": [
+    "Both die IDs",
+    "Broadcast differential-clock configuration and readback on both dies",
+    "Default double latency readback",
+    "Distinct non-aliasing writes/reads in ten regions across both dies including first and last words",
+    "Complementary patterns",
+    "Independent upper/lower byte masks on both dies",
+    "CS low maximum and recovery limits",
+    "Master DQ setup/hold monitors",
+    "Walking-one test of all 25 word-address bits, with distinct writes before reads to expose aliasing"
+  ],
+  "limitations": [
+    "XSim does not support vendor $skew check",
+    "No full 64 MiB exhaustive memory sweep",
+    "No physical analog ringing or power simulation",
+    "No complete synthesizable A200T memory controller supplied",
+    "No board hardware tested"
+  ],
+  "files_sha256": {
+    "verification/hbram_ctrl_a200t_fixture.v": "338cc5829a227d9bc7130d7e297cd5ca929ace54a9434a24851c7603ce7d8bb5",
+    "verification/check_io50_probe.tcl": "0c3c27d29beea148b53f26a259e1f92ec8ae576dd19d58c07c68bd8180aea107",
+    "verification/a200t_ram50_tb.sv": "a1976f1365d96e86590ad90781dc295f7404df73bdc97a012e3d08a2aab04293",
+    "verification/check_ram50.tcl": "5efdf540423b264c423cd77abdcb5d7891d7db3c7d484ad2f2c1e261d3b3ba15",
+    "verification/s80ks5122_address37.v": "06de28f71fac291d1bf2405a0528aa9d010c6a63d6f881dee6a0baaafc00993d",
+    "verification/model-source.json": "dc26944aab2509509a6c914c504b65c43ce2bbcd096995234f08c4c1b4839e00",
+    "verification/a200t_io50_probe.v": "82add02109ea0abd4d5406e23e07c5b93cbb5cac05836569b2286d22c21b44ac",
+    "verification/a200t_io50_probe.xdc": "7b13530f5005e84e9e1576ff04f318d12b7db4a4dfa35b41370e6f7950519d82",
+    "review/ram50-parameter37-console.log": "4d8153ac997f987b0ec0884448f2b78d9348b69d7b7af08c3cc7cb6c89a0cb67",
+    "review/ram50-badsetup-console.log": "52faa5bd90c67279137ba06fb516f801fc305d9c555917f7861c47f3c10f1a18",
+    "review/ram50-stock-console.log": "c0548eace0e2f3671591aaf38257ce3f5257811cd3241c1fe664ba7c2ad43012"
+  },
+  "stock_model_negative_control_failures": 325
+}

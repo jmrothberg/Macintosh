@@ -1,0 +1,142 @@
+[
+  {
+    "net": "FPGA_3V3",
+    "accepted": false,
+    "errors": []
+  },
+  {
+    "net": "GPIO_OUT3",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT3 expanded 51985568 visited [(0, [-4.725, -8.7125], [40.725, 43.7125]), (6, [-4.725, -8.7125], [40.725, 43.7125]), (12, [-4.725, -8.7125], [40.725, 43.7125]), (2, [-4.725, -8.7125], [40.725, 43.7125])]\n"
+  },
+  {
+    "net": "AUD_PWM",
+    "accepted": false,
+    "result": "NO PATH AUD_PWM expanded 58024560 visited [(0, [-4.725, -8.7125], [40.725, 43.7125]), (6, [-4.725, -8.7125], [40.725, 43.7125]), (12, [-4.725, -8.7125], [40.725, 43.7125]), (2, [-4.725, -8.7125], [40.725, 43.7125])]\n"
+  },
+  {
+    "net": "STAT1",
+    "accepted": false,
+    "result": "NO PATH STAT1 expanded 93666727 visited [(0, [-4.725, 6.8], [40.725, 43.7125]), (6, [-4.725, 7.1375], [40.725, 43.7125]), (12, [-4.725, 6.7375], [40.725, 43.7125]), (2, [-4.725, 6.725], [40.725, 43.7125])]\n"
+  },
+  {
+    "net": "UART_RX",
+    "accepted": false,
+    "errors": [
+      {
+        "description": "Clearance violation ( clearance 0.1000 mm; actual 0.0976 mm)",
+        "items": [
+          {
+            "description": "Track [SYS_CLK] on F.Cu, length 4.2983 mm",
+            "pos": {
+              "x": 12.6,
+              "y": 38.5
+            },
+            "uuid": "4c256ef0-d459-4d8e-acd4-4b9cb2aa167f"
+          },
+          {
+            "description": "Track [UART_RX] on F.Cu, length 0.0177 mm",
+            "pos": {
+              "x": 12.8,
+              "y": 38.55
+            },
+            "uuid": "973cfda1-f62d-40a8-9e15-83468b7ad073"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      }
+    ]
+  },
+  {
+    "net": "UART_TX",
+    "accepted": false,
+    "errors": [
+      {
+        "description": "Clearance violation ( clearance 0.1000 mm; actual 0.0976 mm)",
+        "items": [
+          {
+            "description": "Track [SYS_CLK] on F.Cu, length 4.2983 mm",
+            "pos": {
+              "x": 12.6,
+              "y": 38.5
+            },
+            "uuid": "4c256ef0-d459-4d8e-acd4-4b9cb2aa167f"
+          },
+          {
+            "description": "Track [UART_TX] on F.Cu, length 0.0250 mm",
+            "pos": {
+              "x": 12.7875,
+              "y": 38.5625
+            },
+            "uuid": "651fcb12-8afa-43e2-8c21-768fb09a5c96"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      }
+    ]
+  },
+  {
+    "net": "SD_SCK",
+    "accepted": false,
+    "errors": [
+      {
+        "description": "Clearance violation ( clearance 0.1000 mm; actual 0.0976 mm)",
+        "items": [
+          {
+            "description": "Track [SD_SCK] on F.Cu, length 0.0177 mm",
+            "pos": {
+              "x": 12.8,
+              "y": 38.55
+            },
+            "uuid": "44e2022e-31cf-49b1-b811-bb453901a044"
+          },
+          {
+            "description": "Track [SYS_CLK] on F.Cu, length 4.2983 mm",
+            "pos": {
+              "x": 12.6,
+              "y": 38.5
+            },
+            "uuid": "4c256ef0-d459-4d8e-acd4-4b9cb2aa167f"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      },
+      {
+        "description": "Clearance violation ( clearance 0.1000 mm; actual 0.0976 mm)",
+        "items": [
+          {
+            "description": "Track [SD_SCK] on F.Cu, length 0.0250 mm",
+            "pos": {
+              "x": 12.7875,
+              "y": 38.5625
+            },
+            "uuid": "3f83fe3a-8bcf-49e6-88f3-1b5c3f622cd3"
+          },
+          {
+            "description": "Track [SYS_CLK] on F.Cu, length 4.2983 mm",
+            "pos": {
+              "x": 12.6,
+              "y": 38.5
+            },
+            "uuid": "4c256ef0-d459-4d8e-acd4-4b9cb2aa167f"
+          }
+        ],
+        "severity": "error",
+        "type": "clearance"
+      }
+    ]
+  },
+  {
+    "net": "VGA_R0",
+    "accepted": false,
+    "result": "NO PATH VGA_R0 expanded 93666727 visited [(0, [-4.725, 5.1625], [40.725, 43.7125]), (6, [-4.725, 5.1625], [40.725, 43.7125]), (12, [-4.725, 4.7625], [40.725, 43.7125]), (2, [-4.725, 5.1625], [40.725, 43.7125])]\n"
+  },
+  {
+    "net": "VGA_VSYNC",
+    "accepted": true,
+    "remaining": 8
+  }
+]

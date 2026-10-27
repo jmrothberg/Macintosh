@@ -1,0 +1,74 @@
+[
+  {
+    "net": "HR_DQ2",
+    "via_uuid": "ad6bcfb7-ffe2-4164-ac9b-da6ecc311d41",
+    "xy": [
+      26.5,
+      23.0
+    ]
+  },
+  {
+    "net": "HR_RWDS",
+    "via_uuid": "96f79582-7933-4f77-b505-dd0e24616b51",
+    "xy": [
+      26.5,
+      23.8
+    ]
+  },
+  {
+    "net": "HR_DQ4",
+    "via_uuid": "a29d5663-841e-47d0-99f6-acebefcbb871",
+    "xy": [
+      26.5,
+      24.6
+    ]
+  },
+  {
+    "net": "HR_DQ3",
+    "via_uuid": "0e0ffd31-98aa-4498-ba80-d22dab87eb0a",
+    "xy": [
+      26.5,
+      25.4
+    ]
+  },
+  {
+    "net": "HR_DQ0",
+    "via_uuid": "11532e66-a0be-493f-a45d-b92180aebd19",
+    "xy": [
+      26.5,
+      26.2
+    ]
+  },
+  {
+    "net": "HR_DQ1",
+    "via_uuid": "8cc8af66-7086-46b1-85ce-e274eac96e1f",
+    "xy": [
+      30,
+      26
+    ]
+  },
+  {
+    "net": "HR_DQ5",
+    "via_uuid": "f9543879-8936-42f5-9f75-9eadbc28062d",
+    "xy": [
+      26.5,
+      27.8
+    ]
+  },
+  {
+    "net": "HR_DQ6",
+    "via_uuid": "3e5e354d-d7ef-483e-abff-22e530edefac",
+    "xy": [
+      26.5,
+      28.6
+    ]
+  },
+  {
+    "net": "HR_DQ7",
+    "via_uuid": "85eea369-f728-4435-89a1-5d554cb51a59",
+    "xy": [
+      26.5,
+      29.4
+    ]
+  }
+]

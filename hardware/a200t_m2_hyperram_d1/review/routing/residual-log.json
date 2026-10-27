@@ -1,0 +1,252 @@
+[
+  {
+    "net": "RESET_N",
+    "accepted": true,
+    "remaining": 43
+  },
+  {
+    "net": "RESET_N",
+    "accepted": true,
+    "remaining": 42
+  },
+  {
+    "net": "GPIO_IN0",
+    "accepted": true,
+    "remaining": 41
+  },
+  {
+    "net": "GPIO_IN1",
+    "accepted": true,
+    "remaining": 40
+  },
+  {
+    "net": "GPIO_IN3",
+    "accepted": true,
+    "remaining": 39
+  },
+  {
+    "net": "DIV_SEL0",
+    "accepted": true,
+    "remaining": 38
+  },
+  {
+    "net": "GPIO_OUT7",
+    "accepted": true,
+    "remaining": 37
+  },
+  {
+    "net": "DIV_SEL1",
+    "accepted": true,
+    "remaining": 36
+  },
+  {
+    "net": "GPIO_OUT6",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT6 expanded 11406205 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "GPIO_IN2",
+    "accepted": true,
+    "remaining": 35
+  },
+  {
+    "net": "GPIO_OUT5",
+    "accepted": true,
+    "remaining": 34
+  },
+  {
+    "net": "GPIO_OUT4",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT4 expanded 11294819 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "GPIO_OUT3",
+    "accepted": true,
+    "remaining": 33
+  },
+  {
+    "net": "GPIO_OUT2",
+    "accepted": true,
+    "remaining": 32
+  },
+  {
+    "net": "GPIO_OUT1",
+    "accepted": true,
+    "remaining": 31
+  },
+  {
+    "net": "GPIO_OUT0",
+    "accepted": true,
+    "remaining": 30
+  },
+  {
+    "net": "I2C_SDA",
+    "accepted": true,
+    "remaining": 29
+  },
+  {
+    "net": "I2C_SCL",
+    "accepted": true,
+    "remaining": 28
+  },
+  {
+    "net": "AUD_SD",
+    "accepted": true,
+    "remaining": 27
+  },
+  {
+    "net": "SYS_CLK",
+    "accepted": true,
+    "remaining": 26
+  },
+  {
+    "net": "AUD_PWM",
+    "accepted": true,
+    "remaining": 25
+  },
+  {
+    "net": "STAT2",
+    "accepted": false,
+    "result": "NO PATH STAT2 expanded 23428567 visited [(0, [-4.675, -2.6], [40.675, 43.65]), (6, [-4.675, -2.625], [40.675, 43.65]), (12, [-4.675, -3.025], [40.675, 43.65]), (2, [-4.675, -2.775], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "STAT1",
+    "accepted": true,
+    "remaining": 24
+  },
+  {
+    "net": "GPIO_OUT4",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT4 expanded 11351611 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "UART_RX",
+    "accepted": true,
+    "remaining": 23
+  },
+  {
+    "net": "STAT2",
+    "accepted": false,
+    "result": "NO PATH STAT2 expanded 15012177 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "STAT0",
+    "accepted": false,
+    "result": "NO PATH STAT0 expanded 20927674 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "UART_TX",
+    "accepted": true,
+    "remaining": 22
+  },
+  {
+    "net": "STAT0",
+    "accepted": false,
+    "result": "NO PATH STAT0 expanded 16585012 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "VGA_R3",
+    "accepted": true,
+    "remaining": 21
+  },
+  {
+    "net": "SD_CS_N",
+    "accepted": false,
+    "result": "NO PATH SD_CS_N expanded 15297 visited [(0, [14.975, 31.975], [16.525, 33.525]), (6, [15.375, 32.775], [16.6, 33.225]), (12, [15.375, 32.775], [16.6, 33.225]), (2, [13.85, 31.775], [16.625, 34.6])]\n"
+  },
+  {
+    "net": "VGA_R2",
+    "accepted": false,
+    "result": "NO PATH VGA_R2 expanded 5295 visited [(0, [14.975, 30.975], [16.525, 32.525]), (6, [15.375, 31.775], [16.6, 32.225]), (12, [15.375, 31.775], [16.6, 32.225]), (2, [15.7, 31.75], [16.2, 32.25])]\n"
+  },
+  {
+    "net": "SD_SCK",
+    "accepted": true,
+    "remaining": 20
+  },
+  {
+    "net": "VGA_R1",
+    "accepted": true,
+    "remaining": 19
+  },
+  {
+    "net": "SD_CS_N",
+    "accepted": false,
+    "result": "NO PATH SD_CS_N expanded 15297 visited [(0, [14.975, 31.975], [16.525, 33.525]), (6, [15.375, 32.775], [16.6, 33.225]), (12, [15.375, 32.775], [16.6, 33.225]), (2, [13.85, 31.775], [16.625, 34.6])]\n"
+  },
+  {
+    "net": "VGA_R2",
+    "accepted": false,
+    "result": "NO PATH VGA_R2 expanded 5295 visited [(0, [14.975, 30.975], [16.525, 32.525]), (6, [15.375, 31.775], [16.6, 32.225]), (12, [15.375, 31.775], [16.6, 32.225]), (2, [15.7, 31.75], [16.2, 32.25])]\n"
+  },
+  {
+    "net": "SD_MOSI",
+    "accepted": false,
+    "result": "NO PATH SD_MOSI expanded 23428567 visited [(0, [2.15, 29.775], [19.525, 38.35]), (6, [1.8, 28.775], [20.525, 43.65]), (12, [2.675, 27.7], [20.275, 43.175]), (2, [2.675, 27.7], [20.525, 38.35])]\n"
+  },
+  {
+    "net": "VGA_R0",
+    "accepted": true,
+    "remaining": 18
+  },
+  {
+    "net": "SD_MISO",
+    "accepted": true,
+    "remaining": 17
+  },
+  {
+    "net": "VGA_G3",
+    "accepted": false,
+    "result": "NO PATH VGA_G3 expanded 15671 visited [(0, [13.975, 29.975], [15.525, 31.525]), (6, [12.325, 30.775], [15.65, 32.35]), (12, [14.7, 30.775], [15.6, 31.275]), (2, [14.35, 30.775], [15.2, 31.25])]\n"
+  },
+  {
+    "net": "VGA_HSYNC",
+    "accepted": false,
+    "result": "NO PATH VGA_HSYNC expanded 5133 visited [(0, [14.975, 29.975], [16.525, 31.525]), (6, [15.325, 30.775], [16.65, 31.4]), (12, [15.375, 30.775], [16.6, 31.225]), (2, [15.7, 30.75], [16.15, 31.225])]\n"
+  },
+  {
+    "net": "VGA_G2",
+    "accepted": true,
+    "remaining": 16
+  },
+  {
+    "net": "SD_MOSI",
+    "accepted": false,
+    "result": "NO PATH SD_MOSI expanded 14479776 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "VGA_VSYNC",
+    "accepted": true,
+    "remaining": 15
+  },
+  {
+    "net": "VGA_G1",
+    "accepted": true,
+    "remaining": 14
+  },
+  {
+    "net": "VGA_B0",
+    "accepted": false,
+    "result": "NO PATH VGA_B0 expanded 21755671 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "VGA_G0",
+    "accepted": false,
+    "result": "NO PATH VGA_G0 expanded 22643009 visited [(0, [-4.675, -8.65], [40.675, 43.65]), (6, [-4.675, -8.65], [40.675, 43.65]), (12, [-4.675, -8.65], [40.675, 43.65]), (2, [-4.675, -8.65], [40.675, 43.65])]\n"
+  },
+  {
+    "net": "VGA_B1",
+    "accepted": true,
+    "remaining": 13
+  },
+  {
+    "net": "VGA_B3",
+    "accepted": true,
+    "remaining": 12
+  },
+  {
+    "net": "VGA_B2",
+    "accepted": true,
+    "remaining": 11
+  }
+]

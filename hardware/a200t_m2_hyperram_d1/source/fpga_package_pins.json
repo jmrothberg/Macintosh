@@ -1,0 +1,2906 @@
+[
+  {
+    "ball": "Y17",
+    "name": "IO_0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y16",
+    "name": "IO_L1P_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA16",
+    "name": "IO_L1N_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB16",
+    "name": "IO_L2P_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB17",
+    "name": "IO_L2N_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA13",
+    "name": "IO_L3P_T0_DQS_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB13",
+    "name": "IO_L3N_T0_DQS_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA15",
+    "name": "IO_L4P_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB15",
+    "name": "IO_L4N_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y13",
+    "name": "IO_L5P_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA14",
+    "name": "IO_L5N_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W14",
+    "name": "IO_L6P_T0_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y14",
+    "name": "IO_L6N_T0_VREF_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB11",
+    "name": "IO_L7P_T1_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB12",
+    "name": "IO_L7N_T1_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA9",
+    "name": "IO_L8P_T1_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB10",
+    "name": "IO_L8N_T1_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA10",
+    "name": "IO_L9P_T1_DQS_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA11",
+    "name": "IO_L9N_T1_DQS_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V10",
+    "name": "IO_L10P_T1_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W10",
+    "name": "IO_L10N_T1_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y11",
+    "name": "IO_L11P_T1_SRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y12",
+    "name": "IO_L11N_T1_SRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W11",
+    "name": "IO_L12P_T1_MRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W12",
+    "name": "IO_L12N_T1_MRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V13",
+    "name": "IO_L13P_T2_MRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V14",
+    "name": "IO_L13N_T2_MRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "U15",
+    "name": "IO_L14P_T2_SRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V15",
+    "name": "IO_L14N_T2_SRCC_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "T14",
+    "name": "IO_L15P_T2_DQS_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "T15",
+    "name": "IO_L15N_T2_DQS_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W15",
+    "name": "IO_L16P_T2_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W16",
+    "name": "IO_L16N_T2_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "T16",
+    "name": "IO_L17P_T2_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "U16",
+    "name": "IO_L17N_T2_13",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA17",
+    "name": "VCCO_13",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "AB14",
+    "name": "VCCO_13",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "V16",
+    "name": "VCCO_13",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "W13",
+    "name": "VCCO_13",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "Y10",
+    "name": "VCCO_13",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "M14",
+    "name": "VCCO_14",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "P18",
+    "name": "VCCO_14",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "R15",
+    "name": "VCCO_14",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "T22",
+    "name": "VCCO_14",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "U19",
+    "name": "VCCO_14",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "Y20",
+    "name": "VCCO_14",
+    "type": "power_in",
+    "unit": 1
+  },
+  {
+    "ball": "P20",
+    "name": "IO_0_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "P22",
+    "name": "IO_L1P_T0_D00_MOSI_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "R22",
+    "name": "IO_L1N_T0_D01_DIN_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "P21",
+    "name": "IO_L2P_T0_D02_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "R21",
+    "name": "IO_L2N_T0_D03_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "U22",
+    "name": "IO_L3P_T0_DQS_PUDC_B_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V22",
+    "name": "IO_L3N_T0_DQS_EMCCLK_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "T21",
+    "name": "IO_L4P_T0_D04_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "U21",
+    "name": "IO_L4N_T0_D05_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "P19",
+    "name": "IO_L5P_T0_D06_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "R19",
+    "name": "IO_L5N_T0_D07_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "T19",
+    "name": "IO_L6P_T0_FCS_B_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "T20",
+    "name": "IO_L6N_T0_D08_VREF_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W21",
+    "name": "IO_L7P_T1_D09_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W22",
+    "name": "IO_L7N_T1_D10_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA20",
+    "name": "IO_L8P_T1_D11_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA21",
+    "name": "IO_L8N_T1_D12_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y21",
+    "name": "IO_L9P_T1_DQS_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y22",
+    "name": "IO_L9N_T1_DQS_D13_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB21",
+    "name": "IO_L10P_T1_D14_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB22",
+    "name": "IO_L10N_T1_D15_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "U20",
+    "name": "IO_L11P_T1_SRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V20",
+    "name": "IO_L11N_T1_SRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W19",
+    "name": "IO_L12P_T1_MRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W20",
+    "name": "IO_L12N_T1_MRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y18",
+    "name": "IO_L13P_T2_MRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "Y19",
+    "name": "IO_L13N_T2_MRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V18",
+    "name": "IO_L14P_T2_SRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V19",
+    "name": "IO_L14N_T2_SRCC_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA19",
+    "name": "IO_L15P_T2_DQS_RDWR_B_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB20",
+    "name": "IO_L15N_T2_DQS_DOUT_CSO_B_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "V17",
+    "name": "IO_L16P_T2_CSI_B_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "W17",
+    "name": "IO_L16N_T2_A15_D31_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AA18",
+    "name": "IO_L17P_T2_A14_D30_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "AB18",
+    "name": "IO_L17N_T2_A13_D29_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "U17",
+    "name": "IO_L18P_T2_A12_D28_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "U18",
+    "name": "IO_L18N_T2_A11_D27_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "P14",
+    "name": "IO_L19P_T3_A10_D26_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "R14",
+    "name": "IO_L19N_T3_A09_D25_VREF_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "R18",
+    "name": "IO_L20P_T3_A08_D24_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "T18",
+    "name": "IO_L20N_T3_A07_D23_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "N17",
+    "name": "IO_L21P_T3_DQS_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "P17",
+    "name": "IO_L21N_T3_DQS_A06_D22_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "P15",
+    "name": "IO_L22P_T3_A05_D21_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "R16",
+    "name": "IO_L22N_T3_A04_D20_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "N13",
+    "name": "IO_L23P_T3_A03_D19_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "N14",
+    "name": "IO_L23N_T3_A02_D18_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "P16",
+    "name": "IO_L24P_T3_A01_D17_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "R17",
+    "name": "IO_L24N_T3_A00_D16_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "N15",
+    "name": "IO_25_14",
+    "type": "bidirectional",
+    "unit": 1
+  },
+  {
+    "ball": "J16",
+    "name": "IO_0_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H13",
+    "name": "IO_L1P_T0_AD0P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G13",
+    "name": "IO_L1N_T0_AD0N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G15",
+    "name": "IO_L2P_T0_AD8P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G16",
+    "name": "IO_L2N_T0_AD8N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "J14",
+    "name": "IO_L3P_T0_DQS_AD1P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H14",
+    "name": "IO_L3N_T0_DQS_AD1N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G17",
+    "name": "IO_L4P_T0_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G18",
+    "name": "IO_L4N_T0_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "J15",
+    "name": "IO_L5P_T0_AD9P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H15",
+    "name": "IO_L5N_T0_AD9N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H17",
+    "name": "IO_L6P_T0_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H18",
+    "name": "IO_L6N_T0_VREF_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "J22",
+    "name": "IO_L7P_T1_AD2P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H22",
+    "name": "IO_L7N_T1_AD2N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H20",
+    "name": "IO_L8P_T1_AD10P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G20",
+    "name": "IO_L8N_T1_AD10N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K21",
+    "name": "IO_L9P_T1_DQS_AD3P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K22",
+    "name": "IO_L9N_T1_DQS_AD3N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M21",
+    "name": "IO_L10P_T1_AD11P_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L21",
+    "name": "IO_L10N_T1_AD11N_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "J20",
+    "name": "IO_L11P_T1_SRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "J21",
+    "name": "IO_L11N_T1_SRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "J19",
+    "name": "IO_L12P_T1_MRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "H19",
+    "name": "IO_L12N_T1_MRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K18",
+    "name": "IO_L13P_T2_MRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K19",
+    "name": "IO_L13N_T2_MRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L19",
+    "name": "IO_L14P_T2_SRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L20",
+    "name": "IO_L14N_T2_SRCC_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "N22",
+    "name": "IO_L15P_T2_DQS_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M22",
+    "name": "IO_L15N_T2_DQS_ADV_B_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M18",
+    "name": "IO_L16P_T2_A28_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L18",
+    "name": "IO_L16N_T2_A27_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "N18",
+    "name": "IO_L17P_T2_A26_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "N19",
+    "name": "IO_L17N_T2_A25_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "N20",
+    "name": "IO_L18P_T2_A24_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M20",
+    "name": "IO_L18N_T2_A23_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K13",
+    "name": "IO_L19P_T3_A22_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K14",
+    "name": "IO_L19N_T3_A21_VREF_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M13",
+    "name": "IO_L20P_T3_A20_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L13",
+    "name": "IO_L20N_T3_A19_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K17",
+    "name": "IO_L21P_T3_DQS_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "J17",
+    "name": "IO_L21N_T3_DQS_A18_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L14",
+    "name": "IO_L22P_T3_A17_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L15",
+    "name": "IO_L22N_T3_A16_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "L16",
+    "name": "IO_L23P_T3_FOE_B_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "K16",
+    "name": "IO_L23N_T3_FWE_B_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M15",
+    "name": "IO_L24P_T3_RS1_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M16",
+    "name": "IO_L24N_T3_RS0_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "M17",
+    "name": "IO_25_15",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G19",
+    "name": "VCCO_15",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "H16",
+    "name": "VCCO_15",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "J13",
+    "name": "VCCO_15",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "K20",
+    "name": "VCCO_15",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "L17",
+    "name": "VCCO_15",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "N21",
+    "name": "VCCO_15",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "A17",
+    "name": "VCCO_16",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "B14",
+    "name": "VCCO_16",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "C21",
+    "name": "VCCO_16",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "D18",
+    "name": "VCCO_16",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "E15",
+    "name": "VCCO_16",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "F22",
+    "name": "VCCO_16",
+    "type": "power_in",
+    "unit": 2
+  },
+  {
+    "ball": "F15",
+    "name": "IO_0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "F13",
+    "name": "IO_L1P_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "F14",
+    "name": "IO_L1N_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "F16",
+    "name": "IO_L2P_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E17",
+    "name": "IO_L2N_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C14",
+    "name": "IO_L3P_T0_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C15",
+    "name": "IO_L3N_T0_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E13",
+    "name": "IO_L4P_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E14",
+    "name": "IO_L4N_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E16",
+    "name": "IO_L5P_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D16",
+    "name": "IO_L5N_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D14",
+    "name": "IO_L6P_T0_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D15",
+    "name": "IO_L6N_T0_VREF_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B15",
+    "name": "IO_L7P_T1_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B16",
+    "name": "IO_L7N_T1_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C13",
+    "name": "IO_L8P_T1_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B13",
+    "name": "IO_L8N_T1_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A15",
+    "name": "IO_L9P_T1_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A16",
+    "name": "IO_L9N_T1_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A13",
+    "name": "IO_L10P_T1_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A14",
+    "name": "IO_L10N_T1_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B17",
+    "name": "IO_L11P_T1_SRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B18",
+    "name": "IO_L11N_T1_SRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D17",
+    "name": "IO_L12P_T1_MRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C17",
+    "name": "IO_L12N_T1_MRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C18",
+    "name": "IO_L13P_T2_MRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C19",
+    "name": "IO_L13N_T2_MRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E19",
+    "name": "IO_L14P_T2_SRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D19",
+    "name": "IO_L14N_T2_SRCC_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "F18",
+    "name": "IO_L15P_T2_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E18",
+    "name": "IO_L15N_T2_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B20",
+    "name": "IO_L16P_T2_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A20",
+    "name": "IO_L16N_T2_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A18",
+    "name": "IO_L17P_T2_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A19",
+    "name": "IO_L17N_T2_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "F19",
+    "name": "IO_L18P_T2_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "F20",
+    "name": "IO_L18N_T2_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D20",
+    "name": "IO_L19P_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C20",
+    "name": "IO_L19N_T3_VREF_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "C22",
+    "name": "IO_L20P_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B22",
+    "name": "IO_L20N_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "B21",
+    "name": "IO_L21P_T3_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "A21",
+    "name": "IO_L21N_T3_DQS_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E22",
+    "name": "IO_L22P_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D22",
+    "name": "IO_L22N_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "E21",
+    "name": "IO_L23P_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "D21",
+    "name": "IO_L23N_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G21",
+    "name": "IO_L24P_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "G22",
+    "name": "IO_L24N_T3_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "F21",
+    "name": "IO_25_16",
+    "type": "bidirectional",
+    "unit": 2
+  },
+  {
+    "ball": "T3",
+    "name": "IO_0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "T1",
+    "name": "IO_L1P_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "U1",
+    "name": "IO_L1N_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "U2",
+    "name": "IO_L2P_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "V2",
+    "name": "IO_L2N_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "R3",
+    "name": "IO_L3P_T0_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "R2",
+    "name": "IO_L3N_T0_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "W2",
+    "name": "IO_L4P_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y2",
+    "name": "IO_L4N_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "W1",
+    "name": "IO_L5P_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y1",
+    "name": "IO_L5N_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "U3",
+    "name": "IO_L6P_T0_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "V3",
+    "name": "IO_L6N_T0_VREF_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AA1",
+    "name": "IO_L7P_T1_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AB1",
+    "name": "IO_L7N_T1_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AB3",
+    "name": "IO_L8P_T1_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AB2",
+    "name": "IO_L8N_T1_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y3",
+    "name": "IO_L9P_T1_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AA3",
+    "name": "IO_L9N_T1_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AA5",
+    "name": "IO_L10P_T1_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AB5",
+    "name": "IO_L10N_T1_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y4",
+    "name": "IO_L11P_T1_SRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AA4",
+    "name": "IO_L11N_T1_SRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "V4",
+    "name": "IO_L12P_T1_MRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "W4",
+    "name": "IO_L12N_T1_MRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "R4",
+    "name": "IO_L13P_T2_MRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "T4",
+    "name": "IO_L13N_T2_MRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "T5",
+    "name": "IO_L14P_T2_SRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "U5",
+    "name": "IO_L14N_T2_SRCC_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "W6",
+    "name": "IO_L15P_T2_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "W5",
+    "name": "IO_L15N_T2_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "U6",
+    "name": "IO_L16P_T2_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "V5",
+    "name": "IO_L16N_T2_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "R6",
+    "name": "IO_L17P_T2_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "T6",
+    "name": "IO_L17N_T2_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y6",
+    "name": "IO_L18P_T2_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AA6",
+    "name": "IO_L18N_T2_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "V7",
+    "name": "IO_L19P_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "W7",
+    "name": "IO_L19N_T3_VREF_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AB7",
+    "name": "IO_L20P_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AB6",
+    "name": "IO_L20N_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "V9",
+    "name": "IO_L21P_T3_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "V8",
+    "name": "IO_L21N_T3_DQS_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AA8",
+    "name": "IO_L22P_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AB8",
+    "name": "IO_L22N_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y8",
+    "name": "IO_L23P_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y7",
+    "name": "IO_L23N_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "W9",
+    "name": "IO_L24P_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "Y9",
+    "name": "IO_L24N_T3_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "U7",
+    "name": "IO_25_34",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "AA7",
+    "name": "VCCO_34",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "AB4",
+    "name": "VCCO_34",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "R5",
+    "name": "VCCO_34",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "T2",
+    "name": "VCCO_34",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "V6",
+    "name": "VCCO_34",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "W3",
+    "name": "VCCO_34",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "C1",
+    "name": "VCCO_35",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "F2",
+    "name": "VCCO_35",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "H6",
+    "name": "VCCO_35",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "J3",
+    "name": "VCCO_35",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "M4",
+    "name": "VCCO_35",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "N1",
+    "name": "VCCO_35",
+    "type": "power_in",
+    "unit": 3
+  },
+  {
+    "ball": "F4",
+    "name": "IO_0_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "B1",
+    "name": "IO_L1P_T0_AD4P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "A1",
+    "name": "IO_L1N_T0_AD4N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "C2",
+    "name": "IO_L2P_T0_AD12P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "B2",
+    "name": "IO_L2N_T0_AD12N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "E1",
+    "name": "IO_L3P_T0_DQS_AD5P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "D1",
+    "name": "IO_L3N_T0_DQS_AD5N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "E2",
+    "name": "IO_L4P_T0_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "D2",
+    "name": "IO_L4N_T0_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "G1",
+    "name": "IO_L5P_T0_AD13P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "F1",
+    "name": "IO_L5N_T0_AD13N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "F3",
+    "name": "IO_L6P_T0_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "E3",
+    "name": "IO_L6N_T0_VREF_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "K1",
+    "name": "IO_L7P_T1_AD6P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "J1",
+    "name": "IO_L7N_T1_AD6N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "H2",
+    "name": "IO_L8P_T1_AD14P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "G2",
+    "name": "IO_L8N_T1_AD14N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "K2",
+    "name": "IO_L9P_T1_DQS_AD7P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "J2",
+    "name": "IO_L9N_T1_DQS_AD7N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "J5",
+    "name": "IO_L10P_T1_AD15P_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "H5",
+    "name": "IO_L10N_T1_AD15N_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "H3",
+    "name": "IO_L11P_T1_SRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "G3",
+    "name": "IO_L11N_T1_SRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "H4",
+    "name": "IO_L12P_T1_MRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "G4",
+    "name": "IO_L12N_T1_MRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "K4",
+    "name": "IO_L13P_T2_MRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "J4",
+    "name": "IO_L13N_T2_MRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "L3",
+    "name": "IO_L14P_T2_SRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "K3",
+    "name": "IO_L14N_T2_SRCC_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "M1",
+    "name": "IO_L15P_T2_DQS_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "L1",
+    "name": "IO_L15N_T2_DQS_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "M3",
+    "name": "IO_L16P_T2_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "M2",
+    "name": "IO_L16N_T2_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "K6",
+    "name": "IO_L17P_T2_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "J6",
+    "name": "IO_L17N_T2_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "L5",
+    "name": "IO_L18P_T2_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "L4",
+    "name": "IO_L18N_T2_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "N4",
+    "name": "IO_L19P_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "N3",
+    "name": "IO_L19N_T3_VREF_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "R1",
+    "name": "IO_L20P_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "P1",
+    "name": "IO_L20N_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "P5",
+    "name": "IO_L21P_T3_DQS_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "P4",
+    "name": "IO_L21N_T3_DQS_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "P2",
+    "name": "IO_L22P_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "N2",
+    "name": "IO_L22N_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "M6",
+    "name": "IO_L23P_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "M5",
+    "name": "IO_L23N_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "P6",
+    "name": "IO_L24P_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "N5",
+    "name": "IO_L24N_T3_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "L6",
+    "name": "IO_25_35",
+    "type": "bidirectional",
+    "unit": 3
+  },
+  {
+    "ball": "B4",
+    "name": "MGTPTXP0_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "A4",
+    "name": "MGTPTXN0_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "D5",
+    "name": "MGTPTXP1_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "C5",
+    "name": "MGTPTXN1_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "B6",
+    "name": "MGTPTXP2_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "A6",
+    "name": "MGTPTXN2_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "D7",
+    "name": "MGTPTXP3_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "C7",
+    "name": "MGTPTXN3_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "B8",
+    "name": "MGTPRXP0_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "A8",
+    "name": "MGTPRXN0_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "D11",
+    "name": "MGTPRXP1_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "C11",
+    "name": "MGTPRXN1_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "B10",
+    "name": "MGTPRXP2_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "A10",
+    "name": "MGTPRXN2_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "D9",
+    "name": "MGTPRXP3_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "C9",
+    "name": "MGTPRXN3_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "F6",
+    "name": "MGTREFCLK0P_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "E6",
+    "name": "MGTREFCLK0N_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "F10",
+    "name": "MGTREFCLK1P_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "E10",
+    "name": "MGTREFCLK1N_216",
+    "type": "bidirectional",
+    "unit": 4
+  },
+  {
+    "ball": "F7",
+    "name": "MGTAVCC",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "E8",
+    "name": "MGTAVCC",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "F9",
+    "name": "MGTAVCC",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "D10",
+    "name": "MGTAVCC",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "D6",
+    "name": "MGTAVCC",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "C4",
+    "name": "MGTAVTT",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "B11",
+    "name": "MGTAVTT",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "B9",
+    "name": "MGTAVTT",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "C8",
+    "name": "MGTAVTT",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "B7",
+    "name": "MGTAVTT",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "B5",
+    "name": "MGTAVTT",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "F8",
+    "name": "MGTRREF_216",
+    "type": "power_in",
+    "unit": 5
+  },
+  {
+    "ball": "F12",
+    "name": "VCCO_0",
+    "type": "power_in",
+    "unit": 6
+  },
+  {
+    "ball": "T12",
+    "name": "VCCO_0",
+    "type": "power_in",
+    "unit": 6
+  },
+  {
+    "ball": "R13",
+    "name": "TDI_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "U13",
+    "name": "TDO_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "T13",
+    "name": "TMS_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "V12",
+    "name": "TCK_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "L12",
+    "name": "CCLK_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "U11",
+    "name": "M0_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "U10",
+    "name": "M1_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "U9",
+    "name": "M2_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "G11",
+    "name": "DONE_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "U12",
+    "name": "INIT_B_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "N12",
+    "name": "PROGRAM_B_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "U8",
+    "name": "CFGBVS_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "L10",
+    "name": "VP_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "M9",
+    "name": "VN_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "M10",
+    "name": "VREFP_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "L9",
+    "name": "VREFN_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "N10",
+    "name": "DXP_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "N9",
+    "name": "DXN_0",
+    "type": "bidirectional",
+    "unit": 6
+  },
+  {
+    "ball": "H12",
+    "name": "VCCAUX",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K12",
+    "name": "VCCAUX",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "M12",
+    "name": "VCCAUX",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P12",
+    "name": "VCCAUX",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "R11",
+    "name": "VCCAUX",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K9",
+    "name": "GNDADC_0",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K10",
+    "name": "VCCADC_0",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "E12",
+    "name": "VCCBATT_0",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "N11",
+    "name": "VCCBRAM",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "L11",
+    "name": "VCCBRAM",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "J11",
+    "name": "VCCBRAM",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A2",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A3",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A5",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A9",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "A22",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "B3",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "B12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "B19",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "C3",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "C6",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "C10",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "C12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "C16",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "D3",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "D4",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "D8",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "D12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "D13",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "E4",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "E5",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "E7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "E9",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "E11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "E20",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "F5",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "F11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "F17",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G5",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G6",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G8",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G9",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G10",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "G14",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "H1",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "H7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "H9",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "H11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "H21",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "J8",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "H8",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "H10",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "J7",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "J9",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K8",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "L7",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "M8",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "N7",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P8",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P10",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "R7",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "R9",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "T8",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "T10",
+    "name": "VCCINT",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "J10",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "J12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "J18",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K5",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "K15",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "L2",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "L8",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "L22",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "M7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "M11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "M19",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "N6",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "N8",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "N16",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P3",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P9",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "P13",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "R8",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "R10",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "R12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "R20",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "T7",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "T9",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "T11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "T17",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "U4",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "U14",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "V1",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "V11",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "V21",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "W8",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "W18",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "Y5",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "Y15",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "AA2",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "AA12",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "AA22",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "AB9",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  },
+  {
+    "ball": "AB19",
+    "name": "GND",
+    "type": "power_in",
+    "unit": 7
+  }
+]

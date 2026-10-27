@@ -1,0 +1,15 @@
+[
+  {
+    "net": "HR_RWDS",
+    "from_mm": [
+      19.8056,
+      28.0
+    ],
+    "to_mm": [
+      20.9056,
+      28.0
+    ],
+    "errors_before": 7,
+    "errors_after": 4
+  }
+]

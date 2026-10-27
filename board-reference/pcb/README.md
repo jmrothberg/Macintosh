@@ -13,3 +13,5 @@ This is the M.2 card to reorder. D3 had the core regulator U2 pins 4 and 5 swapp
 The folder `a100t_m2_plug_d3_3v3_jtag254/` in this tree is only a pin list of the earlier card. Do not order that board.
 
 These files build the printed boards. They do not build the Macintosh chip file. That file is `fpga/Macintosh.bit`.
+
+The A200T M.2 card with 64 MB of HyperRAM is a separate drawing, [hardware/a200t_m2_hyperram_d2](../../hardware/a200t_m2_hyperram_d2/README.txt). It keeps the D4 connector and is not released for manufacture. D1, in the folder beside it, is the earlier pass.

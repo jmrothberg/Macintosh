@@ -1,0 +1,6 @@
+{
+  "baseline": "A200T D1 on hold",
+  "change": "Replace long memory inner-layer routes with outer controlled-impedance routes",
+  "removed_items": 765,
+  "rules_relaxed": false
+}
