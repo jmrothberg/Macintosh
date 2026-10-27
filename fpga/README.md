@@ -5,4 +5,4 @@
 
 Use the [programming instructions](../hardware/programming/README.md). These are different chip images; do not interchange them. Neither is a Nexys image. On the board, the screen comes out of the VGA jack. On this computer, `./run_gui.sh` shows that same screen in the browser at `http://127.0.0.1:8089/rtl.html` for as long as its terminal stays open.
 
-The two-drive build was confirmed on hardware. The image before this Screen menu, the one confirmed on the board, is [archive/release-20261025T223418.779248Z/Macintosh.bit](../archive/release-20261025T223418.779248Z/Macintosh.bit). Checksums and source manifests are alongside the images. Older versions are in [archive](../archive/README.md).
+The two-drive build was confirmed on hardware. The image before this Screen menu, the one confirmed on the board, is [archive/previous-working/Macintosh.bit](../archive/previous-working/Macintosh.bit).
