@@ -7,6 +7,8 @@ window.rtlBackend=(()=>{
  async function status(){snapshot=await request('status');return snapshot;}
  function driveOf(index){return snapshot.disks.find(d=>d.index===index)?.drive??-1;}
  async function insert(index){await status();const disk=snapshot.disks.find(d=>d.index===index);if(disk?.drive!=null)return;const drive=snapshot.inserted.findIndex(v=>!v);if(drive<0)throw Error('Both drives are occupied. Quit the application, then eject its software disk in Finder.');return request('media',{action:'insert',index,drive});}
+ // Boot-protected games refuse drive 2: the server makes this disk BOOT.DSK and resets the machine.
+ async function boot(index){return request('media',{action:'boot',index});}
  async function download(index){const response=await fetch('/rtl/download?index='+index,{cache:'no-store'});if(!response.ok)throw Error('Disk export is unavailable while RTL is writing. Try again after saving.');const bytes=new Uint8Array(await response.arrayBuffer());if(bytes.length!==409600)throw Error('RTL disk export returned an invalid image.');return bytes;}
  const keys={};
  [...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'].forEach((letter,i)=>keys['Key'+letter]=[0x1c,0x32,0x21,0x23,0x24,0x2b,0x34,0x33,0x43,0x3b,0x42,0x4b,0x3a,0x31,0x44,0x4d,0x15,0x2d,0x1b,0x2c,0x3c,0x2a,0x1d,0x22,0x35,0x1a][i]);
@@ -27,5 +29,5 @@ window.rtlBackend=(()=>{
   canvas.addEventListener('blur',()=>{flush();if(buttons){buttons=0;input({type:'mouse',dx:0,dy:0,buttons});}for(const code of held)input({type:'key',code,down:0});held.clear();last=null;});
   setInterval(flush,30);
  }
- return {status,start,driveOf,insert,download,coreMenu:()=>Boolean(snapshot.core_menu),rescan:()=>request('media',{action:'rescan'})};
+ return {status,start,driveOf,insert,boot,download,coreMenu:()=>Boolean(snapshot.core_menu),rescan:()=>request('media',{action:'rescan'})};
 })();

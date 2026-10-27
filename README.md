@@ -16,7 +16,7 @@ The page is [http://127.0.0.1:8089/rtl.html](http://127.0.0.1:8089/rtl.html).
 
 **On the board.** Load `fpga/Macintosh.bit`. The picture comes out of the VGA jack. The steps are under [Current FPGA setup](#current-fpga-setup).
 
-`archive/two-slot/` is the previous board image, from before the help menu. The current image is `fpga/Macintosh.bit`. The rest of `archive/` is old copies.
+The current image is `fpga/Macintosh.bit`. The last image confirmed on the board, from before the Screen menu, is `archive/previous-working/Macintosh.bit`.
 
 ## Rebuild the printed boards
 
@@ -148,6 +148,6 @@ The small U3 keyboard image is a different chip. Rebuild it, before the Artix fi
 - **`constraints/`** — which pin is which wire.
 - **`build/`** — leftover output from compiles and tests. Ignore it.
 - **`board-reference/pcb/`** — the C3 motherboard and the D4 M.2 card, with the files a factory needs. See [board-reference/pcb/README.md](board-reference/pcb/README.md).
-- **`source/`**, **`reference/`** — other people's code we kept. **`archive/two-slot/`** — the previous board image. The rest of `archive/` is old copies.
+- **`source/`**, **`reference/`** — other people's code we kept. **`archive/previous-working/`** — the last board image from before the Screen menu.
 
 [Architecture](system_architecture.md) · [FPGA menus and screenshots](docs/FPGA_MENUS.md) · [Code origins](docs/CODE_ORIGINS.md) · [Third-party notices](THIRD_PARTY.md)

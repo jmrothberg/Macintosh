@@ -1,0 +1,32 @@
+--- a/rtl/board/top_macintosh_a100t.sv
++++ b/rtl/board/top_macintosh_a100t.sv
+@@ -65,11 +65,13 @@
+  always @(posedge core_clk)reset<=core_rst[2];
+  always @(posedge pixel_clk)pixel_reset<=pixel_rst[2];
+  wire [9:0] key_event;wire key_valid,key_ready,key_fault;
+- mac_keyboard keyboard(.clk(core_clk),.reset(reset),.rx(UART_RX),
+- .key_ready(key_ready),.key_valid(key_valid),.key_event(key_event),.fault(key_fault));
+- wire [24:0] mouse;wire joy_present,joy_fault;
+- mac_joystick joystick(.clk(core_clk),.reset(reset),.scl(I2C_SCL),.sda(I2C_SDA),
+- .mouse(mouse),.present(joy_present),.fault(joy_fault));
++ wire [24:0] mouse; wire mouse_valid; wire signed [7:0] wheel;
++ mac_keyboard_trackball keyboard(.clk(core_clk),.reset(reset),.rx(UART_RX),
++ .key_ready(key_ready),.key_valid(key_valid),.key_event(key_event),.fault(key_fault),
++ .mouse(mouse),.mouse_valid(mouse_valid),.wheel(wheel));
++ wire joy_present=1'b0,joy_fault=1'b0; // no joystick presence claim
++ // I2C pins stay released when the joystick reader is absent.
++ assign I2C_SCL=1'bz; assign I2C_SDA=1'bz;
+  wire pixel,ha,va,hs,vs,ready,halted;wire [10:0] sound;wire [7:0] storage;
+  mac128_top #(.FAT32_CARD(1),.KEY_STREAM(1)) mac(
+  .media_cmd(2'b0),.media_drive(1'b0),.media_index(6'd0),.catalog_index(6'd0),
+--- a/scripts/build_fpga.tcl
++++ b/scripts/build_fpga.tcl
+@@ -18,7 +18,7 @@
+  read_mac_verilog $src/$name
+ }
+ read_vhdl -vhdl2008 $src/via6522.vhd
+-foreach name {mac_disk_menu.sv mac_keyboard.sv mac_joystick.sv jmr_i2c_master.sv jmr_joystick_engine.sv mac_vga.sv mac_audio.sv} {
++foreach name {mac_disk_menu.sv mac_keyboard.sv mac_keyboard_trackball.sv mac_joystick.sv jmr_i2c_master.sv jmr_joystick_engine.sv mac_vga.sv mac_audio.sv} {
+  read_mac_verilog $root/rtl/board/$name
+ }
+ set target a100t

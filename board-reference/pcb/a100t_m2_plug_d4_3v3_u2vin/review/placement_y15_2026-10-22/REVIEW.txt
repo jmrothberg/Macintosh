@@ -1,0 +1,26 @@
+Y15 / SMT026102060832 -- supplied placement views, 2026-10-22
+
+RESULT: Do not approve the attached bottom view as shown.
+Top snapshot 20261022122836786: U1 A1 upper-left; U2/U4 pin-1 upper-left;
+D1/D2 A left / K right; J2/J3 pin-1 ends match the recorded D4 handoff.
+Bottom snapshot 20261022122837014: U5 red pin-1 marker LOWER-RIGHT.
+Verified D3 final snapshot 20261008193829759 and D4 native pin/net audit
+require U5 pin 1 UPPER-LEFT near mounting hole, edge fingers down,
+viewed from the bottom component side. U5 pin4 GND lower-left;
+pin8 VCC upper-right. The new marker is diagonally opposite the required one.
+
+This is the same orientation discrepancy previously resolved for D3.
+If the red dot denotes actual component pin1, U5 must rotate 180 degrees.
+If it is only an incorrect illustration, obtain a corrected picture confirming
+actual pin1 before approval. Do not change D4 copper or rotate U2/U4.
+
+Native top-coordinate U5 pads: 1 FCS_B at (10.8875,12.895),
+4 GND at (10.8875,16.705), 8 FPGA_3V3 at (3.7125,12.895).
+Bottom component view mirrors X once, giving required upper-left pin1.
+Sources: ../u2-eco-audit.json; ../JLCPCB_D4_HANDOFF.txt;
+D3 assembly-2026-10-08/review-result.json and final-bottom.png.
+
+Scope: supplied visual orientations compared with native pad/net records
+and prior corrected placement. Does not authenticate actual delivered parts,
+soldering, component values, full footprint qualification or hardware behavior.
+No supplier message, manufacturing approval or file replacement submitted.

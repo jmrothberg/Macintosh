@@ -1,0 +1,4 @@
+(fp_lib_table
+  (lib (name "M2")(type "KiCad")(uri "${KIPRJMOD}/library/M2.pretty")(options "")(descr "M.2 card edge"))
+  (lib (name "JMR_D2")(type "KiCad")(uri "${KIPRJMOD}/library/JMR_D2.pretty")(options "")(descr "D2 customized testpoints"))
+)

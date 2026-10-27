@@ -1,0 +1,41 @@
+D4 replacement for D3 order Y5-10162481A / SMT026100362174-10162481A
+
+This is the same A100T daughtercard with one electrical ECO: U2
+TLV62569DBVR pins 4/5 were connected to the wrong nets in D3.
+Use the NEW D4 Gerbers, NOT the D3 production copper.
+  U2 pin 1 EN -> FPGA_3V3
+  U2 pin 2 GND -> GND
+  U2 pin 3 SW -> L1 / SW_1V0
+  U2 pin 4 VIN -> FPGA_3V3 (CORRECTED)
+  U2 pin 5 FB -> resistor divider / FB_1V0 (CORRECTED)
+This is NOT a component-rotation repair. No component moved or changed.
+Do not rotate U2 to try to correct D3's wrong copper.
+
+Build: 0.8 mm, four layers, 22 x 44 mm finished card, ENIG, D4 silk.
+Five fabricated PCBs; THREE fully assembled on BOTH sides, all 49 BOM
+positions, including soldered through-hole J2 and J3. Remove assembly
+rails before delivery. Preserve the M.2 outline and contacts.
+
+ORIENTATION: each side VIEWED FROM COMPONENT SIDE, edge fingers down.
+Top U1: A1 upper-left.
+Top U2/U4: pin 1 upper-left. U2 pin 4 lower-right; pin 5 upper-right.
+The supplied JLC CPL retains U2/U4 at 180 degrees; check physical pins,
+not just numeric rotation.
+Bottom U5: pin 1 /CS upper-left, nearest mounting hole; pin 4 GND
+lower-left; pin 8 VCC upper-right. On D3 the initial bottom placement
+was reversed; use the corrected D3 placement from 2026-10-08 as a
+physical-orientation reference, not the rejected earlier image.
+U5 is W25Q128JVSIQ, 208mil SOIC-8 (5.3 x 5.3 mm body).
+Top D1/D2: anode left, cathode right.
+Top J2/J3: pin 1 at upper end. J2 pins 1/2 = 3V3/GND.
+J3 pins 1..6 = 3V3 reference, GND, TCK, TMS, TDI, TDO.
+Power is 3.3 V ONLY; do not apply 5 V.
+
+Keep production-file and both-side placement confirmation MANUAL;
+do not automatically approve after a timeout. Supply both updated
+component-side placement views before assembly release.
+No FPGA programming or functional-test service is requested.
+
+Evidence: D3 review/assembly-2026-10-08/review-result.json and corrected
+final-top.png/final-bottom.png; D4 review/u2-eco-audit.json.
+These notes are a prepared handoff, NOT evidence of supplier receipt.

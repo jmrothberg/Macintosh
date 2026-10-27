@@ -1,0 +1,42 @@
+A100T D4 M.2 -- CURRENT CORRECTED DESIGN -- 2026-10-22
+
+Current files and order status: README.md and REORDER.txt in this directory.
+Do not use D1 power notes or reorder D3 manufacturing files.
+D4 fixes U2 VIN pin 4 to 3.3 V and FB pin 5 to the divider in PCB copper.
+The physically tested predecessor was a manually repaired D3; D4 bench test
+is still pending. Wiring and FPGA firmware are unchanged by the D4 repair.
+
+POWER -- 3.3 V ONLY. NEVER APPLY 5 V.
+Disconnect all power before seating/removing the card or moving leads.
+Seat the card in the C3 motherboard M.2 socket, then connect two short
+female-to-female leads before switching the carrier on:
+  Daughtercard J2 pin 1 (square pad): C3 J11 pin 1, 3.3 V
+  Daughtercard J2 pin 2: C3 J11 pin 2, GND
+J2 is a power-input header, NOT a place for a jumper cap. Do not short it.
+Do not connect a second supply. The M.2 power fingers are disconnected.
+Power/voltage drop/startup margins still require measurement on delivered D4.
+
+PC TO CARD -- EXTERNAL 3.3 V FT2232HL JTAG ADAPTER, CHANNEL B
+USB cable from the PC goes to the external FT2232HL adapter. Individual
+jumpers go from adapter channel B to daughtercard J3. The C3 keyboard JTAG
+header does not program this card. A USB-to-TTL UART adapter is not JTAG.
+With gold fingers downward, J3 pin 1 is the upper square pad:
+  J3 pin 1: 3.3 V target reference; do NOT attach the adapter supply wire
+  J3 pin 2: GND -> adapter GND
+  J3 pin 3: TCK -> BD0
+  J3 pin 4: TMS -> BD3
+  J3 pin 5: TDI -> BD1
+  J3 pin 6: TDO -> BD2
+The FT2232HL I/O must operate at 3.3 V. Keep leads short; wire by signal.
+Use openFPGALoader -c ft2232 --ftdi-channel 1, not a USB serial terminal.
+JTAG detect can work outside the socket with J2 powered; BASIC requires the
+C3 socket for its 25 MHz clock, VGA and keyboard connections.
+
+FIRMWARE AND NORMAL USE
+Local image: programming/jmr_a100t_m2_plug.bit (XC7A100T-CSG324).
+Commands: programming/README.md.
+Complete bring-up guide: ../../docs/A100T_M2_BRINGUP.md.
+Do not use the wide FGG484 or Nexys bitstreams.
+A volatile FPGA load disappears when power is removed; -f writes boot flash.
+C3 JP1 pins 1-2 must be shunted for the carrier USB keyboard.
+PWR/3V3 LEDs indicate the input rail, not an FPGA self-test result.

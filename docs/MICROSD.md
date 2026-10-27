@@ -11,7 +11,7 @@ cd /home/jonathan/Macintosh
 python3 scripts/copy_disks.py
 ```
 
-The source is `disks/`, the same files the browser and RTL simulator use. With one FAT32 card mounted, that card is used. When several are mounted, the script asks which one. You can still pass a folder. An empty card is formatted as MBR FAT32. A card that already has files is left alone. The script validates installed images, adds `BOOT.DSK` and stable eight-character `.DSK` names, and prints their labels. Existing names are preserved, including saves. Safely eject the card before moving it to the board. An existing staging directory also works.
+The source is `disks/`, the same files the browser and RTL simulator use. With one FAT32 card mounted, that card is used. When several are mounted, the script asks which one. You can still pass a folder. An empty card is formatted as MBR FAT32. A card that already has files is left alone. The script validates installed images, adds `BOOT.DSK` and stable eight-character `.DSK` names, and prints their labels. A disk already in the current set keeps its saves. An older image of the same game, left under a previous filename, is removed. Safely eject the card before moving it to the board. An existing staging directory also works.
 
 To add another compatible image manually, copy it into the card root with an unused 8.3 `.DSK` filename. It must be a raw 409,600-byte MFS image. Its Macintosh volume name appears in Disks; it need not match the PC filename. Archives, DC42 headers, HFS/800K images and loose application files are not supported. Merely renaming an archive does not convert it.
 

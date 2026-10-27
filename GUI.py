@@ -165,12 +165,13 @@ class App:
     def close(self):self.backend.close();self.root.destroy()
     def run(self):self.root.mainloop()
 def prepare_working_disk(source,macpaint=False,working_dir=None):
-    """Preserve the original and reuse edits in a separate writable disk."""
+    """Use the shared disk in place. MacPaint startup is a separate file beside it."""
     source=Path(source).resolve()
-    folder=Path(working_dir) if working_dir is not None else ROOT/'disks/working'
+    # Same folder as the disk. disks/ stays flat; there is no working subdirectory.
+    folder=Path(working_dir) if working_dir is not None else source.parent
     working=folder/((source.stem+'-macpaint' if macpaint else source.stem)+'.dsk')
     if working.resolve()==source:
-        raise ValueError('Choose the original disk, not the working-copy path')
+        return source
     if working.exists():
         if working.stat().st_size!=409600:
             raise ValueError(f'Working disk must be 409600 bytes: {working}')

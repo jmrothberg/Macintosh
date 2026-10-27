@@ -1,0 +1,41 @@
+{
+  "date": "2026-10-20",
+  "status": "Revised cart saved, not submitted/paid; prior checkout closed as stale",
+  "pcb_file_no": "669ca30261604704b5341b2399671dd4",
+  "cart_pcb_reference": "Y15-10162481A",
+  "cart_pcba_reference": "SMT026102060832-10162481A",
+  "bare_pcbs": 5,
+  "assembled_cards": 3,
+  "positions_per_card": 49,
+  "parts_matched": 49,
+  "assembly_sides": "both",
+  "pcb_nominal_thickness_mm": 0.8,
+  "layers": 4,
+  "pcb_usd": 80.85,
+  "pcba_usd": 541.03,
+  "merchandise_usd": 621.88,
+  "depanel_before_delivery": true,
+  "supplier_preview_observations": {
+    "U2": "pin 1 marker upper-left, 3 pads left and 2 right",
+    "U4": "pin 1 marker upper-left, 3 pads left and 2 right",
+    "U5": "bottom component view pin 1 upper-left near mounting hole",
+    "U1": "top A1 marker upper-left"
+  },
+  "manual_approval_requested": true,
+  "shipping_and_taxes": "pending checkout",
+  "manufacturing_release": false,
+  "remaining": [
+    "Actual production placement review (including headers and LEDs)",
+    "Orientation manifest/drawing handoff",
+    "Stackup/impedance assessment",
+    "Final delivered total approval"
+  ],
+  "shipping_usd": 45.9,
+  "duties_and_taxes_usd": 218.59,
+  "duty_tax_disbursement_usd": 7.52,
+  "displayed_checkout_total_usd": 896.54,
+  "shipping": "DHL Express (DDP), 2\u20134 business days",
+  "handoff_note": "480-character engineering handoff saved in Assembly remark and read back from cart Product Detail; separate U2 ECO fabrication remark entered",
+  "attachment_status": "Instructions saved as order remarks; long local TXT not uploaded as a file",
+  "price_note": "Assembly remark is quote-after-review; depanel 2.65 excluded from displayed merchandise subtotal after edit. Prior 896.54 delivered total is no longer a final quote. No extra fees authorized."
+}

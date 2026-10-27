@@ -1,0 +1,13 @@
+LOCATE COMP "clk25" SITE "4";
+LOCATE COMP "reset_n" SITE "5";
+LOCATE COMP "ps2_data" SITE "11";
+LOCATE COMP "ps2_clk" SITE "12";
+LOCATE COMP "uart_tx" SITE "13";
+IOBUF PORT "clk25" IO_TYPE=LVCMOS33;
+IOBUF PORT "reset_n" IO_TYPE=LVCMOS33;
+IOBUF PORT "ps2_data" IO_TYPE=LVCMOS33;
+IOBUF PORT "ps2_clk" IO_TYPE=LVCMOS33;
+IOBUF PORT "uart_tx" IO_TYPE=LVCMOS33 DRIVE=4 SLEWRATE=SLOW;
+FREQUENCY PORT "clk25" 25.000 MHz;
+# Target LCMXO2-1200HC-4SG32C. Keep JTAG enabled; disable unused SPI/I2C config ports.
+# Review sysCONFIG settings in Diamond before generating the flash JEDEC.

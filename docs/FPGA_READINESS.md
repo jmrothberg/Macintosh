@@ -2,7 +2,7 @@
 
 The supported current programming path is the repaired **JMR A100T D3 / C3 with keyboard and trackball**. Use [fpga/Macintosh.bit](../fpga/Macintosh.bit) and the [programming guide](../hardware/programming/README.md). Existing working U3 installations need no update for the menu release.
 
-The owner confirmed keyboard/trackball, boot, MacPaint and the two-drive correction on the custom FPGA. The latest release changes only the menu RTL: five help pages, Macintosh-style window chrome and correct navigation. It passes native raster simulation and routed timing/DRC; the new layout awaits a physical visual/input check. [Menu evidence](FPGA_MENUS.md) · [Two-drive evidence](TWO_DRIVE_FIX.md).
+The owner confirmed keyboard/trackball, boot, MacPaint, the two-drive correction, the five-page help menu, `- Boot` disks and disk-list paging on the custom FPGA (2026-10-23). [Menu evidence](FPGA_MENUS.md) · [Two-drive evidence](TWO_DRIVE_FIX.md).
 
 Routed setup/hold slack is +0.441/+0.036 ns, with zero DRC errors, unsafe/unknown CDC endpoints or unconstrained internal endpoints. Eleven DSP pipeline advisories remain. Utilization is 21,294 LUTs, 16,147 registers and 64.5/135 BRAM tiles. Exact source/ROM hashes and reports are in `fpga/`.
 

@@ -17,7 +17,8 @@ module fat32_image #(
  output wire [87:0] catalog_name,
  output logic [6:0] catalog_count,
  output logic catalog_overflow,output wire [1:0] image_mounted,output wire [1:0] image_readonly,
- output wire [1:0] catalog_mounted,output wire [215:0] catalog_label,output wire [4:0] catalog_label_length);
+ output wire [1:0] catalog_mounted,output wire [215:0] catalog_label,output wire [4:0] catalog_label_length,
+ output wire catalog_boot);
  typedef enum logic [4:0] {IDLE,INIT_WAIT,READ_START,READ_WAIT,MBR,BPB,GEOMETRY,
  ROOT_READ,ROOT_SCAN,FAT_READ,FAT_PARSE,FILE_CHECK,FILE_MAP,FILE_NEXT,
  MAP_LOOKUP,IO_START,IO_WAIT,FINISH,FAIL,REJECT,LABEL_START,LABEL_SEEK,LABEL_PARSE,LABEL_BAD,CANCEL} state_t;
@@ -58,6 +59,9 @@ module fat32_image #(
  assign catalog_label_length=catalog_label_index<catalog_count ? label_lengths[catalog_label_index] : 5'd0;
  logic [31:0] starts[0:63];
  logic readonly_flags[0:63];
+ logic boot_flags[0:63];
+ // copy_disks.py starts a boot-only game's 8.3 name with Z.
+ assign catalog_boot=catalog_label_index<catalog_count && boot_flags[catalog_label_index];
  logic [1:0] drive_readonly;
  assign image_readonly=drive_readonly & drive_mounted;
  assign catalog_name = catalog_index < catalog_count ? names[catalog_index] : 88'd0;
@@ -170,6 +174,7 @@ module fat32_image #(
       names[catalog_count[5:0]]<=entry_name;label_lengths[catalog_count[5:0]]<=0;
       starts[catalog_count[5:0]]<={le16(directory_offset+20),le16(directory_offset+26)};
       readonly_flags[catalog_count[5:0]]<=sector[directory_offset+11][0];
+      boot_flags[catalog_count[5:0]]<=entry_name[87:80]==8'h5A;
       catalog_count<=catalog_count+1;
      end
     end

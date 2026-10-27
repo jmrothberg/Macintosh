@@ -70,6 +70,8 @@ async function loadLibrary(initial=false) {
       let option=[...$('library').options].find(o=>o.value===disk.url);
       if (!option) { option=document.createElement('option'); option.value=disk.url; $('library').append(option); }
       option.dataset.boot=disk.boot?'1':''; option.dataset.home=disk.id===catalog.default?'1':'';
+      // nosave marks boot games whose loader breaks on a mid-boot drive-2 insert.
+      option.dataset.nosave=disk.nosave?'1':'';
       option.dataset.companion=disk.companion||'';
       option.dataset.save=(disk.label==='Save Games' || String(disk.id).includes('save-games'))?'1':'';
       option.dataset.name=menuLabel(disk.label, disk.boot);
@@ -206,6 +208,11 @@ $('save').onclick = async () => {
 };
 $('change').onclick = async () => {
   if (!running || loading) return;
+  // A "- Boot" pick must restart the Macintosh, exactly like choosing it from
+  // the Disks menu. Inserting it into the running system launches its game
+  // under the wrong System (Fokker Triplane bombs ID=03).
+  const bootOption=$('library').selectedOptions[0];
+  if (bootOption && bootOption.dataset.boot && bootOption.value) { restartMacintosh(bootOption.value); return; }
   loading = true; $('change').disabled = true;
   try { await insertWorking(await selectedDisk()); }
   catch (error) { showError(error.message); refreshDrives(); }
@@ -271,6 +278,9 @@ function scheduleSaveDisk() {
 async function mountSaveDisk() {
   if (sessionStorage.getItem('game-boot')!=='1') return;
   const selected=$('library').selectedOptions[0];
+  // A nosave boot game (Fokker Triplane) hangs if a disk appears in drive 2
+  // while its loader is still reading the startup disk. Leave drive 2 empty.
+  if (selected && selected.dataset.nosave) return;
   // A numbered pair such as Dark Castle 1 and 2 uses the second disk. Other
   // boot games still get Save Games. There is only one free drive.
   const companion=selected && selected.dataset.companion ? [...$('library').options].find(o=>o.value===selected.dataset.companion) : null;

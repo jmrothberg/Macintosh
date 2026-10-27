@@ -1,0 +1,28 @@
+{
+  "order": "Y15-10162481A",
+  "assembly_order": "SMT026102060832-10162481A",
+  "production_zip_sha256": "c26ed6eda15b825626cb42d91ed94f2529b78ed48e30572c7960812fb1de72f8",
+  "embedded_original_matches_D4": {
+    "jmr_a100t_m2_plug-1V0.g2": true,
+    "jmr_a100t_m2_plug-B_Cu.gbl": true,
+    "jmr_a100t_m2_plug-B_Mask.gbs": true,
+    "jmr_a100t_m2_plug-B_Paste.gbp": true,
+    "jmr_a100t_m2_plug-B_Silkscreen.gbo": true,
+    "jmr_a100t_m2_plug-Edge_Cuts.gm1": true,
+    "jmr_a100t_m2_plug-F_Cu.gtl": true,
+    "jmr_a100t_m2_plug-F_Mask.gts": true,
+    "jmr_a100t_m2_plug-F_Paste.gtp": true,
+    "jmr_a100t_m2_plug-F_Silkscreen.gto": true,
+    "jmr_a100t_m2_plug-GND.g1": true,
+    "jmr_a100t_m2_plug-job.gbrjob": true,
+    "jmr_a100t_m2_plug.drl": true
+  },
+  "production_layers": 4,
+  "production_thickness_mm": 0.8,
+  "panel_cm": [
+    7.0,
+    7.0
+  ],
+  "approval_status": "NOT APPROVED: review-control click rejected by automatic approval review; user authorization pending.",
+  "limits": "Connectivity check is not full dimensional footprint or manufacturing qualification."
+}

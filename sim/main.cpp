@@ -13,6 +13,7 @@
 static std::unique_ptr<Vmac128_top> t;
 static bool writable=false;static std::string disk_path;static unsigned long flushed_writes=0;
 static SdCard sd; static uint64_t cycles=0,frames=0;
+static FILE *scc_trace=nullptr; static unsigned scc_trace_count=0;
 static FILE *trace=nullptr; static bool prev_as=true; static unsigned trace_count=0;
 static unsigned char fb[512*342];static bool ph=false,pv=false;static int x=0,y=0;
 void tick(){
@@ -21,6 +22,13 @@ void tick(){
  if(t->_vblank&&t->_hblank){if(x>=4&&x<516&&y>=0&&y<684)fb[(y/2)*512+x-4]=t->pixelOut?255:0;x++;}
  if(!t->_hblank&&ph&&t->_vblank)y++;
  if(trace && t->debug_as && !prev_as && t->cpuAddr>=0xd00000 && t->cpuAddr<0xe00000 && t->debug_rw && trace_count<20000 && cycles>120000000){fprintf(trace,"%llu %06x %04x pc=%04x%04x\n",(unsigned long long)cycles,t->cpuAddr,t->debug_din,t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcH,t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcL);trace_count++;}
+ if(scc_trace && t->debug_as && !prev_as && t->cpuAddr>=0x800000 && t->cpuAddr<0xc00000 && scc_trace_count<1000000){
+  fprintf(scc_trace,"%llu %c %06x in=%04x out=%04x pc=%04x%04x reg=%u rr0a=%02x rr0b=%02x wr1a=%02x wr1b=%02x\n",(unsigned long long)cycles,t->debug_rw?'R':'W',t->cpuAddr,t->debug_din,t->cpuDataOut,
+   t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcH,t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcL,
+   unsigned(t->rootp->mac128_top__DOT__dc0__DOT__s__DOT__rindex),
+   unsigned(t->rootp->mac128_top__DOT__dc0__DOT__s__DOT__rr0_a),unsigned(t->rootp->mac128_top__DOT__dc0__DOT__s__DOT__rr0_b),
+   unsigned(t->rootp->mac128_top__DOT__dc0__DOT__s__DOT__wr1_a),unsigned(t->rootp->mac128_top__DOT__dc0__DOT__s__DOT__wr1_b));scc_trace_count++;
+ }
  prev_as=t->debug_as;ph=t->_hblank;pv=t->_vblank;cycles++;
 }
 void run(uint64_t n){for(uint64_t i=0;i<n;i++)tick();}
@@ -34,6 +42,7 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);if(argc<2){std::
 #else
  if(sd.image.size()!=409600){std::cerr<<"Expected raw 400KiB floppy\n";return 2;}
 #endif
+ if(std::getenv("MAC_TRACE_SCC")){scc_trace=fopen(std::getenv("MAC_TRACE_SCC"),"w");if(!scc_trace)return 4;setvbuf(scc_trace,nullptr,_IOLBF,0);}
  sd.present=true;if(std::getenv("MAC_TRACE")){trace=fopen(std::getenv("MAC_TRACE"),"w");setvbuf(trace,nullptr,_IOLBF,0);}reset();
  std::string line;while(std::getline(std::cin,line)){std::istringstream in(line);std::string cmd;in>>cmd;
  if(cmd=="RUN"){uint64_t n;in>>n;run(n);
@@ -46,7 +55,7 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);if(argc<2){std::
  std::cout<<"OK\n";}
  else if(cmd=="STATUS"){
  if(trace){FILE*f=fopen("debug-ram.bin","wb");for(unsigned i=0;i<65536;i++){unsigned w=t->rootp->mac128_top__DOT__ram[i];fputc(w>>8,f);fputc(w&255,f);}fclose(f);}
-std::cout<<"STATUS cycles="<<cycles<<" frames="<<frames<<" addr="<<std::hex<<t->cpuAddr<<std::dec<<" halted_n="<<unsigned(t->cpu_halted)<<" track="<<unsigned(t->cache_track)<<" ready="<<unsigned(t->cache_ready)<<" sd="<<unsigned(t->storage_status)<<" reads="<<sd.reads<<" writes="<<sd.writes<<" fills="<<t->cache_fills<<" core_menu="<<unsigned(t->core_menu)<<" motor="<<unsigned(t->diskMotor);
+std::cout<<"STATUS cycles="<<cycles<<" frames="<<frames<<" addr="<<std::hex<<t->cpuAddr<<std::dec<<" pc="<<std::hex<<t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcH<<":"<<t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcL<<std::dec<<" halted_n="<<unsigned(t->cpu_halted)<<" track="<<unsigned(t->cache_track)<<" ready="<<unsigned(t->cache_ready)<<" sd="<<unsigned(t->storage_status)<<" reads="<<sd.reads<<" writes="<<sd.writes<<" fills="<<t->cache_fills<<" core_menu="<<unsigned(t->core_menu)<<" motor="<<unsigned(t->diskMotor);
 #ifdef MAC_FAT32_CARD
 std::cout<<" drive0="<<(t->media_inserted&1 ? unsigned(t->rootp->mac128_top__DOT__cache__DOT__fat_card__DOT__sd__DOT__drive_index[0]) : 255)
  <<" drive1="<<(t->media_inserted&2 ? unsigned(t->rootp->mac128_top__DOT__cache__DOT__fat_card__DOT__sd__DOT__drive_index[1]) : 255)

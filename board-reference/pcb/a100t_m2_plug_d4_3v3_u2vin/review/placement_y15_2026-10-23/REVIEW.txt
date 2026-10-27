@@ -1,0 +1,18 @@
+Y15 / SMT026102060832 -- updated placement review, 2026-10-23
+
+Recommendation: approve these pictured part placements.
+Bottom snapshot 20261023134212652: U5 pin1 now upper-left nearest mounting
+hole, matching D4 native pad/net orientation and corrected working D3 reference.
+The previous bottom snapshot 20261022122837014 is superseded.
+Top snapshot 20261023134212435: U1 A1 upper-left, U2/U4 pin1 upper-left,
+D1/D2 A left/K right, J2/J3 pin1 upper ends; matches documented orientations.
+Both views are component-side with gold edge contacts down.
+
+D4 electrical ECO remains only U2 pin4 VIN to FPGA_3V3 and pin5 FB to
+FB_1V0; this copper correction was verified in the separate 2026-10-22
+production-file review. Placement images alone do not prove copper nets.
+D3 operation following the pin4/5 hand repair was reported by the user.
+This visual check is not a new whole-board footprint/manufacturing/hardware
+qualification. No new design changes are requested by this placement review.
+
+No website confirmation or supplier message submitted in this action.

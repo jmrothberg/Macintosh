@@ -192,6 +192,12 @@ def copy_disks(destination, entries=None, default=None):
             if created: path.unlink(missing_ok=True)
             raise
         result.append((name, 'added', label))
+    # An earlier copy used different 8.3 names, so the same game was listed twice.
+    # Drop those leftover images. The names written above are the current set.
+    for path in list(destination.iterdir()):
+        if path.is_file() and path.suffix.upper() == '.DSK' and path.name.upper() not in names:
+            path.unlink()
+            result.append((path.name.upper(), 'removed', ''))
     return result
 
 
@@ -445,9 +451,12 @@ def main():
             for entry in deferred:
                 print(f'  {menu_volume(entry["label"])} - Boot')
         # BOOT.DSK replacement is announced above; every other file is never touched.
-        preserved = ('Only BOOT.DSK was replaced; every other existing file was preserved.'
-                     if any(action == 'replaced' for _, action, _ in results)
-                     else 'Existing files were preserved.')
+        if any(action == 'removed' for _, action, _ in results):
+            preserved = 'Old duplicate disk images were removed.'
+        elif any(action == 'replaced' for _, action, _ in results):
+            preserved = 'Only BOOT.DSK was replaced; every other current disk was kept.'
+        else:
+            preserved = 'Current disks were kept.'
     except (ValueError, OSError) as error:
         parser.exit(1, str(error) + '\n')
     print(preserved + ' Safely eject the card before using it on FPGA.')

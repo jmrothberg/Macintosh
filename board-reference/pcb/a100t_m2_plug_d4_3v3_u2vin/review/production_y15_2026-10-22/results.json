@@ -1,0 +1,63 @@
+{
+  "orig": {
+    "mapped_pads": 505,
+    "missing_pads": [],
+    "shorts": [],
+    "opens": {},
+    "U2_connections": {
+      "1": {
+        "net": "FPGA_3V3",
+        "component": "('l3', 42)"
+      },
+      "2": {
+        "net": "GND",
+        "component": "('bl', 23)"
+      },
+      "3": {
+        "net": "SW_1V0",
+        "component": "('tl', 89)"
+      },
+      "4": {
+        "net": "FPGA_3V3",
+        "component": "('l3', 42)"
+      },
+      "5": {
+        "net": "FB_1V0",
+        "component": "('bl', 39)"
+      }
+    }
+  },
+  "edit": {
+    "mapped_pads": 505,
+    "missing_pads": [],
+    "shorts": [],
+    "opens": {},
+    "U2_connections": {
+      "1": {
+        "net": "FPGA_3V3",
+        "component": "('bl', 128)"
+      },
+      "2": {
+        "net": "GND",
+        "component": "('bl', 9)"
+      },
+      "3": {
+        "net": "SW_1V0",
+        "component": "('tl', 89)"
+      },
+      "4": {
+        "net": "FPGA_3V3",
+        "component": "('bl', 128)"
+      },
+      "5": {
+        "net": "FB_1V0",
+        "component": "('bl', 26)"
+      }
+    }
+  },
+  "limitations": [
+    "ODB polygons approximate arcs at 3 um step; 2 um point matching tolerance.",
+    "This checks static pad connectivity, not every width/clearance or complete package fit.",
+    "PTH and board vias modelled as all-copper-layer connections; source board has through vias."
+  ]
+}

@@ -43,8 +43,11 @@ class Handler(SimpleHTTPRequestHandler):
                     default, _ = library()
                     entries = browser_disks()
                     urls = {e['id']: '/local-disks/' + e['id'] + '.dsk' for e in entries}
+                    # nosave: boot disks whose loader breaks if the Save Games
+                    # disk is inserted while the game is still loading.
                     disks = [{'id': e['id'], 'label': e['label'], 'programs': e.get('programs', []),
                               'boot': bool(e.get('boot')),
+                              'nosave': bool(e.get('nosave')),
                               'companion': urls.get(e.get('companion'), ''),
                               'url': urls[e['id']]} for e in entries]
                     data = json.dumps({'default': default, 'disks': disks}).encode()

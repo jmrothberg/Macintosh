@@ -22,6 +22,34 @@ from PIL import Image
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 from GUI import InputQueue, InputSequencer
+from mac_software import library
+
+def boot_flags(card):
+    """boot-required flag per 8.3 card name. Match by the disk's volume label
+    first: the card filename is not the disk's identity (a boot action swaps
+    8.3 names with BOOT.DSK). Fall back to the copy_disks.py hash name, or the
+    Z-prefixed boot name, when the label is not in the library or maps to both
+    flag values."""
+    default,entries=library()
+    by_name={}
+    for e in entries:
+        digest=hashlib.sha256(e['id'].encode()).hexdigest()[:8].upper().encode()
+        flag=bool(e.get('boot'))
+        # copy_disks.py marks a boot-only game with a leading Z. BOOT.DSK is matched by label.
+        by_name[digest+b'DSK']=flag
+        by_name[b'Z'+digest[:7]+b'DSK']=flag
+    by_label={}
+    for e in entries:
+        flag=bool(e.get('boot'))
+        # Duplicate labels with different flags are ambiguous: None keeps them
+        # from deciding, so the hash name decides instead.
+        if e['label'] in by_label and by_label[e['label']]!=flag:by_label[e['label']]=None
+        else:by_label.setdefault(e['label'],flag)
+    flags={}
+    for name in card.files:
+        flag=by_label.get(card.label(name))
+        flags[name]=by_name.get(name,False) if flag is None else flag
+    return flags
 
 class Card:
     """Read-only export of existing fixed-size images; RTL owns all writes."""
@@ -77,6 +105,53 @@ class Card:
         if len(data)!=409600:raise ValueError('Incomplete disk image')
         return bytes(data)
 
+    def rename_boot(self, target):
+        """Swap root 8.3 names so the chosen disk becomes BOOT.DSK. The RTL
+        process must be stopped first: it owns the image while running."""
+        boot=b'BOOT    DSK'
+        if target==boot:return
+        if len(target)!=11 or target[8:11]!=b'DSK':raise ValueError('Not a card disk name')
+        with self.path.open('r+b') as f:
+            def block(lba):
+                f.seek(lba*512);data=f.read(512)
+                if len(data)!=512:raise ValueError('Card sector outside image')
+                return data
+            mbr=block(0)
+            if mbr[510:512]!=b'\x55\xaa' or mbr[450] not in (11,12):raise ValueError('Expected MBR FAT32 card')
+            partition=struct.unpack_from('<I',mbr,454)[0];b=block(partition)
+            u16=lambda n:struct.unpack_from('<H',b,n)[0]
+            u32=lambda n:struct.unpack_from('<I',b,n)[0]
+            spc=b[13];fat=partition+u16(14);fat_size=u32(36);start=fat+b[16]*fat_size
+            if u16(11)!=512 or spc not in (1,2,4,8,16,32,64,128):raise ValueError('Unsupported FAT32 geometry')
+            max_cluster=(u32(32)-(start-partition))//spc+2
+            def chain(c,limit):
+                seen=set()
+                while c<0x0ffffff8:
+                    if c<2 or c>=max_cluster or c in seen or len(seen)>=limit:raise ValueError('Invalid FAT chain')
+                    seen.add(c);yield c
+                    data=block(fat+c//128);c=struct.unpack_from('<I',data,(c%128)*4)[0]&0xfffffff
+            spots={};done=False
+            for cluster in chain(u32(44),128):
+                for sector in range(spc):
+                    lba=start+(cluster-2)*spc+sector;data=block(lba)
+                    for off in range(0,512,32):
+                        e=data[off:off+32]
+                        if e[0]==0:done=True;break
+                        if e[0]==229 or e[11]&0x18 or e[8:11]!=b'DSK':continue
+                        if e[:11] in (boot,target):
+                            if e[:11] in spots:raise ValueError('Duplicate disk filename')
+                            spots[e[:11]]=(lba,off)
+                    if done:break
+                if done:break
+            if boot not in spots or target not in spots:raise ValueError('Boot disk or selected disk missing from card')
+            writes={}
+            for lba,off in (spots[boot],spots[target]):
+                if lba not in writes:writes[lba]=bytearray(block(lba))
+            writes[spots[boot][0]][spots[boot][1]:spots[boot][1]+11]=target
+            writes[spots[target][0]][spots[target][1]:spots[target][1]+11]=boot
+            for lba,data in writes.items():
+                f.seek(lba*512);f.write(data)
+
     def label(self,name):
         with self.path.open('rb') as source:
             source.seek(self.files[name][2]*512);data=source.read(512)
@@ -88,7 +163,7 @@ class Runtime:
         self.card_lock=Path(str(card)+'.lock').open('a')
         try:fcntl.flock(self.card_lock,fcntl.LOCK_EX|fcntl.LOCK_NB)
         except BlockingIOError:raise ValueError('This card image is already open in another RTL server')
-        self.card=Card(card);self.inputs=InputQueue();self.jobs=queue.Queue(maxsize=8)
+        self.card=Card(card);self.inputs=InputQueue();self.jobs=queue.Queue(maxsize=8);self.flags=boot_flags(self.card)
         self.log_path=ROOT/'build'/ ('rtl-'+hashlib.sha256(str(Path(card).resolve()).encode()).hexdigest()[:12]+'.log')
         self.closed=False;self.lock=threading.Lock();self.drive_map={};self.pending={}
         self.status={'running':False,'disks':[],'inserted':[False,False],'busy':True,'error':None}
@@ -98,13 +173,15 @@ class Runtime:
     def worker(self):
         try:
             log=self.log_path.open('w')
-            self.proc=subprocess.Popen([str(ROOT/'build/core-fat32/Vmac128_top'),str(self.card.path),'--writable'],cwd=ROOT/'build',stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,text=True)
+            def spawn():
+                self.proc=subprocess.Popen([str(ROOT/'build/core-fat32/Vmac128_top'),str(self.card.path),'--writable'],cwd=ROOT/'build',stdin=subprocess.PIPE,stdout=subprocess.PIPE,stderr=log,text=True)
+            spawn()
             def q(cmd):
                 self.proc.stdin.write(cmd+'\n');self.proc.stdin.flush();line=self.proc.stdout.readline()
                 if not line:raise RuntimeError(f'RTL process stopped; see {self.log_path}')
                 return line.strip()
             with tempfile.TemporaryDirectory(prefix='mac-rtl-http-') as tmp:
-                path=Path(tmp)/'frame.pgm';steps=InputSequencer(self.inputs).steps();remaining=0
+                path=Path(tmp)/'frame.pgm';steps=InputSequencer(self.inputs).steps();remaining=0;names=[]
                 while not self.closed:
                     try:
                         job=self.jobs.get_nowait()
@@ -114,9 +191,22 @@ class Runtime:
                                 if request['action']=='insert':
                                     result=q(f"INSERT {request['index']} {request['drive']}")
                                     if result=='OK':self.pending[request['drive']]=request['index']
+                                elif request['action']=='boot':
+                                    # Boot-protected games must be the startup disk: swap their 8.3
+                                    # name with BOOT.DSK on the card, then restart the machine.
+                                    target=names[request['index']] if request['index']<len(names) else None
+                                    if target is None:result='ERROR invalid disk selection'
+                                    else:
+                                        try:self.proc.stdin.write('QUIT\n');self.proc.stdin.flush();self.proc.wait(timeout=5)
+                                        except (BrokenPipeError,subprocess.TimeoutExpired):self.proc.terminate();self.proc.wait(timeout=5)
+                                        try:self.card.rename_boot(target);result='OK'
+                                        except ValueError as error:result='ERROR '+str(error)
+                                        spawn();steps=InputSequencer(self.inputs).steps();remaining=0
+                                        self.drive_map.clear();self.pending.clear()
+                                        if result=='OK':self.card.refresh();self.flags=boot_flags(self.card)
                                 else:result=q('RESCAN')
                                 job['result']={'accepted':result=='OK','busy':result.startswith('BUSY'),'error':None if result=='OK' else result}
-                                if result=='OK' and request['action']=='rescan':self.card.refresh()
+                                if result=='OK' and request['action']=='rescan':self.card.refresh();self.flags=boot_flags(self.card)
                             job['event'].set()
                     except queue.Empty:pass
                     if remaining==0:
@@ -137,7 +227,7 @@ class Runtime:
                     fault=int(parts['sd'])&4
                     if fault:self.pending.clear()
                     for index,name in enumerate(names):
-                        disks.append({'index':index,'name':self.card.label(name),'filename':name.decode('ascii','replace'),'drive':next((d for d,i in self.drive_map.items() if i==index),None)})
+                        disks.append({'index':index,'name':self.card.label(name),'filename':name.decode('ascii','replace'),'boot':self.flags.get(name,False),'drive':next((d for d,i in self.drive_map.items() if i==index),None)})
                     q('FRAME '+str(path));buffer=io.BytesIO()
                     with Image.open(path) as image:image.save(buffer,format='PNG')
                     with self.lock:
@@ -212,6 +302,8 @@ class Handler(SimpleHTTPRequestHandler):
             elif self.path=='/rtl/media':
                 if value['action']=='insert':
                     if type(value['index'])!=int or not 0<=value['index']<64 or value['drive'] not in (0,1):raise ValueError('Invalid disk selection')
+                elif value['action']=='boot':
+                    if type(value['index'])!=int or not 0<=value['index']<64:raise ValueError('Invalid disk selection')
                 elif value['action']!='rescan':raise ValueError('Invalid media action')
                 self.payload(runtime.media(value))
             else:self.send_error(404)

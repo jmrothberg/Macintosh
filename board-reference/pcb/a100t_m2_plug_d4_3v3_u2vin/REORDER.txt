@@ -1,0 +1,36 @@
+A100T D4 M.2 -- LATEST CORRECTED REVISION -- updated 2026-10-22
+
+START HERE: README.md in this directory.
+D4-3V3-U2VIN supersedes D3 and all earlier A100T M.2 revisions for new builds.
+D3 remains preserved as historical evidence. Do not reorder its files.
+
+THE THREE SUBMITTED MANUFACTURING FILES (all in review/):
+  JMR_A100T_D4_3V3_U2VIN_gerbers.zip
+  jlc-bom.csv
+  jlc-cpl.csv
+
+D4 corrects only U2 pin 4 VIN to FPGA_3V3 and pin 5 FB to FB_1V0.
+No component positions, pad geometry or outline changed in that repair.
+Four layers, 0.8 mm, 22 x 44 mm individual card; A100T D4 3V3 silk.
+49 assembled positions including soldered J2/J3, both sides.
+Power input: J2 pin 1 = 3.3 V; pin 2 = GND. NEVER APPLY 5 V.
+
+EXISTING ORDER -- DO NOT DUPLICATE:
+  Batch W2026102013247156
+  PCB Y15-10162481A: 5 fabricated boards
+  PCBA SMT026102060832-10162481A: 3 assembled cards
+On 2026-10-22 the portal requested production-file confirmation.
+The user authorized continuing, but the automated browser approval review
+blocked the confirmation click. This chat has NOT submitted confirmation.
+Check the portal for any subsequent owner action.
+
+Production download and static review:
+  review/production_y15_2026-10-22/
+The 13 embedded original files match the submitted D4 files. Processed copper
+preserves U2's repair; 505 connected pads mapped without detected opens/shorts.
+This does not establish complete package-fit or actual assembly orientation.
+A manufactured D4 has not yet been powered/tested in this record.
+
+Preserve the submitted files. U2/U4 supplier CPL rotations remain 180 degrees;
+verify physical pins in actual supplier views, not angles alone. Full current
+file locations, order status, limits and programming links are in README.md.

@@ -1,0 +1,209 @@
+{
+  "revision": "D4-3V3-U2VIN",
+  "date": "2026-10-20",
+  "pad_net_changes": [
+    {
+      "ref": "U2",
+      "pad": "4",
+      "old": "FB_1V0",
+      "new": "FPGA_3V3"
+    },
+    {
+      "ref": "U2",
+      "pad": "5",
+      "old": "FPGA_3V3",
+      "new": "FB_1V0"
+    }
+  ],
+  "component_positions_and_pad_geometry_unchanged": true,
+  "outline_unchanged": true,
+  "layers": 4,
+  "thickness_mm": 0.8,
+  "assembly_positions": 49,
+  "critical_pads": {
+    "U2": [
+      {
+        "pad": "1",
+        "net": "FPGA_3V3",
+        "x_mm": 5.5625,
+        "y_mm": 1.45
+      },
+      {
+        "pad": "2",
+        "net": "GND",
+        "x_mm": 5.5625,
+        "y_mm": 2.4
+      },
+      {
+        "pad": "3",
+        "net": "SW_1V0",
+        "x_mm": 5.5625,
+        "y_mm": 3.35
+      },
+      {
+        "pad": "4",
+        "net": "FPGA_3V3",
+        "x_mm": 7.8375,
+        "y_mm": 3.35
+      },
+      {
+        "pad": "5",
+        "net": "FB_1V0",
+        "x_mm": 7.8375,
+        "y_mm": 1.45
+      }
+    ],
+    "U4": [
+      {
+        "pad": "1",
+        "net": "FPGA_3V3",
+        "x_mm": 5.6625,
+        "y_mm": 10.55
+      },
+      {
+        "pad": "2",
+        "net": "GND",
+        "x_mm": 5.6625,
+        "y_mm": 11.5
+      },
+      {
+        "pad": "3",
+        "net": "FPGA_3V3",
+        "x_mm": 5.6625,
+        "y_mm": 12.45
+      },
+      {
+        "pad": "4",
+        "net": "GND",
+        "x_mm": 7.9375,
+        "y_mm": 12.45
+      },
+      {
+        "pad": "5",
+        "net": "FPGA_1V8",
+        "x_mm": 7.9375,
+        "y_mm": 10.55
+      }
+    ],
+    "U5": [
+      {
+        "pad": "1",
+        "net": "FCS_B",
+        "x_mm": 10.8875,
+        "y_mm": 12.895
+      },
+      {
+        "pad": "2",
+        "net": "DIN",
+        "x_mm": 10.8875,
+        "y_mm": 14.165
+      },
+      {
+        "pad": "3",
+        "net": "FPGA_3V3",
+        "x_mm": 10.8875,
+        "y_mm": 15.435
+      },
+      {
+        "pad": "4",
+        "net": "GND",
+        "x_mm": 10.8875,
+        "y_mm": 16.705
+      },
+      {
+        "pad": "5",
+        "net": "MOSI",
+        "x_mm": 3.7125,
+        "y_mm": 16.705
+      },
+      {
+        "pad": "6",
+        "net": "CCLK",
+        "x_mm": 3.7125,
+        "y_mm": 15.435
+      },
+      {
+        "pad": "7",
+        "net": "FPGA_3V3",
+        "x_mm": 3.7125,
+        "y_mm": 14.165
+      },
+      {
+        "pad": "8",
+        "net": "FPGA_3V3",
+        "x_mm": 3.7125,
+        "y_mm": 12.895
+      }
+    ],
+    "J2": [
+      {
+        "pad": "1",
+        "net": "FPGA_3V3",
+        "x_mm": 2.3,
+        "y_mm": 2.2
+      },
+      {
+        "pad": "2",
+        "net": "GND",
+        "x_mm": 2.3,
+        "y_mm": 4.74
+      }
+    ],
+    "J3": [
+      {
+        "pad": "1",
+        "net": "FPGA_3V3",
+        "x_mm": 19.3,
+        "y_mm": 2.0
+      },
+      {
+        "pad": "2",
+        "net": "GND",
+        "x_mm": 19.3,
+        "y_mm": 4.54
+      },
+      {
+        "pad": "3",
+        "net": "TCK",
+        "x_mm": 19.3,
+        "y_mm": 7.08
+      },
+      {
+        "pad": "4",
+        "net": "TMS",
+        "x_mm": 19.3,
+        "y_mm": 9.62
+      },
+      {
+        "pad": "5",
+        "net": "TDI",
+        "x_mm": 19.3,
+        "y_mm": 12.16
+      },
+      {
+        "pad": "6",
+        "net": "TDO",
+        "x_mm": 19.3,
+        "y_mm": 14.7
+      }
+    ]
+  },
+  "U2_datasheet": "https://www.ti.com/lit/ds/symlink/tlv62569.pdf",
+  "CAD_checks": "DRC/ERC/parity passed; generated passive schematic is not independent electrical validation",
+  "supplier_rotations": "U2/U4 180 preserved; actual D4 supplier placement NOT reviewed",
+  "pending": [
+    "D4 Gerbers uploaded; assembly terms approval needed before BOM/CPL upload, live stock matching and final quote",
+    "Both component-side assembly drawings and orientation review",
+    "Fabrication stackup / controlled-impedance assessment",
+    "Final total approval before payment",
+    "Hardware rail/startup and functional tests"
+  ],
+  "manufacturing_release": false,
+  "sha256": {
+    "jmr_a100t_m2_plug.kicad_pcb": "3697e1b1289f7225af0c4e1998849d1bd3c5d86f0e3489e11cba02b5b91e810b",
+    "jmr_a100t_m2_plug.kicad_sch": "5064be1a583c78c8b34012ad59f5b219a056ee69f73e5c42e8cd8cecfa3c626c",
+    "review/JMR_A100T_D4_3V3_U2VIN_gerbers.zip": "65e74c4eac8c6d03a785fb8cb1a0b9aecdc45ed6238b86c8f9c85dfe23573b59",
+    "review/jlc-bom.csv": "362634e99566d8c38afee9b563f963ee3ff7177b0eba5aada267a2783fcd3c01",
+    "review/jlc-cpl.csv": "d7aeebdd0a1630bdc1bbf38fd20b82b8f455b2967daa2c4e7fb10b0ab55039ef"
+  }
+}

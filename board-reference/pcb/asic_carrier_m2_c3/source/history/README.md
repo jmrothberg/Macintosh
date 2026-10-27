@@ -1,0 +1,1 @@
+Historical one-time construction/edit scripts. Some contain C2 paths and old quantities or pin assumptions. Do not run them against the final C3 board. Authoritative editable design: ../../jmr_carrier_c3.kicad_pcb and .kicad_sch. Active export/audit tools are one directory above.

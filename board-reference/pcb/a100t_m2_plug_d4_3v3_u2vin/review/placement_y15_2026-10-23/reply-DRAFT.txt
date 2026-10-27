@@ -1,0 +1,1 @@
+For SMT026102060832_Y15: We checked the updated top and bottom placement pictures. U5 is now correctly oriented. The shown component placements and polarities are approved. Please proceed with assembly using the submitted D4 files. Thank you.

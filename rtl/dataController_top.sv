@@ -557,6 +557,8 @@ module dataController_top #(parameter KEY_STREAM=0, SCSI_DEVS=2, SCSI_CD_DEV=SCS
 		.txd(serialOut),
 		.rxd(serialIn),
 		.cts(serialCTS),
+  .cts_b(1'b0), // Always-ready virtual printer; serialized output is consumed.
+  .txd_b(),
 		.rts(serialRTS)
 		);
 

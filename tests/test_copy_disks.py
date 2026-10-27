@@ -17,14 +17,16 @@ class CopyDisksTests(unittest.TestCase):
             source.write_bytes(data)
             card = root / 'card'; card.mkdir()
             saved = card / 'boot.dsk'; saved.write_bytes(b'valuable saved disk')
+            old = card / 'OLDGAME.DSK'; old.write_bytes(b'old duplicate')
             entries = [{'id': 'boot', 'label': 'Write & Paint'}, {'id': 'game', 'label': 'Game'}]
             with patch.object(m, 'disk_path', return_value=source):
                 first = m.copy_disks(card, entries, 'boot')
                 second = m.copy_disks(card, entries, 'boot')
             self.assertEqual(saved.read_bytes(), b'valuable saved disk')
-            self.assertEqual([x[1] for x in first], ['kept existing', 'added'])
+            self.assertEqual([x[1] for x in first], ['kept existing', 'added', 'removed'])
             self.assertTrue(all(x[1] == 'kept existing' for x in second))
             self.assertEqual(len(list(card.iterdir())), 2)
+            self.assertFalse(old.exists())
             self.assertEqual((card / first[1][0]).read_bytes(), m.set_volume_name(data, 'Game'))
 
     def test_invalid_input_writes_nothing(self):

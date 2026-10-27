@@ -1,0 +1,444 @@
+{
+  "date": "2026-10-22",
+  "revision": "D4-3V3-U2VIN",
+  "status": "Latest corrected A100T M.2 design; ordered Y15; D4 bench testing pending",
+  "ordered_design_and_manufacturing_files_unchanged_by_documentation_update": true,
+  "files": {
+    "CONNECTIONS.txt": {
+      "bytes": 2247,
+      "sha256": "6ada5cfebea58aba22574c53a3688bc99535fb81d861ae6bfdbcf17384c5554a"
+    },
+    "README.md": {
+      "bytes": 6914,
+      "sha256": "c8eb2861942992fc9182cc51585f9a5418ddb119b7a6fcbc0ece30a1af3ecfe4"
+    },
+    "REORDER.txt": {
+      "bytes": 1740,
+      "sha256": "b757843b63afff5afb50d8ab9c42186d8e91e2d0c9cd3b51d59be7b8816e8331"
+    },
+    "fp-lib-table": {
+      "bytes": 247,
+      "sha256": "f2960d15ab437e82e8946cfef23c772119489f48927fccb1e537a2ab196eba29"
+    },
+    "jmr_a100t_m2_plug.kicad_pcb": {
+      "bytes": 1152389,
+      "sha256": "3697e1b1289f7225af0c4e1998849d1bd3c5d86f0e3489e11cba02b5b91e810b"
+    },
+    "jmr_a100t_m2_plug.kicad_pro": {
+      "bytes": 9934,
+      "sha256": "3fa3622a28bb38b10a754e2d9f0092a2fd24bd7e960a9a1ba103f034025ad6c4"
+    },
+    "jmr_a100t_m2_plug.kicad_sch": {
+      "bytes": 189009,
+      "sha256": "5064be1a583c78c8b34012ad59f5b219a056ee69f73e5c42e8cd8cecfa3c626c"
+    },
+    "library/JMR_D2.pretty/C10_D2.kicad_mod": {
+      "bytes": 2562,
+      "sha256": "da9361eeaa1cc476be9509a444c8304686498cbed174d49487b352373f246d56"
+    },
+    "library/JMR_D2.pretty/C1_D2.kicad_mod": {
+      "bytes": 2560,
+      "sha256": "9b75234dab24f02034f2b29b1817bb88b7ced762e45db273fb657d7b280cc270"
+    },
+    "library/JMR_D2.pretty/C20_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "ffe4d9bb96f4ef15d5d05ed13c0464bd61ad1bbf968c43a600172ce513cfaac2"
+    },
+    "library/JMR_D2.pretty/C21_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "be852461b15ab54d7d4b81e00d3c97dec4721ecf03161fdcd85ff5ab1c09aa5a"
+    },
+    "library/JMR_D2.pretty/C22_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "fdd61384f410c3ab0dddce7e0a0a89f5a062ad14ec63510108df967ef077a2d9"
+    },
+    "library/JMR_D2.pretty/C23_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "06b487650e9e900622a6a38f2ef040f9ae6e7d2ba6047a2190976b43d93e921c"
+    },
+    "library/JMR_D2.pretty/C24_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "d1e226c29188ab1f8f53ae2e479635519280721d78c35e4cb87a590e3c78f117"
+    },
+    "library/JMR_D2.pretty/C25_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "22d2e0c2b72698acb826fba96ead4c6b0775b8aae38bd5320a264efc6bcd5901"
+    },
+    "library/JMR_D2.pretty/C26_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "707b12d8fbf74bb548f5feee6d6d70ed6cc5511f822e3def775525a4fcafda4e"
+    },
+    "library/JMR_D2.pretty/C27_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "fcdd51e0a34c577236174b1f6b43eb7db33fd17b82bcb434c5fcf223e8ff4ffa"
+    },
+    "library/JMR_D2.pretty/C28_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "aba38c79a27265698a1620fa0a2da8f3db57237732719a7d79a2ea549203de00"
+    },
+    "library/JMR_D2.pretty/C29_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "e20d4737d22929ce91d7f631495092e3f976067313baeea38370980713f5870a"
+    },
+    "library/JMR_D2.pretty/C2_D2.kicad_mod": {
+      "bytes": 2560,
+      "sha256": "d9e9bd28d601eca8c7ae3376e9f94f12458d28dca9c5ac45483796ccb3fac1c6"
+    },
+    "library/JMR_D2.pretty/C30_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "59d6818ae1e4eb30fd2a5a497621d51e4802c75b7d6e00fefab4784c0b954061"
+    },
+    "library/JMR_D2.pretty/C3_D2.kicad_mod": {
+      "bytes": 2560,
+      "sha256": "784879cd13900824d8128b613e7ece1f6185ab33a69686bf10202cb8ef4986ce"
+    },
+    "library/JMR_D2.pretty/C40_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "92f094024e9ee67c24bc8a9ab05dc5d0f72af5ff53c1354752ce6fdef1f2a423"
+    },
+    "library/JMR_D2.pretty/C41_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "63bbbb48be96dcb83dc970937d744f753657a3b0e99e109e115b8ab916907640"
+    },
+    "library/JMR_D2.pretty/C42_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "710a52819c74cae545a0ff516024be1e905b81eee264f476f69cf4f6e20d227a"
+    },
+    "library/JMR_D2.pretty/C43_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "5a95e876c30ab97ed5306e9abb22d5300139703e607b4003fa817999acd905db"
+    },
+    "library/JMR_D2.pretty/C44_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "611a20c6afd5d9901aaa99520abdad46eaf3dd118ce71b8d9f537db5138dc34b"
+    },
+    "library/JMR_D2.pretty/C45_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "e7aa78bfc30baa3255186a62739c3817d7df0299fb64e9e39c8ec28b65a3244e"
+    },
+    "library/JMR_D2.pretty/C46_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "87408bf9960f636f1e08545b24c48d3023a35cd6585728295b5499d922c02f84"
+    },
+    "library/JMR_D2.pretty/C47_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "646c455db6e18a281781c685faee8cc7ff659412837474944c57565adacfac87"
+    },
+    "library/JMR_D2.pretty/C48_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "f4a9fb5b71bafaed73d5e076744c025b891267de4dda794bb4df9a0187edb1de"
+    },
+    "library/JMR_D2.pretty/C49_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "92931beaa7583a32340af740c43ab45d4aaae8fdbb5f47c37b92bde77488251d"
+    },
+    "library/JMR_D2.pretty/C4_D2.kicad_mod": {
+      "bytes": 2560,
+      "sha256": "96a571b758e906a585c12bdeee06aa61962e47dde0650630badaf007bbf7fcc1"
+    },
+    "library/JMR_D2.pretty/C50_D2.kicad_mod": {
+      "bytes": 2571,
+      "sha256": "142738578870823e293f3433c59d029f44f77c8e83e11d705b90d16b16835284"
+    },
+    "library/JMR_D2.pretty/C5_D2.kicad_mod": {
+      "bytes": 2560,
+      "sha256": "90cd46bb237e861f3f0c9e04525ff79acb165bf6db7d21b276590086bf1a5117"
+    },
+    "library/JMR_D2.pretty/C6_D2.kicad_mod": {
+      "bytes": 2569,
+      "sha256": "e9f1b2a9b9f69df0f9c04a010c77b5117fd974aeb8d4b3d25afee689da10c36d"
+    },
+    "library/JMR_D2.pretty/C7_D2.kicad_mod": {
+      "bytes": 2569,
+      "sha256": "079728b9e5332deabc0e852b7f3e687ee922553c4f0b08736e827f75506a77ba"
+    },
+    "library/JMR_D2.pretty/C8_D2.kicad_mod": {
+      "bytes": 2560,
+      "sha256": "b4b2daf349b7d902773591606281711081b68004092d2e42a9e40495ea3c45e6"
+    },
+    "library/JMR_D2.pretty/C9_D2.kicad_mod": {
+      "bytes": 2560,
+      "sha256": "b8d24a8f2a5dd58a2a8cf6c169751a4a865c5483c237051309a81f58561765ed"
+    },
+    "library/JMR_D2.pretty/D1_D2.kicad_mod": {
+      "bytes": 3718,
+      "sha256": "70212181a0d5dc80d72db11c1e84a2f7cefddd63e8878ae70b708b071f7e222d"
+    },
+    "library/JMR_D2.pretty/D2_D2.kicad_mod": {
+      "bytes": 3712,
+      "sha256": "e6dc4eae08a2f2815c571ca3f413deeb7ba361a96d070f712341a63cbf5f06d2"
+    },
+    "library/JMR_D2.pretty/H1_D2.kicad_mod": {
+      "bytes": 1734,
+      "sha256": "6a207efa6730116a38ef860f60f3d3212cbab7ede51a8591e1dd755e8b544e9d"
+    },
+    "library/JMR_D2.pretty/J1_D2.kicad_mod": {
+      "bytes": 13932,
+      "sha256": "68b48cea8ddbf20765f02a00e85aa9c05a1e63c0f0c9dc4bfdc4a707da6ff5a2"
+    },
+    "library/JMR_D2.pretty/J2_D2.kicad_mod": {
+      "bytes": 3971,
+      "sha256": "cf2aabbc84879b395bdc2d4071b03b578a9af46f9456ab7f6b04ba50b654e5cf"
+    },
+    "library/JMR_D2.pretty/J3_D2.kicad_mod": {
+      "bytes": 5210,
+      "sha256": "2460c833eb21e108412b5f4796f9dc855a8c88f8053f63acd664a1ebf403b04e"
+    },
+    "library/JMR_D2.pretty/J3_D3.kicad_mod": {
+      "bytes": 4457,
+      "sha256": "5152e970b9c51f2bd4d59b8769f6add6e42f93401e855d4feb7c793447b5fca0"
+    },
+    "library/JMR_D2.pretty/L1_D2.kicad_mod": {
+      "bytes": 3122,
+      "sha256": "202591cc458e408f62036ba55cddf1bb9bccdfdb36575915404eed1161faf096"
+    },
+    "library/JMR_D2.pretty/R10_D2.kicad_mod": {
+      "bytes": 2772,
+      "sha256": "2138ca029ae562b239b9746e4166f47ecf19cf7e8c07bc4710ed972b215ea3f3"
+    },
+    "library/JMR_D2.pretty/R1_D2.kicad_mod": {
+      "bytes": 2795,
+      "sha256": "22efd4ae72fc271c53ff510bef52fc7d0e61b71686f40a0dc5e8a723be92cd4a"
+    },
+    "library/JMR_D2.pretty/R2_D2.kicad_mod": {
+      "bytes": 2794,
+      "sha256": "0d205aa577f29687a5ab12f8c63d08c318800fcfa023b6bd69b8cab8d0dc920f"
+    },
+    "library/JMR_D2.pretty/R5_D2.kicad_mod": {
+      "bytes": 2773,
+      "sha256": "062b24a01027b4c331a8a5fa49bc6e8d2ce22b6569623d1aca930d54653a8fa4"
+    },
+    "library/JMR_D2.pretty/R6_D2.kicad_mod": {
+      "bytes": 2773,
+      "sha256": "bdfc6c2df1ae973207b04a42efb95fb718d7c32f8d7a39bf06bd3a7d136b359c"
+    },
+    "library/JMR_D2.pretty/R7_D2.kicad_mod": {
+      "bytes": 2773,
+      "sha256": "94f981d3d400f964fd0b8890227acddce49d37fc64f9b30f5e6f946c77f9d18f"
+    },
+    "library/JMR_D2.pretty/R8_D2.kicad_mod": {
+      "bytes": 2772,
+      "sha256": "1ebc0647fb35967dce97f6c7092132090ba4491465d50fa108858cff02129813"
+    },
+    "library/JMR_D2.pretty/R9_D2.kicad_mod": {
+      "bytes": 2770,
+      "sha256": "71007dffb220ad34e2ddf6325c24b27db8e9dc6ad4500cd602bba369c8dcaa4b"
+    },
+    "library/JMR_D2.pretty/TP1_D2.kicad_mod": {
+      "bytes": 1001,
+      "sha256": "87ee904d2d6e8296bbfb2e302cb189cfaa6f840f727e755e764c1e93b6e8ed0b"
+    },
+    "library/JMR_D2.pretty/TP2_D2.kicad_mod": {
+      "bytes": 1001,
+      "sha256": "ed2690ead9bff6da67ba3f2cacc3654bfd4a2151d354695c117e31c0f9fe8b85"
+    },
+    "library/JMR_D2.pretty/TestPoint_TP1.kicad_mod": {
+      "bytes": 1008,
+      "sha256": "e64a9f720afd411bc240c248abc240d06b731792a4a4a2775705401e98b2a8ac"
+    },
+    "library/JMR_D2.pretty/TestPoint_TP2.kicad_mod": {
+      "bytes": 1008,
+      "sha256": "330382c0b5f18ed9bbbb0510f93cd91d0194903e3710805d1058a16b8dd17792"
+    },
+    "library/JMR_D2.pretty/U1_D2.kicad_mod": {
+      "bytes": 58237,
+      "sha256": "32dc852d76c875ce440e3932341b8ad6f5269c6799b3e7f680275d0a56c5a98e"
+    },
+    "library/JMR_D2.pretty/U2_D2.kicad_mod": {
+      "bytes": 6757,
+      "sha256": "765789a35e2e3de51820e33d2bdce0007c9368c45df6f5069fe8a10ef1776840"
+    },
+    "library/JMR_D2.pretty/U4_D2.kicad_mod": {
+      "bytes": 6758,
+      "sha256": "e4b7e6d85755e052195612598039afa0e9acb20b88657ec52a8c33834dfea6d6"
+    },
+    "library/JMR_D2.pretty/U5_D2.kicad_mod": {
+      "bytes": 6488,
+      "sha256": "935986e75bca86ef923ed9831484d5337aada3713dcee222b90a81a2f2f231a6"
+    },
+    "library/JMR_D2.pretty/U5_D3.kicad_mod": {
+      "bytes": 6603,
+      "sha256": "c476db48c82ee4d90a11afdb40aeee2240fc9bd32f0e8fac2963e5cf16b33da2"
+    },
+    "library/M2.pretty/M2_E_Card.kicad_mod": {
+      "bytes": 14033,
+      "sha256": "c9446a1edd4db4b6a96c8ab00d475c7831e40e2f3c3d465029fdd50b75b22a5f"
+    },
+    "plug.kicad_sym": {
+      "bytes": 93393,
+      "sha256": "7d72f686a6e9fb292990fe6bcec57f899c23d6102614c8f8d19f0f0792cc713f"
+    },
+    "programming/README.md": {
+      "bytes": 1613,
+      "sha256": "1e06154c35e9f48f3f99ad9862fb95c55b4a3875679ed22ef1ebe07013545237"
+    },
+    "programming/jmr_a100t_m2_plug.bit": {
+      "bytes": 2895274,
+      "sha256": "00b761794b0b927b5ba1fc46df8df4708a66fa21440afb9871760b5dcdb04668"
+    },
+    "review/JLCPCB_D4_HANDOFF.txt": {
+      "bytes": 2044,
+      "sha256": "efc44530ee706c9bb39564edd3e1ff929664a0806377b544c641e3fe2177061d"
+    },
+    "review/JMR_A100T_D4_3V3_U2VIN_gerbers.zip": {
+      "bytes": 154884,
+      "sha256": "65e74c4eac8c6d03a785fb8cb1a0b9aecdc45ed6238b86c8f9c85dfe23573b59"
+    },
+    "review/assembly-back.svg": {
+      "bytes": 340141,
+      "sha256": "d362b4a55e29baec19b32d42b9e6dfd6d5041c7fdb62873f03f7909c3e613fee"
+    },
+    "review/assembly-front.svg": {
+      "bytes": 847929,
+      "sha256": "51442b6bb77941b0f551827db11148c8fb69ffd940944a0340f71d7aae64e0e7"
+    },
+    "review/bom.csv": {
+      "bytes": 2096,
+      "sha256": "537acc49ef1b485f1b76fab8321d9a0d7f56740bdefd9739f5a611b9c8a72b9b"
+    },
+    "review/cpl.csv": {
+      "bytes": 2622,
+      "sha256": "b354e88818b01f80557c4cb3171ded15681465b5b1f5e0660b33fb093d4d6cb2"
+    },
+    "review/drc.json": {
+      "bytes": 1304,
+      "sha256": "5f4c2d9f41e189391618984c4d387abca9a2fbe3c163e660743351319eb23e2f"
+    },
+    "review/erc.json": {
+      "bytes": 990,
+      "sha256": "eb7ec08ef4f7780dd37f51146a13f2077c5abe66ddd8745e43dfc262d820204b"
+    },
+    "review/full-drc.json": {
+      "bytes": 1304,
+      "sha256": "596b8fb9c296b6d4ea44bc32aef2c0127d884e70e22bfe1f1615989dd98a812c"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-1V0.g2": {
+      "bytes": 221899,
+      "sha256": "5ddf1d81e5b7d8081e3dad1c84297799486835157f8c43f872b6cdbc8a3a63ca"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-B_Cu.gbl": {
+      "bytes": 241055,
+      "sha256": "72a09d9ed1e4a0cce17e23f5e9175d79730a909e90a7c0ba519a6524a1802966"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-B_Mask.gbs": {
+      "bytes": 4924,
+      "sha256": "dc8dbe24ae7d5b6c7f2795252bcba2b1a3ba14a0f7812bf3a517326c3c21b674"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-B_Paste.gbp": {
+      "bytes": 4415,
+      "sha256": "2c129068569459c824d77516b060feee96da289b36dd2ceadcd55dc3f11e084d"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-B_Silkscreen.gbo": {
+      "bytes": 513,
+      "sha256": "75739fe278b3e2c4ea37ed2a444152b6eb8f88a5122062caf76c28ff05b13509"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-Edge_Cuts.gm1": {
+      "bytes": 1342,
+      "sha256": "a2d562c4955ac39c336671c78f1dd0f50051e8ab9f7c119df63692565aba8512"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-F_Cu.gtl": {
+      "bytes": 64013,
+      "sha256": "96a30aa947330feddb04fde47bb71f2647801980e8d09b1c63121cdaf7869f63"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-F_Mask.gts": {
+      "bytes": 12165,
+      "sha256": "57000f772964e1e0d9d7584ecece53419e9e88e768c1fa566a0a70d3c27a62c2"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-F_Paste.gtp": {
+      "bytes": 11536,
+      "sha256": "89feeed6080f4039dbad325c653ba8ee63fb44f0c735fda6d2f70fc5291bd9d8"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-F_Silkscreen.gto": {
+      "bytes": 72727,
+      "sha256": "9a338ed2bfa617235f16929d9e6af90199f1a292f3d1594c0258380a2b4f47aa"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-GND.g1": {
+      "bytes": 157936,
+      "sha256": "df24423492ec3cfc26016190e860d9f7ec4edaaa5632dd0c4381c6e14712ed08"
+    },
+    "review/gerbers/jmr_a100t_m2_plug-job.gbrjob": {
+      "bytes": 3780,
+      "sha256": "3ea4ddf1159a0b6b67a599e7c65ecd2807bc511795bec9f6b4fa84cbf46ef385"
+    },
+    "review/gerbers/jmr_a100t_m2_plug.drl": {
+      "bytes": 3401,
+      "sha256": "a702fc13a552df8ba2e261fc22868f05e49d1fc132a6da33b74300b30373d74c"
+    },
+    "review/jlc-bom.csv": {
+      "bytes": 2267,
+      "sha256": "362634e99566d8c38afee9b563f963ee3ff7177b0eba5aada267a2783fcd3c01"
+    },
+    "review/jlc-cpl.csv": {
+      "bytes": 2168,
+      "sha256": "d7aeebdd0a1630bdc1bbf38fd20b82b8f455b2967daa2c4e7fb10b0ab55039ef"
+    },
+    "review/jlc-reorder-progress.json": {
+      "bytes": 1808,
+      "sha256": "e6050815c44cba2f1365d22fea853eaef7de1299e6e99a80afe2522d8e34f82b"
+    },
+    "review/production_y15_2026-10-22/JMR_A100T_D4_3V3_U2VIN_gerbers_Y15.zip": {
+      "bytes": 5007593,
+      "sha256": "c26ed6eda15b825626cb42d91ed94f2529b78ed48e30572c7960812fb1de72f8"
+    },
+    "review/production_y15_2026-10-22/REVIEW_STATUS.txt": {
+      "bytes": 1648,
+      "sha256": "b6ef3365cd7f8ffe8e0a83cdef58e4bb547e8608e2fc9bbfaa7a671d693c9564"
+    },
+    "review/production_y15_2026-10-22/download-verification.json": {
+      "bytes": 1083,
+      "sha256": "285915e197be02af6ada0a77055aa4f3c157f0c6cf5a764f39087e92227fffcc"
+    },
+    "review/production_y15_2026-10-22/edit-bl.png": {
+      "bytes": 17706,
+      "sha256": "75c8784f1f87df47ba57b3841eec639654f2a3ed34e6f335b922f07fca624473"
+    },
+    "review/production_y15_2026-10-22/edit-tl.png": {
+      "bytes": 16602,
+      "sha256": "b3f6612f620b8d436813368bbde4fdc256561475268704b4c96cb967177d93eb"
+    },
+    "review/production_y15_2026-10-22/orig-bl.png": {
+      "bytes": 17399,
+      "sha256": "f6ad03f6f4e46304eea47a3ce9dc6476e01f838179cbc4ae5c6352d109e73b8f"
+    },
+    "review/production_y15_2026-10-22/orig-tl.png": {
+      "bytes": 16111,
+      "sha256": "694df20c05d5b2f30d7b6135c725fbc74addebe3a8949176d30453415a9b6b5b"
+    },
+    "review/production_y15_2026-10-22/pending-confirmation.jpg": {
+      "bytes": 93488,
+      "sha256": "0852c884e946644af90f42693beead8cb08988382e02d151dd8d8616a9c78aa9"
+    },
+    "review/production_y15_2026-10-22/results.json": {
+      "bytes": 1372,
+      "sha256": "ef8dfb01d59bae754e898605f7ee409d298545b3b8639345658ca2a204331425"
+    },
+    "review/production_y15_2026-10-22/review_cam.py": {
+      "bytes": 6108,
+      "sha256": "3ba9577a09c78e548c1bdff7d4461a748c66ae2f246687779306934e4c5eaa35"
+    },
+    "review/quote-parts.json": {
+      "bytes": 8039,
+      "sha256": "49335f1e7ec5908943dc9f9bd2ada336057f35ed8728bfcb25c92227f5e869b6"
+    },
+    "review/u2-eco-audit.json": {
+      "bytes": 4505,
+      "sha256": "a6546e36294dc4adf1e07e2b81dafa0ee067b332852eaa5bef122f6907e3975f"
+    },
+    "source/audit_u2_eco.py": {
+      "bytes": 3488,
+      "sha256": "e68be35462c60bbef9ceb1b4504d137db3fe0f2308b056c5178e73006c7d9a31"
+    },
+    "source/build_schematic.py": {
+      "bytes": 7003,
+      "sha256": "e02f577ad8e503bfa1246feb1e5f7ee6738446200cf964a5f2d1dbf2f5b84af5"
+    },
+    "source/prepare_jlc.py": {
+      "bytes": 1916,
+      "sha256": "22e8fb725f073b4dab047f695d8894662556c1d0ea5411b69def449a625148fd"
+    },
+    "sym-lib-table": {
+      "bytes": 126,
+      "sha256": "0fdd3fab59abfd6f9e52de54a8a5bc2bb29ede1381cab8d5be474b4a44a013a4"
+    }
+  }
+}

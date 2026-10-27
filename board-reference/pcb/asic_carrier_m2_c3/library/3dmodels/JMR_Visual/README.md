@@ -1,0 +1,1 @@
+Simplified visual bodies for orientation only. Manufacturing uses the native pads, courtyard and exact BOM part numbers. These models are not manufacturer-certified mechanical geometry. First article insertion/clearance check is required.

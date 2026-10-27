@@ -1,0 +1,3 @@
+(sym_lib_table
+  (lib (name "PLUG")(type "KiCad")(uri "${KIPRJMOD}/plug.kicad_sym")(options "")(descr "Plug-card symbols"))
+)

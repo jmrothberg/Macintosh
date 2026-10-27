@@ -14,7 +14,7 @@ The overlay observes the guest menu bar, receives the guest cursor position, and
 
 Load [fpga/Macintosh.bit](../fpga/Macintosh.bit) using the existing custom-board JTAG procedure. U3 firmware needs no change when the keyboard and trackball already work. This is for the custom A100T D3 / C3 board, not Nexys.
 
-SHA256 of the flashed image: `4a89449bd03d63758327601b83de40482b8c230274efc1e4b1045fabcbc85a2c`. The owner confirmed this image on the board on 2026-10-23: trackball, keyboard, five-page help, `- Boot` selection and disk-list paging. Older images remain in [archive](../archive/README.md).
+The image confirmed on the board on 2026-10-23, before the Screen menu, is [archive/previous-working/Macintosh.bit](../archive/previous-working/Macintosh.bit), SHA256 `4a89449bd03d63758327601b83de40482b8c230274efc1e4b1045fabcbc85a2c`. Trackball, keyboard, five-page help, `- Boot` selection and disk-list paging were confirmed on that image.
 
 A catalogue name ending in **- Boot** mounts that image on drive 0 and restarts the guest. `BOOT.DSK` is not rewritten, so the next power-on is Write & Paint again. That is how you leave a booted game: power off and on. While the game hides the menu bar there is no Disks menu to pick another disk. Drive 1 is left mounted, so a disk already in the second drive (the blank **Save Games** image) is still there after the restart. Ordinary non-boot picks still use an empty drive and do not restart.
 

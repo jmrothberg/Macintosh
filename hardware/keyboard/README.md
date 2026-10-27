@@ -4,4 +4,4 @@ Use [keybaord_w_trackball](keybaord_w_trackball/README.md). Its checked programm
 
 `c3_programmer.py` contains the shared target-ID, image-hash and USB-connection checks. It is called by the current firmware selector, not directly.
 
-Older BASIC/keyboard-only/preparation packages are in the top-level [archive](../../archive/README.md).
+The current keyboard image is [fpga/keyboard-trackball.bit](../../fpga/keyboard-trackball.bit).

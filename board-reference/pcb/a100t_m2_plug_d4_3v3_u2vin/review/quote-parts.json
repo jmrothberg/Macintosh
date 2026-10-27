@@ -1,0 +1,394 @@
+[
+  {
+    "Reference": "C1",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "C2",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "C3",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "C4",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "C5",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "C6",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "C7",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "C8",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C9",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "D1",
+    "Value": "3V3 INPUT",
+    "MPN": "APT1608SGC",
+    "LCSC": "C5875754",
+    "Footprint": "LED_0603_1608Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "D2",
+    "Value": "3V3",
+    "MPN": "APT1608SGC",
+    "LCSC": "C5875754",
+    "Footprint": "LED_0603_1608Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "J2",
+    "Value": "3V3 INPUT - NOT A SHUNT",
+    "MPN": "PZ2.54-1x2P ZZ",
+    "LCSC": "C32713268",
+    "Footprint": "PinHeader_1x02_P2.54mm_Vertical",
+    "Side": "top"
+  },
+  {
+    "Reference": "J3",
+    "Value": "JTAG 2.54mm",
+    "MPN": "TSW-106-07-T-S",
+    "LCSC": "C3326170",
+    "Footprint": "PinHeader_1x06_P2.54mm_Vertical",
+    "Side": "top"
+  },
+  {
+    "Reference": "L1",
+    "Value": "2.2uH",
+    "MPN": "VLS252012HBX-2R2M-1",
+    "LCSC": "C88535",
+    "Footprint": "L_1008_2520Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "R1",
+    "Value": "66.5k",
+    "MPN": "0402WGF6652TCE",
+    "LCSC": "C29381",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "R2",
+    "Value": "100k",
+    "MPN": "RC0402FR-07100KL",
+    "LCSC": "C60491",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "R5",
+    "Value": "4.7k",
+    "MPN": "RC0402FR-074K7L",
+    "LCSC": "C105871",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "R6",
+    "Value": "4.7k",
+    "MPN": "RC0402FR-074K7L",
+    "LCSC": "C105871",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "R7",
+    "Value": "4.7k",
+    "MPN": "RC0402FR-074K7L",
+    "LCSC": "C105871",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "R8",
+    "Value": "10k",
+    "MPN": "RC0402FR-0710KL",
+    "LCSC": "C60490",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "R9",
+    "Value": "1k",
+    "MPN": "RC0402FR-071KL",
+    "LCSC": "C106235",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "top"
+  },
+  {
+    "Reference": "U1",
+    "Value": "XC7A100T-1CSG324C",
+    "MPN": "XC7A100T-1CSG324C",
+    "LCSC": "C1521768",
+    "Footprint": "Xilinx_CSG324",
+    "Side": "top"
+  },
+  {
+    "Reference": "U2",
+    "Value": "TLV62569",
+    "MPN": "TLV62569DBVR",
+    "LCSC": "C141836",
+    "Footprint": "SOT-23-5",
+    "Side": "top"
+  },
+  {
+    "Reference": "U4",
+    "Value": "TLV75518",
+    "MPN": "TLV75518PDBVR",
+    "LCSC": "C2877863",
+    "Footprint": "SOT-23-5",
+    "Side": "top"
+  },
+  {
+    "Reference": "U5",
+    "Value": "W25Q128",
+    "MPN": "W25Q128JVSIQ",
+    "LCSC": "C97521",
+    "Footprint": "SOIC-8_5.3x5.3mm_P1.27mm",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C10",
+    "Value": "10u",
+    "MPN": "CL10A106KP8NNNC",
+    "LCSC": "C19702",
+    "Footprint": "C_0603_1608Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C20",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C21",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C22",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C23",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C24",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C25",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C26",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C27",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C28",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C29",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C30",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C40",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C41",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C42",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C43",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C44",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C45",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C46",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C47",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C48",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C49",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "C50",
+    "Value": "100n",
+    "MPN": "CL05B104KO5NNNC",
+    "LCSC": "C1525",
+    "Footprint": "C_0402_1005Metric",
+    "Side": "bottom"
+  },
+  {
+    "Reference": "R10",
+    "Value": "1k",
+    "MPN": "RC0402FR-071KL",
+    "LCSC": "C106235",
+    "Footprint": "R_0402_1005Metric",
+    "Side": "top"
+  }
+]

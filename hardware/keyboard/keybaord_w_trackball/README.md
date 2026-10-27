@@ -28,4 +28,4 @@ The first command builds/tests U3 and the input decoder. The second builds the w
 
 The Macintosh CPU, disk controller, video and menu logic remain shared project sources. Keyboard/trackball RTL and the board wrapper here provide the custom-board input path. `keyboard_reports.sv` and `.lpf` retain the proven U3 forwarding logic and pins.
 
-[Validation](VALIDATION.md) · [Menu layout](../../../docs/FPGA_MENUS.md) · [Older recovery material](../../../archive/README.md)
+[Validation](VALIDATION.md) · [Menu layout](../../../docs/FPGA_MENUS.md) · [Previous board image](../../../archive/previous-working/README.md)

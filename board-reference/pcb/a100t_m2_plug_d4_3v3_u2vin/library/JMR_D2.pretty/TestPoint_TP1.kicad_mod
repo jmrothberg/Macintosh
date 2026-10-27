@@ -1,0 +1,59 @@
+(footprint "TestPoint_TP1"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "TP1"
+		(at 0 -1 0)
+		(layer "F.Fab")
+		(uuid "1c656800-7b36-4048-9f88-63524b749fd1")
+		(effects
+			(font
+				(size 0.35 0.35)
+				(thickness 0.07)
+			)
+		)
+	)
+	(property "Value" "TP"
+		(at 0 1 0)
+		(layer "F.Fab")
+		(uuid "5de2b320-e0c9-46b2-b6a3-4e161a7fca3e")
+		(effects
+			(font
+				(size 0.35 0.35)
+				(thickness 0.07)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4068b07c-cad8-43bc-b7fb-4d636db79067")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f0ae2c00-ad63-49f1-8323-5fc8068212b7")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" smd circle
+		(at 0 0)
+		(size 0.6 0.6)
+		(layers "F.Cu" "F.Mask")
+		(uuid "6f82b04f-3c12-4d3a-978e-eab37536259e")
+	)
+	(embedded_fonts no)
+)

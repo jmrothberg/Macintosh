@@ -14,7 +14,7 @@ The upstream `releases/` directory is tracked in this private repository. It inc
 
 ## Local archival software
 
-`roms/`, `disks/` and `downloads/` are tracked in this private repository so a clone has the installed ROM, disks and original archives. The five curated game disks under `games/` retain their original authorship. Keeping this repository private is not permission to redistribute copyrighted ROMs or commercial applications.
+`roms/`, `disks/` and `downloads/` are tracked in this private repository so a clone has the installed ROM, the shared `disks/` images and the original archives. Those disks retain their original authorship. Keeping this repository private is not permission to redistribute copyrighted ROMs or commercial applications.
 
 Sources include [Early Macintosh disk images](https://www.earlymacintosh.org/disk_images.html) and Macintosh Repository's [ROM archive](https://www.macintoshrepository.org/7038-all-macintosh-roms-68k-ppc-) and [Dark Castle archive](https://www.macintoshrepository.org/3868-dark-castle). No redistribution license for these commercial assets has been verified.
 

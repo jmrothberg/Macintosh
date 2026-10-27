@@ -1,0 +1,1 @@
+(sym_lib_table (version 7) (lib (name "JMR") (type "KiCad") (uri "${KIPRJMOD}/library/JMR.kicad_sym") (options "") (descr "Explicit physical-pin carrier symbols")))

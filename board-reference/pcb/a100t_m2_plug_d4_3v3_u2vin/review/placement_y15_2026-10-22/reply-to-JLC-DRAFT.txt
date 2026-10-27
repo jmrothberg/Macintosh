@@ -1,0 +1,9 @@
+For order SMT026102060832_Y15:
+
+The top placement is correct. Please correct U5 on the bottom: viewed from
+the bottom with the gold edge contacts pointing down, U5 pin 1 must be at
+the upper-left, nearest the mounting hole. Your picture shows it at the
+lower-right. Please rotate U5 by 180 degrees and send the updated bottom
+picture for confirmation. Keep all other placements unchanged.
+
+Thank you.

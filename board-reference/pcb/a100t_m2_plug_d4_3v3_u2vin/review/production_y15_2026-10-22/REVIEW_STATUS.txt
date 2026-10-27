@@ -1,0 +1,26 @@
+Y15 A100T D4 production file review -- 2026-10-22
+
+Downloaded from the separate Production file link in the signed-in order.
+All 13 embedded original files match the submitted D4 ZIP byte-for-byte.
+Settings: 4 layers, 0.8 mm, 70 x 70 mm assembly panel.
+ODB orig and edit steps each map 505 net-bearing CAD pads, with no missing
+pads, no detected inter-net shorts, and no detected split pad-net groups.
+U2 pin 4 remains on FPGA_3V3 and pin 5 remains on FB_1V0 in processed data.
+
+This is a static copper-connectivity comparison, not full package-fit,
+clearance, soldermask/paste or assembled-part orientation qualification.
+No complete dimensional audit against every manufacturer drawing has been
+performed in this review. No manufacturing approval has been submitted.
+The Confirm Production file button click was rejected by automatic approval
+review because it could authorize manufacturing; explicit user authorization
+was supplied on 2026-10-22, but a second click was also rejected. No alternate
+approval route was used. No portal confirmation by this chat is recorded.
+
+results.json: connectivity results. download-verification.json: hashes/options.
+PNG images: rendered orig/edit top/bottom copper in common top coordinates
+(bottom images are not bottom component-side placement views).
+review_cam.py: ODB parser and comparison used, depends on pcbnew/Shapely/Pillow;
+reads the included production ZIP and the native PCB using repository-relative
+paths. Install KiCad Python bindings, Shapely and Pillow for your Python version.
+Run: python3 review_cam.py /tmp/y15-review
+Omit the output argument to use a newly created temporary directory.

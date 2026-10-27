@@ -1,0 +1,73 @@
+(footprint "MicroMod-Standoff"
+	(version 20241229)
+	(generator "pcbnew")
+	(generator_version "9.0")
+	(layer "F.Cu")
+	(property "Reference" "H5"
+		(at 0.2 -3.9 0)
+		(layer "F.Fab")
+		(uuid "b774abb8-f228-4462-8b0c-597e9c6e0f1e")
+		(effects
+			(font
+				(size 0.8 0.8)
+				(thickness 0.12)
+			)
+		)
+	)
+	(property "Value" "M.2 CARD RETENTION"
+		(at 0.1 4.15 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e017c3a9-d525-4ea3-b98b-ad13968f79a9")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f74fc326-4061-450f-b9b9-00e255c0a4c4")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "3b8046c9-5738-464f-8454-cd7e48627a9d")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(pad "" np_thru_hole circle
+		(at 0 0)
+		(size 6 6)
+		(drill 3.7)
+		(layers "*.Cu" "*.Mask")
+		(uuid "6eecb8dc-7f0a-4b1a-ada7-0d52805a4f6f")
+	)
+	(embedded_fonts no)
+	(model "/home/passant/efabless/pcb/3d/9774020360R-Standoff.stp"
+		(offset
+			(xyz 0 0 2)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 90 0 0)
+		)
+	)
+)

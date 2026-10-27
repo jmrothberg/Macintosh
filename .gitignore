@@ -89,4 +89,5 @@ __pycache__/
 # Current release and deliberately retained rollback packages.
 !/fpga/**
 !/fpga/*.bit
+!/archive/previous-working/*.bit
 /archive/local-builds/

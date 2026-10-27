@@ -88,4 +88,4 @@ Use the port name from the list if it is not `/dev/ttyUSB1`. Channel B of that m
 
 Prepare the card with `python3 scripts/copy_disks.py`, insert it while powered off, and boot. Leave Write & Paint mounted and use the second slot for games. Save normally to microSD. See [the main README](../../README.md) and [menu instructions](../../docs/FPGA_MENUS.md).
 
-Superseded firmware and recovery instructions are isolated in [archive/](../../archive/README.md).
+The current images are in [fpga/](../../fpga/README.md). The last board-confirmed Macintosh image from before the Screen menu is [archive/previous-working/Macintosh.bit](../../archive/previous-working/Macintosh.bit).

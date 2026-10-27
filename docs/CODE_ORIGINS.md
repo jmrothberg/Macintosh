@@ -27,6 +27,7 @@ Adapted upstream files under `rtl/`:
 - `fx68k.sv`: packed control structures and separation of registered nanodecoder fields from combinational output assembly for Verilator. The CPU design and microcode remain upstream work.
 - `ps2_kbd.sv`: immutable table changed to a localparam for tool compatibility; the keyboard mapping/bridge is upstream work. An optional valid/ready input now protects its pending-event slot and multi-byte arrow replies.
 - `dataController_top.sv`, `iwm.v`, `floppy.v`: fixed original-128K interfaces, absent-device tie-offs/removal, and track-cache ready/track plumbing. Macintosh peripheral and GCR behavior is predominantly upstream.
+- `rtl/scc.v`: local derivative of the pinned SCC with external CTS handshaking and asynchronous transmit paths for both channels. `rtl/scc_tx.sv` is new holding-buffer/interrupt integration around the upstream wbuart32 serializer; it is not an application or ROM patch. See [printer behavior and validation](PRINTING.md).
 
 `docs/rtl-provenance.json` records each local RTL file’s current hash and either its original counterpart or its project/generated-asset origin. The fx68k directory contains a GPL v3 license text; preserve its notices and examine the applicable module licenses when distributing derivatives. No single new project license is asserted over the mixed imported tree. See [THIRD_PARTY.md](../THIRD_PARTY.md).
 
