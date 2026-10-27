@@ -1,0 +1,6 @@
+# Preserve released manufacturing bytes across checkouts.
+*.zip binary
+*.pdf binary
+*.png binary
+*.xlsx binary
+*.csv -text whitespace=cr-at-eol

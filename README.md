@@ -28,13 +28,19 @@ Copy this whole directory to the other computer. The board files are already in 
 - Factory Gerbers: [board-reference/pcb/asic_carrier_m2_c3/manufacturing/JMR_C3_GERBERS.zip](board-reference/pcb/asic_carrier_m2_c3/manufacturing/JMR_C3_GERBERS.zip)
 - Parts and placement: [BOM.csv](board-reference/pcb/asic_carrier_m2_c3/manufacturing/assembly/BOM.csv) and [CPL.csv](board-reference/pcb/asic_carrier_m2_c3/manufacturing/assembly/CPL.csv)
 
-**D4 M.2 FPGA card**, the reorder with the core-power wires corrected. Do not reorder the older D3 card. D3 left the regulator U2 pins 4 and 5 swapped. D4 connects pin 4 to 3.3 V and pin 5 to the feedback divider. J2 on this card is 3.3 V only.
+**First FPGA card: A100T D4 M.2**, the reorder with the core-power wires corrected. Do not reorder the older D3 card. D3 left the regulator U2 pins 4 and 5 swapped. D4 connects pin 4 to 3.3 V and pin 5 to the feedback divider. J2 on this card is 3.3 V only.
 
 - KiCad project: [board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/jmr_a100t_m2_plug.kicad_pro](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/jmr_a100t_m2_plug.kicad_pro)
 - Factory Gerbers: [board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/JMR_A100T_D4_3V3_U2VIN_gerbers.zip](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/JMR_A100T_D4_3V3_U2VIN_gerbers.zip)
 - Parts and placement: [jlc-bom.csv](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/jlc-bom.csv) and [jlc-cpl.csv](board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/review/jlc-cpl.csv)
 
-These files make the printed boards. The Macintosh program for a finished card is [fpga/Macintosh.bit](fpga/Macintosh.bit).
+**Second FPGA card: M2_A200T_64MB D2-A1**, with an **Artix-7 A200T and 64 MB of external HyperRAM** (512 Mbit = 64 MiB). This is a separate, larger card for the same working C3 motherboard, retaining the corrected D4 mating pinout and external 3.3 V power connection. The motherboard and working A100T card remain separate designs.
+
+- **Start here:** [A200T card README](hardware/a200t_m2_hyperram_d2a1/README.md), including renders, KiCad source package, manufacturing files, power details and bring-up limits.
+- **Current assembly release:** D2-A1, prepared and saved in JLCPCB for **five fully assembled cards**, with the impedance workbook and manual CAM/placement approval. Hardware bring-up remains pending; this is not yet a tested replacement for the working A100T card.
+- D1 and D2 directories are historical. Use **D2-A1** for the current manufacturing package.
+
+These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) and the programming commands below target the **A100T**. The A200T requires its own bitstream and HyperRAM controller integration; its 64 MB is not automatically available to the existing Macintosh image.
 
 ## Current FPGA setup
 
@@ -144,7 +150,7 @@ The small U3 keyboard image is a different chip. Rebuild it, before the Artix fi
 - **`rtl/`** and **`sim/`** — the circuit, and the PC program that sends that screen to the browser while `./run_gui.sh` stays open.
 - **`scripts/`** and **`tests/`** — the copy-to-SD tool and the checks. Each folder has a README that says what the files are.
 - **`disks/`** — the floppy images shared by the FPGA and the browser. A file is the game’s name, plus `BOOT` when that game must start the Mac, or `2` for the second disk of a set. **`DISK_512K/`** — extra images for the browser only. The FPGA card does not get that folder. **`roms/`** — the Macintosh ROM. **`downloads/`** — the original archives those were built from.
-- **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, the programming steps, and the unreleased A200T M.2 card with 64 MB of HyperRAM. The current drawing is [hardware/a200t_m2_hyperram_d2](hardware/a200t_m2_hyperram_d2/README.txt). It is not ready to order. D1 is the earlier pass.
+- **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, programming steps, and the second FPGA card: [A200T + 64 MB HyperRAM, D2-A1](hardware/a200t_m2_hyperram_d2a1/README.md). D2-A1 is the current manufacturing release; first-board testing remains pending. D1 and D2 are historical.
 - **`constraints/`** — which pin is which wire.
 - **`build/`** — leftover output from compiles and tests. Ignore it.
 - **`board-reference/pcb/`** — the C3 motherboard and the D4 M.2 card, with the files a factory needs. See [board-reference/pcb/README.md](board-reference/pcb/README.md).

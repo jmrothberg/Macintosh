@@ -1,6 +1,6 @@
 # Boards you can rebuild from this download
 
-Two boards. Both were copied from the JMR BASIC project so this directory stands alone.
+This directory contains the C3 motherboard and working A100T D4 card. Both were copied from the JMR BASIC project so this directory stands alone.
 
 **Motherboard, the one in use: C3.** `asic_carrier_m2_c3/`
 
@@ -14,4 +14,4 @@ The folder `a100t_m2_plug_d3_3v3_jtag254/` in this tree is only a pin list of th
 
 These files build the printed boards. They do not build the Macintosh chip file. That file is `fpga/Macintosh.bit`.
 
-The A200T M.2 card with 64 MB of HyperRAM is a separate drawing, [hardware/a200t_m2_hyperram_d2](../../hardware/a200t_m2_hyperram_d2/README.txt). It keeps the D4 connector and is not released for manufacture. D1, in the folder beside it, is the earlier pass.
+There is also a **second FPGA card: A200T with 64 MB of HyperRAM** (64 MiB). Its current manufacturing release is [D2-A1](../../hardware/a200t_m2_hyperram_d2a1/README.md), prepared for five assembled cards at JLCPCB. It preserves the corrected D4 connector pinout and external 3.3 V feed for this motherboard. First-board testing and A200T firmware integration remain pending. The `fpga/Macintosh.bit` image above is for the A100T only. D1 and D2 are historical A200T revisions; use the D2-A1 README and matching packages.
