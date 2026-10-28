@@ -37,7 +37,7 @@ Copy this whole directory to the other computer. The board files are already in 
 **Second FPGA card: M2_A200T_64MB D2-A1**, with an **Artix-7 A200T and 64 MB of external HyperRAM** (512 Mbit = 64 MiB). This is a separate, larger card for the same working C3 motherboard, retaining the corrected D4 mating pinout and external 3.3 V power connection. The motherboard and working A100T card remain separate designs.
 
 - **Start here:** [A200T card README](hardware/a200t_m2_hyperram_d2a1/README.md), including renders, KiCad source package, manufacturing files, power details and bring-up limits.
-- **Current assembly release:** D2-A1, prepared and saved in JLCPCB for **five fully assembled cards**, with the impedance workbook and manual CAM/placement approval. Hardware bring-up remains pending; this is not yet a tested replacement for the working A100T card.
+- **Current assembly release:** D2-A1, ordered at JLCPCB for **five fully assembled cards** (paid and awaiting review when checked October 28, 2026), with the impedance workbook and standard manual production-file/placement confirmation. Hardware bring-up remains pending; this is not yet a tested replacement for the working A100T card.
 - D1 and D2 directories are historical. Use **D2-A1** for the current manufacturing package.
 
 These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) and the programming commands below target the **A100T**. The A200T requires its own bitstream and HyperRAM controller integration; its 64 MB is not automatically available to the existing Macintosh image.

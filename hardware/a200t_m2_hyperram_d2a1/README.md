@@ -8,9 +8,19 @@ The original, working [A100T D4 card](../../board-reference/pcb/a100t_m2_plug_d4
 
 **Use this directory, `a200t_m2_hyperram_d2a1`, and the D2-A1 packages below.** D1 and D2 are historical revisions. D2-A1 retains D2 fabrication geometry and substitutes the qualified **Coilcraft XAL5030-102MEC, 1.0 µH, JLC C5379798** for the unavailable original inductor. Do not mix an older BOM with this release.
 
-As recorded on **2026-10-27**, the manufacturing package was uploaded and saved in JLCPCB for **five complete, both-side assembled cards**, with the impedance workbook, assembly orientation instructions, rail removal, and **manual final CAM and placement approval**. This records the submission handoff, not live payment or production status. Check JLCPCB for current order status.
+**Order status observed on 2026-10-28:** JLCPCB order **W2026102805042759** was paid and awaiting review, for **five complete, both-side assembled cards**. PCB reference: **Y22-10162481A**; assembly reference: **SMT026102765180**. This is a dated observation; check JLCPCB for current status. Standard manual production-file and placement confirmation remains selected.
 
 **Manufacturing checks passed; physical hardware has not yet been tested.** First-article power, thermal, socket-fit, memory and motherboard checks remain required. A new A200T bitstream and HyperRAM controller integration are also required. The repository's `fpga/Macintosh.bit` and A100T programming commands do **not** target this FPGA.
+
+## Directory guide
+
+- **This README** — current revision, status, ordering workflow and bring-up requirements.
+- **`M2_A200T_64MB_D2_A1_KICAD.zip`** — complete frozen editable design; extract separately to open in KiCad.
+- **[manufacturing/](manufacturing/README.md)** — preserved submitted packages, impedance workbook and assembly documents; start with its file guide.
+- **[renders/](renders/README.md)** — populated top and underside images.
+- **[review/](review/README.md)** — subsequent engineering reviews, separate from the frozen release.
+
+A local engineering checkout may also contain extracted native sheets, `library/`, `source/`, `evidence/` and `verification/`. These support engineering work; historical trial files are not manufacturing inputs. The release ZIPs are the portable GitHub handoff. Do not regenerate or overwrite an ordered release from working files.
 
 ## Open the design in KiCad
 
@@ -31,7 +41,15 @@ Use **`JLC_CPL.csv`** for JLCPCB: it includes the checked supplier-model rotatio
 
 Saved setup: **8 layers, nominal 0.8 mm FR4, JLC08081H-1080 stack, ENIG**, filled/capped circuit vias and controlled impedance. **Remove the rails and tabs after assembly**, delivering five individual cards. Keep manual CAM and placement approval enabled; L1/J3 did not have usable supplier viewer models and require the supplied physical orientation instructions.
 
-The preserved archives contain pre-submission status text such as “Order submitted: NO.” That text records when the engineering gate ran. This README records the later submission handoff; archives have not been rewritten after upload.
+The preserved archives contain pre-submission status text such as “Order submitted: NO.” That text records when the engineering gate ran. This README records later order observations and engineering reviews; archives have not been rewritten after upload.
+
+## Ordering and supplier questions
+
+**Leave special-request remarks blank unless there is a genuine exception.** Select quantity, both-side assembly, depaneling and manual confirmation through JLCPCB's standard order controls. Supply the correct BOM, JLC placement file and assembly drawings through the normal file channels. Routine polarity, full population and normal manufacturer handling are not special handling requests.
+
+Use the normal DFM/production-file and placement confirmations to verify the result, including parts missing from the preview's 3D library. Do not paste the old long order remark into new orders. The detailed manufacturing notes are engineering reference, not a special-request template. Real nonstandard requirements still need an explicit resolution: the retained notes' **≤0.6 mm header-tail limit** is a clearance requirement to check, not something to silently waive when dismissing routine remarks.
+
+**2026-10-28 impedance proposal:** the listed changes to 4.2 mil main traces, 4.2 mil RESET launch and 4.3 mil short signal launches were checked on a temporary copy of the native PCB. Full refill and DRC found zero violations and zero unconnected items. The engineering recommendation was to accept that specific proposal. This does not claim that a reply was sent or that JLCPCB's final CAM files have been checked. See [the proposal review](review/jlc-impedance-proposal-2026-10-28/review.txt). The released archives still contain the originally submitted geometry; compare the final supplier files during the standard confirmation step.
 
 ## Fit, power and the corrected 1 V rail
 

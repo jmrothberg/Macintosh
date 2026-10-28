@@ -1,0 +1,13 @@
+---
+description: Keep PCB ordering remarks limited to genuine exceptions; use standard DFM and placement confirmation.
+alwaysApply: true
+---
+
+## Routine manufacturing orders: keep special requests exceptional (2026-10-28)
+
+- Default the supplier's special-request/remark field to blank. Use standard order controls for quantity, assembly sides, rail removal and manual DFM/placement confirmation; verify saved selections.
+- Do not label routine assembly as special handling. Do not repeat the BOM, CPL, normal polarity/orientation, standard manufacturer handling, full population, or no-programming defaults in special requests. Keep detailed engineering evidence and assembly drawings in the manufacturing package and use the normal DFM/placement confirmation process to verify them.
+- Add a remark only for a genuine production exception not captured by the supplier's standard controls or files. State the one required action concisely. A real nonstandard requirement (for example, a mandatory custom lead-trim length) must be resolved explicitly, not disguised as routine or silently dropped.
+- Missing preview models and rotation concerns belong in the placement review, not a blanket special-handling request. Maintain engineering checks and manual confirmation through the standard workflow; do not repeat approval demands in remarks when the order settings already provide them.
+- If the supplier asks whether routine remarks require special handling or may be ignored, answer directly and briefly after checking that no genuine exception is being waived: “No special handling is required. Please proceed with the standard process; we will review the DFM and placement confirmation.” Do not reintroduce the confusing instructions in the reply.
+- This changes ordering communication, not engineering qualification. Preserve ordered files and actual required production options. Do not change an existing order merely to clean up remarks.

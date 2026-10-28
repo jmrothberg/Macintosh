@@ -1,0 +1,20 @@
+2026-10-28: engineering review of Jenny impedance width proposal
+Evidence: user supplied unnamed (6).png and unnamed (7).png.
+Review performed on a TEMPORARY COPY of D2-A1 native board, not supplier CAM.
+477 HyperRAM signal tracks: 0.1072 mm -> 0.10668 mm (4.2 mil).
+8 short signal launches: 0.1500 mm -> 0.10922 mm (4.3 mil).
+1 RESET launch: 0.1000 mm -> 0.10668 mm (4.2 mil).
+Power nets, pad geometries, centerlines, layers and differential pair unchanged.
+Full zone refill and all-track/all-severity DRC with original project rules
+and footprint libraries: ZERO violations and ZERO unconnected items.
+The eight narrowed signal launch segments are each 0.707107 mm long.
+The widened RESET launch is 0.6086 mm long. All proposed widths remain
+above the existing 0.1 mm minimum track rule. Main width reduction is
+0.00052 mm; the clock differential geometry is unchanged.
+Supplier cross-section calculations place proposed traces around 50 ohm
+and differential pair around 100 ohm; targets +/-10%.
+Conclusion: listed signal-width changes are acceptable to authorize.
+This is approval of the specific proposal, not inspection of supplier's
+final CAM output or hardware SI validation. Order page still Reviewing;
+no revised production file offered in inspected order details. Retain
+manual final CAM approval. Original released files and order unchanged.
