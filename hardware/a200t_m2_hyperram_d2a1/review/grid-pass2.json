@@ -1,0 +1,181 @@
+[
+  {
+    "net": "GND",
+    "accepted": false,
+    "result": "NO PATH GND expanded 11757066\n"
+  },
+  {
+    "net": "GND",
+    "accepted": false,
+    "result": "NO PATH GND expanded 831\n"
+  },
+  {
+    "net": "HR_DQ0",
+    "accepted": true,
+    "remaining": 35
+  },
+  {
+    "net": "HR_DQ0",
+    "accepted": true,
+    "remaining": 34
+  },
+  {
+    "net": "HR_DQ7",
+    "accepted": true,
+    "remaining": 33
+  },
+  {
+    "net": "HR_DQ7",
+    "accepted": true,
+    "remaining": 32
+  },
+  {
+    "net": "RESET_N",
+    "accepted": false,
+    "result": "blocked endpoint RESET_N available anchors 0 60\n"
+  },
+  {
+    "net": "RESET_N",
+    "accepted": false,
+    "result": "blocked endpoint RESET_N available anchors 0 8\n"
+  },
+  {
+    "net": "DIV_SEL1",
+    "accepted": false,
+    "result": "NO PATH DIV_SEL1 expanded 3540\n"
+  },
+  {
+    "net": "GPIO_IN2",
+    "accepted": false,
+    "result": "NO PATH GPIO_IN2 expanded 3171\n"
+  },
+  {
+    "net": "GPIO_OUT4",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT4 expanded 180475\n"
+  },
+  {
+    "net": "GPIO_OUT1",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT1 expanded 98878\n"
+  },
+  {
+    "net": "AUD_SD",
+    "accepted": true,
+    "remaining": 31
+  },
+  {
+    "net": "RESET_N",
+    "accepted": false,
+    "result": "blocked endpoint RESET_N available anchors 0 8\n"
+  },
+  {
+    "net": "AUD_PWM",
+    "accepted": false,
+    "result": "NO PATH AUD_PWM expanded 5914\n"
+  },
+  {
+    "net": "STAT2",
+    "accepted": false,
+    "result": "NO PATH STAT2 expanded 28083\n"
+  },
+  {
+    "net": "STAT1",
+    "accepted": false,
+    "result": "NO PATH STAT1 expanded 1492\n"
+  },
+  {
+    "net": "UART_RX",
+    "accepted": false,
+    "result": "NO PATH UART_RX expanded 18636369\n"
+  },
+  {
+    "net": "UART_TX",
+    "accepted": true,
+    "remaining": 30
+  },
+  {
+    "net": "DIV_SEL1",
+    "accepted": false,
+    "result": "NO PATH DIV_SEL1 expanded 3540\n"
+  },
+  {
+    "net": "VGA_R3",
+    "accepted": true,
+    "remaining": 29
+  },
+  {
+    "net": "VGA_R3",
+    "accepted": true,
+    "remaining": 28
+  },
+  {
+    "net": "GPIO_IN2",
+    "accepted": false,
+    "result": "NO PATH GPIO_IN2 expanded 3171\n"
+  },
+  {
+    "net": "SD_CS_N",
+    "accepted": false,
+    "result": "NO PATH SD_CS_N expanded 104700\n"
+  },
+  {
+    "net": "VGA_R2",
+    "accepted": false,
+    "result": "NO PATH VGA_R2 expanded 3842\n"
+  },
+  {
+    "net": "VGA_R1",
+    "accepted": false,
+    "result": "NO PATH VGA_R1 expanded 1264\n"
+  },
+  {
+    "net": "SD_MISO",
+    "accepted": false,
+    "result": "NO PATH SD_MISO expanded 115801\n"
+  },
+  {
+    "net": "VGA_G3",
+    "accepted": false,
+    "result": "NO PATH VGA_G3 expanded 4609\n"
+  },
+  {
+    "net": "VGA_HSYNC",
+    "accepted": false,
+    "result": "NO PATH VGA_HSYNC expanded 125109\n"
+  },
+  {
+    "net": "VGA_VSYNC",
+    "accepted": false,
+    "result": "NO PATH VGA_VSYNC expanded 107070\n"
+  },
+  {
+    "net": "VGA_G1",
+    "accepted": false,
+    "errors": [
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2427 mm)",
+        "items": [
+          {
+            "description": "Track [VGA_R0] on In5.Cu, length 0.7217 mm",
+            "pos": {
+              "x": 3.5,
+              "y": 37.8843
+            },
+            "uuid": "25e0e0f4-f1e4-4cde-8493-4a0e214517a1"
+          },
+          {
+            "description": "Via [VGA_G1] on F.Cu - B.Cu",
+            "pos": {
+              "x": 3.525,
+              "y": 38.45
+            },
+            "uuid": "127c224a-bcfc-4c79-9c23-4bf9781d4799"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    ]
+  }
+]

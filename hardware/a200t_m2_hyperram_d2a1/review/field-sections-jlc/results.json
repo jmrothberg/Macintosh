@@ -1,0 +1,42 @@
+[
+  {
+    "width_mm": 0.1072,
+    "edge_gap_mm": null,
+    "mesh_mm": 0.002,
+    "Z_ohm": 54.34086300419379,
+    "effective_er": 3.24170632477032,
+    "capacitance_pF_per_m": 110.51967520473394
+  },
+  {
+    "width_mm": 0.1072,
+    "edge_gap_mm": null,
+    "mesh_mm": 0.001,
+    "Z_ohm": 53.50204795874879,
+    "effective_er": 3.239206714295348,
+    "capacitance_pF_per_m": 112.20913713242496
+  },
+  {
+    "width_mm": 0.1021,
+    "edge_gap_mm": null,
+    "mesh_mm": 0.001,
+    "Z_ohm": 54.68796356529423,
+    "effective_er": 3.233531310163273,
+    "capacitance_pF_per_m": 109.67965625047455
+  },
+  {
+    "width_mm": 0.1021,
+    "edge_gap_mm": 0.35,
+    "mesh_mm": 0.001,
+    "Z_ohm": 105.21663632334825,
+    "effective_er": 3.105802983903105,
+    "capacitance_pF_per_m": 55.87040696459179
+  },
+  {
+    "width_mm": 0.15,
+    "edge_gap_mm": null,
+    "mesh_mm": 0.001,
+    "Z_ohm": 45.77247791962233,
+    "effective_er": 3.2858479529735396,
+    "capacitance_pF_per_m": 132.09871861476768
+  }
+]

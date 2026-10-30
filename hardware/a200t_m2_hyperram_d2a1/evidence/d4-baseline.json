@@ -1,0 +1,15 @@
+{
+  "source_revision": "A100T D4 3V3 U2VIN",
+  "sha256": {
+    "board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/jmr_a100t_m2_plug.kicad_pcb": "3697e1b1289f7225af0c4e1998849d1bd3c5d86f0e3489e11cba02b5b91e810b",
+    "board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/jmr_a100t_m2_plug.kicad_sch": "5064be1a583c78c8b34012ad59f5b219a056ee69f73e5c42e8cd8cecfa3c626c",
+    "board-reference/pcb/a100t_m2_plug_d4_3v3_u2vin/jmr_a100t_m2_plug.kicad_pro": "3fa3622a28bb38b10a754e2d9f0092a2fd24bd7e960a9a1ba103f034025ad6c4"
+  },
+  "U2_physical_pin_nets": {
+    "1": "FPGA_3V3",
+    "2": "GND",
+    "3": "SW_1V0",
+    "4": "FPGA_3V3",
+    "5": "FB_1V0"
+  }
+}

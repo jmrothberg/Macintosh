@@ -1,0 +1,840 @@
+[
+  {
+    "reference": "C122",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+    ]
+  },
+  {
+    "reference": "C58",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C85",
+    "models": [
+      "JMR/TPF-D3L-680u-envelope.wrl"
+    ]
+  },
+  {
+    "reference": "U4",
+    "models": [
+      "Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
+    ]
+  },
+  {
+    "reference": "R5",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "TP1",
+    "models": []
+  },
+  {
+    "reference": "R7",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "U7",
+    "models": [
+      "Package_TO_SOT_SMD.3dshapes/SOT-23-5.step"
+    ]
+  },
+  {
+    "reference": "C20",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R11",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C57",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C53",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R16",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C55",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R20",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "U6",
+    "models": [
+      "JMR/S80KS5122-6x8-envelope.wrl"
+    ]
+  },
+  {
+    "reference": "U2",
+    "models": [
+      "Package_DFN_QFN.3dshapes/WQFN-16-1EP_3x3mm_P0.5mm_EP1.68x1.68mm.step"
+    ]
+  },
+  {
+    "reference": "C88",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R8",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "J1",
+    "models": []
+  },
+  {
+    "reference": "R15",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R9",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C54",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "LOGO1",
+    "models": []
+  },
+  {
+    "reference": "R14",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C124",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+    ]
+  },
+  {
+    "reference": "C125",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+    ]
+  },
+  {
+    "reference": "C6",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C123",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+    ]
+  },
+  {
+    "reference": "U5",
+    "models": [
+      "Package_SO.3dshapes/SOIC-8_5.3x5.3mm_P1.27mm.step"
+    ]
+  },
+  {
+    "reference": "R17",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "U1",
+    "models": [
+      "Package_BGA.3dshapes/BGA-484_23.0x23.0mm_Layout22x22_P1.0mm.step"
+    ]
+  },
+  {
+    "reference": "C51",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C52",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C59",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "R12",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "J3",
+    "models": [
+      "Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x06_P2.54mm_Vertical.step"
+    ]
+  },
+  {
+    "reference": "C10",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "R13",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "D1",
+    "models": [
+      "LED_SMD.3dshapes/LED_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "J2",
+    "models": [
+      "Connector_PinHeader_2.54mm.3dshapes/PinHeader_1x02_P2.54mm_Vertical.step"
+    ]
+  },
+  {
+    "reference": "C1",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "D2",
+    "models": [
+      "LED_SMD.3dshapes/LED_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "R6",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C56",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "L1",
+    "models": [
+      "JMR/XAL5030-envelope.wrl"
+    ]
+  },
+  {
+    "reference": "R10",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "TP2",
+    "models": []
+  },
+  {
+    "reference": "C121",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0805_2012Metric.step"
+    ]
+  },
+  {
+    "reference": "C84",
+    "models": [
+      "JMR/TPF-D3L-680u-envelope.wrl"
+    ]
+  },
+  {
+    "reference": "C43",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C60",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C67",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C62",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R19",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C45",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C119",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C65",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C64",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C106",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C117",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C41",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C102",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C30",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C77",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C99",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C29",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C22",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C100",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C95",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C23",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C93",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C120",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C68",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C81",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C61",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C28",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C75",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C104",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C96",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C8",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "R2",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R18",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C111",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C63",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C46",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C26",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C112",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C69",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C66",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C48",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C101",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C116",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C76",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C47",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C109",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C42",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C9",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C114",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C78",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C5",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C7",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C44",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C105",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C90",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C103",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C89",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C21",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C113",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C107",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C49",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C2",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C4",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C97",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C126",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C94",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C40",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C91",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C70",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C82",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C74",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C80",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C3",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C98",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C115",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C50",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C118",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C27",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C79",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C110",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C73",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C71",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C87",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C83",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C92",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C24",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C108",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0603_1608Metric.step"
+    ]
+  },
+  {
+    "reference": "C86",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "R1",
+    "models": [
+      "Resistor_SMD.3dshapes/R_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C25",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  },
+  {
+    "reference": "C72",
+    "models": [
+      "Capacitor_SMD.3dshapes/C_0402_1005Metric.step"
+    ]
+  }
+]

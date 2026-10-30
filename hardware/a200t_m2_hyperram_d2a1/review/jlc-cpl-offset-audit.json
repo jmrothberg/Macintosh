@@ -1,0 +1,47 @@
+{
+  "positions": 137,
+  "coordinates_and_layers_unchanged": true,
+  "changes": [
+    {
+      "ref": "D1",
+      "native_deg": "180.000000",
+      "JLC_deg": "0.000000"
+    },
+    {
+      "ref": "D2",
+      "native_deg": "180.000000",
+      "JLC_deg": "0.000000"
+    },
+    {
+      "ref": "J2",
+      "native_deg": "0.000000",
+      "JLC_deg": "270.000000"
+    },
+    {
+      "ref": "U2",
+      "native_deg": "0.000000",
+      "JLC_deg": "270.000000"
+    },
+    {
+      "ref": "U4",
+      "native_deg": "0.000000",
+      "JLC_deg": "180.000000"
+    },
+    {
+      "ref": "U5",
+      "native_deg": "0.000000",
+      "JLC_deg": "270.000000"
+    },
+    {
+      "ref": "U6",
+      "native_deg": "0.000000",
+      "JLC_deg": "270.000000"
+    },
+    {
+      "ref": "U7",
+      "native_deg": "0.000000",
+      "JLC_deg": "180.000000"
+    }
+  ],
+  "sha256": "0487ef6ec5e76de65083460aeb0592598d4fb74b0776665347a0d232aa961917"
+}

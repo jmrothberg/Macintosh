@@ -1,0 +1,61 @@
+{
+  "parser": "Gerbonara 1.6.3, independent of KiCad",
+  "native_board_sha256": "957a9df16f938a226c01b7b489c740e61972e0536a853ae1794fd88cc6d4066c",
+  "checks": {
+    "tracks": 7658,
+    "via_layer_flashes": 3480,
+    "zone_area_layers": 8,
+    "drills": 443,
+    "profile_elements": 18
+  },
+  "excellon_coordinate_grid_mm": 0.001,
+  "max_drill_coordinate_rounding_mm": 0.0005000000000023874,
+  "errors": [],
+  "pass_all": true,
+  "files": {
+    "F.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-F_Cu.gtl",
+      "sha256": "cd8af8aec7824a83c38ee513625a0e1af5407955e9330cdf79453cd4f2db33b1"
+    },
+    "In1.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-In1_Cu.g1",
+      "sha256": "fbe426aff9294a2e2e1566d4e16a19269707f301fd56b3950030781077e98830"
+    },
+    "In2.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-In2_Cu.g2",
+      "sha256": "25ead1b1f55e2dd4523e58a49a7b4c657a2a5aeceba31d293b374046963b2d1d"
+    },
+    "In3.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-In3_Cu.g3",
+      "sha256": "6f67f8dcca522d59526c2fa2414d156f3a01afabdf2a5866829ed0e16260491a"
+    },
+    "In4.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-In4_Cu.g4",
+      "sha256": "237430b62897dcc0576ed63b00daf46bb68d98d0858c2ccfd22ae3986ca28298"
+    },
+    "In5.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-In5_Cu.g5",
+      "sha256": "2027cf24b5b24043c21754ec4d8cafa51834abf3b55842e88018fe46b72f9e71"
+    },
+    "In6.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-In6_Cu.g6",
+      "sha256": "8d4c896d96fc2fdbf690880f03848aff09fff734c9e2dbe207b905903731d2d0"
+    },
+    "B.Cu": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-B_Cu.gbl",
+      "sha256": "f9c6d28923376bae62551527c5589a1004ee83a8d05bff74ef804d41c6b6bf5b"
+    },
+    "jmr_a200t_hyperram_d2-NPTH.drl": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-NPTH.drl",
+      "sha256": "751b58aa216af7c9cf7a5fce0aa8cdf7f324f5795d0a033bfd5b73b8b55dccf7"
+    },
+    "jmr_a200t_hyperram_d2-PTH.drl": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-PTH.drl",
+      "sha256": "9ead5198563a74a8231d7c3ce5bd9b4f2ba67fcaab28b20e15d8d591dbce91d8"
+    },
+    "Edge.Cuts": {
+      "path": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/card/gerbers/jmr_a200t_hyperram_d2-Edge_Cuts.gm1",
+      "sha256": "8a4ae5b14499b2566ee82328e5f92d5300594383524b99e0f4edf1c98f38e606"
+    }
+  }
+}

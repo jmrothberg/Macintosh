@@ -1,0 +1,66 @@
+{
+  "assembly_revision": "D2-A1",
+  "reference": "L1",
+  "old_mpn": "XAL5030-801MEC",
+  "new_mpn": "XAL5030-102MEC",
+  "supplier_code": "C5379798",
+  "stock_observed": 461,
+  "required_with_attrition": 6,
+  "manufacturer_source": "https://www.coilcraft.com/getmedia/49bc46c8-4b2c-45b9-9b6c-2eaa235ea698/xal50xx.pdf",
+  "datasheet_revision": "Doc 908, 2026-02-26",
+  "drawing_visually_reviewed": "coilcraft-xal5030-4.png; common -801 and -102 dimensional drawing",
+  "current_curve_visually_reviewed": "xal-current.png",
+  "inductance_uH": 1.0,
+  "tolerance_percent": 20,
+  "DCR_max_ohm_25C": 0.0094,
+  "Irms_A_20C_rise": 8.7,
+  "Irms_A_40C_rise": 11.1,
+  "Isat_A_typ_30percent_drop_25C": 14,
+  "height_max_mm": 3.1,
+  "land_centers_x_mm": [
+    -1.655,
+    1.655
+  ],
+  "land_size_mm": [
+    1.18,
+    4.7
+  ],
+  "land_center_pitch_mm": 3.31,
+  "land_inside_gap_mm": 2.13,
+  "land_outside_span_mm": 4.49,
+  "terminal_width_mm": [
+    0.95,
+    1.05
+  ],
+  "terminal_inside_gap_mm": [
+    2.06,
+    2.56
+  ],
+  "terminal_transverse_span_mm_typ": 4.2,
+  "worst_longitudinal_overlap_mm": 0.915,
+  "orientation": "Marked start/short lead to pin1 SW_1V0, card left; pin2 FPGA_1V0 right",
+  "pin_net_and_pad_geometry_unchanged": true,
+  "nominal_ripple_A": 1.4076305489874792,
+  "original_nominal_ripple_A": 1.759538186234349,
+  "conservative_envelope": {
+    "Vin_max_V": 3.465,
+    "Vout_max_V": 1.0218820909090909,
+    "frequency_Hz": 447510.99287969846,
+    "effective_L_H": 5.6e-07,
+    "rationale": "-20% production L tolerance plus additional 30% inductance reduction; exceeds typical curve reduction around 7.5 A. Frequency -10% analysis allowance. Input is existing 3.3 V supply, not a new 6 V input rating.",
+    "ripple_A": 2.8750820369940855,
+    "peak_at_6A_A": 7.4375410184970425,
+    "RMS_at_6A_A": 6.057131449232976,
+    "DC_copper_loss_W_25C_maxDCR": 0.3448751090968995,
+    "DC_copper_loss_W_125C_estimate": 0.480411026971981
+  },
+  "loop_analysis": "Unchanged peak-current-mode compensation; TI averaged model does not include L explicitly. Fresh 360-corner RC/load sweep minimum phase margin 80.8355 deg; not a measured stability result. Lower ripple and same capacitance/ESR.",
+  "fault_review": "TI limit max 15.3 A is specified at 6 V; 13.5 A at 2.95 V. 14 A Isat is a typical 30% inductance-drop point, NOT an absolute current rating. Manufacturer curve shows soft saturation to about 0.65 uH at 15 A. Cycle-by-cycle limiting, frequency foldback and thermal shutdown retained. This substitution does not guarantee unsaturating operation at every fault limit or qualify continuous fault operation. Input current budget and hardware short/startup/thermal tests remain binding.",
+  "hardware_validation": [
+    "Verify rail voltage/ripple and load-step response with actual application",
+    "Measure inductor and converter temperature under maximum permitted host load",
+    "Check startup, overload recovery and existing motherboard supply budget"
+  ],
+  "qualification": "Accept same-footprint assembly substitution for existing 3.3 V card; no routing, mask or paste change",
+  "pass_all": true
+}

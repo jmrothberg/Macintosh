@@ -1,0 +1,23 @@
+{
+  "assembly_revision": "D2-A1",
+  "pcb_revision": "D2",
+  "changes": [
+    "sheet_19.kicad_sch",
+    "jmr_a200t_hyperram_d2.kicad_pcb",
+    "manufacturing/panel/M2_A200T_64MB_D2_panel.kicad_pcb",
+    "source/components.json",
+    "library/Card.pretty/L1_D1.kicad_mod"
+  ],
+  "old_mpn": "XAL5030-801MEC",
+  "new_mpn": "XAL5030-102MEC",
+  "old_value": "0.8uH",
+  "new_value": "1.0uH",
+  "geometry_and_all_other_board_bytes_identical": true,
+  "old_board_sha256": "ef49c19f1d61e47e058c09cbc34fe7fe0d5b3bca256be652171c0716dd2c7871",
+  "new_board_sha256": "957a9df16f938a226c01b7b489c740e61972e0536a853ae1794fd88cc6d4066c",
+  "method": "Exact reverse substitution restores every byte of original native card. Panel checked independently below.",
+  "panel_geometry_and_all_other_bytes_identical": true,
+  "additional_metadata_change": "library/Card.kicad_sym updated to exact XAL5030-102MEC and 1.0uH; fresh ERC zero",
+  "retained_portal_fabrication": "Original D2 FAB remains valid: independently extracted full panel geometry identical; D2-A1 is an assembly MPN/value revision. Updated production attachment supplies D2-A1 FAB and impedance workbook.",
+  "all_exported_panel_geometry_identical": true
+}

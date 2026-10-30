@@ -1,0 +1,14 @@
+{
+  "source_card": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/jmr_a200t_hyperram_d2.kicad_pcb",
+  "native_board": "/home/jonathan/Macintosh/hardware/a200t_m2_hyperram_d2a1/manufacturing/panel/M2_A200T_64MB_D2_panel.kicad_pcb",
+  "card_translation_mm": [
+    17,
+    20
+  ],
+  "aux_origin_mm": [
+    0,
+    80
+  ],
+  "formula": "Gerber X = card X + translation X - aux X; Gerber Y = aux Y - card Y - translation Y",
+  "units": "mm"
+}

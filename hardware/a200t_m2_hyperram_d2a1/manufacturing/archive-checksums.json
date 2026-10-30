@@ -1,0 +1,17 @@
+{
+  "manufacturing/M2_A200T_64MB_D2_A1_JLCPCB_FAB.zip": {
+    "sha256": "aa332c24d019f92b8498f34a429adc7d0ea5241a97247fdde5b66fc2bbab3a8b",
+    "files": 19,
+    "bytes": 446318
+  },
+  "manufacturing/M2_A200T_64MB_D2_A1_PRODUCTION_PACKAGE.zip": {
+    "sha256": "aac32beb79a9ceed78973900ce9eb5b3807842e6fd1105d16ad163d7b9bd87ec",
+    "files": 85,
+    "bytes": 5383839
+  },
+  "M2_A200T_64MB_D2_A1_KICAD.zip": {
+    "sha256": "3e61d21bd1fed0c39c9ac6a9004e15bca10b551a3376aef10ccf29c9c376ad0a",
+    "files": 372,
+    "bytes": 17345262
+  }
+}

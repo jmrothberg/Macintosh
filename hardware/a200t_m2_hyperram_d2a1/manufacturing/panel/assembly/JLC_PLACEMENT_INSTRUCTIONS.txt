@@ -1,0 +1,7 @@
+D2-A1: supplier viewer corrections applied 2026-10-27.
+Use JLC_CPL.csv for JLCPCB assembly. CPL.csv is only the native KiCad coordinate reference; DO NOT upload it in place of JLC_CPL.csv.
+JLC_CPL.csv includes the verified model offsets below. Do NOT apply these offsets a second time.
+Clockwise screen rotation from uploaded CPL: U6/U5/U2/J2 +90 degrees; U4/U7/D1/D2 +180 degrees. U1/C84/C85 unchanged.
+Physical truth: U1 A1 lower-left; U6 missing-A1 corner upper-left; U2/U4/U5/U7 pin1 upper-left. C84/C85 positive RIGHT. D1/D2 cathode RIGHT.
+JLC viewer has NO physical model for L1 and J3; placeholder is NOT a placement verification. L1 marked short/start end LEFT to SW, opposite end RIGHT to 1V0; use drawing/pad manifest. J3 six pins VERTICAL, pin1 upper 3V3, pin6 lower TDO. Both headers factory fitted, tails <=0.6 mm.
+Manual production placement approval is required and automatic approval disabled. Supply final placement preview for approval before assembly. This is a routine production-placement check; package/land qualification is completed locally.

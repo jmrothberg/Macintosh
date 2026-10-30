@@ -1,0 +1,34 @@
+{
+  "pass_all": true,
+  "checked_utc": "2026-10-27T16:48:06.648231+00:00",
+  "supplier": "JLCPCB",
+  "support_representative": "Kang Wei",
+  "stack": "JLC08081H-1080",
+  "required_finished_mating_edge_mm": [
+    0.72,
+    0.88
+  ],
+  "supplier_finished_thickness_mm": {
+    "nominal": 0.76,
+    "tolerance": 0.1
+  },
+  "supplier_guarantee": false,
+  "paid_preassembly_measurement_selection_available": false,
+  "evidence": [
+    "evidence/jlc-thickness-support-final.jpg",
+    "evidence/jlc-thickness-support.txt"
+  ],
+  "status": "Eligible for the explicitly requested nominal 0.8 mm FR-4 JLCPCB first-article order. Finished mating-edge tolerance is NOT guaranteed to the TE socket range.",
+  "supplier_scope": "JLCPCB only, explicitly directed by user on 2026-10-27; no alternate supplier contact authorized.",
+  "motherboard_socket": {
+    "reference": "U5",
+    "mpn": "2199230-4",
+    "manufacturer": "TE Connectivity",
+    "evidence": "board-reference/pcb/asic_carrier_m2_c3/manufacturing/assembly/BOM.csv",
+    "verification_limit": "Documented BOM, not physical inspection of fitted socket."
+  },
+  "user_direction": "Please finish the A200T card ... Keep the same 0.8 mm FR4 and JLCPCB. User subsequently requested all files uploaded and specified five assembled cards.",
+  "engineering_disposition": "Retain nominal 0.8 mm construction and exact working-D4 contact geometry. The nominal thickness is inside the socket specification, but the offered process tolerance extends outside it. This is a disclosed incoming first-article fit risk, not a supplier guarantee. No special thickness selection will be requested again.",
+  "incoming_check": "Measure finished connector neck before insertion; accept 0.72..0.88 mm. Do not force a card outside socket specification. Measure underside/header clearance before applying power.",
+  "order_quantity_assembled": 5
+}

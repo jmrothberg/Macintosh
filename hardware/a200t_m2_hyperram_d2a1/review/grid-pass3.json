@@ -1,0 +1,190 @@
+[
+  {
+    "net": "GND",
+    "accepted": false,
+    "result": "NO PATH GND expanded 561\n"
+  },
+  {
+    "net": "GND",
+    "accepted": false,
+    "result": "NO PATH GND expanded 831\n"
+  },
+  {
+    "net": "RESET_N",
+    "accepted": false,
+    "result": "blocked endpoint RESET_N available anchors 0 64\n"
+  },
+  {
+    "net": "RESET_N",
+    "accepted": false,
+    "result": "blocked endpoint RESET_N available anchors 0 10\n"
+  },
+  {
+    "net": "DIV_SEL1",
+    "accepted": false,
+    "result": "NO PATH DIV_SEL1 expanded 3540\n"
+  },
+  {
+    "net": "GPIO_IN2",
+    "accepted": false,
+    "result": "NO PATH GPIO_IN2 expanded 3171\n"
+  },
+  {
+    "net": "GPIO_OUT4",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT4 expanded 1261\n"
+  },
+  {
+    "net": "GPIO_OUT1",
+    "accepted": false,
+    "result": "NO PATH GPIO_OUT1 expanded 8577\n"
+  },
+  {
+    "net": "AUD_PWM",
+    "accepted": false,
+    "result": "NO PATH AUD_PWM expanded 5914\n"
+  },
+  {
+    "net": "STAT2",
+    "accepted": true,
+    "remaining": 27
+  },
+  {
+    "net": "STAT1",
+    "accepted": false,
+    "result": "NO PATH STAT1 expanded 1492\n"
+  },
+  {
+    "net": "UART_RX",
+    "accepted": false,
+    "result": "NO PATH UART_RX expanded 66338\n"
+  },
+  {
+    "net": "SD_CS_N",
+    "accepted": false,
+    "result": "NO PATH SD_CS_N expanded 104700\n"
+  },
+  {
+    "net": "VGA_R2",
+    "accepted": false,
+    "result": "NO PATH VGA_R2 expanded 3842\n"
+  },
+  {
+    "net": "VGA_R1",
+    "accepted": false,
+    "result": "NO PATH VGA_R1 expanded 1264\n"
+  },
+  {
+    "net": "SD_MISO",
+    "accepted": false,
+    "result": "NO PATH SD_MISO expanded 115801\n"
+  },
+  {
+    "net": "VGA_G3",
+    "accepted": false,
+    "result": "NO PATH VGA_G3 expanded 4609\n"
+  },
+  {
+    "net": "VGA_HSYNC",
+    "accepted": false,
+    "result": "NO PATH VGA_HSYNC expanded 125109\n"
+  },
+  {
+    "net": "VGA_VSYNC",
+    "accepted": false,
+    "result": "NO PATH VGA_VSYNC expanded 107070\n"
+  },
+  {
+    "net": "VGA_G1",
+    "accepted": false,
+    "errors": [
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2427 mm)",
+        "items": [
+          {
+            "description": "Track [VGA_R0] on In5.Cu, length 0.7217 mm",
+            "pos": {
+              "x": 3.5,
+              "y": 37.8843
+            },
+            "uuid": "25e0e0f4-f1e4-4cde-8493-4a0e214517a1"
+          },
+          {
+            "description": "Via [VGA_G1] on F.Cu - B.Cu",
+            "pos": {
+              "x": 3.525,
+              "y": 38.45
+            },
+            "uuid": "91e0bb88-2348-4004-9b9f-3d312e21e777"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    ]
+  },
+  {
+    "net": "VGA_G0",
+    "accepted": false,
+    "result": "NO PATH VGA_G0 expanded 68080\n"
+  },
+  {
+    "net": "VGA_B1",
+    "accepted": false,
+    "result": "NO PATH VGA_B1 expanded 10914\n"
+  },
+  {
+    "net": "VGA_B3",
+    "accepted": false,
+    "result": "NO PATH VGA_B3 expanded 91064\n"
+  },
+  {
+    "net": "VGA_B2",
+    "accepted": false,
+    "result": "NO PATH VGA_B2 expanded 87727\n"
+  },
+  {
+    "net": "MOSI",
+    "accepted": false,
+    "result": "NO PATH MOSI expanded 996\n"
+  },
+  {
+    "net": "CCLK",
+    "accepted": false,
+    "result": "NO PATH CCLK expanded 2191\n"
+  },
+  {
+    "net": "VIDEO_DE",
+    "accepted": true,
+    "remaining": 26
+  },
+  {
+    "net": "VGA_G1",
+    "accepted": false,
+    "errors": [
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2427 mm)",
+        "items": [
+          {
+            "description": "Track [VGA_R0] on In5.Cu, length 0.7217 mm",
+            "pos": {
+              "x": 3.5,
+              "y": 37.8843
+            },
+            "uuid": "25e0e0f4-f1e4-4cde-8493-4a0e214517a1"
+          },
+          {
+            "description": "Via [VGA_G1] on F.Cu - B.Cu",
+            "pos": {
+              "x": 3.525,
+              "y": 38.45
+            },
+            "uuid": "1393423f-c816-488e-8f61-fea90a976be7"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    ]
+  }
+]

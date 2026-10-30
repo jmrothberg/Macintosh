@@ -1,0 +1,30 @@
+{
+  "conditional_timing_pass": true,
+  "device": "xc7a200t-1fbg484",
+  "clock_MHz": 50,
+  "input_SYS_CLK_MHz": 25,
+  "setup_WNS_ns": 1.482,
+  "hold_WHS_ns": 0.131,
+  "native_vivado_drc_findings": 0,
+  "unconstrained_internal_endpoints": 0,
+  "architecture": "ODDR transmit, phase-shifted forwarded CK/CK#, RWDS source-synchronous receive through 26-tap IDELAYE2, BUFIO and IDDR; 200 MHz IDELAYCTRL reference",
+  "assumptions": [
+    "DQ relative to received RWDS +/-0.8 ns: datasheet +/-0.4 ns plus provisional +/-0.4 ns board/package/settling",
+    "Write setup/hold external allowance 1.2 ns",
+    "Clock stopped two cycles either side of direction change",
+    "SYS_CLK is motherboard default 25 MHz"
+  ],
+  "limitations": [
+    "I/O feasibility probe, not a complete functional memory controller",
+    "Do not program as application: CS held inactive and RAM held reset",
+    "No analog SI, overshoot, package/PCB field solving, PDN or hardware test",
+    "Application must implement RX-to-system FIFO or suitable handshake and full controller STA"
+  ],
+  "files_sha256": {
+    "verification/a200t_io50_probe.v": "82add02109ea0abd4d5406e23e07c5b93cbb5cac05836569b2286d22c21b44ac",
+    "verification/a200t_io50_probe.xdc": "7b13530f5005e84e9e1576ff04f318d12b7db4a4dfa35b41370e6f7950519d82",
+    "verification/check_io50_probe.tcl": "0c3c27d29beea148b53f26a259e1f92ec8ae576dd19d58c07c68bd8180aea107",
+    "review/a200t-io50-timing.rpt": "0418786e12c4ad9bac84b1212a4058365447cca3a02e568f5c7d21a910749130",
+    "review/a200t-io50-drc.rpt": "04c104977c5c297015163d116e8b1484419f5a97100d37d91f6be0dd5cbf8c1a"
+  }
+}

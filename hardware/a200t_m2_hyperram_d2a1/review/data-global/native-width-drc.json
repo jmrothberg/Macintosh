@@ -1,0 +1,1287 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-27T08:49:30",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "trial_data.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2314 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 19.75,
+                        "y": 23.6
+                    },
+                    "uuid": "133d9232-696b-4c4b-8d36-e6f6cf64e97e"
+                },
+                {
+                    "description": "Via [HR_DQ4] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9447,
+                        "y": 23.9447
+                    },
+                    "uuid": "4806cf71-8fc8-405c-baf6-4f22c4d65044"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2407 mm)",
+            "items": [
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 26.5
+                    },
+                    "uuid": "13d32393-6392-481e-b7dc-8bfb230f7b1d"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2026 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [FPGA_1V0] of C98 on B.Cu",
+                    "pos": {
+                        "x": 23.775,
+                        "y": 25.5
+                    },
+                    "uuid": "8263802d-1a27-4261-81df-0498f3d6ff9e"
+                },
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.9208,
+                        "y": 26.2776
+                    },
+                    "uuid": "9cc046e9-6204-46d5-bf8e-5a5ec3b2e9c0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2396 mm)",
+            "items": [
+                {
+                    "description": "Pad D2 [HR_DQ1] of U6 on F.Cu",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 26.0
+                    },
+                    "uuid": "8d420998-a919-43c9-92c2-92c9bd77268c"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2184 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ0] on F.Cu, length 0.3323 mm",
+                    "pos": {
+                        "x": 20.265,
+                        "y": 24.1338
+                    },
+                    "uuid": "6330f328-d569-4172-9bae-1999ea32d55c"
+                },
+                {
+                    "description": "Via [HR_DQ4] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9447,
+                        "y": 23.9447
+                    },
+                    "uuid": "4806cf71-8fc8-405c-baf6-4f22c4d65044"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2227 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.0250 mm",
+                    "pos": {
+                        "x": 19.6,
+                        "y": 22.75
+                    },
+                    "uuid": "d8c907cf-24aa-4ddb-bca9-f302fbde1c57"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9521,
+                        "y": 22.8971
+                    },
+                    "uuid": "856da355-0104-485c-96de-869e48b61b5b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2192 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on B.Cu, length 5.9678 mm",
+                    "pos": {
+                        "x": 27.2586,
+                        "y": 28.4039
+                    },
+                    "uuid": "eb5f3f3d-5861-4d95-ac2f-165fd8c3e017"
+                },
+                {
+                    "description": "Via [HR_DQ3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.5094,
+                        "y": 28.1613
+                    },
+                    "uuid": "c7d79a51-1644-49ea-9704-e1d2a6f8b0f1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2459 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.2250 mm",
+                    "pos": {
+                        "x": 19.75,
+                        "y": 23.375
+                    },
+                    "uuid": "a8ee3baf-0ad2-43d9-bffa-3d31de93ba5c"
+                },
+                {
+                    "description": "Via [HR_DQ4] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9447,
+                        "y": 23.9447
+                    },
+                    "uuid": "4806cf71-8fc8-405c-baf6-4f22c4d65044"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2234 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ0] on F.Cu, length 0.6592 mm",
+                    "pos": {
+                        "x": 33.5783,
+                        "y": 26.4217
+                    },
+                    "uuid": "22ad884f-8a7b-47b5-84a8-ebf1089096b2"
+                },
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.7403,
+                        "y": 27.4213
+                    },
+                    "uuid": "235330c7-69f6-4da6-b4c6-d55564b92e1f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2016 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ0] on F.Cu, length 0.9504 mm",
+                    "pos": {
+                        "x": 33.5783,
+                        "y": 27.0809
+                    },
+                    "uuid": "14bde9b1-b42a-42ad-beab-b11b06e4d567"
+                },
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.7403,
+                        "y": 27.4213
+                    },
+                    "uuid": "235330c7-69f6-4da6-b4c6-d55564b92e1f"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2350 mm)",
+            "items": [
+                {
+                    "description": "Pad C2 [unconnected-(U6-RFU-PadC2)] of U6 on F.Cu",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 25.0
+                    },
+                    "uuid": "00d66e11-403c-428a-a425-89a44203dbd6"
+                },
+                {
+                    "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0875,
+                        "y": 25.5024
+                    },
+                    "uuid": "12601bb4-37db-4a03-8df8-6a41b2086047"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2305 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on F.Cu, length 3.2210 mm",
+                    "pos": {
+                        "x": 23.9208,
+                        "y": 26.2776
+                    },
+                    "uuid": "ef7aefa0-ed6f-4691-a5ab-3726ee345ab3"
+                },
+                {
+                    "description": "Via [FPGA_1V0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.175,
+                        "y": 26.075
+                    },
+                    "uuid": "a5a8f840-4393-4d51-80d2-920a801f40f3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2091 mm)",
+            "items": [
+                {
+                    "description": "Track [FPGA_1V0] on F.Cu, length 2.0506 mm",
+                    "pos": {
+                        "x": 24.625,
+                        "y": 27.525
+                    },
+                    "uuid": "6cfc4300-41e6-4381-ab18-5f0aaefe5b98"
+                },
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.9208,
+                        "y": 26.2776
+                    },
+                    "uuid": "9cc046e9-6204-46d5-bf8e-5a5ec3b2e9c0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2314 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_1V8] on F.Cu, length 0.0250 mm",
+                    "pos": {
+                        "x": 32.049999,
+                        "y": 27.6
+                    },
+                    "uuid": "46cdcacc-84bc-4bc0-b0e5-e0eea75d8bce"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.4131,
+                        "y": 27.4584
+                    },
+                    "uuid": "fd565bb6-ef89-4ddc-9328-8cd4ac813f54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2313 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_1V8] on F.Cu, length 2.8750 mm",
+                    "pos": {
+                        "x": 32.525,
+                        "y": 31.0
+                    },
+                    "uuid": "3d3797db-5869-4bb0-af34-c14c67c7d022"
+                },
+                {
+                    "description": "Via [HR_DQ0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.9063,
+                        "y": 28.793
+                    },
+                    "uuid": "b0fe9af7-beb6-43b2-8a91-2ca1249fc0d3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2455 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_1V8] on F.Cu, length 0.0354 mm",
+                    "pos": {
+                        "x": 32.1,
+                        "y": 27.7
+                    },
+                    "uuid": "36f852cb-478e-4980-b41b-51b9024bf472"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.4131,
+                        "y": 27.4584
+                    },
+                    "uuid": "fd565bb6-ef89-4ddc-9328-8cd4ac813f54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2455 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_1V8] on F.Cu, length 0.0250 mm",
+                    "pos": {
+                        "x": 32.1,
+                        "y": 27.725
+                    },
+                    "uuid": "33141f7e-6ab8-4b0f-8481-34f425072d25"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.4131,
+                        "y": 27.4584
+                    },
+                    "uuid": "fd565bb6-ef89-4ddc-9328-8cd4ac813f54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2314 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_1V8] on F.Cu, length 0.3536 mm",
+                    "pos": {
+                        "x": 32.049999,
+                        "y": 27.575
+                    },
+                    "uuid": "c48e7807-5ee2-4c0b-bac6-1b0d378f3cef"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.4131,
+                        "y": 27.4584
+                    },
+                    "uuid": "fd565bb6-ef89-4ddc-9328-8cd4ac813f54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2018 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on B.Cu, length 0.7912 mm",
+                    "pos": {
+                        "x": 33.8648,
+                        "y": 28.337
+                    },
+                    "uuid": "78852b9f-aa67-44d8-85d1-d34c61700d7f"
+                },
+                {
+                    "description": "Via [HR_DQ3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.5094,
+                        "y": 28.1613
+                    },
+                    "uuid": "c7d79a51-1644-49ea-9704-e1d2a6f8b0f1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2252 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ6] on B.Cu, length 0.5851 mm",
+                    "pos": {
+                        "x": 19.6212,
+                        "y": 21.5
+                    },
+                    "uuid": "60241b68-5b9c-44cc-a7b9-abcae07d457a"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 22.0
+                    },
+                    "uuid": "4599a10d-9ab7-4bd6-bd38-d82e0fc4cec1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2281 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ1] on B.Cu, length 4.2132 mm",
+                    "pos": {
+                        "x": 32.7082,
+                        "y": 25.8817
+                    },
+                    "uuid": "5f250ca0-8810-4460-8e08-6a23547e0fad"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.5,
+                        "y": 25.5
+                    },
+                    "uuid": "062f4a43-a194-451d-afc8-6664c39d4cdc"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2269 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_1V8] on F.Cu, length 0.0500 mm",
+                    "pos": {
+                        "x": 32.075,
+                        "y": 27.675
+                    },
+                    "uuid": "b6a396b1-01eb-4e80-9fa2-90658be51837"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.4131,
+                        "y": 27.4584
+                    },
+                    "uuid": "fd565bb6-ef89-4ddc-9328-8cd4ac813f54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2281 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on B.Cu, length 0.2933 mm",
+                    "pos": {
+                        "x": 33.3655,
+                        "y": 28.543
+                    },
+                    "uuid": "334b7a15-db4d-4155-b92a-fe9363aaabe4"
+                },
+                {
+                    "description": "Via [HR_DQ3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.5094,
+                        "y": 28.1613
+                    },
+                    "uuid": "c7d79a51-1644-49ea-9704-e1d2a6f8b0f1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2210 mm)",
+            "items": [
+                {
+                    "description": "Pad Y8 [unconnected-(U1K-IO_L23P_T3_34-PadY8)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 28.5
+                    },
+                    "uuid": "f4844601-699b-4831-9e4b-9d01ceb61992"
+                },
+                {
+                    "description": "Via [HR_RWDS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.8056,
+                        "y": 28.0
+                    },
+                    "uuid": "aad25e5a-12ce-49b0-987a-e2e49f8bd167"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2269 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_1V8] on F.Cu, length 0.0354 mm",
+                    "pos": {
+                        "x": 32.075,
+                        "y": 27.625
+                    },
+                    "uuid": "c6ada427-6b11-4b33-a500-a0a44be430c0"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.4131,
+                        "y": 27.4584
+                    },
+                    "uuid": "fd565bb6-ef89-4ddc-9328-8cd4ac813f54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2253 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ6] on B.Cu, length 0.7530 mm",
+                    "pos": {
+                        "x": 35.8788,
+                        "y": 25.2613
+                    },
+                    "uuid": "4f0e8f76-0f61-46b1-8235-6496cb43de52"
+                },
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 24.5
+                    },
+                    "uuid": "f57ec6a5-3b9c-44e9-bfd0-6a21ef9d3b54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2227 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.0354 mm",
+                    "pos": {
+                        "x": 19.6,
+                        "y": 22.775
+                    },
+                    "uuid": "62bf482a-5865-4917-a7a9-ed8608213d23"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9521,
+                        "y": 22.8971
+                    },
+                    "uuid": "856da355-0104-485c-96de-869e48b61b5b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2253 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ6] on B.Cu, length 0.7201 mm",
+                    "pos": {
+                        "x": 35.8788,
+                        "y": 24.5083
+                    },
+                    "uuid": "e5a8d76b-3e9b-4cdc-a193-362da2c6ca81"
+                },
+                {
+                    "description": "Via [HR_1V8] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 35.5,
+                        "y": 24.5
+                    },
+                    "uuid": "f57ec6a5-3b9c-44e9-bfd0-6a21ef9d3b54"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2469 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_RWDS] on B.Cu, length 0.4418 mm",
+                    "pos": {
+                        "x": 20.5428,
+                        "y": 29.1092
+                    },
+                    "uuid": "7bcf10c5-31ea-4beb-9fde-bcd7b378133f"
+                },
+                {
+                    "description": "Via [PIXEL_CLK] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 21.0,
+                        "y": 29.0
+                    },
+                    "uuid": "13fd4069-ebcf-4538-ae2f-d6eabde4b61a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2300 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.0354 mm",
+                    "pos": {
+                        "x": 19.575,
+                        "y": 22.85
+                    },
+                    "uuid": "265aff88-7451-4585-b595-5afebb7dcaa7"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9521,
+                        "y": 22.8971
+                    },
+                    "uuid": "856da355-0104-485c-96de-869e48b61b5b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2020 mm)",
+            "items": [
+                {
+                    "description": "Track [FPGA_1V0] on B.Cu, length 1.7250 mm",
+                    "pos": {
+                        "x": 24.775,
+                        "y": 29.5
+                    },
+                    "uuid": "dab49ab7-1599-454b-ba64-40770818bb04"
+                },
+                {
+                    "description": "Via [HR_DQ0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 25.152,
+                        "y": 28.6554
+                    },
+                    "uuid": "d4eebd3e-7633-43b1-9aa3-f3ca90b3a20a"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2030 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 19.75,
+                        "y": 22.6
+                    },
+                    "uuid": "052300c0-f3ab-4629-9532-9f6685fc4911"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9521,
+                        "y": 22.8971
+                    },
+                    "uuid": "856da355-0104-485c-96de-869e48b61b5b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2181 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on B.Cu, length 0.1967 mm",
+                    "pos": {
+                        "x": 33.2264,
+                        "y": 28.4039
+                    },
+                    "uuid": "080155d5-fca6-4dd1-b17e-39200555076f"
+                },
+                {
+                    "description": "Via [HR_DQ3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.5094,
+                        "y": 28.1613
+                    },
+                    "uuid": "c7d79a51-1644-49ea-9704-e1d2a6f8b0f1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2219 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on B.Cu, length 0.2913 mm",
+                    "pos": {
+                        "x": 33.6588,
+                        "y": 28.543
+                    },
+                    "uuid": "6ced0de0-992a-4b0f-8775-ee3b2816087f"
+                },
+                {
+                    "description": "Via [HR_DQ3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.5094,
+                        "y": 28.1613
+                    },
+                    "uuid": "c7d79a51-1644-49ea-9704-e1d2a6f8b0f1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2093 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.2250 mm",
+                    "pos": {
+                        "x": 19.75,
+                        "y": 22.375
+                    },
+                    "uuid": "421ed02f-b09f-44aa-826f-26696a64b753"
+                },
+                {
+                    "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9521,
+                        "y": 22.8971
+                    },
+                    "uuid": "856da355-0104-485c-96de-869e48b61b5b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2316 mm)",
+            "items": [
+                {
+                    "description": "Track [VIDEO_DE] on In5.Cu, length 0.0354 mm",
+                    "pos": {
+                        "x": 19.575,
+                        "y": 23.85
+                    },
+                    "uuid": "167a0442-582c-4bf6-b042-8d42ba9be596"
+                },
+                {
+                    "description": "Via [HR_DQ4] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.9447,
+                        "y": 23.9447
+                    },
+                    "uuid": "4806cf71-8fc8-405c-baf6-4f22c4d65044"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2154 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ3] on F.Cu, length 0.2899 mm",
+                    "pos": {
+                        "x": 34.62,
+                        "y": 27.9563
+                    },
+                    "uuid": "bd33eade-bedd-40c4-8479-49e48e1ea37d"
+                },
+                {
+                    "description": "Via [HR_RWDS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.2619,
+                        "y": 27.7925
+                    },
+                    "uuid": "22d0d3bb-143a-4b52-af33-2ced04508e0d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2435 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on B.Cu, length 0.7912 mm",
+                    "pos": {
+                        "x": 33.8648,
+                        "y": 28.337
+                    },
+                    "uuid": "78852b9f-aa67-44d8-85d1-d34c61700d7f"
+                },
+                {
+                    "description": "Via [HR_RWDS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 34.2619,
+                        "y": 27.7925
+                    },
+                    "uuid": "22d0d3bb-143a-4b52-af33-2ced04508e0d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2018 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ7] on B.Cu, length 2.8444 mm",
+                    "pos": {
+                        "x": 25.0571,
+                        "y": 24.6704
+                    },
+                    "uuid": "a6aa2e5e-111f-4940-94a3-5908d27e510a"
+                },
+                {
+                    "description": "Via [HR_DQ3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 24.7415,
+                        "y": 25.0258
+                    },
+                    "uuid": "b0c0afbc-a7b6-4ea2-b7e2-c0f7a291ad77"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2477 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ6] on B.Cu, length 0.1015 mm",
+                    "pos": {
+                        "x": 19.6103,
+                        "y": 22.096
+                    },
+                    "uuid": "2a2e5f70-d7bd-4c83-adb0-d7e04ddd4cd8"
+                },
+                {
+                    "description": "Via [GND] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 20.0,
+                        "y": 22.0
+                    },
+                    "uuid": "4599a10d-9ab7-4bd6-bd38-d82e0fc4cec1"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2473 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ6] on B.Cu, length 4.1192 mm",
+                    "pos": {
+                        "x": 27.4057,
+                        "y": 18.5873
+                    },
+                    "uuid": "0ac50e1f-aa5c-4265-b291-40c003ad3634"
+                },
+                {
+                    "description": "Via [HR_CK_P] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 26.31,
+                        "y": 20.25
+                    },
+                    "uuid": "1cfbb523-493c-40bc-8cff-1e436ae1ed4b"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2355 mm)",
+            "items": [
+                {
+                    "description": "Track [HR_DQ5] on B.Cu, length 5.9678 mm",
+                    "pos": {
+                        "x": 27.2586,
+                        "y": 28.4039
+                    },
+                    "uuid": "eb5f3f3d-5861-4d95-ac2f-165fd8c3e017"
+                },
+                {
+                    "description": "Via [HR_DQ0] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 32.9063,
+                        "y": 28.793
+                    },
+                    "uuid": "b0fe9af7-beb6-43b2-8a91-2ca1249fc0d3"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2026 mm)",
+            "items": [
+                {
+                    "description": "Pad 1 [FPGA_1V0] of C98 on B.Cu",
+                    "pos": {
+                        "x": 23.775,
+                        "y": 25.5
+                    },
+                    "uuid": "8263802d-1a27-4261-81df-0498f3d6ff9e"
+                },
+                {
+                    "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 23.9208,
+                        "y": 26.2776
+                    },
+                    "uuid": "9cc046e9-6204-46d5-bf8e-5a5ec3b2e9c0"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2350 mm)",
+            "items": [
+                {
+                    "description": "Pad C2 [unconnected-(U6-RFU-PadC2)] of U6 on F.Cu",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 25.0
+                    },
+                    "uuid": "00d66e11-403c-428a-a425-89a44203dbd6"
+                },
+                {
+                    "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0875,
+                        "y": 25.5024
+                    },
+                    "uuid": "12601bb4-37db-4a03-8df8-6a41b2086047"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2396 mm)",
+            "items": [
+                {
+                    "description": "Pad D2 [HR_DQ1] of U6 on F.Cu",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 26.0
+                    },
+                    "uuid": "8d420998-a919-43c9-92c2-92c9bd77268c"
+                },
+                {
+                    "description": "Via [HR_DQ6] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.0656,
+                        "y": 26.5104
+                    },
+                    "uuid": "731d03de-f65d-484e-b96a-ffdf6e81d77d"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2210 mm)",
+            "items": [
+                {
+                    "description": "Pad Y8 [unconnected-(U1K-IO_L23P_T3_34-PadY8)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 28.5
+                    },
+                    "uuid": "f4844601-699b-4831-9e4b-9d01ceb61992"
+                },
+                {
+                    "description": "Via [HR_RWDS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.8056,
+                        "y": 28.0
+                    },
+                    "uuid": "aad25e5a-12ce-49b0-987a-e2e49f8bd167"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        },
+        {
+            "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2210 mm)",
+            "items": [
+                {
+                    "description": "Pad Y9 [unconnected-(U1K-IO_L24N_T3_34-PadY9)] of U1 on F.Cu",
+                    "pos": {
+                        "x": 19.5,
+                        "y": 27.5
+                    },
+                    "uuid": "d667bba6-f490-4095-ac9d-a7e240b83644"
+                },
+                {
+                    "description": "Via [HR_RWDS] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 19.8056,
+                        "y": 28.0
+                    },
+                    "uuid": "aad25e5a-12ce-49b0-987a-e2e49f8bd167"
+                }
+            ],
+            "severity": "error",
+            "type": "hole_clearance"
+        }
+    ]
+}

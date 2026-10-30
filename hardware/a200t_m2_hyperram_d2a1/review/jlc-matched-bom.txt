@@ -1,0 +1,769 @@
+- text: 
+- banner:
+  - link " Coupons":
+    - /url: https://jlcpcb.com/coupon-center
+    - generic: 
+    - text: Coupons
+  - link " Download APP":
+    - /url: https://jlcone.com/download
+    - generic: 
+    - text: Download APP
+  - text:      
+- navigation:
+  - generic: 
+  - link "JLCPCB logo":
+    - /url: https://jlcpcb.com
+    - generic: 
+    - generic: JLCPCB
+  - text:       
+  - generic: 
+  - text: 
+  - text: 
+  - text: 
+  - generic: 
+- main:
+  - generic: M2_A200T_64MB_D2_JLCPCB_FAB
+  - generic: Automatically saved, last updated on 27 October, 16:00
+  - tablist:
+    - tab "PCB":
+      - generic: PCB
+    - tab "Bill of Materials" [selected]:
+      - generic: Bill of Materials
+    - tab "Component Placements":
+      - generic: Component Placements
+    - tab "Quote & Order":
+      - generic: Quote & Order
+  - tabpanel "Bill of Materials":
+    - navigation:
+      - heading "Both Sides" [level=3]
+      - list:
+        - text: Total
+        - generic: "26"
+        - text: parts detected
+        - generic: "26"
+        - text: Parts confirmed
+    - text: Complete File
+    - generic: 
+    - button "Upload BOM/CPL":
+      - text: Upload BOM/CPL
+    - text:   
+    - table:
+      - rowgroup:
+        - row "Uploaded BOM Data Review Matched Parts":
+          - columnheader "Uploaded BOM Data":
+            - generic: Uploaded BOM Data
+          - columnheader "Review Matched Parts":
+            - generic: Review Matched Parts
+          - columnheader
+        - row "Top Designator Bottom Designator Comment Footprint Matched Part Detail Qty Source Lib Type Total Cost Select ":
+          - columnheader "Top Designator":
+            - generic: Top Designator
+          - columnheader "Bottom Designator":
+            - generic: Bottom Designator
+          - columnheader "Comment":
+            - generic: Comment
+          - columnheader "Footprint":
+            - generic: Footprint
+          - columnheader "Matched Part Detail":
+            - generic: Matched Part Detail
+          - columnheader "Qty":
+            - generic: Qty
+          - columnheader "Source":
+            - generic: Source
+          - columnheader "Lib Type":
+            - generic: Lib Type
+          - columnheader "Total Cost":
+            - generic: Total Cost
+          - columnheader "Select ":
+            - checkbox [checked]
+            - text: Select
+            - generic: 
+          - columnheader
+    - table:
+      - rowgroup:
+        - row "C1,C10,C51,C52,C58,C59 C126,C2,C3,C4,C5,C8,C9 CL10A106KP8NNNC 0603 CL10A106KP8NNNC C19702 10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS 85  JLCPCB Basic $2.3120":
+          - cell "C1,C10,C51,C52,C58,C59":
+            - generic: C1,C10,C51,C52,C58,C59
+          - cell "C126,C2,C3,C4,C5,C8,C9":
+            - generic: C126,C2,C3,C4,C5,C8,C9
+          - cell "CL10A106KP8NNNC":
+            - generic: CL10A106KP8NNNC
+          - cell "0603":
+            - generic: "0603"
+          - cell "CL10A106KP8NNNC C19702 10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS":
+            - generic: CL10A106KP8NNNC
+            - generic: C19702
+            - generic: 10V 10uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+          - cell "85 ":
+            - generic: "85"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Basic":
+            - generic: Basic
+          - cell "$2.3120":
+            - generic: $2.3120
+          - cell:
+            - checkbox [checked]
+        - row "C20,C53,C54,C55,C56,C57,C6,C88 C70,C71,C72,C73,C86 CL05B104KO5NNNC 0402 CL05B104KO5NNNC C1525 100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS 85  JLCPCB Basic $0.2975":
+          - cell "C20,C53,C54,C55,C56,C57,C6,C88":
+            - generic: C20,C53,C54,C55,C56,C57,C6,C88
+          - cell "C70,C71,C72,C73,C86":
+            - generic: C70,C71,C72,C73,C86
+          - cell "CL05B104KO5NNNC":
+            - generic: CL05B104KO5NNNC
+          - cell "0402":
+            - generic: "0402"
+          - cell "CL05B104KO5NNNC C1525 100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS":
+            - generic: CL05B104KO5NNNC
+            - generic: C1525
+            - generic: 100nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+          - cell "85 ":
+            - generic: "85"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Basic":
+            - generic: Basic
+          - cell "$0.2975":
+            - generic: $0.2975
+          - cell:
+            - checkbox [checked]
+        - row "C84,C85 2R5TPF680M6L TPFD3L,7.3x4.3mm 2R5TPF680M6L C347555 -55℃~+105℃ 2.5V 680uF 6mΩ@100kHz ±20% 2917 Tantalum Capacitors ROHS 10  JLCPCB Extended $57.9440":
+          - cell "C84,C85":
+            - generic: C84,C85
+          - cell
+          - cell "2R5TPF680M6L":
+            - generic: 2R5TPF680M6L
+          - cell "TPFD3L,7.3x4.3mm":
+            - generic: TPFD3L,7.3x4.3mm
+          - cell "2R5TPF680M6L C347555 -55℃~+105℃ 2.5V 680uF 6mΩ@100kHz ±20% 2917 Tantalum Capacitors ROHS":
+            - generic: 2R5TPF680M6L
+            - generic: C347555
+            - generic: "-55℃~+105℃ 2.5V 680uF 6mΩ@100kHz ±20% 2917 Tantalum Capacitors ROHS"
+          - cell "10 ":
+            - generic: "10"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$57.9440":
+            - generic: $57.9440
+          - cell:
+            - checkbox [checked]
+        - row "C87 CL05C471JB5NNNC 0402 CL05C471JB5NNNC C307449 470pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS 20  JLCPCB Extended $0.1200":
+          - cell
+          - cell "C87":
+            - generic: C87
+          - cell "CL05C471JB5NNNC":
+            - generic: CL05C471JB5NNNC
+          - cell "0402":
+            - generic: "0402"
+          - cell "CL05C471JB5NNNC C307449 470pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS":
+            - generic: CL05C471JB5NNNC
+            - generic: C307449
+            - generic: 470pF 50V C0G ±5% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+          - cell "20 ":
+            - generic: "20"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.1200":
+            - generic: $0.1200
+          - cell:
+            - checkbox [checked]
+        - row "C89 CL05B103KO5NNNC 0402 CL05B103KO5NNNC C318577 10nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS 20  JLCPCB Extended $0.1320":
+          - cell
+          - cell "C89":
+            - generic: C89
+          - cell "CL05B103KO5NNNC":
+            - generic: CL05B103KO5NNNC
+          - cell "0402":
+            - generic: "0402"
+          - cell "CL05B103KO5NNNC C318577 10nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS":
+            - generic: CL05B103KO5NNNC
+            - generic: C318577
+            - generic: 10nF 16V X7R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+          - cell "20 ":
+            - generic: "20"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.1320":
+            - generic: $0.1320
+          - cell:
+            - checkbox [checked]
+        - row "C100,C101,C102,C103,C104,C105,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99 CL10A475KO8NNNC 0603 CL10A475KO8NNNC C19666 16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS 145  JLCPCB Basic $1.8560":
+          - cell
+          - cell "C100,C101,C102,C103,C104,C105,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99":
+            - generic: C100,C101,C102,C103,C104,C105,C106,C107,C108,C109,C110,C111,C112,C113,C114,C115,C116,C90,C91,C92,C93,C94,C95,C96,C97,C98,C99
+          - cell "CL10A475KO8NNNC":
+            - generic: CL10A475KO8NNNC
+          - cell "0603":
+            - generic: "0603"
+          - cell "CL10A475KO8NNNC C19666 16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS":
+            - generic: CL10A475KO8NNNC
+            - generic: C19666
+            - generic: 16V 4.7uF X5R ±10% 0603 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+          - cell "145 ":
+            - generic: "145"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Basic":
+            - generic: Basic
+          - cell "$1.8560":
+            - generic: $1.8560
+          - cell:
+            - checkbox [checked]
+        - row "C117,C118,C119,C120,C21,C22,C23,C24,C25,C26,C27,C28,C29,C30,C40,C41,C42,C43,C44,C45,C46,C47,C48,C49,C50,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C7,C74,C75,C76,C77,C78,C79,C80,C81,C82,C83 CL05A474KP5NNNC 0402 CL05A474KP5NNNC C47339 10V 470nF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS 242  JLCPCB Extended $3.0734":
+          - cell
+          - cell "C117,C118,C119,C120,C21,C22,C23,C24,C25,C26,C27,C28,C29,C30,C40,C41,C42,C43,C44,C45,C46,C47,C48,C49,C50,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C7,C74,C75,C76,C77,C78,C79,C80,C81,C82,C83":
+            - generic: C117,C118,C119,C120,C21,C22,C23,C24,C25,C26,C27,C28,C29,C30,C40,C41,C42,C43,C44,C45,C46,C47,C48,C49,C50,C60,C61,C62,C63,C64,C65,C66,C67,C68,C69,C7,C74,C75,C76,C77,C78,C79,C80,C81,C82,C83
+          - cell "CL05A474KP5NNNC":
+            - generic: CL05A474KP5NNNC
+          - cell "0402":
+            - generic: "0402"
+          - cell "CL05A474KP5NNNC C47339 10V 470nF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS":
+            - generic: CL05A474KP5NNNC
+            - generic: C47339
+            - generic: 10V 470nF X5R ±10% 0402 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+          - cell "242 ":
+            - generic: "242"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$3.0734":
+            - generic: $3.0734
+          - cell:
+            - checkbox [checked]
+        - row "C121,C122,C123,C124,C125 CL21A476MQYNNNE 0805 CL21A476MQYNNNE C16780 47uF 6.3V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS 31  JLCPCB Basic $3.1589":
+          - cell "C121,C122,C123,C124,C125":
+            - generic: C121,C122,C123,C124,C125
+          - cell
+          - cell "CL21A476MQYNNNE":
+            - generic: CL21A476MQYNNNE
+          - cell "0805":
+            - generic: "0805"
+          - cell "CL21A476MQYNNNE C16780 47uF 6.3V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS":
+            - generic: CL21A476MQYNNNE
+            - generic: C16780
+            - generic: 47uF 6.3V X5R ±20% 0805 Multilayer Ceramic Capacitors MLCC - SMD/SMT ROHS
+          - cell "31 ":
+            - generic: "31"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Basic":
+            - generic: Basic
+          - cell "$3.1589":
+            - generic: $3.1589
+          - cell:
+            - checkbox [checked]
+        - row "D1,D2 APT1608SGC LED0603,1.6x0.8mm APT1608SGC C5875754 -40℃~+85℃ 12mcd 150° 2.2V 20mA 565nm 568nm 62.5mW Discrete Diode Water Clear Yellow Green 0603 LED Indication - Discrete ROHS 12  JLCPCB Extended $1.5264":
+          - cell "D1,D2":
+            - generic: D1,D2
+          - cell
+          - cell "APT1608SGC":
+            - generic: APT1608SGC
+          - cell "LED0603,1.6x0.8mm":
+            - generic: LED0603,1.6x0.8mm
+          - cell "APT1608SGC C5875754 -40℃~+85℃ 12mcd 150° 2.2V 20mA 565nm 568nm 62.5mW Discrete Diode Water Clear Yellow Green 0603 LED Indication - Discrete ROHS":
+            - generic: APT1608SGC
+            - generic: C5875754
+            - generic: "-40℃~+85℃ 12mcd 150° 2.2V 20mA 565nm 568nm 62.5mW Discrete Diode Water Clear Yellow Green 0603 LED Indication - Discrete ROHS"
+          - cell "12 ":
+            - generic: "12"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$1.5264":
+            - generic: $1.5264
+          - cell:
+            - checkbox [checked]
+        - row "J2 TSW-102-07-T-S 1x02THT,2.54mmpitch TSW-102-07-T-S C3337281 -55℃~+105℃ 1 1x2P 2.54mm 2.54mm 2.54mm 2P 5.84mm Black Phosphor bronze Pin Header Through Hole Tin 插件,P=2.54mm Pin Headers ROHS 5  JLCPCB Extended $0.7795":
+          - cell "J2":
+            - generic: J2
+          - cell
+          - cell "TSW-102-07-T-S":
+            - generic: TSW-102-07-T-S
+          - cell "1x02THT,2.54mmpitch":
+            - generic: 1x02THT,2.54mmpitch
+          - cell "TSW-102-07-T-S C3337281 -55℃~+105℃ 1 1x2P 2.54mm 2.54mm 2.54mm 2P 5.84mm Black Phosphor bronze Pin Header Through Hole Tin 插件,P=2.54mm Pin Headers ROHS":
+            - generic: TSW-102-07-T-S
+            - generic: C3337281
+            - generic: "-55℃~+105℃ 1 1x2P 2.54mm 2.54mm 2.54mm 2P 5.84mm Black Phosphor bronze Pin Header Through Hole Tin 插件,P=2.54mm Pin Headers ROHS"
+          - cell "5 ":
+            - generic: "5"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.7795":
+            - generic: $0.7795
+          - cell:
+            - checkbox [checked]
+        - row "J3 TSW-106-07-T-S 1x06THT,2.54mmpitch TSW-106-07-T-S C3326170 -55℃~+105℃ 1 1x6P 2.54mm 2.54mm 2.54mm 5.84mm 6P Black Phosphor bronze Pin Header Through Hole Tin 插件,P=2.54mm Pin Headers ROHS 5  JLCPCB Extended $2.0135":
+          - cell "J3":
+            - generic: J3
+          - cell
+          - cell "TSW-106-07-T-S":
+            - generic: TSW-106-07-T-S
+          - cell "1x06THT,2.54mmpitch":
+            - generic: 1x06THT,2.54mmpitch
+          - cell "TSW-106-07-T-S C3326170 -55℃~+105℃ 1 1x6P 2.54mm 2.54mm 2.54mm 5.84mm 6P Black Phosphor bronze Pin Header Through Hole Tin 插件,P=2.54mm Pin Headers ROHS":
+            - generic: TSW-106-07-T-S
+            - generic: C3326170
+            - generic: "-55℃~+105℃ 1 1x6P 2.54mm 2.54mm 2.54mm 5.84mm 6P Black Phosphor bronze Pin Header Through Hole Tin 插件,P=2.54mm Pin Headers ROHS"
+          - cell "5 ":
+            - generic: "5"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$2.0135":
+            - generic: $2.0135
+          - cell:
+            - checkbox [checked]
+        - row "L1 XAL5030-102MEC XAL5030,5.28x5.48mm XAL5030-102MEC C5379798 11.1A 14A 1uH 8.5mΩ ±20% SMD,5.5x5.3mm Power Inductors ROHS 5  JLCPCB Extended $42.2955":
+          - cell "L1":
+            - generic: L1
+          - cell
+          - cell "XAL5030-102MEC":
+            - generic: XAL5030-102MEC
+          - cell "XAL5030,5.28x5.48mm":
+            - generic: XAL5030,5.28x5.48mm
+          - cell "XAL5030-102MEC C5379798 11.1A 14A 1uH 8.5mΩ ±20% SMD,5.5x5.3mm Power Inductors ROHS":
+            - generic: XAL5030-102MEC
+            - generic: C5379798
+            - generic: 11.1A 14A 1uH 8.5mΩ ±20% SMD,5.5x5.3mm Power Inductors ROHS
+          - cell "5 ":
+            - generic: "5"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$42.2955":
+            - generic: $42.2955
+          - cell:
+            - checkbox [checked]
+        - row "R1 RC0402FR-0726K1L 0402 RC0402FR-0726K1L C155697 -55℃~+155℃ 26.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 20  JLCPCB Extended $0.0360":
+          - cell
+          - cell "R1":
+            - generic: R1
+          - cell "RC0402FR-0726K1L":
+            - generic: RC0402FR-0726K1L
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-0726K1L C155697 -55℃~+155℃ 26.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-0726K1L
+            - generic: C155697
+            - generic: "-55℃~+155℃ 26.1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "20 ":
+            - generic: "20"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0360":
+            - generic: $0.0360
+          - cell:
+            - checkbox [checked]
+        - row "R2 RC0402FR-07100KL 0402 RC0402FR-07100KL C60491 -55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 20  JLCPCB Extended $0.0420":
+          - cell
+          - cell "R2":
+            - generic: R2
+          - cell "RC0402FR-07100KL":
+            - generic: RC0402FR-07100KL
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-07100KL C60491 -55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-07100KL
+            - generic: C60491
+            - generic: "-55℃~+155℃ 100kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "20 ":
+            - generic: "20"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0420":
+            - generic: $0.0420
+          - cell:
+            - checkbox [checked]
+        - row "R5,R6,R7 RC0402FR-074K7L 0402 RC0402FR-074K7L C105871 -55℃~+155℃ 4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 25  JLCPCB Extended $0.0575":
+          - cell "R5,R6,R7":
+            - generic: R5,R6,R7
+          - cell
+          - cell "RC0402FR-074K7L":
+            - generic: RC0402FR-074K7L
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-074K7L C105871 -55℃~+155℃ 4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-074K7L
+            - generic: C105871
+            - generic: "-55℃~+155℃ 4.7kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "25 ":
+            - generic: "25"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0575":
+            - generic: $0.0575
+          - cell:
+            - checkbox [checked]
+        - row "R10,R20,R9 RC0402FR-071KL 0402 RC0402FR-071KL C106235 -55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 25  JLCPCB Extended $0.0650":
+          - cell "R10,R20,R9":
+            - generic: R10,R20,R9
+          - cell
+          - cell "RC0402FR-071KL":
+            - generic: RC0402FR-071KL
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-071KL C106235 -55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-071KL
+            - generic: C106235
+            - generic: "-55℃~+155℃ 1kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "25 ":
+            - generic: "25"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0650":
+            - generic: $0.0650
+          - cell:
+            - checkbox [checked]
+        - row "R11,R12,R13,R14,R8 RC0402FR-0710KL 0402 RC0402FR-0710KL C60490 -55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 35  JLCPCB Extended $0.0735":
+          - cell "R11,R12,R13,R14,R8":
+            - generic: R11,R12,R13,R14,R8
+          - cell
+          - cell "RC0402FR-0710KL":
+            - generic: RC0402FR-0710KL
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-0710KL C60490 -55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-0710KL
+            - generic: C60490
+            - generic: "-55℃~+155℃ 10kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "35 ":
+            - generic: "35"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0735":
+            - generic: $0.0735
+          - cell:
+            - checkbox [checked]
+        - row "R15 RC0402FR-0710RL 0402 RC0402FR-0710RL C138066 -55℃~+155℃ 10Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 20  JLCPCB Extended $0.0720":
+          - cell "R15":
+            - generic: R15
+          - cell
+          - cell "RC0402FR-0710RL":
+            - generic: RC0402FR-0710RL
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-0710RL C138066 -55℃~+155℃ 10Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-0710RL
+            - generic: C138066
+            - generic: "-55℃~+155℃ 10Ω 50V 62.5mW Thick Film Resistor ±1% ±200ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "20 ":
+            - generic: "20"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0720":
+            - generic: $0.0720
+          - cell:
+            - checkbox [checked]
+        - row "R16,R17 RC0402FR-0722RL 0402 RC0402FR-0722RL C114765 -55℃~+155℃ 22Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 24  JLCPCB Extended $0.0528":
+          - cell "R16,R17":
+            - generic: R16,R17
+          - cell
+          - cell "RC0402FR-0722RL":
+            - generic: RC0402FR-0722RL
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-0722RL C114765 -55℃~+155℃ 22Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-0722RL
+            - generic: C114765
+            - generic: "-55℃~+155℃ 22Ω 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "24 ":
+            - generic: "24"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0528":
+            - generic: $0.0528
+          - cell:
+            - checkbox [checked]
+        - row "R18 RC0402FR-079K09L 0402 RC0402FR-079K09L C274897 -55℃~+155℃ 50V 62.5mW 9.09kΩ Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 20  JLCPCB Extended $0.0380":
+          - cell
+          - cell "R18":
+            - generic: R18
+          - cell "RC0402FR-079K09L":
+            - generic: RC0402FR-079K09L
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-079K09L C274897 -55℃~+155℃ 50V 62.5mW 9.09kΩ Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-079K09L
+            - generic: C274897
+            - generic: "-55℃~+155℃ 50V 62.5mW 9.09kΩ Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "20 ":
+            - generic: "20"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0380":
+            - generic: $0.0380
+          - cell:
+            - checkbox [checked]
+        - row "R19 RC0402FR-07402KL 0402 RC0402FR-07402KL C327345 -55℃~+155℃ 402kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS 20  JLCPCB Extended $0.0360":
+          - cell
+          - cell "R19":
+            - generic: R19
+          - cell "RC0402FR-07402KL":
+            - generic: RC0402FR-07402KL
+          - cell "0402":
+            - generic: "0402"
+          - cell "RC0402FR-07402KL C327345 -55℃~+155℃ 402kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS":
+            - generic: RC0402FR-07402KL
+            - generic: C327345
+            - generic: "-55℃~+155℃ 402kΩ 50V 62.5mW Thick Film Resistor ±1% ±100ppm/℃ 0402 Chip Resistor - Surface Mount ROHS"
+          - cell "20 ":
+            - generic: "20"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$0.0360":
+            - generic: $0.0360
+          - cell:
+            - checkbox [checked]
+        - row "U1 XC7A200T-1FBG484I FBG484,23x23mm,1.0mmpitch XC7A200T-1FBG484I C1521820 -40℃~+100℃ 215360 Integrated temperature sensor、Supports SEU error detection and correction、Supports AES encryption FCBGA-484 Programmable Logic Device (CPLDs/FPGAs) ROHS 5  JLCPCB Extended $939.3565":
+          - cell "U1":
+            - generic: U1
+          - cell
+          - cell "XC7A200T-1FBG484I":
+            - generic: XC7A200T-1FBG484I
+          - cell "FBG484,23x23mm,1.0mmpitch":
+            - generic: FBG484,23x23mm,1.0mmpitch
+          - cell "XC7A200T-1FBG484I C1521820 -40℃~+100℃ 215360 Integrated temperature sensor、Supports SEU error detection and correction、Supports AES encryption FCBGA-484 Programmable Logic Device (CPLDs/FPGAs) ROHS":
+            - generic: XC7A200T-1FBG484I
+            - generic: C1521820
+            - generic: "-40℃~+100℃ 215360 Integrated temperature sensor、Supports SEU error detection and correction、Supports AES encryption FCBGA-484 Programmable Logic Device (CPLDs/FPGAs) ROHS"
+          - cell "5 ":
+            - generic: "5"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$939.3565":
+            - generic: $939.3565
+          - cell:
+            - checkbox [checked]
+        - row "U2 TPS54618RTER RTE16VQFN,3x3mm,exposedpad TPS54618RTER C183201 -40℃~+150℃@(TJ) 1 2.95V~6V 2MHz 515uA 6A 799mV~4.5V Adjustable Buck Buck Built-in Yes WQFN-16-EP(3x3) DC-DC Converters ROHS 5  JLCPCB Extended $8.2990":
+          - cell "U2":
+            - generic: U2
+          - cell
+          - cell "TPS54618RTER":
+            - generic: TPS54618RTER
+          - cell "RTE16VQFN,3x3mm,exposedpad":
+            - generic: RTE16VQFN,3x3mm,exposedpad
+          - cell "TPS54618RTER C183201 -40℃~+150℃@(TJ) 1 2.95V~6V 2MHz 515uA 6A 799mV~4.5V Adjustable Buck Buck Built-in Yes WQFN-16-EP(3x3) DC-DC Converters ROHS":
+            - generic: TPS54618RTER
+            - generic: C183201
+            - generic: "-40℃~+150℃@(TJ) 1 2.95V~6V 2MHz 515uA 6A 799mV~4.5V Adjustable Buck Buck Built-in Yes WQFN-16-EP(3x3) DC-DC Converters ROHS"
+          - cell "5 ":
+            - generic: "5"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$8.2990":
+            - generic: $8.2990
+          - cell:
+            - checkbox [checked]
+        - row "U4,U7 TLV75518PDBVR DBVSOT-23-5 TLV75518PDBVR C2877863 -40℃~+125℃@(Tj) 1 1.8V 33uA 380mV@(500mA) 46dB@(100kHz) 5.5V 500mA 71.5uVrms Fixed Over Current Protection、Soft Start、Enable、Thermal Shutdown Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS 10  JLCPCB Extended $2.0550":
+          - cell "U4,U7":
+            - generic: U4,U7
+          - cell
+          - cell "TLV75518PDBVR":
+            - generic: TLV75518PDBVR
+          - cell "DBVSOT-23-5":
+            - generic: DBVSOT-23-5
+          - cell "TLV75518PDBVR C2877863 -40℃~+125℃@(Tj) 1 1.8V 33uA 380mV@(500mA) 46dB@(100kHz) 5.5V 500mA 71.5uVrms Fixed Over Current Protection、Soft Start、Enable、Thermal Shutdown Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS":
+            - generic: TLV75518PDBVR
+            - generic: C2877863
+            - generic: "-40℃~+125℃@(Tj) 1 1.8V 33uA 380mV@(500mA) 46dB@(100kHz) 5.5V 500mA 71.5uVrms Fixed Over Current Protection、Soft Start、Enable、Thermal Shutdown Positive SOT-23-5 Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS"
+          - cell "10 ":
+            - generic: "10"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$2.0550":
+            - generic: $2.0550
+          - cell:
+            - checkbox [checked]
+        - row "U5 W25Q128JVSIQ SOIC-8,208milbody W25Q128JVSIQ C97521 -40℃~+85℃ 100,000 cycles 120ms@(32KB) 128Mbit 133MHz 1uA 2.7V~3.6V 20 Years 3ms Power-on reset、Hardware write protection、Software write protection、Write enable latch、Absolute write protection SPI SOIC-8-208mil NOR FLASH ROHS 5  JLCPCB Basic $12.9145":
+          - cell "U5":
+            - generic: U5
+          - cell
+          - cell "W25Q128JVSIQ":
+            - generic: W25Q128JVSIQ
+          - cell "SOIC-8,208milbody":
+            - generic: SOIC-8,208milbody
+          - cell "W25Q128JVSIQ C97521 -40℃~+85℃ 100,000 cycles 120ms@(32KB) 128Mbit 133MHz 1uA 2.7V~3.6V 20 Years 3ms Power-on reset、Hardware write protection、Software write protection、Write enable latch、Absolute write protection SPI SOIC-8-208mil NOR FLASH ROHS":
+            - generic: W25Q128JVSIQ
+            - generic: C97521
+            - generic: "-40℃~+85℃ 100,000 cycles 120ms@(32KB) 128Mbit 133MHz 1uA 2.7V~3.6V 20 Years 3ms Power-on reset、Hardware write protection、Software write protection、Write enable latch、Absolute write protection SPI SOIC-8-208mil NOR FLASH ROHS"
+          - cell "5 ":
+            - generic: "5"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Basic":
+            - generic: Basic
+          - cell "$12.9145":
+            - generic: $12.9145
+          - cell:
+            - checkbox [checked]
+        - row "U6 S80KS5122GABHI020 24-BGA,6x8mm,1.0mmpitch S80KS5122GABHI020 C17627475 FBGA-24(6x8) DRAM ROHS 5  JLCPCB Extended $69.7445":
+          - cell "U6":
+            - generic: U6
+          - cell
+          - cell "S80KS5122GABHI020":
+            - generic: S80KS5122GABHI020
+          - cell "24-BGA,6x8mm,1.0mmpitch":
+            - generic: 24-BGA,6x8mm,1.0mmpitch
+          - cell "S80KS5122GABHI020 C17627475 FBGA-24(6x8) DRAM ROHS":
+            - generic: S80KS5122GABHI020
+            - generic: C17627475
+            - generic: FBGA-24(6x8) DRAM ROHS
+          - cell "5 ":
+            - generic: "5"
+            - generic: 
+          - cell "JLCPCB":
+            - generic: JLCPCB
+          - cell "Extended":
+            - generic: Extended
+          - cell "$69.7445":
+            - generic: $69.7445
+          - cell:
+            - checkbox [checked]
+    - button "+ Add Part"
+    - paragraph: Please carefully check the packages of selected parts before proceeding.
+    - text: 
+    - text: 
+    - button "Next"
+    - text:   
+- contentinfo:
+  - text:    
+  - tablist:
+    - tab "PCB Service ":
+      - button "PCB Service ":
+        - generic: PCB Service
+        - generic: 
+        - text: 
+    - tab "Support ":
+      - button "Support ":
+        - generic: Support
+        - generic: 
+        - text: 
+    - tab "Company ":
+      - button "Company ":
+        - generic: Company
+        - generic: 
+        - text: 
+    - tab "Electronics ":
+      - button "Electronics ":
+        - generic: Electronics
+        - generic: 
+        - text: 
+    - tab "Mechanical ":
+      - button "Mechanical ":
+        - generic: Mechanical
+        - generic: 
+        - text: 
+  - generic: 
+  - text:     
+  - text: USD
+  - generic: 
+  - generic: Order on JLCONE Desktop, Save $1–$20 Every Time
+  - link " Windows":
+    - /url: https://jlcone.com/download
+    - generic: 
+    - generic: Windows
+  - link " MAC":
+    - /url: https://jlcone.com/download
+    - generic: 
+    - generic: MAC
+  - link " Android":
+    - /url: https://jlcone.com/download#mobile-app
+    - generic: 
+    - generic: Android
+  - link " IOS":
+    - /url: https://jlcone.com/download#mobile-app
+    - generic: 
+    - generic: IOS
+  - generic: CONNECT WITH US
+  - link "":
+    - /url: https://www.facebook.com/jlcpcb
+    - generic: 
+  - link "":
+    - /url: https://twitter.com/jlcpcb
+    - generic: 
+  - link "":
+    - /url: https://www.instagram.com/jlcpcb
+    - generic: 
+  - link "":
+    - /url: https://www.youtube.com/JLCPCB
+    - generic: 
+  - link "":
+    - /url: https://www.linkedin.com/company/jlcpcb
+    - generic: 
+  - link "":
+    - /url: https://www.reddit.com/r/JLCPCBLab/
+    - generic: 
+  - text:      
+  - generic: © 2026 JLCPCB.COM All Rights Reserved.
+  - link "Privacy Policy":
+    - /url: https://jlcpcb.com/help/article/Privacy-Policy
+  - link "Terms & Conditions":
+    - /url: https://jlcpcb.com/help/article/Terms-%26-Conditions
+  - link "Cookies Policy":
+    - /url: https://jlcpcb.com/help/article/JLCPCB-Cookie-Notice
+  - link "Do Not Sell or Share My Personal Information":
+    - /url: https://jlcpcb.com/privacy-policy/do-not-sell-or-share-my-personal-information
+- iframe
+- text: 

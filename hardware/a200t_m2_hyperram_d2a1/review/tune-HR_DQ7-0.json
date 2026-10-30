@@ -1,0 +1,20 @@
+{
+  "items": [
+    {
+      "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+      "pos": {
+        "x": 20.0,
+        "y": 23.0
+      },
+      "uuid": "dac87586-a647-4efc-bdc7-e3906d637c68"
+    },
+    {
+      "description": "Via [HR_DQ7] on F.Cu - B.Cu",
+      "pos": {
+        "x": 26,
+        "y": 30
+      },
+      "uuid": "3ed01a19-7ff5-4bbb-b7e5-6325f769d55b"
+    }
+  ]
+}

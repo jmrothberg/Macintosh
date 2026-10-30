@@ -1,0 +1,12 @@
+{
+  "board_sha256": "ef49c19f1d61e47e058c09cbc34fe7fe0d5b3bca256be652171c0716dd2c7871",
+  "reviewed": true,
+  "scope": "Final populated top render, all eight independently rendered copper layers, assembly orientation PDF including bottom and component details, impedance form and stack previews. Numeric audits cover all output geometry; rendered appearance alone is not package-fit evidence.",
+  "files": {
+    "hardware/a200t_m2_hyperram_d2/renders/M2_A200T_64MB_D2_POPULATED.png": "4d9650aa31b36a5fed1e3de4d0986ac13d93f336d06aba8b52e7792aa012eaa0",
+    "hardware/a200t_m2_hyperram_d2/review/final-gerber-views/contact-sheet.png": "1d6e86ad23843bcdcbea4b91a08c8b3cab886ddb16e5d8d6a134b874924ad75a",
+    "outputs/01a17bab-3f91-7f10-8802-6643b4cd8c45/submission-review-d2/form-preview.png": "9c218e9da452915f005c462d8265094606eb2952144cc3a061aab30737d01394",
+    "outputs/01a17bab-3f91-7f10-8802-6643b4cd8c45/submission-review-d2/stack-preview.png": "4b1dbccc5f65120c706164150d5796631db2c4d9121c691bd7a0309fcffbad8c",
+    "outputs/01a17bab-3f91-7f10-8802-6643b4cd8c45/submission-review-d2/M2_A200T_64MB_D2_ASSEMBLY_ORIENTATION.pdf": "e718b364eb4ac35c7a27be501d0065661bfae9a61e2498bb79b374fa5c5bb06f"
+  }
+}

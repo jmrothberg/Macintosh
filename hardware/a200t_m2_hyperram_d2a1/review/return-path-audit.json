@@ -1,0 +1,564 @@
+{
+  "board_sha256": "957a9df16f938a226c01b7b489c740e61972e0536a853ae1794fd88cc6d4066c",
+  "method": "Samples actual filled GND polygons on L2/L7 at <=0.01 mm along connected memory paths; classifies missing samples against actual foreign via/PTH antipads. Ground stitching measured in XY. Includes normal launch antipads; not an electromagnetic simulation.",
+  "signals": {
+    "HR_RWDS": {
+      "total_antipad_gap_mm": 1.4449100091061227,
+      "longest_contiguous_reference_gap_mm": 0.3758645426970745
+    },
+    "HR_DQ0": {
+      "total_antipad_gap_mm": 1.4444548104161665,
+      "longest_contiguous_reference_gap_mm": 0.3851918527163851
+    },
+    "HR_DQ1": {
+      "total_antipad_gap_mm": 1.2121634743589753,
+      "longest_contiguous_reference_gap_mm": 0.42569210757980225
+    },
+    "HR_DQ2": {
+      "total_antipad_gap_mm": 2.8821756705607204,
+      "longest_contiguous_reference_gap_mm": 0.4028427124746199
+    },
+    "HR_DQ3": {
+      "total_antipad_gap_mm": 1.4326414296733474,
+      "longest_contiguous_reference_gap_mm": 0.3826158803423721
+    },
+    "HR_DQ4": {
+      "total_antipad_gap_mm": 1.3971097259658705,
+      "longest_contiguous_reference_gap_mm": 0.3545904805390134
+    },
+    "HR_DQ5": {
+      "total_antipad_gap_mm": 2.8498552694330392,
+      "longest_contiguous_reference_gap_mm": 0.37447953561702746
+    },
+    "HR_DQ6": {
+      "total_antipad_gap_mm": 4.1389918797149985,
+      "longest_contiguous_reference_gap_mm": 0.38636219288366885
+    },
+    "HR_DQ7": {
+      "total_antipad_gap_mm": 1.427343800826483,
+      "longest_contiguous_reference_gap_mm": 0.378609636202058
+    },
+    "CK_P_source": {
+      "total_antipad_gap_mm": 1.5273106291608594,
+      "longest_contiguous_reference_gap_mm": 0.39735051499126395
+    },
+    "CK_P_load": {
+      "total_antipad_gap_mm": 1.5150583731886071,
+      "longest_contiguous_reference_gap_mm": 0.3799999999999984
+    },
+    "CK_N_source": {
+      "total_antipad_gap_mm": 1.5434856615264565,
+      "longest_contiguous_reference_gap_mm": 0.39998791908782083
+    },
+    "CK_N_load": {
+      "total_antipad_gap_mm": 1.5159413783749853,
+      "longest_contiguous_reference_gap_mm": 0.38000000000000017
+    },
+    "HR_CS_N": {
+      "total_antipad_gap_mm": 3.0420163250077756,
+      "longest_contiguous_reference_gap_mm": 0.38929720548870367
+    },
+    "HR_RESET_N": {
+      "total_antipad_gap_mm": 2.2917523595622757,
+      "longest_contiguous_reference_gap_mm": 0.7561656387665194
+    }
+  },
+  "transitions": [
+    {
+      "net": "HR_CK_P_SRC",
+      "position": [
+        20.0,
+        21.0
+      ],
+      "nearest_ground_via": [
+        20.0,
+        22.0
+      ],
+      "distance_mm": 1.0
+    },
+    {
+      "net": "HR_CK_P_SRC",
+      "position": [
+        22.86,
+        19.92
+      ],
+      "nearest_ground_via": [
+        23.16,
+        20.56
+      ],
+      "distance_mm": 0.7068238818828892
+    },
+    {
+      "net": "HR_CK_P",
+      "position": [
+        26.31,
+        20.25
+      ],
+      "nearest_ground_via": [
+        26.31,
+        21.15
+      ],
+      "distance_mm": 0.8999999999999986
+    },
+    {
+      "net": "HR_CK_P",
+      "position": [
+        33.5,
+        24.5
+      ],
+      "nearest_ground_via": [
+        34.5,
+        24.5
+      ],
+      "distance_mm": 1.0
+    },
+    {
+      "net": "HR_CS_N",
+      "position": [
+        20.0,
+        20.0
+      ],
+      "nearest_ground_via": [
+        19.1,
+        20.0
+      ],
+      "distance_mm": 0.8999999999999986
+    },
+    {
+      "net": "HR_CS_N",
+      "position": [
+        34.5,
+        23.5
+      ],
+      "nearest_ground_via": [
+        34.5,
+        24.5
+      ],
+      "distance_mm": 1.0
+    },
+    {
+      "net": "HR_CS_N",
+      "position": [
+        32.5,
+        19.0
+      ],
+      "nearest_ground_via": [
+        33.4,
+        19.0
+      ],
+      "distance_mm": 0.8999999999999986
+    },
+    {
+      "net": "HR_CS_N",
+      "position": [
+        22.15,
+        19.5
+      ],
+      "nearest_ground_via": [
+        22.15,
+        20.1
+      ],
+      "distance_mm": 0.6000000000000014
+    },
+    {
+      "net": "HR_RESET_N",
+      "position": [
+        35.5,
+        23.5
+      ],
+      "nearest_ground_via": [
+        36.4,
+        23.5
+      ],
+      "distance_mm": 0.8999999999999986
+    },
+    {
+      "net": "HR_RESET_N",
+      "position": [
+        27.35,
+        24.0
+      ],
+      "nearest_ground_via": [
+        26.75,
+        24.0
+      ],
+      "distance_mm": 0.6000000000000014
+    },
+    {
+      "net": "HR_RESET_N",
+      "position": [
+        29.6186,
+        24.0
+      ],
+      "nearest_ground_via": [
+        30.0686,
+        23.2206
+      ],
+      "distance_mm": 0.899980199782194
+    },
+    {
+      "net": "HR_CK_N",
+      "position": [
+        32.5,
+        24.5
+      ],
+      "nearest_ground_via": [
+        32.5,
+        25.5
+      ],
+      "distance_mm": 1.0
+    },
+    {
+      "net": "HR_CK_N",
+      "position": [
+        26.31,
+        21.75
+      ],
+      "nearest_ground_via": [
+        26.31,
+        21.15
+      ],
+      "distance_mm": 0.6000000000000014
+    },
+    {
+      "net": "HR_RWDS",
+      "position": [
+        20.9827,
+        26.0412
+      ],
+      "nearest_ground_via": [
+        21.0,
+        25.0
+      ],
+      "distance_mm": 1.041343713669987
+    },
+    {
+      "net": "HR_RWDS",
+      "position": [
+        34.0,
+        27.5318
+      ],
+      "nearest_ground_via": [
+        34.8485,
+        28.3803
+      ],
+      "distance_mm": 1.1999602076735705
+    },
+    {
+      "net": "HR_DQ2",
+      "position": [
+        22.9316,
+        23.844
+      ],
+      "nearest_ground_via": [
+        22.9316,
+        25.244
+      ],
+      "distance_mm": 1.3999999999999986
+    },
+    {
+      "net": "HR_DQ2",
+      "position": [
+        31.86,
+        28.86
+      ],
+      "nearest_ground_via": [
+        31.86,
+        29.46
+      ],
+      "distance_mm": 0.6000000000000014
+    },
+    {
+      "net": "HR_DQ2",
+      "position": [
+        26.1,
+        24.0
+      ],
+      "nearest_ground_via": [
+        26.75,
+        24.0
+      ],
+      "distance_mm": 0.6499999999999986
+    },
+    {
+      "net": "HR_DQ2",
+      "position": [
+        35.3812,
+        25.398
+      ],
+      "nearest_ground_via": [
+        34.5,
+        24.5
+      ],
+      "distance_mm": 1.2581404691050992
+    },
+    {
+      "net": "HR_DQ1",
+      "position": [
+        25.62,
+        24.44
+      ],
+      "nearest_ground_via": [
+        26.75,
+        24.0
+      ],
+      "distance_mm": 1.2126417442921875
+    },
+    {
+      "net": "HR_DQ1",
+      "position": [
+        33.0,
+        26.0
+      ],
+      "nearest_ground_via": [
+        32.5,
+        25.5
+      ],
+      "distance_mm": 0.7071067811865476
+    },
+    {
+      "net": "HR_DQ0",
+      "position": [
+        25.8279,
+        28.1988
+      ],
+      "nearest_ground_via": [
+        25.8279,
+        28.7988
+      ],
+      "distance_mm": 0.6000000000000014
+    },
+    {
+      "net": "HR_DQ0",
+      "position": [
+        35.3752,
+        26.6201
+      ],
+      "nearest_ground_via": [
+        36.5,
+        27.5
+      ],
+      "distance_mm": 1.4280752956339522
+    },
+    {
+      "net": "HR_DQ3",
+      "position": [
+        23.413,
+        23.413
+      ],
+      "nearest_ground_via": [
+        22.9316,
+        25.244
+      ],
+      "distance_mm": 1.8932266002779485
+    },
+    {
+      "net": "HR_DQ3",
+      "position": [
+        34.603,
+        25.603
+      ],
+      "nearest_ground_via": [
+        34.5,
+        24.5
+      ],
+      "distance_mm": 1.107798718179437
+    },
+    {
+      "net": "HR_DQ4",
+      "position": [
+        36.5293,
+        26.0
+      ],
+      "nearest_ground_via": [
+        36.8399,
+        27.1591
+      ],
+      "distance_mm": 1.199993820817423
+    },
+    {
+      "net": "HR_DQ4",
+      "position": [
+        19.9989,
+        23.8761
+      ],
+      "nearest_ground_via": [
+        21.0,
+        25.0
+      ],
+      "distance_mm": 1.5051087734778505
+    },
+    {
+      "net": "HR_DQ7",
+      "position": [
+        18.0049,
+        22.8831
+      ],
+      "nearest_ground_via": [
+        17.0,
+        23.0
+      ],
+      "distance_mm": 1.0116766380617863
+    },
+    {
+      "net": "HR_DQ7",
+      "position": [
+        32.4138,
+        27.3651
+      ],
+      "nearest_ground_via": [
+        32.5,
+        25.5
+      ],
+      "distance_mm": 1.8670909056604625
+    },
+    {
+      "net": "HR_DQ6",
+      "position": [
+        30.84,
+        25.06
+      ],
+      "nearest_ground_via": [
+        30.54,
+        25.5796
+      ],
+      "distance_mm": 0.5999867998547976
+    },
+    {
+      "net": "HR_DQ6",
+      "position": [
+        33.0,
+        27.0
+      ],
+      "nearest_ground_via": [
+        32.5,
+        25.5
+      ],
+      "distance_mm": 1.5811388300841898
+    },
+    {
+      "net": "HR_DQ6",
+      "position": [
+        29.3,
+        23.3
+      ],
+      "nearest_ground_via": [
+        30.0686,
+        23.2206
+      ],
+      "distance_mm": 0.7726903131268043
+    },
+    {
+      "net": "HR_DQ6",
+      "position": [
+        27.58,
+        23.3
+      ],
+      "nearest_ground_via": [
+        28.446,
+        22.8
+      ],
+      "distance_mm": 0.9999779997579975
+    },
+    {
+      "net": "HR_DQ6",
+      "position": [
+        18.86,
+        22.68
+      ],
+      "nearest_ground_via": [
+        20.0,
+        22.0
+      ],
+      "distance_mm": 1.3274034804836097
+    },
+    {
+      "net": "HR_DQ6",
+      "position": [
+        23.16,
+        21.56
+      ],
+      "nearest_ground_via": [
+        23.16,
+        20.56
+      ],
+      "distance_mm": 1.0
+    },
+    {
+      "net": "HR_DQ5",
+      "position": [
+        30.9653,
+        27.6015
+      ],
+      "nearest_ground_via": [
+        30.9653,
+        29.0015
+      ],
+      "distance_mm": 1.3999999999999986
+    },
+    {
+      "net": "HR_DQ5",
+      "position": [
+        33.1387,
+        27.5825
+      ],
+      "nearest_ground_via": [
+        33.552799,
+        29.128
+      ],
+      "distance_mm": 1.6000150723668205
+    },
+    {
+      "net": "HR_DQ5",
+      "position": [
+        27.6937,
+        27.1716
+      ],
+      "nearest_ground_via": [
+        26.3947,
+        27.9216
+      ],
+      "distance_mm": 1.4999669996369915
+    },
+    {
+      "net": "HR_DQ5",
+      "position": [
+        20.0612,
+        22.9388
+      ],
+      "nearest_ground_via": [
+        20.0,
+        22.0
+      ],
+      "distance_mm": 0.9407926870464082
+    },
+    {
+      "net": "HR_CK_N_SRC",
+      "position": [
+        21.0,
+        21.0
+      ],
+      "nearest_ground_via": [
+        20.0,
+        22.0
+      ],
+      "distance_mm": 1.4142135623730951
+    },
+    {
+      "net": "HR_CK_N_SRC",
+      "position": [
+        22.6,
+        21.0
+      ],
+      "nearest_ground_via": [
+        23.16,
+        20.56
+      ],
+      "distance_mm": 0.712179752590594
+    }
+  ],
+  "unexplained_reference_gap_samples": [],
+  "max_ground_transition_distance_mm": 1.8932266002779485,
+  "limits": "No analog crosstalk, package or PDN simulation. No hardware eye or TDR measurement. Local ground vias and continuous reference planes are design review evidence, not a measured waveform guarantee.",
+  "metadata_only_revalidation": "d2a1-change-proof.json proves all geometry, stack and nets byte-identical; L1 value/MPN only changed."
+}

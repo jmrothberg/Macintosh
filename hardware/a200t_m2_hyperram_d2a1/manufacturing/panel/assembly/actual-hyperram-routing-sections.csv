@@ -1,0 +1,38 @@
+Net,Layer,Width_mm,Width_mil,Length_mm,Segments,Reference_planes,Example_card_XY_mm,Status
+HR_CK_N,B.Cu,0.1021,4.019685039370079,12.944474526366305,10,L7 GND,"[[32.5, 24.0], [27.0, 21.2021], [27.0, 22.84985]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_N,F.Cu,0.1072,4.220472440944882,0.8,1,L2 GND,"[[25.51, 21.75]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_N,F.Cu,0.15,5.905511811023622,0.7071067811865476,1,L2 GND,"[[32.5, 24.5]]",Short pad/RESET launch; no separate impedance coupon
+HR_CK_N_SRC,B.Cu,0.1072,4.220472440944882,1.9996551211459384,12,L7 GND,"[[21.4, 20.56], [22.24, 20.64], [22.2, 20.6]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_N_SRC,F.Cu,0.1072,4.220472440944882,3.5043567309811876,12,L2 GND,"[[23.68, 21.76], [23.273553, 21.07071], [23.609289, 21.406446]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_N_SRC,F.Cu,0.15,5.905511811023622,0.7071067811865476,1,L2 GND,"[[20.5, 20.5]]",Short pad/RESET launch; no separate impedance coupon
+HR_CK_P,B.Cu,0.1021,4.019685039370079,10.15126983722081,4,L7 GND,"[[26.31, 20.25], [26.81, 20.75], [31.8, 20.75]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_P,F.Cu,0.1072,4.220472440944882,0.8,1,L2 GND,"[[25.51, 20.25]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_P,F.Cu,0.15,5.905511811023622,0.7071067811865476,1,L2 GND,"[[33.5, 24.5]]",Short pad/RESET launch; no separate impedance coupon
+HR_CK_P_SRC,B.Cu,0.1072,4.220472440944882,6.530437226013955,37,L7 GND,"[[19.64, 19.72], [19.78, 19.6], [22.3, 19.08]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_P_SRC,F.Cu,0.1072,4.220472440944882,1.7666904755831214,6,L2 GND,"[[22.88, 19.94], [23.69, 20.25], [23.69, 20.25]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CK_P_SRC,F.Cu,0.15,5.905511811023622,0.7071067811865476,1,L2 GND,"[[19.5, 20.5]]",Short pad/RESET launch; no separate impedance coupon
+HR_CS_N,B.Cu,0.1072,4.220472440944882,8.037615433949869,19,L7 GND,"[[22.1, 19.5], [20.85, 20.4], [33.725, 22.35]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CS_N,F.Cu,0.1072,4.220472440944882,10.981319636459933,9,L2 GND,"[[32.45, 18.95], [32.4, 18.925], [32.424999, 18.95]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_CS_N,F.Cu,0.15,5.905511811023622,1.4142135623730951,2,L2 GND,"[[19.5, 19.5], [34.0, 23.0]]",Short pad/RESET launch; no separate impedance coupon
+HR_DQ0,B.Cu,0.1072,4.220472440944882,10.506799462650365,4,L7 GND,"[[26.0656, 28.4365], [33.7443, 28.4365], [35.3752, 26.8056]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ0,F.Cu,0.1072,4.220472440944882,13.491601400442612,13,L2 GND,"[[34.623404, 26.244682], [26.0, 25.0], [22.35, 24.6]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ1,B.Cu,0.1072,4.220472440944882,19.235214168185262,49,L7 GND,"[[28.08, 24.75389], [29.08, 25.35389], [28.08, 24.439999]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ1,F.Cu,0.1072,4.220472440944882,5.109528615072943,18,L2 GND,"[[23.58, 23.8], [23.2, 24.18], [23.66, 23.76]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ2,B.Cu,0.1072,4.220472440944882,11.71811629234264,30,L7 GND,"[[36.94, 25.82], [36.68, 25.52], [35.7, 27.88]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ2,F.Cu,0.1072,4.220472440944882,13.010314523030512,19,L2 GND,"[[27.7, 26.65], [21.8345, 22.2422], [20.5, 21.5]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ3,B.Cu,0.1072,4.220472440944882,21.113142829597905,45,L7 GND,"[[25.86, 21.54], [35.92, 23.58], [26.12, 19.84]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ3,F.Cu,0.1072,4.220472440944882,3.2668333290818494,2,L2 GND,"[[21.5, 21.5], [34.603, 25.603]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ4,B.Cu,0.1072,4.220472440944882,19.845182786515604,12,L7 GND,"[[22.0419, 24.6671], [33.543999, 27.4126], [36.181357, 26.638257]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ4,F.Cu,0.1072,4.220472440944882,5.898184182041394,8,L2 GND,"[[36.9, 25.0], [19.6228, 23.5], [37.5, 25.0]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ5,B.Cu,0.1072,4.220472440944882,11.739614594582559,8,L7 GND,"[[31.1736, 27.8098], [24.2397, 24.2493], [32.9114, 27.8098]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ5,F.Cu,0.1072,4.220472440944882,12.815928277939555,17,L2 GND,"[[28.74445, 30.75419], [30.34445, 30.75419], [34.4674, 27.361]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ6,B.Cu,0.1072,4.220472440944882,13.581631191731889,29,L7 GND,"[[32.659999, 27.0], [32.299999, 26.92], [27.58, 23.3]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ6,F.Cu,0.1072,4.220472440944882,9.306682097246973,26,L2 GND,"[[23.42, 21.86], [30.84, 24.64], [18.5, 22.5]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ7,B.Cu,0.1072,4.220472440944882,17.26125409816271,10,L7 GND,"[[30.4168, 27.5769], [18.064284, 23.745974], [27.2719, 27.5769]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_DQ7,F.Cu,0.1072,4.220472440944882,8.607839136087097,12,L2 GND,"[[19.0, 22.0], [32.299999, 28.0], [32.6, 27.7]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_RESET_N,B.Cu,0.1072,4.220472440944882,9.448334198847169,38,L7 GND,"[[33.6, 24.925], [33.925, 24.6], [33.725, 24.875]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_RESET_N,F.Cu,0.1,3.9370078740157486,0.6086,1,L2 GND,"[[29.01, 24.0]]",Short pad/RESET launch; no separate impedance coupon
+HR_RESET_N,F.Cu,0.1072,4.220472440944882,6.9654328932550715,4,L2 GND,"[[25.0, 24.0], [22.0, 21.0], [25.45, 23.55]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_RESET_N,F.Cu,0.15,5.905511811023622,1.4142135623730951,2,L2 GND,"[[35.0, 23.0], [21.5, 20.5]]",Short pad/RESET launch; no separate impedance coupon
+HR_RWDS,B.Cu,0.1072,4.220472440944882,14.245121942854096,9,L7 GND,"[[21.0671, 26.1256], [21.8387, 26.1256], [34.0, 27.5898]]",Controlled outer routing; short pad fanouts excluded from coupon
+HR_RWDS,F.Cu,0.1072,4.220472440944882,10.928793232337904,27,L2 GND,"[[20.16379, 27.905422], [33.412089, 25.953277], [33.6595, 25.5625]]",Controlled outer routing; short pad fanouts excluded from coupon

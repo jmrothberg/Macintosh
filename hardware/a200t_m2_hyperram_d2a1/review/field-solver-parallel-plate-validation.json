@@ -1,0 +1,18 @@
+{
+  "pass_all": true,
+  "method": "Same finite-difference matrix, boundary handling and energy-to-impedance calculation, tested against exact parallel plates in uniform Er=4. Side discretization error converges with mesh.",
+  "checks": [
+    {
+      "mesh_mm": 0.002,
+      "actual_ohm": 18.79891784764819,
+      "analytic_ohm": 18.836515683400002,
+      "relative_error": 0.0019960079870261493
+    },
+    {
+      "mesh_mm": 0.001,
+      "actual_ohm": 18.817697985358116,
+      "analytic_ohm": 18.836515683400002,
+      "relative_error": 0.0009990010019990114
+    }
+  ]
+}

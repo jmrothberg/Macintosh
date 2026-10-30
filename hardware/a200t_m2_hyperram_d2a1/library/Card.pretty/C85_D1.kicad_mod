@@ -1,0 +1,124 @@
+(footprint "C85_D1"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "C85"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(uuid "93c0a069-2fb0-4e0c-9b46-e7c4eef3471f")
+		(effects
+			(font
+				(size 0.6 0.6)
+			)
+		)
+	)
+	(property "Value" "680u"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "554ee08b-86a0-42f6-8bc5-61e67ce0d9fa")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "66129c6c-64c1-4053-873d-b92ebb984d86")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "4a853f7d-909f-4bd5-a7cf-fd40adea8ea5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "MPN" "2R5TPF680M6L"
+		(at 0 0 0)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "30602ec8-deb4-403c-a08c-43becb6d8f8c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "LCSC" ""
+		(at 0 0 180)
+		(layer "F.SilkS")
+		(hide yes)
+		(uuid "3786c9d8-922e-4d39-a8d1-358ebb66c63c")
+		(effects
+			(font
+				(size 1.27 1.27)
+				(thickness 0.15)
+			)
+		)
+	)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -4.35 -2.55)
+		(end 4.35 2.55)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "08868f56-22d3-453b-957c-264308b204f1")
+	)
+	(fp_rect
+		(start -3.65 -2.15)
+		(end 3.65 2.15)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9f9033af-8416-4503-bba6-9e1d838f011b")
+	)
+	(pad "1" smd roundrect
+		(at -3.05 0)
+		(size 2.1 2.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(thermal_bridge_angle 45)
+		(uuid "a206b9d6-16b3-44e9-8fd2-872b37c13dc5")
+	)
+	(pad "2" smd roundrect
+		(at 3.05 0)
+		(size 2.1 2.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(roundrect_rratio 0.1)
+		(thermal_bridge_angle 45)
+		(uuid "9d551cc2-0a98-4f4e-96ee-7d5e457709b0")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/library/3dmodels/JMR/TPF-D3L-680u-envelope.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

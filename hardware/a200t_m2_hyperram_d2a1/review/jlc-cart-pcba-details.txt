@@ -1,0 +1,309 @@
+Browser tab: 2, Title: "JLCPCB Shopping Cart | Secure Checkout for Your Orders", URL: "https://cart.jlcpcb.com/shopcart/cart".
+1 AXWebArea JLCPCB Shopping Cart | Secure Checkout for Your Orders, URL: cart.jlcpcb.com/shopcart/cart
+	2 container
+		3 container
+			4 text 24-hour PCB production. Fast Delivery to United States.
+			5 link Description:  Coupons, Value: jlcpcb.com/coupon-center
+			6 link Description:  Download APP, Value: jlcone.com/download
+			7 container
+				8 text USD  
+		9 link Description: JLCPCB logo, Value: jlcpcb.com/
+		10 container
+			178 text 
+			12 text Products
+		13 link Description: Capabilities, Value: jlcpcb.com/capabilities/pcb-capabilities
+		14 container
+			15 text Support 
+			179 text 
+		17 container
+			18 text About Us 
+			180 text 
+		181 text 
+		21 container
+			22 link Description: , Value: cart.jlcpcb.com/shopcart/cart
+			23 text 1
+		24 link Description: Order Now, Value: cart.jlcpcb.com/quote?spm=Jlcpcb.Homepage.1006&spm=Jlcpcb.Homepage.1006
+		25 container
+			26 text My Account 
+			182 text 
+		28 text SHOPPING CART
+		29 content list
+			30 text All (1)
+			31 text JLCPCB (1)
+			32 text JLC3DP (0)
+			33 text JLCCNC (0)
+			34 text JLCMC (0)
+			35 text Flex Heater (0)
+		36 container
+			37 text field (settable)
+			38 button 
+				183 text 
+		40 container
+			41 checkbox (settable, integer) 0
+		42 text Item
+		43 text Qty
+		44 text Build Time
+		45 text Price
+		184 text 
+		47 container
+			48 container
+				49 checkbox (settable, integer) 0
+			50 text JLCPCB (PCB/PCBA/Stencil)
+		51 container
+			52 container
+				53 checkbox (settable, integer) 0
+			54 container
+				55 text M2_A200T_64MB_D2_JLCPCB_FAB_Y22 PCB prototype:Y22-10162481A Green, 0.8 Thickness, ENIG Customer #:
+				185 text 
+				57 text Product Details 
+				58 text Edit Order
+			59 container
+				60 text 5
+			61 text 7-8 days
+			62 text $247.68
+			63 container
+				186 text 
+			65 text M2_A200T_64MB_D2_JLCPCB_FAB_Y22
+			66 text Standard PCBA: SMT026102765180-10162481A
+			67 text Assemble Both Sides
+			68 container
+				69 text Customer #: 
+			70 container
+				71 text Product Details 
+			72 container
+				73 text 5
+			74 text 4 - 5 days (add 1 day) $1298.95
+		75 text Recommended Deals For You
+		76 container
+			187 text  Refresh
+		188 text 
+		79 container
+			80 image SMT Stencil Printing - Suitable for 200x200mm Stencils
+			81 text SMT Stencil Printing - Suitable for 200x200mm Stencils From  $63.87
+			82 button Order Now
+			83 image Split Aluminum Box - Flange, W190 x H72 x L150mm
+			84 text Split Aluminum Box - Flange, W190 x H72 x L150mm From  $8.3875
+			85 button Order Now
+			86 image SMT Stencil Printer
+			87 text SMT Stencil Printer
+			88 button Order Now
+		89 container newcart-rightbar
+			90 text SUMMARY Merchandise Total
+			91 text $0.00
+			92 text Shipping Estimated
+			93 text --
+			94 text Subtotal
+			95 text $0.00
+			96 container
+				97 text Est. shipping date 
+			98 text --
+			99 text Order won't be shipped until all items are ready.
+			100 text Weight
+			189 text 
+			102 text 0kg
+			103 link Description: Order on JLCONE Desktop: Save $1–$20 Per Order , Value: jlcone.com/download
+			104 button Secure Checkout, ID: submitShoppingCart
+			105 link Description:  Add new item, Value: cart.jlcpcb.com/quote?spm=Jlcpcb.Partcart.1003
+			106 text Payment method may vary by country.
+			107 text SSL ENCRYPTED PAYMENT
+		108 container frontFooter
+			109 container
+				190 text  Online Chat >
+			111 text Chat with our live agent for fast reply.
+			112 text Mon-Fri: 24 hours, Sat: 9am-6pm, GMT+8
+			113 link Description:  Email Us >, Value: jlcpcb.com/help/contact
+			114 container
+				115 text Contact us at support  jlcpcb.com
+			116 text Typically reply within hours.
+			117 link Description:  Help Center >, Value: jlcpcb.com/help
+			118 text Get instant answers.
+			119 text 24/7 Available.
+			120 text PCB Service
+			121 link Description: FR-4 PCBs, Value: jlcpcb.com/pcb-fabrication/fr4-pcb
+			122 link Description: Flexible PCBs, Value: jlcpcb.com/pcb-fabrication/flexible-pcb
+			123 link Description: Metal Core PCBs, Value: jlcpcb.com/pcb-fabrication/metal-core-pcb
+			124 link Description: High-Frequency PCBs, Value: jlcpcb.com/pcb-fabrication/high-frequency-pcb
+			125 link Description: PCBA Service, Value: jlcpcb.com/pcb-assembly
+			126 link Description: PCB Layout, Value: design.jlcpcb.com/
+			127 link Description: SMT Stencil, Value: jlcpcb.com/pcb-stencil
+			128 link Description: Flex Heater, Value: flexheater.jlcpcb.com/
+			129 text Support
+			130 link Description: Help Center, Value: jlcpcb.com/help
+			131 link Description: Contact Us, Value: jlcpcb.com/help/contact
+			132 link Description: Community, Value: jlchub.com/
+			133 link Description: Shipping Guide, Value: jlcpcb.com/shipping
+			134 link Description: Payment Methods, Value: jlcpcb.com/payments
+			135 link Description: How to Order, Value: jlcpcb.com/help/catalog/11-How-To-Order
+			136 link Description: How to Track, Value: jlcpcb.com/help/article/51-How-to-Track-My-Order
+			137 link Description: After-Sales Service, Value: jlcpcb.com/help/article/How-to-Make-a-Quality-Complaint
+			138 link Description: Blog, Value: jlcpcb.com/blog
+			139 text Company
+			140 link Description: About Us, Value: jlcpcb.com/about-us
+			141 link Description: Quality Assurance, Value: jlcpcb.com/about-us/quality-control
+			142 link Description: How We Work, Value: jlcpcb.com/about-us/how-it-works
+			143 link Description: Certifications, Value: jlcpcb.com/certifications
+			144 link Description: Security, Value: jlcpcb.com/privacy-security
+			145 link Description: Environment, Value: jlcpcb.com/green-manufacturing
+			146 link Description: JLCAPI, Value: api.jlcpcb.com/
+			147 link Description: News, Value: jlcpcb.com/news
+			148 link Description: Cooperation, Value: jlcpcb.com/cooperation
+			149 text Electronics
+			150 link Description: EasyEDA, Value: easyeda.com/
+			151 link Description: JLCPCB, Value: jlcpcb.com/
+			152 link Description: JLCDFM, Value: jlcdfm.com/
+			153 link Description: LCSC, Value: lcsc.com/
+			154 link Description: OSHWLAB, Value: oshwlab.com/
+			155 text Mechanical
+			156 link Description: JLC3DP, Value: jlc3dp.com/
+			157 link Description: JLCCNC, Value: jlccnc.com/
+			158 link Description: JLCMC, Value: jlcmc.com/
+			191 text 
+			160 text Order on JLCONE Desktop, Save $1–$20 Every Time
+			161 link Description:  Windows, Value: jlcone.com/download
+			162 link Description:  MAC, Value: jlcone.com/download
+			163 link Description:  Android, Value: jlcone.com/download#mobile-app
+			164 link Description:  IOS, Value: jlcone.com/download#mobile-app
+			165 text CONNECT WITH US
+			166 link Description: , Value: facebook.com/jlcpcb
+			167 link Description: , Value: twitter.com/jlcpcb
+			168 link Description: , Value: instagram.com/jlcpcb
+			169 link Description: , Value: youtube.com/JLCPCB
+			170 link Description: , Value: linkedin.com/company/jlcpcb
+			171 link Description: , Value: reddit.com/r/JLCPCBLab/
+			172 text © 2026 JLCPCB.COM All Rights Reserved.
+			173 link Description: Privacy Policy, Value: jlcpcb.com/help/article/Privacy-Policy
+			174 link Description: Terms & Conditions, Value: jlcpcb.com/help/article/Terms-%26-Conditions
+			175 link Description: Cookies Policy, Value: jlcpcb.com/help/article/JLCPCB-Cookie-Notice
+			176 link Description: Do Not Sell or Share My Personal Information, Value: jlcpcb.com/privacy-policy/do-not-sell-or-share-my-personal-information
+		177 AXWebArea Online Chat - JLCPCB, URL: cart.jlcpcb.com/im/?language=en
+	192 container Product Detail
+		193 container
+			194 text Product Detail
+			195 button Close
+		196 text PCBA Parameters
+		197 text Bill of Material
+		198 text Part Placement
+		199 table
+			200 row
+				201 cell
+					202 text PCBA Type
+				203 cell
+					204 text Standard
+			205 row
+				206 cell
+					207 text Assembly Side
+				237 cell
+					238 text Both Sides
+			208 row
+				209 cell
+					210 text PCBA Qty
+				239 cell
+					240 text 5
+			211 row
+				212 cell
+					213 text Edge Rails/Fiducials
+				214 cell
+					215 text Added by Customer
+			216 row
+				217 cell
+					218 text Confirm Parts Placement
+				219 cell
+					220 text Yes
+			221 row
+				222 cell
+					223 text Bake Components
+				241 cell
+					242 text No
+			224 row
+				225 cell
+					226 text Photo Confirmation
+				227 cell
+					228 text No
+			229 row
+				230 cell
+					231 text Board Cleaning
+				232 cell
+					243 text No
+			234 row
+				235 cell
+					236 text Conformal Coating (cleaning included)
+				244 cell
+					245 text No
+			246 row
+				247 cell
+					248 text Packaging
+				249 cell
+					250 text Antistatic bubble film
+			251 row
+				252 cell
+					253 text Special stencil
+				254 cell
+					255 text No
+			256 row
+				257 cell
+					258 text Depanel boards & edge rail before delivery
+				259 cell
+					260 text Yes
+			261 row
+				262 cell
+					263 text Solder Paste
+				264 cell
+					265 text High temp.
+			266 row
+				267 cell
+					268 text Flying Probe Test
+				269 cell
+					270 text No
+			271 row
+				272 cell
+					273 text Nitrogen reflow soldering
+				274 cell
+					275 text No
+			276 row
+				277 cell
+					278 text Function test
+				279 cell
+					280 text No
+			281 row
+				282 cell
+					283 text Assembly remark
+				284 cell
+					285 text Yes
+					286 text Remark: D2-A1: 5 complete BOTH-side cards, all137 parts incl J2/J3; tails<=0.6mm; depanel. D2 PCB geometry unchanged. L1 XAL5030-102MEC C5379798. Attached final package has impedance XLSX, polarity PDF and JLC_CPL.csv with verified model rotations; do NOT apply offsets again. Native CPL.csv is reference only. L1/J3 lack viewer models: L1 marked start LEFT/SW; J3 vertical pin1 TOP. Manual CAM/placement approval, NO auto approval. Exact BOM, no omissions. C84/85 +RIGHT; D1/2 K RIGHT. No programming.
+			287 row
+				288 cell
+					289 text File provided as
+				290 cell
+					291 text Complete File, just proceed with my own files
+			292 row
+				293 cell
+					294 text Panel Format
+				295 cell
+					296 text 1 * 1
+			297 row
+				298 cell
+					299 text Build Time
+				300 cell
+					301 text 4 - 5 days(add 1 day)
+			302 row
+				303 cell
+					304 text Stencil Storage
+				305 cell
+					306 text No
+			307 row
+				308 cell
+					309 text Fixture Storage
+				310 cell
+					311 text No
+			312 row
+				313 cell
+					314 text Gross Weight
+				315 cell
+					316 text 0.19 kg
+			317 row
+				318 cell
+					319 text Product Description
+				320 cell
+					321 text jlcpcb_missing_text/jlcpcb_missing_text
+
+The focused UI element is 1 AXWebArea JLCPCB Shopping Cart | Secure Checkout for Your Orders, URL: cart.jlcpcb.com/shopcart/cart

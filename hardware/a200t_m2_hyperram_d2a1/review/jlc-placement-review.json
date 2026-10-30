@@ -1,0 +1,26 @@
+{
+  "assembly_revision": "D2-A1",
+  "corrected_clockwise_degrees": {
+    "U6": 90,
+    "U5": 90,
+    "U4": 180,
+    "U7": 180,
+    "U2": 90,
+    "J2": 90,
+    "D1": 180,
+    "D2": 180
+  },
+  "unchanged_verified": [
+    "U1",
+    "C84",
+    "C85"
+  ],
+  "passive_alignment": "Top and bottom viewer checked against native layout; no visible terminal misalignment",
+  "missing_models": [
+    "L1",
+    "J3"
+  ],
+  "final_production_placement_approval_required": true,
+  "automatic_approval": false,
+  "persisted_method": "JLC_CPL.csv uploaded and rendering verified; 8 per-model offsets embedded, no XY/layer changes"
+}

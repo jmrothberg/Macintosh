@@ -1,0 +1,42 @@
+[
+  {
+    "items": [
+      {
+        "description": "Pad AA14 [HR_DQ5] on F.Cu",
+        "pos": {
+          "x": 20.5,
+          "y": 22.5
+        },
+        "uuid": "97d1dbe2-3152-430b-8ed5-3c09c2192618"
+      },
+      {
+        "description": "Via [HR_DQ5] on F.Cu",
+        "pos": {
+          "x": 39.8,
+          "y": 17.0
+        },
+        "uuid": "877a245b-9809-4255-9a8d-937d13795337"
+      }
+    ]
+  },
+  {
+    "items": [
+      {
+        "description": "Via [HR_DQ5] on F.Cu",
+        "pos": {
+          "x": 39.8,
+          "y": 17.0
+        },
+        "uuid": "877a245b-9809-4255-9a8d-937d13795337"
+      },
+      {
+        "description": "Pad E3 [HR_DQ5] on F.Cu",
+        "pos": {
+          "x": 34.0,
+          "y": 27.0
+        },
+        "uuid": "5613ec30-de5c-428b-94c5-b9fed1555e4a"
+      }
+    ]
+  }
+]

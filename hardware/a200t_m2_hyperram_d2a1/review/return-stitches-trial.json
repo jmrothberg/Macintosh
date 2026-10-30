@@ -1,0 +1,281 @@
+[
+  {
+    "reason": "C54 local decoupling ground",
+    "x": 33.48,
+    "y": 31.0
+  },
+  {
+    "reason": "C55 local decoupling ground",
+    "x": 33.48,
+    "y": 32.5
+  },
+  {
+    "reason": "HR_CS_N",
+    "signal_via": [
+      32.5,
+      19.0
+    ],
+    "previous_nearest_ground_mm": 5.852349955359813,
+    "x": 33.4,
+    "y": 19.0
+  },
+  {
+    "reason": "HR_CK_N",
+    "signal_via": [
+      26.31,
+      21.75
+    ],
+    "previous_nearest_ground_mm": 5.713020217013064,
+    "x": 26.31,
+    "y": 21.15
+  },
+  {
+    "reason": "HR_DQ6",
+    "signal_via": [
+      27.58,
+      23.3
+    ],
+    "previous_nearest_ground_mm": 2.497078292725322,
+    "x": 28.446,
+    "y": 22.8
+  },
+  {
+    "reason": "HR_RESET_N",
+    "signal_via": [
+      27.35,
+      24.0
+    ],
+    "previous_nearest_ground_mm": 1.6251818359802077,
+    "x": 26.75,
+    "y": 24.0
+  },
+  {
+    "reason": "HR_DQ5",
+    "signal_via": [
+      27.6937,
+      27.1716
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 3.3090204366247136
+  },
+  {
+    "reason": "HR_DQ1",
+    "signal_via": [
+      25.62,
+      24.44
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.2126417442921875
+  },
+  {
+    "reason": "HR_DQ0",
+    "signal_via": [
+      25.8279,
+      28.1988
+    ],
+    "previous_nearest_ground_mm": 3.8330588111846127,
+    "x": 25.8279,
+    "y": 28.7988
+  },
+  {
+    "reason": "HR_RESET_N",
+    "signal_via": [
+      29.6186,
+      24.0
+    ],
+    "previous_nearest_ground_mm": 1.6777934199417985,
+    "x": 30.0686,
+    "y": 23.2206
+  },
+  {
+    "reason": "HR_DQ6",
+    "signal_via": [
+      23.16,
+      21.56
+    ],
+    "previous_nearest_ground_mm": 3.1765704777322337,
+    "x": 23.16,
+    "y": 20.56
+  },
+  {
+    "reason": "HR_DQ3",
+    "signal_via": [
+      23.413,
+      23.413
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 2.8641958731902415
+  },
+  {
+    "reason": "HR_DQ2",
+    "signal_via": [
+      31.86,
+      28.86
+    ],
+    "previous_nearest_ground_mm": 2.684026825499327,
+    "x": 31.86,
+    "y": 29.46
+  },
+  {
+    "reason": "HR_DQ5",
+    "signal_via": [
+      30.9653,
+      27.6015
+    ],
+    "previous_nearest_ground_mm": 2.0626464408618355,
+    "x": 30.9653,
+    "y": 29.0015
+  },
+  {
+    "reason": "HR_RWDS",
+    "signal_via": [
+      34.0,
+      27.5318
+    ],
+    "previous_nearest_ground_mm": 2.500202239819811,
+    "x": 34.8485,
+    "y": 28.3803
+  },
+  {
+    "reason": "HR_DQ2",
+    "signal_via": [
+      22.9316,
+      23.844
+    ],
+    "previous_nearest_ground_mm": 2.2510918595206184,
+    "x": 22.9316,
+    "y": 25.244
+  },
+  {
+    "reason": "HR_DQ5",
+    "signal_via": [
+      33.1387,
+      27.5825
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.886769959481018
+  },
+  {
+    "reason": "HR_DQ7",
+    "signal_via": [
+      32.4138,
+      27.3651
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.8670909056604625
+  },
+  {
+    "reason": "HR_DQ6",
+    "signal_via": [
+      30.84,
+      25.06
+    ],
+    "previous_nearest_ground_mm": 1.7173234989366453,
+    "x": 30.54,
+    "y": 25.5796
+  },
+  {
+    "reason": "HR_DQ6",
+    "signal_via": [
+      33.0,
+      27.0
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.5811388300841898
+  },
+  {
+    "reason": "HR_CS_N",
+    "signal_via": [
+      22.15,
+      19.5
+    ],
+    "previous_nearest_ground_mm": 1.4641379716406513,
+    "x": 22.15,
+    "y": 20.1
+  },
+  {
+    "reason": "HR_DQ4",
+    "signal_via": [
+      19.9989,
+      23.8761
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.5051087734778505
+  },
+  {
+    "reason": "HR_DQ4",
+    "signal_via": [
+      36.5293,
+      26.0
+    ],
+    "previous_nearest_ground_mm": 1.5002861360420552,
+    "x": 36.8399,
+    "y": 27.1591
+  },
+  {
+    "reason": "HR_DQ0",
+    "signal_via": [
+      35.3752,
+      26.6201
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.4280752956339522
+  },
+  {
+    "reason": "HR_CS_N",
+    "signal_via": [
+      20.0,
+      20.0
+    ],
+    "previous_nearest_ground_mm": 1.4142135623730951,
+    "x": 19.1,
+    "y": 20.0
+  },
+  {
+    "reason": "HR_RESET_N",
+    "signal_via": [
+      35.5,
+      23.5
+    ],
+    "previous_nearest_ground_mm": 1.4142135623730951,
+    "x": 36.4,
+    "y": 23.5
+  },
+  {
+    "reason": "HR_CK_N_SRC",
+    "signal_via": [
+      21.0,
+      21.0
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.4142135623730951
+  },
+  {
+    "reason": "HR_DQ6",
+    "signal_via": [
+      18.86,
+      22.68
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.3274034804836097
+  },
+  {
+    "reason": "HR_DQ2",
+    "signal_via": [
+      35.3812,
+      25.398
+    ],
+    "previous_nearest_ground_mm": 1.2581404691050992,
+    "x": 36.5936,
+    "y": 24.698
+  },
+  {
+    "reason": "HR_DQ3",
+    "signal_via": [
+      34.603,
+      25.603
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.107798718179437
+  }
+]

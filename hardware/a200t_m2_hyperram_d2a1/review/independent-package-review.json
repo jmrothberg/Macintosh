@@ -1,0 +1,34 @@
+{
+  "status": "PASS",
+  "reviewer_thread": "01a17bab-3f91-7f10-8802-6643b4cd8c45",
+  "review_mode": "Independent read-only package review; no shared-file edits",
+  "archives": {
+    "manufacturing/M2_A200T_64MB_D1_JLCPCB_FAB.zip": {
+      "sha256": "f4ffe551367389ae70468e998d30e0599f57aebb721c312d4c76ebd83fdb7fe4",
+      "files": 18,
+      "bytes": 401743
+    },
+    "manufacturing/M2_A200T_64MB_D1_PRODUCTION_PACKAGE.zip": {
+      "sha256": "dc12cbb84bf4c9c295f9cb7b457e6fcc3cdb71fe4c4a020023719ba0af5a36cb",
+      "files": 66,
+      "bytes": 5349749
+    },
+    "M2_A200T_64MB_D1_KICAD.zip": {
+      "sha256": "cc2daa8925cd5acc270ff939418ff5fd1e6b53d81284c6e99cafb20ad34863b5",
+      "files": 340,
+      "bytes": 17912334
+    }
+  },
+  "verified": [
+    "All three archive hashes, CRCs, duplicate/unsafe paths",
+    "All 65 production and339 native payload manifest entries",
+    "Embedded FAB ZIP identical to final FAB ZIP",
+    "275 native entries with live counterparts byte-identical",
+    "37 schematic sheets and137 portable model paths",
+    "137 CPL/orientation records and packaged audit/live report identity",
+    "Manufacturing specifications, mask, stack, filled vias, tape mount, power/custom D4 interface and first-article limits"
+  ],
+  "additional_release_blockers": [],
+  "hardware_tested": false,
+  "order_submitted": false
+}

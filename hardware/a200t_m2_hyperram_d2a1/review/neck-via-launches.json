@@ -1,0 +1,65 @@
+{
+  "launches": [
+    {
+      "net": "AUD_SD",
+      "from_mm": [
+        12.6,
+        36.7
+      ],
+      "layer": 2,
+      "via_mm": [
+        12.0,
+        35.1
+      ],
+      "removed_host_copper": 1
+    },
+    {
+      "net": "STAT1",
+      "from_mm": [
+        11.0,
+        36.7
+      ],
+      "layer": 2,
+      "via_mm": [
+        11.0,
+        35.9
+      ],
+      "removed_host_copper": 5
+    },
+    {
+      "net": "SD_SCK",
+      "from_mm": [
+        9.0,
+        36.7
+      ],
+      "layer": 0,
+      "via_mm": [
+        9.0,
+        35.9
+      ],
+      "removed_host_copper": 15
+    },
+    {
+      "net": "SD_MISO",
+      "from_mm": [
+        7.4,
+        36.7
+      ],
+      "layer": 0,
+      "via_mm": [
+        7.1,
+        36.25
+      ],
+      "removed_host_copper": 7
+    }
+  ],
+  "reopened": [
+    "GPIO_OUT3",
+    "I2C_SCL",
+    "RESET_N",
+    "SD_CS_N",
+    "SD_MOSI",
+    "STAT2",
+    "VGA_R2"
+  ]
+}

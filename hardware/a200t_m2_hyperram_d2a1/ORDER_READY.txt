@@ -1,0 +1,14 @@
+HISTORICAL HANDOFF SNAPSHOT — 2026-10-27
+This records the pre-payment handoff. For later status and ordering guidance,
+read README.md: paid and awaiting review was observed on 2026-10-28.
+
+A200T D2-A1 is saved in JLCPCB cart for 5 complete both-side assemblies.
+PCB Y22-10162481A; PCBA SMT026102765180-10162481A.
+Quoted USD1546.63 excludes shipping and some reviewed extras. No payment made.
+L1: Coilcraft XAL5030-102MEC, JLC C5379798; qualified stocked substitution.
+Uploaded attachment: manufacturing/M2_A200T_64MB_D2_A1_JLC_SUBMISSION.zip
+Includes impedance XLSX, FAB, exact BOM, JLC_CPL.csv, polarity PDF and instructions.
+Original D2 fabrication geometry retained; assembly revision D2-A1.
+Full audit archive: manufacturing/M2_A200T_64MB_D2_A1_PRODUCTION_PACKAGE.zip
+Manual final CAM and placement approval remains required, notably L1/J3 without viewer models.
+First article socket-fit, power/thermal and firmware bring-up checks remain.

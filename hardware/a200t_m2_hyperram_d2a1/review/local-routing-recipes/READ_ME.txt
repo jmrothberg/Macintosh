@@ -1,0 +1,1 @@
+Historical engineering recipes for isolated trial files. Do not rerun against the release PCB. The accepted geometry is in jmr_a200t_hyperram_d2.kicad_pcb. All rejected candidates remain separate. Native DRC validated the final candidate before promotion.

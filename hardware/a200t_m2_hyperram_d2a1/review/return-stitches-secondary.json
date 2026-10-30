@@ -1,0 +1,41 @@
+[
+  {
+    "reason": "HR_DQ5",
+    "signal_via": [
+      27.6937,
+      27.1716
+    ],
+    "previous_nearest_ground_mm": 2.47567959962512,
+    "x": 26.3947,
+    "y": 27.9216
+  },
+  {
+    "reason": "HR_DQ3",
+    "signal_via": [
+      23.413,
+      23.413
+    ],
+    "previous_nearest_ground_mm": 1.8932266002779485,
+    "x": 22.413,
+    "y": 25.1451
+  },
+  {
+    "reason": "HR_DQ5",
+    "signal_via": [
+      33.1387,
+      27.5825
+    ],
+    "previous_nearest_ground_mm": 1.886769959481018,
+    "x": 33.5528,
+    "y": 29.128
+  },
+  {
+    "reason": "HR_DQ7",
+    "signal_via": [
+      32.4138,
+      27.3651
+    ],
+    "unresolved": true,
+    "nearest_ground_mm": 1.8670909056604625
+  }
+]

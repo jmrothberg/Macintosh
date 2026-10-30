@@ -1,0 +1,53 @@
+{
+  "board_sha256": "957a9df16f938a226c01b7b489c740e61972e0536a853ae1794fd88cc6d4066c",
+  "primary_source": "https://jlcpcb.com/pcb-impedance-calculator",
+  "parameter_source": "https://jlcpcb.com/help/article/user-guide-to-the-jlcpcb-impedance-calculator",
+  "finished_outer_copper_mm": 0.04064,
+  "base_mask_mm": 0.03048,
+  "copper_surface_mask_mm": 0.01524,
+  "top_trace_width_reduction_mm": 0.01778,
+  "field_solver_crosschecks": [
+    {
+      "width_mm": 0.1072,
+      "edge_gap_mm": null,
+      "mesh_mm": 0.002,
+      "Z_ohm": 54.34086300419379,
+      "effective_er": 3.24170632477032,
+      "capacitance_pF_per_m": 110.51967520473394
+    },
+    {
+      "width_mm": 0.1072,
+      "edge_gap_mm": null,
+      "mesh_mm": 0.001,
+      "Z_ohm": 53.50204795874879,
+      "effective_er": 3.239206714295348,
+      "capacitance_pF_per_m": 112.20913713242496
+    },
+    {
+      "width_mm": 0.1021,
+      "edge_gap_mm": null,
+      "mesh_mm": 0.001,
+      "Z_ohm": 54.68796356529423,
+      "effective_er": 3.233531310163273,
+      "capacitance_pF_per_m": 109.67965625047455
+    },
+    {
+      "width_mm": 0.1021,
+      "edge_gap_mm": 0.35,
+      "mesh_mm": 0.001,
+      "Z_ohm": 105.21663632334825,
+      "effective_er": 3.105802983903105,
+      "capacitance_pF_per_m": 55.87040696459179
+    },
+    {
+      "width_mm": 0.15,
+      "edge_gap_mm": null,
+      "mesh_mm": 0.001,
+      "Z_ohm": 45.77247791962233,
+      "effective_er": 3.2858479529735396,
+      "capacitance_pF_per_m": 132.09871861476768
+    }
+  ],
+  "limits": "2D uniform cross-section approximation, limited mesh convergence. Not production coupon measurement, 3D vias, package or full-board analog simulation. Supplier controlled-impedance process remains the manufacturing requirement.",
+  "metadata_only_revalidation": "d2a1-change-proof.json proves all geometry, stack and nets byte-identical; L1 value/MPN only changed."
+}

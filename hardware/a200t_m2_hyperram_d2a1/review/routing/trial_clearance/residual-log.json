@@ -1,0 +1,22 @@
+[
+  {
+    "net": "HR_DQ2",
+    "accepted": true,
+    "remaining": 3
+  },
+  {
+    "net": "HR_DQ1",
+    "accepted": true,
+    "remaining": 2
+  },
+  {
+    "net": "HR_DQ3",
+    "accepted": true,
+    "remaining": 1
+  },
+  {
+    "net": "HR_DQ6",
+    "accepted": true,
+    "remaining": 0
+  }
+]

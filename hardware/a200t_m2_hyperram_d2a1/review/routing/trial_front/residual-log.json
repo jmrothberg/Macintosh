@@ -1,0 +1,41 @@
+[
+  {
+    "net": "HR_RWDS",
+    "accepted": false,
+    "result": "NO PATH HR_RWDS expanded 11901008 visited [(0, [-4.72, -8.7], [40.72, 43.7]), (2, [-4.72, -8.7], [40.72, 43.7])]\n"
+  },
+  {
+    "net": "HR_DQ4",
+    "accepted": true,
+    "remaining": 5
+  },
+  {
+    "net": "HR_DQ5",
+    "accepted": false,
+    "errors": [
+      {
+        "description": "Hole clearance violation (board setup constraints hole clearance 0.2500 mm; actual 0.2471 mm)",
+        "items": [
+          {
+            "description": "Track [HR_DQ4] on B.Cu, length 6.3881 mm",
+            "pos": {
+              "x": 32.664,
+              "y": 18.5393
+            },
+            "uuid": "747424ab-d5c9-46c2-8c7e-b46318ea238e"
+          },
+          {
+            "description": "Via [HR_DQ5] on F.Cu - B.Cu",
+            "pos": {
+              "x": 29.98,
+              "y": 18.94
+            },
+            "uuid": "2468e69f-d19f-4da1-81e9-35737033fd07"
+          }
+        ],
+        "severity": "error",
+        "type": "hole_clearance"
+      }
+    ]
+  }
+]

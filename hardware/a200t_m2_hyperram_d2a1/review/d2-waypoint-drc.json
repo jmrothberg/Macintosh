@@ -1,0 +1,99 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-10-27T08:13:06",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "PTH inside courtyard",
+            "key": "pth_inside_courtyard"
+        },
+        {
+            "description": "NPTH inside courtyard",
+            "key": "npth_inside_courtyard"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning"
+    ],
+    "kicad_version": "10.0.7",
+    "schematic_parity": [],
+    "source": "jmr_a200t_hyperram_d2.kicad_pcb",
+    "unconnected_items": [
+        {
+            "description": "Missing connection between items",
+            "items": [
+                {
+                    "description": "Pad D2 [HR_DQ1] of U6 on F.Cu",
+                    "pos": {
+                        "x": 33.0,
+                        "y": 26.0
+                    },
+                    "uuid": "8d420998-a919-43c9-92c2-92c9bd77268c"
+                },
+                {
+                    "description": "Track [HR_DQ1] on F.Cu, length 0.2121 mm",
+                    "pos": {
+                        "x": 21.5,
+                        "y": 23.5
+                    },
+                    "uuid": "0a3fa491-aee5-4905-b4e5-140e60481d85"
+                }
+            ],
+            "severity": "error",
+            "type": "unconnected_items"
+        }
+    ],
+    "violations": [
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [FPGA_3V3] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 26.0,
+                        "y": 35.0
+                    },
+                    "uuid": "095bd097-9431-4149-9787-9afe2b392cef"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [HR_DQ1] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 33.5,
+                        "y": 26.5
+                    },
+                    "uuid": "0f583d75-7ed4-43c5-9563-abbc3c3c8345"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        }
+    ]
+}
