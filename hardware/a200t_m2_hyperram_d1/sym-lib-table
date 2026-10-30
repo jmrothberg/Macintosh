@@ -1,1 +1,0 @@
-(sym_lib_table (version 7) (lib (name "Card") (type "KiCad") (uri "${KIPRJMOD}/library/Card.kicad_sym") (options "") (descr "Physical-pin symbols")))

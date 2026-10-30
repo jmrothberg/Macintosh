@@ -1,6 +1,0 @@
-SUBMISSION HOLD — 2026-10-27
-All existing D1 ZIPs are preserved historical artifacts and MUST NOT be uploaded for fabrication.
-Actual inner HyperRAM routing does not match the 50-ohm calculator result. Mating-neck thickness process is not confirmed.
-See SUBMISSION_HOLD.json and the submission-review output folder for current evidence.
-Previous CAD/DRC/footprint passes do not close these manufacturing gates.
-No order placed and no payment authorized.

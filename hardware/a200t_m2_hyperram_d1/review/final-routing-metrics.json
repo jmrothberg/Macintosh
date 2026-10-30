@@ -1,7 +1,0 @@
-{
-  "max_DQ_to_RWDS_equivalent_outer_mm": 1.1877339863514322,
-  "DQ_range_equivalent_outer_mm": 1.187721828151652,
-  "clock_pair_equivalent_outer_mismatch_mm": 0.15907468295296567,
-  "initial_bringup_clock_MHz": 50,
-  "hardware_timing_qualified": false
-}

@@ -6,7 +6,7 @@ The original, working [A100T D4 card](../../board-reference/pcb/a100t_m2_plug_d4
 
 ## Which revision to use
 
-**Use this directory, `a200t_m2_hyperram_d2a1`, and the D2-A1 packages below.** D1 and D2 are historical revisions. D2-A1 retains D2 fabrication geometry and substitutes the qualified **Coilcraft XAL5030-102MEC, 1.0 µH, JLC C5379798** for the unavailable original inductor. Do not mix an older BOM with this release.
+**Use this directory, `a200t_m2_hyperram_d2a1`, and the D2-A1 packages below.** D2-A1 retains the D2 fabrication geometry and substitutes the qualified **Coilcraft XAL5030-102MEC, 1.0 µH, JLC C5379798** for the unavailable original inductor. Do not mix an older BOM with this release.
 
 **Order status observed on 2026-10-28:** JLCPCB order **W2026102805042759** was paid and awaiting review, for **five complete, both-side assembled cards**. PCB reference: **Y22-10162481A**; assembly reference: **SMT026102765180**. This is a dated observation; check JLCPCB for current status. Standard manual production-file and placement confirmation remains selected.
 

@@ -14,4 +14,4 @@ The folder `a100t_m2_plug_d3_3v3_jtag254/` in this tree is only a pin list of th
 
 These files build the printed boards. They do not build the Macintosh chip file. That file is `fpga/Macintosh.bit`.
 
-There is also a **second FPGA card: A200T with 64 MB of HyperRAM** (64 MiB). Its current manufacturing release is [D2-A1](../../hardware/a200t_m2_hyperram_d2a1/README.md), prepared for five assembled cards at JLCPCB. It preserves the corrected D4 connector pinout and external 3.3 V feed for this motherboard. First-board testing and A200T firmware integration remain pending. The `fpga/Macintosh.bit` image above is for the A100T only. D1 and D2 are historical A200T revisions; use the D2-A1 README and matching packages.
+There is also a **second FPGA card: A200T with 64 MB of HyperRAM** (64 MiB). Its current manufacturing release is [D2-A1](../../hardware/a200t_m2_hyperram_d2a1/README.md), prepared for five assembled cards at JLCPCB. It preserves the corrected D4 connector pinout and external 3.3 V feed for this motherboard. First-board testing and A200T firmware integration remain pending. The `fpga/Macintosh.bit` image above is for the A100T only.

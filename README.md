@@ -38,7 +38,6 @@ Copy this whole directory to the other computer. The board files are already in 
 
 - **Start here:** [A200T card README](hardware/a200t_m2_hyperram_d2a1/README.md), including renders, KiCad source package, manufacturing files, power details and bring-up limits.
 - **Current assembly release:** D2-A1, ordered at JLCPCB for **five fully assembled cards** (paid and awaiting review when checked October 28, 2026), with the impedance workbook and standard manual production-file/placement confirmation. Hardware bring-up remains pending; this is not yet a tested replacement for the working A100T card.
-- D1 and D2 directories are historical. Use **D2-A1** for the current manufacturing package.
 
 These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) and the programming commands below target the **A100T**. The A200T requires its own bitstream and HyperRAM controller integration; its 64 MB is not automatically available to the existing Macintosh image.
 
@@ -150,7 +149,7 @@ The small U3 keyboard image is a different chip. Rebuild it, before the Artix fi
 - **`rtl/`** and **`sim/`** — the circuit, and the PC program that sends that screen to the browser while `./run_gui.sh` stays open.
 - **`scripts/`** and **`tests/`** — the copy-to-SD tool and the checks. Each folder has a README that says what the files are.
 - **`disks/`** — the floppy images shared by the FPGA and the browser. A file is the game’s name, plus `BOOT` when that game must start the Mac, or `2` for the second disk of a set. **`DISK_512K/`** — extra images for the browser only. The FPGA card does not get that folder. **`roms/`** — the Macintosh ROM. **`downloads/`** — the original archives those were built from.
-- **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, programming steps, and the second FPGA card: [A200T + 64 MB HyperRAM, D2-A1](hardware/a200t_m2_hyperram_d2a1/README.md). D2-A1 is the current manufacturing release; first-board testing remains pending. D1 and D2 are historical.
+- **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, programming steps, and the second FPGA card: [A200T + 64 MB HyperRAM, D2-A1](hardware/a200t_m2_hyperram_d2a1/README.md). D2-A1 is the current manufacturing release; first-board testing remains pending.
 - **`constraints/`** — which pin is which wire.
 - **`build/`** — leftover output from compiles and tests. Ignore it.
 - **`board-reference/pcb/`** — the C3 motherboard and the D4 M.2 card, with the files a factory needs. See [board-reference/pcb/README.md](board-reference/pcb/README.md).

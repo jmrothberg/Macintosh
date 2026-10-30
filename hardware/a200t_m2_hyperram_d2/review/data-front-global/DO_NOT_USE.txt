@@ -1,1 +1,0 @@
-Isolated routing experiment rejected. trial_front.kicad_pcb is not the main board, not DRC-clean and not a manufacturing input. Current native board remains jmr_a200t_hyperram_d2.kicad_pcb.

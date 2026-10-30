@@ -1,9 +1,0 @@
-{
-  "contact_copper": "Exact working D4 geometry; 67 contacts",
-  "D4_mask_expansion_mm": 0.05,
-  "new_mask_expansion_mm": 0.02,
-  "minimum_mask_web_mm": 0.10784,
-  "pad_type": "Unsoldered connector contact; no paste",
-  "common_mask_windows": false,
-  "purpose": "Keep the working D4 copper and pinout while maintaining at least 0.10 mm green-mask webs on the new fabrication process; no soldermask-rule relaxation."
-}
