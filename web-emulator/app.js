@@ -50,7 +50,9 @@ function sortDiskOptions() {
   const selected=$('library').value;
   const blank=[], named=[];
   for (const option of [...$('library').options]) (option.value?named:blank).push(option);
-  named.sort((a,b)=>(a.dataset.name||a.textContent).localeCompare(b.dataset.name||b.textContent, undefined, {sensitivity:'base'}));
+  // Ordinary disks first, then boot disks. Each group stays alphabetical.
+  const rank=option=>option.dataset.boot==='1'?1:0;
+  named.sort((a,b)=>rank(a)-rank(b) || (a.dataset.name||a.textContent).localeCompare(b.dataset.name||b.textContent, undefined, {sensitivity:'base'}));
   $('library').replaceChildren(...blank, ...named);
   if ([...$('library').options].some(option=>option.value===selected)) $('library').value=selected;
 }
@@ -81,8 +83,18 @@ async function loadLibrary(initial=false) {
     sortDiskOptions();
     // A boot pick reloads once onto that disk. The key is consumed here so the
     // next reload, after the player leaves the game, starts Write & Paint.
+    // A Disks → BOOT pick reloads onto that disk, including a file that was
+    // not marked - Boot. The file itself is restored in selectedDisk.
     const pendingBoot=sessionStorage.getItem('boot-disk');
-    if (pendingBoot) { sessionStorage.removeItem('boot-disk'); if ([...$('library').options].some(o=>o.value===pendingBoot)) $('library').value=pendingBoot; }
+    if (pendingBoot) {
+      sessionStorage.removeItem('boot-disk');
+      let option=[...$('library').options].find(o=>o.value===pendingBoot);
+      if (!option && pendingBoot.startsWith('file:')) {
+        option=document.createElement('option'); option.value=pendingBoot; $('library').append(option);
+        option.dataset.name=menuLabel(sessionStorage.getItem('loaded-boot-name')||'Loaded disk', true);
+      }
+      if (option) { option.dataset.boot='1'; if (option.dataset.name) option.textContent=option.dataset.name; $('library').value=pendingBoot; }
+    }
     if (!initial && selected) $('library').value=selected;
     if (!$('library').value && catalog.disks.length) $('library').selectedIndex=1;
     // Opening Disks later selects a game to insert. That choice must not
@@ -112,7 +124,11 @@ async function selectedDisk() {
   if (existing) return existing;
   let bytes, name;
   if (file) { bytes = new Uint8Array(await file.arrayBuffer()); name = file.name; }
-  else {
+  else if (key.startsWith('file:')) {
+    const saved=sessionStorage.getItem('loaded-boot-bytes');
+    if (!saved) throw Error('Choose a software disk or disk file.');
+    bytes=base64ToBytes(saved); name=sessionStorage.getItem('loaded-boot-name')||'Loaded disk';
+  } else {
     if (!$('library').value) throw Error('Choose a software disk or disk file.');
     const response = await fetch($('library').value, {cache:'no-store'});
     if (!response.ok) throw Error('Selected disk is unavailable. Choose a disk file.');
@@ -231,6 +247,9 @@ let navigating=false;
 window.addEventListener('beforeunload', event => { if (running && !navigating) { event.preventDefault(); event.returnValue = ''; } });
 function restartMacintosh(bootUrl) {
   stashSaveDisk();
+  // A loaded file stays in this tab only. Drop it when the next startup disk
+  // is a catalogue disk, or when returning to Finder.
+  if (!bootUrl || !String(bootUrl).startsWith('file:')) { sessionStorage.removeItem('loaded-boot-bytes'); sessionStorage.removeItem('loaded-boot-name'); }
   if (bootUrl) { sessionStorage.setItem('boot-disk', bootUrl); sessionStorage.setItem('game-boot','1'); }
   else { sessionStorage.removeItem('boot-disk'); sessionStorage.removeItem('game-boot'); }
   navigating=true; location.reload();
@@ -376,6 +395,24 @@ function buildDiskMenu() {
     back.onclick=()=>{ closeMenus(); restartMacintosh(null); }; menu.append(back);
   }
   menu.append(document.createElement('hr'));
+  // A disk that was not marked - Boot just inserts. BOOT restarts onto the
+  // one currently chosen, including a file from Load disk file.
+  const chosen=$('library').selectedOptions[0];
+  if (!rtlBackend && running && chosen && chosen.value && !chosen.dataset.boot && chosen.dataset.home!=='1') {
+    const bootNow=document.createElement('button'); bootNow.type='button'; bootNow.setAttribute('role','menuitem'); bootNow.textContent='BOOT';
+    bootNow.onclick=()=>{
+      closeMenus();
+      if (chosen.value.startsWith('file:')) {
+        const disk=currentDisk(); let bytes;
+        try { bytes=disk && Module.FS.readFile(disk.path); } catch (_) { bytes=null; }
+        if (!bytes) { showError('Load a disk first.'); return; }
+        try { sessionStorage.setItem('loaded-boot-bytes', bytesToBase64(bytes)); sessionStorage.setItem('loaded-boot-name', disk.name.replace(/\.(dsk|img)$/i,'')); }
+        catch (_) { showError('That disk is too large to restart in this browser.'); return; }
+      }
+      restartMacintosh(chosen.value);
+    };
+    menu.append(bootNow);
+  }
   const load=document.createElement('button'); load.type='button'; load.setAttribute('role','menuitem'); load.textContent=rtlBackend?'Rescan card (eject both disks first)':'Load disk file…'; load.onclick=async()=>{closeMenus();if(rtlBackend){try{await rtlBackend.rescan();await loadLibrary();}catch(error){showError(error.message);}}else $('disk').click();}; menu.append(load);
 }
 for (const name of ['disks','downloads']) {
@@ -577,7 +614,7 @@ document.title=browserTitle;
 // to the running guest. Paging keeps text legible at native display size.
 const helpPages=[
  ['Using your Macintosh', '<p>Click the screen to use mouse and keyboard. Double-click a disk or application to open it. File → Quit returns to Finder.</p><p>iPhone/iPad: tap a Mac text field, then Downloads → Show keyboard… . Dismiss the keyboard to resume pointing. Attached keyboards work normally.</p><p>Alt is Command; Windows/Meta is Option. Control opens emulator controls.</p>'],
- ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. Dark Castle puts disk 2 in the other drive. Other boot games get the save disk there. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>If a game asks for a disk, that disk is put back. If it asks again, disk 2 or Save Games is put in the empty drive. Disks stays available while a drive is empty.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
+ ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. Dark Castle puts disk 2 in the other drive. Other boot games get the save disk there. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>If a disk was not marked - Boot, choose it and then choose BOOT. The Macintosh restarts onto that disk. This works for a file from Load disk file as well.</p><p>If a game asks for a disk, that disk is put back. If it asks again, disk 2 or Save Games is put in the empty drive. Disks stays available while a drive is empty.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
  ['Saving your work', '<p>Save your document and quit its application inside the Mac first.</p><p>Downloads saves the selected working disk, or all working disks as a ZIP, to your computer.</p><p>Use Disks → Load disk file… to reopen a downloaded disk. Changes stay in browser memory until downloaded: save before closing or refreshing this page.</p>'],
  ["JMR’s Macintosh in your Browser", '<p>JMR integration: software library, disk selection, downloads, menus, display fitting and personalized About text.</p><p>Original ROM, System, Finder, applications and Chicago font: Apple and their respective authors.</p><p>This software emulator does not validate the FPGA circuit.</p>'],
  ['Emulator credits', '<p>Mini vMac 36.04: Paul C. Pratt and contributors. SDL2/Emscripten fork: yksoft1. GNU GPL v2.</p><p>Emscripten: MIT and Illinois/NCSA licenses. SDL2: zlib license.</p><p>Sources and full notices: <a href="https://github.com/jmrothberg/Macintosh" target="_blank" rel="noopener noreferrer">Project source</a> · <a href="LICENSE" download="Macintosh-GPL-2.0.txt">Full GPL license</a> · <a href="THIRD_PARTY.md" download="Macintosh-third-party-notices.md">Full third-party notices</a></p>']

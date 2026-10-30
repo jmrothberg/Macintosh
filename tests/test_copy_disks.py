@@ -9,6 +9,92 @@ m = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(m)
 
 class CopyDisksTests(unittest.TestCase):
+    def _menu_image(self, path):
+        """Tiny FAT32 partition: one long-name boot disk, a volume label, two ordinary disks."""
+        spc, reserved, fat_sectors = 8, 1, 1
+        data = reserved + fat_sectors
+        image = bytearray((data + 4 * spc) * 512)
+        image[11:13] = (512).to_bytes(2, 'little')
+        image[13] = spc
+        image[14:16] = (reserved).to_bytes(2, 'little')
+        image[16] = 1
+        image[36:40] = (fat_sectors).to_bytes(4, 'little')
+        image[44:48] = (2).to_bytes(4, 'little')
+        image[510:512] = b'\x55\xaa'
+        def fat(cluster, value):
+            offset = reserved * 512 + cluster * 4
+            image[offset:offset + 4] = value.to_bytes(4, 'little')
+        fat(0, 0x0FFFFFF8)
+        fat(1, 0x0FFFFFFF)
+        for cluster in (2, 3, 4, 5):
+            fat(cluster, 0x0FFFFFFF)
+        def name_sector(cluster, label):
+            offset = (data + (cluster - 2) * spc + 2) * 512
+            image[offset:offset + 2] = b'\xd2\xd7'
+            raw = label.encode()
+            image[offset + 36] = len(raw)
+            image[offset + 37:offset + 37 + len(raw)] = raw
+        def entry(stem, cluster):
+            raw = bytearray(32)
+            raw[0:8] = stem.encode().ljust(8)
+            raw[8:11] = b'DSK'
+            raw[11] = 0x20
+            raw[26:28] = cluster.to_bytes(2, 'little')
+            raw[28:32] = (409600).to_bytes(4, 'little')
+            return bytes(raw)
+        label = bytearray(32)
+        label[0:11] = b'MACINTOSH  '
+        label[11] = 0x08
+        long_name = bytearray(32)
+        long_name[0] = 0x41
+        long_name[11] = 0x0F
+        directory = b''.join([
+            bytes(long_name) + entry('ZEBRA', 3),
+            bytes(label),
+            entry('ALPHA', 4),
+            entry('MIDDL', 5),
+            bytes(32),
+        ])
+        image[data * 512:data * 512 + len(directory)] = directory
+        name_sector(3, 'Frogger')
+        name_sector(4, 'Zork')
+        name_sector(5, 'Adventure')
+        path.write_bytes(image)
+
+    def test_reorder_puts_boot_disks_after_ordinary_ones(self):
+        import os
+        with tempfile.TemporaryDirectory() as temp:
+            path = Path(temp) / 'card.img'
+            self._menu_image(path)
+            m.reorder_menu_directory(path)
+            dev = os.open(path, os.O_RDONLY)
+            try:
+                geo = m._fat32_geometry(os.pread(dev, 512, 0))
+                data, _sectors = m._read_root(dev, geo)
+                atoms, _end = m._directory_atoms(data)
+                names = [m._volume_name(dev, geo, blob[-1]) for kind, blob in atoms if kind == 'dsk']
+                disks = [blob for kind, blob in atoms if kind == 'dsk']
+            finally:
+                os.close(dev)
+            self.assertEqual(names, ['Adventure', 'Zork', 'Frogger'])
+            self.assertEqual(len(disks[-1]), 2)
+            self.assertEqual(disks[-1][0][11], 0x0F)
+            self.assertTrue(any(blob[-1][11] == 0x08 for _kind, blob in atoms))
+            before = path.read_bytes()
+            m.reorder_menu_directory(path)
+            self.assertEqual(path.read_bytes(), before)
+
+    def test_report_lists_ordinary_disks_before_boot_disks(self):
+        rows = [
+            ('Z1.DSK', 'kept existing', 'Frogger BOOT'),
+            ('BOOT.DSK', 'kept existing', 'Write & Paint'),
+            ('A.DSK', 'kept existing', 'Zork 1'),
+            ('B.DSK', 'kept existing', 'Airborne BOOT'),
+            ('C.DSK', 'kept existing', 'Adventure'),
+        ]
+        labels = [label for _name, _action, label in m.report_order(rows)]
+        self.assertEqual(labels, ['Adventure', 'Write & Paint', 'Zork 1', 'Airborne BOOT', 'Frogger BOOT'])
+
     def test_preserves_saves_and_adds_flat_images(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp)

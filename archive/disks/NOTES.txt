@@ -1,0 +1,10 @@
+archive/disks — disks pulled from the library
+
+Fokker Triplane BOOT.dsk (san inc v1.0 crack, from archive.org
+Fokker_Triplane_Flight_Simulator_SanIncCrack)
+Archived 2026-10-27 at owner request: IT WILL NOT RUN. Not on the 128K,
+not on a 512K — this crack is a dud. Kept here only so it is not
+downloaded again. Do not put it back in disks/ or DISK_512K.
+
+Mac Attack BOOT.dsk (san inc crack, archive.org MacAttack_19850107_MacSanIncCrack)
+Archived by owner 2026-10-27.

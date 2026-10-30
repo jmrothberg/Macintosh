@@ -66,6 +66,18 @@
       "label": "Ground Zero BOOT",
       "image": "disks/Ground Zero BOOT.dsk",
       "boot": true
+    },
+    {
+      "id": "game-sargon-iii-boot-6e6d9e",
+      "label": "Sargon III BOOT",
+      "image": "disks/Sargon III BOOT.dsk",
+      "boot": true
+    },
+    {
+      "id": "game-crimson-crown-boot-4676b9",
+      "label": "Crimson Crown BOOT",
+      "image": "disks/Crimson Crown BOOT.dsk",
+      "boot": true
     }
   ]
 }

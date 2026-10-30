@@ -17,7 +17,12 @@ COPYRIGHT = '(c) 1984 JMR Enterprises'
 
 
 def personalize_disk(data):
-    volume = MFS(data)
+    # A directory the MFS reader rejects is left unchanged. Raising here used
+    # to drop the browser's disk response, so the page stopped at "Failed to fetch".
+    try:
+        volume = MFS(data)
+    except AssertionError:
+        return data
     entry = next((e for e in volume.entries if volume.name(e) == 'Finder'), None)
     if entry is None:
         return data

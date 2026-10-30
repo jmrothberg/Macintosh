@@ -34,6 +34,187 @@ def menu_volume(label):
     return name[:27]
 
 
+def _u16(data, offset):
+    return int.from_bytes(data[offset:offset + 2], 'little')
+
+
+def _u32(data, offset):
+    return int.from_bytes(data[offset:offset + 4], 'little')
+
+
+def _menu_dsk(entry):
+    """A root entry the FPGA Disks menu will list. Same tests as fat32_image.sv."""
+    if entry[0] in (0, 0xE5) or entry[11] & 0x18:
+        return False
+    return entry[8:11] == b'DSK' and _u32(entry, 28) == 409600
+
+
+def _fat32_geometry(boot):
+    if len(boot) < 512 or _u16(boot, 510) != 0xAA55 or _u16(boot, 11) != 512:
+        raise ValueError('Not a FAT32 boot sector')
+    spc = boot[13]
+    if spc == 0 or spc & (spc - 1):
+        raise ValueError('Unexpected sectors per cluster')
+    fats = boot[16]
+    if fats not in (1, 2) or _u16(boot, 14) == 0 or _u32(boot, 36) == 0:
+        raise ValueError('Unexpected FAT32 layout')
+    reserved = _u16(boot, 14)
+    return {
+        'spc': spc,
+        'reserved': reserved,
+        'fats': fats,
+        'fat_sectors': _u32(boot, 36),
+        'root': _u32(boot, 44),
+        'data': reserved + fats * _u32(boot, 36),
+    }
+
+
+def _fat_next(dev, geo, cluster):
+    position = (geo['reserved'] + (cluster * 4) // 512) * 512
+    sector = os.pread(dev, 512, position)
+    return _u32(sector, (cluster * 4) % 512) & 0x0FFFFFFF
+
+
+def _cluster_lba(geo, cluster):
+    return geo['data'] + (cluster - 2) * geo['spc']
+
+
+def _file_sector(dev, geo, cluster, index):
+    """Logical sector `index` of a file, following its cluster chain."""
+    guard = 0
+    while index >= geo['spc']:
+        cluster = _fat_next(dev, geo, cluster)
+        if cluster < 2 or cluster >= 0x0FFFFFF8:
+            raise ValueError('Disk image cluster chain ended early')
+        index -= geo['spc']
+        guard += 1
+        if guard > 800:
+            raise ValueError('Disk image cluster chain is too long')
+    return _cluster_lba(geo, cluster) + index
+
+
+def _volume_name(dev, geo, entry):
+    cluster = (_u16(entry, 20) << 16) | _u16(entry, 26)
+    sector = os.pread(dev, 512, _file_sector(dev, geo, cluster, 2) * 512)
+    if sector[0:2] != b'\xd2\xd7':
+        return ''
+    length = sector[36]
+    if not 0 < length <= 27:
+        return ''
+    return sector[37:37 + length].decode('mac_roman')
+
+
+def _read_root(dev, geo):
+    """Root directory bytes and the sector addresses they came from."""
+    data = bytearray()
+    sectors = []
+    cluster = geo['root']
+    seen = set()
+    while cluster < 0x0FFFFFF8:
+        if cluster < 2 or cluster in seen or len(seen) >= 128:
+            raise ValueError('Root directory chain is not usable')
+        seen.add(cluster)
+        for index in range(geo['spc']):
+            lba = _cluster_lba(geo, cluster) + index
+            sectors.append(lba)
+            data += os.pread(dev, 512, lba * 512)
+        cluster = _fat_next(dev, geo, cluster)
+    return data, sectors
+
+
+def _directory_atoms(data):
+    """Split the root into menu disks and everything else, stopping at the end marker."""
+    atoms = []
+    position = 0
+    long_name = []
+    while position + 32 <= len(data):
+        entry = bytes(data[position:position + 32])
+        if entry[0] == 0:
+            return atoms, position
+        if entry[11] == 0x0F and entry[0] != 0xE5:
+            long_name.append(entry)
+            position += 32
+            continue
+        blob = long_name + [entry]
+        long_name = []
+        kind = 'dsk' if entry[0] != 0xE5 and _menu_dsk(entry) else 'other'
+        atoms.append((kind, blob))
+        position += 32
+    raise ValueError('Root directory has no end marker')
+
+
+def reorder_menu_directory(device):
+    """Put ordinary 400K disks before boot disks in the FAT root.
+
+    The FPGA Disks menu lists files in the order it finds them. Only those
+    directory records are rearranged. The disk images themselves stay put.
+    """
+    device = str(device)
+    for line in Path('/proc/mounts').read_text().splitlines():
+        if line.split()[0] == device:
+            raise ValueError(device + ' is still mounted. Unmount it before reordering the menu.')
+    flags = os.O_RDWR
+    if hasattr(os, 'O_CLOEXEC'):
+        flags |= os.O_CLOEXEC
+    dev = os.open(device, flags)
+    try:
+        geo = _fat32_geometry(os.pread(dev, 512, 0))
+        data, sectors = _read_root(dev, geo)
+        atoms, end = _directory_atoms(data)
+        disks = []
+        for kind, blob in atoms:
+            if kind != 'dsk':
+                continue
+            short = blob[-1]
+            volume = _volume_name(dev, geo, short)
+            disks.append((short[0] == ord('Z'), volume.casefold(), short[:11], volume, blob))
+        ordered_items = sorted(disks, key=lambda item: (item[0], item[1], item[2]))
+        ordered = [item[4] for item in ordered_items]
+        if [blob for _kind, blob in atoms if _kind == 'dsk'] == ordered:
+            print('Disks menu is already in order.')
+            return
+        rebuilt = bytearray()
+        cursor = iter(ordered)
+        for kind, blob in atoms:
+            rebuilt += b''.join(next(cursor) if kind == 'dsk' else blob)
+        rebuilt += data[end:end + 32]
+        if len(rebuilt) != end + 32:
+            raise ValueError('Menu reorder changed the directory size')
+        previous = bytes(data[:len(rebuilt)])
+        data[:len(rebuilt)] = rebuilt
+        def write_root():
+            for index, lba in enumerate(sectors):
+                os.pwrite(dev, bytes(data[index * 512:(index + 1) * 512]), lba * 512)
+            os.fsync(dev)
+        try:
+            write_root()
+            check, _sectors = _read_root(dev, geo)
+            if check[:len(rebuilt)] != rebuilt:
+                raise ValueError('Menu directory did not read back')
+        except Exception:
+            data[:len(previous)] = previous
+            write_root()
+            raise
+        for boot, _folded, _short, volume, _blob in ordered_items:
+            print(('boot  ' if boot else 'disk  ') + volume)
+    finally:
+        os.close(dev)
+    print('Disks menu order updated.')
+
+
+def report_order(results):
+    """Ordinary disks first, then boot disks. Each group is alphabetical.
+
+    A boot disk's catalogue label ends in ' BOOT'. Write & Paint does not,
+    so it stays with the ordinary disks even though its card file is BOOT.DSK.
+    """
+    def key(item):
+        name, _action, label = item
+        shown = menu_volume(label) if label else name
+        return (label.endswith(' BOOT'), shown.casefold())
+    return sorted(results, key=key)
+
+
 def set_volume_name(data, name):
     """Write the MFS volume name the Disks menu and Finder both read.
 
@@ -425,7 +606,15 @@ def main():
                         help='Mounted FAT32 card or staging folder. Omit to use the mounted card, or to choose when several are mounted.')
     parser.add_argument('--boot', metavar='ID',
                         help='Installed disk ID to use as BOOT.DSK at power-on. Write & Paint is the startup disk when this is omitted.')
+    parser.add_argument('--order-directory', metavar='DEVICE',
+                        help='Reorder a FAT32 partition so the Disks menu lists ordinary disks, then boot disks. The partition must be unmounted.')
     args = parser.parse_args()
+    if args.order_directory:
+        try:
+            reorder_menu_directory(args.order_directory)
+        except (ValueError, OSError) as error:
+            parser.exit(1, str(error) + '\n')
+        return
     try:
         destination = args.destination
         if destination is None:
@@ -433,7 +622,16 @@ def main():
         entries = installed_disks()
         default, deferred = boot_choice(entries, args.boot)
         results = copy_disks(destination, entries, default)
-        for name, action, label in results:
+        ordered = report_order(results)
+        started = False
+        previous_boot = False
+        for name, action, label in ordered:
+            boot = label.endswith(' BOOT')
+            # A blank line splits the ordinary group from the boot group.
+            if started and boot and not previous_boot:
+                print()
+            started = True
+            previous_boot = boot
             print(f'{action}: {name} — {label}')
         for name, action, label in results:
             if action == 'replaced' and name == 'BOOT.DSK':
@@ -448,7 +646,7 @@ def main():
             print(f'Startup disk: {winner["label"]}. Power-on boots this file.')
         if deferred and not blocked:
             print('These show as - Boot in Disks. Choosing one restarts the Mac onto that disk:')
-            for entry in deferred:
+            for entry in sorted(deferred, key=lambda entry: menu_volume(entry['label']).casefold()):
                 print(f'  {menu_volume(entry["label"])} - Boot')
         # BOOT.DSK replacement is announced above; every other file is never touched.
         if any(action == 'removed' for _, action, _ in results):

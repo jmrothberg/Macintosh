@@ -20,7 +20,7 @@
         }
       ],
       "free_bytes_before_use": 44032,
-      "sha256": "f6ae1a59322f86069c70715d2287636319e0e58660f7ea52171239413742ba58",
+      "sha256": "ee6e81b6b3f2b34ffcb038b7dd6732ab5b70adafa01d7590f37eb79637543243",
       "validation": "128K browser boot and game controls tested; combined disk MacPaint workspace/drawing tested. No separate RTL gameplay acceptance.",
       "volume_name": "Write & Paint"
     },
