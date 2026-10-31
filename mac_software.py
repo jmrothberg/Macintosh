@@ -118,8 +118,10 @@ def browser_disks():
         # dark-castle.dsk / dark-castle-2.dsk names still pair the same way.
         base = stem[:-5] if stem.endswith(' BOOT') else stem
         # v101 and the 1985 copy are each a complete startup disk.
-        # Fokker Triplane (san inc v1.0 crack) bombs ID=03 unless it boots its own System.
-        if base in ('balance-of-power', 'Balance of Power', 'Ancient Art of War 1985', 'Ancient Art of War v101', 'Fokker Triplane'):
+        # Fokker Triplane (san inc v1.0 crack) and Ultima III bomb ID=03 unless
+        # the Mac starts from that disk's own System. In the second drive the
+        # name appears and the click bombs.
+        if base in ('balance-of-power', 'Balance of Power', 'Ancient Art of War 1985', 'Ancient Art of War v101', 'Fokker Triplane', 'Ultima III'):
             entry['boot'] = True
         # The Fokker loader hangs if the Save Games disk appears in drive 2
         # while it is still reading its own disk, so it gets no save disk.

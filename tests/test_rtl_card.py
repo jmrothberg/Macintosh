@@ -28,3 +28,17 @@ class CardTests(unittest.TestCase):
                 fat=2048+struct.unpack_from('<H',b,14)[0]
                 image.seek(fat*512+3*4);image.write(struct.pack('<I',3))
             with self.assertRaisesRegex(ValueError,'FAT chain'):Card(output)
+
+    def test_directory_continues_after_fifteen_names(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            root=Path(tmp);sources=[]
+            for index in range(16):
+                name=f'Disk{index}'
+                data=bytearray(409600);data[:2]=b'LK';data[1024:1026]=b'\xd2\xd7'
+                data[1060]=len(name);data[1061:1061+len(name)]=name.encode()
+                path=root/(name+'.dsk');path.write_bytes(data);sources.append(path)
+            output=root/'card.img';make_card(sources[0],output,sources[1:])
+            card=Card(output)
+            self.assertEqual(len(card.files),16)
+            self.assertEqual(card.read(b'BOOT    DSK'),sources[0].read_bytes())
+            self.assertEqual(card.read(b'DISK0015DSK'),sources[15].read_bytes())

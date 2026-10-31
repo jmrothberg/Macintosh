@@ -84,6 +84,30 @@ class CopyDisksTests(unittest.TestCase):
             m.reorder_menu_directory(path)
             self.assertEqual(path.read_bytes(), before)
 
+    def test_card_pairs_sort_by_the_startup_disk_name(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp)
+            def image(name, label):
+                data = bytearray(1100)
+                data[1024:1026] = b'\xd2\xd7'
+                raw = label.encode()
+                data[1060] = len(raw)
+                data[1061:1061 + len(raw)] = raw
+                (root / name).write_bytes(data)
+            # Hash order is Shadowgate then Dark Castle. Name order is the reverse.
+            image('ZAAAAAAA.DSK', 'Shadowgate')
+            image('YAAAAAAA.DSK', 'Shadowgate 2')
+            image('ZZZZZZZZ.DSK', 'Dark Castle')
+            image('YZZZZZZZ.DSK', 'Dark Castle 2')
+            image('GAME.DSK', 'Zork')
+            import io
+            from contextlib import redirect_stdout
+            out = io.StringIO()
+            with redirect_stdout(out):
+                m.order_card_files(root)
+            listed = [line.split('  ', 1)[1] for line in out.getvalue().splitlines() if line.startswith(('disk  ', 'boot  '))]
+            self.assertEqual(listed, ['Zork', 'Dark Castle', 'Dark Castle 2', 'Shadowgate', 'Shadowgate 2'])
+
     def test_report_lists_ordinary_disks_before_boot_disks(self):
         rows = [
             ('Z1.DSK', 'kept existing', 'Frogger BOOT'),
@@ -91,9 +115,16 @@ class CopyDisksTests(unittest.TestCase):
             ('A.DSK', 'kept existing', 'Zork 1'),
             ('B.DSK', 'kept existing', 'Airborne BOOT'),
             ('C.DSK', 'kept existing', 'Adventure'),
+            # Hash order would put the ZAAAAAAA pair first. Name order puts Dark Castle first.
+            ('ZAAAAAAA.DSK', 'added', 'Shadowgate BOOT'),
+            ('YAAAAAAA.DSK', 'added', 'Shadowgate 2'),
+            ('ZZZZZZZZ.DSK', 'added', 'Dark Castle BOOT'),
+            ('YZZZZZZZ.DSK', 'added', 'Dark Castle 2'),
         ]
         labels = [label for _name, _action, label in m.report_order(rows)]
-        self.assertEqual(labels, ['Adventure', 'Write & Paint', 'Zork 1', 'Airborne BOOT', 'Frogger BOOT'])
+        self.assertEqual(labels, ['Adventure', 'Write & Paint', 'Zork 1', 'Airborne BOOT',
+                                  'Dark Castle BOOT', 'Dark Castle 2', 'Frogger BOOT',
+                                  'Shadowgate BOOT', 'Shadowgate 2'])
 
     def test_preserves_saves_and_adds_flat_images(self):
         with tempfile.TemporaryDirectory() as temp:

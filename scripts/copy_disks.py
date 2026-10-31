@@ -184,6 +184,8 @@ def reorder_menu_directory(device):
         data, sectors = _read_root(dev, geo)
         atoms, end = _directory_atoms(data)
         disks = []
+        pair_volume = {}
+        pending = []
         for kind, blob in atoms:
             if kind != 'dsk':
                 continue
@@ -191,12 +193,19 @@ def reorder_menu_directory(device):
             volume = _volume_name(dev, geo, short)
             # Y shares the seven letters of its Z disk and is written right after it.
             lead = short[0]
+            # The seven letters after Z and Y are a hash, so sorting on them
+            # scrambles the pairs. Both files of a pair use the startup disk's name.
+            pair = bytes(short[1:8])
             if lead == ord('Z'):
-                rank = (1, short[1:8], 0)
+                pair_volume[pair] = volume.casefold().encode('ascii', 'replace')
+            pending.append((lead, pair, volume, blob))
+        for lead, pair, volume, blob in pending:
+            if lead == ord('Z'):
+                rank = (1, pair_volume[pair], 0)
             elif lead == ord('Y'):
-                rank = (1, short[1:8], 1)
+                rank = (1, pair_volume.get(pair, volume.casefold().encode('ascii', 'replace')), 1)
             else:
-                rank = (0, volume.casefold().encode('ascii', 'replace'), short[:11])
+                rank = (0, volume.casefold().encode('ascii', 'replace'), pair)
             disks.append((lead == ord('Z'), rank, volume, blob))
         ordered_items = sorted(disks, key=lambda item: item[1])
         ordered = [item[3] for item in ordered_items]
@@ -238,10 +247,23 @@ def report_order(results):
     A boot disk's catalogue label ends in ' BOOT'. Write & Paint does not,
     so it stays with the ordinary disks even though its card file is BOOT.DSK.
     """
+    def shown(item):
+        name, _action, label = item
+        return menu_volume(label) if label else name
+    # A Y file does not end in BOOT. Pair it with the Z file that shares its
+    # seven letters, and sort that pair by the startup disk's name.
+    boot_name = {}
+    for name, _action, label in results:
+        stem = name.upper().split('.')[0]
+        if len(stem) == 8 and stem.startswith('Z'):
+            boot_name[stem[1:]] = shown((name, _action, label)).casefold()
     def key(item):
         name, _action, label = item
-        shown = menu_volume(label) if label else name
-        return (label.endswith(' BOOT'), shown.casefold())
+        text = shown(item).casefold()
+        stem = name.upper().split('.')[0]
+        if len(stem) == 8 and stem[:1] in 'ZY' and stem[1:] in boot_name:
+            return (1, boot_name[stem[1:]], 0 if stem.startswith('Z') else 1, text)
+        return (1 if label.endswith(' BOOT') else 0, text, 0, text)
     return sorted(results, key=key)
 
 
@@ -636,12 +658,19 @@ def order_card_files(destination):
     destination = Path(destination)
     current = [destination / name for name in os.listdir(destination)
                if name.upper().endswith('.DSK') and (destination / name).is_file()]
+    # Sort a pair by the startup disk's name. The letters after Z and Y are a
+    # hash, and sorting on that hash scrambles the pairs.
+    pair_volume = {}
+    for path in current:
+        stem = path.name.upper().split('.')[0]
+        if stem.startswith('Z'):
+            pair_volume[stem[1:]] = volume_text(path.read_bytes()).casefold()
     def key(path):
         stem = path.name.upper().split('.')[0]
         if stem.startswith('Z'):
-            return (1, stem[1:], 0, path.name.upper())
+            return (1, pair_volume[stem[1:]], 0, path.name.upper())
         if stem.startswith('Y'):
-            return (1, stem[1:], 1, path.name.upper())
+            return (1, pair_volume.get(stem[1:], volume_text(path.read_bytes()).casefold()), 1, path.name.upper())
         return (0, volume_text(path.read_bytes()).casefold(), 0, path.name.upper())
     ordered = sorted(current, key=key)
     if [path.name.upper() for path in current] == [path.name.upper() for path in ordered]:

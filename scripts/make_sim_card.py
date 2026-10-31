@@ -22,7 +22,9 @@ def make_card(boot: Path, output: Path, images=(), personalize=False):
     reserved, nfats, fatsize, root = u16(14), buf[16], u32(36), u32(44)
     assert u16(11) == 512 and buf[13] == 1 and root == 2
     data_start = reserved + nfats * fatsize
-    # Root has one volume label and at most 15 short-name image entries.
+    # The first directory cluster holds the volume label and 15 names. More
+    # names continue in the next clusters. The card reader follows that chain
+    # and lists at most 64 disks.
     if personalize:
         import sys
         sys.path.insert(0,str(Path(__file__).resolve().parents[1]))
@@ -34,12 +36,23 @@ def make_card(boot: Path, output: Path, images=(), personalize=False):
         if len(payload) != 409600 or payload[1024:1026] != b'\xd2\xd7':
             raise ValueError('Expected raw 400K MFS image: ' + str(image))
         files.append((f'DISK{index:04d}DSK', personalize_disk(payload) if personalize else payload))
-    if len(files) > 15:
-        raise ValueError('Simulation fixture supports at most 15 images')
+    if len(files) > 64:
+        raise ValueError('The card reader lists at most 64 disks')
     root_offset = data_start*512
     entry = next(root_offset+i for i in range(0,512,32) if buf[root_offset+i] == 0)
     cluster = 3
+    # cluster 2 is the directory mkfs.fat made. A full cluster links to the next one.
+    dir_cluster = root
     for name, payload in files:
+        if entry >= (data_start+dir_cluster-2)*512+512:
+            new_dir = cluster
+            cluster += 1
+            for f in range(nfats):
+                start = (reserved + f*fatsize)*512
+                struct.pack_into('<I', buf, start+dir_cluster*4, new_dir)
+                struct.pack_into('<I', buf, start+new_dir*4, 0x0fffffff)
+            dir_cluster = new_dir
+            entry = (data_start+new_dir-2)*512
         for f in range(nfats):
             start = (reserved + f*fatsize)*512
             for c in range(cluster, cluster+800):
