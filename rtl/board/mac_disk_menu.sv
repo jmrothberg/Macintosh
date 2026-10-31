@@ -20,11 +20,12 @@ module mac_disk_menu #(parameter bit RAM512=0)(
  wire [9:0] px=10'(capture_x-4);
  wire [8:0] py=capture_y[9:1];
  reg [9:0] top_white,bottom_white,rule_black,ink;
- reg [1:0] seen_frames,absent_frames;
+ reg [1:0] seen_frames,absent_frames,finder_seen,finder_absent;
+ reg finder_menus;
  wire valid_bar=top_white>340 && bottom_white>340 && rule_black>475 && ink>5 && ink<170;
- // Finder's menu bar ends at Special (x=162..205). The right side is blank,
- // which is where Screen and Disks are drawn. An application such as Balance
- // of Power puts its own last menu there, so those titles stay off.
+ // Finder's menu bar ends at Special (x=162..205). Screen is drawn on that
+ // blank right side. Disks stays in the last position of any menu bar, so a
+ // game can change disks. Two titles there covered a game's last menu.
  reg [8:0] finder_bad; reg [7:0] right_ink;
  wire special_hit=px>=162 && px<206 && py>=5 && py<=13;
  wire [5:0] special_col=special_hit ? 6'(px-162) : 6'd0;
@@ -91,13 +92,14 @@ module mac_disk_menu #(parameter bit RAM512=0)(
  wire event_now=mouse_in[24]!=mouse_toggle;
  wire press=event_now && mouse_in[0] && !last_button;
  wire release_button=event_now && !mouse_in[0] && last_button;
- wire capture_press=menu_present && (menu_open || screen_open || help_open || title_hit || screen_title_hit);
+ // Screen clicks belong to Finder. A game keeps that click for its own menu.
+ wire capture_press=menu_present && (menu_open || help_open || title_hit || (finder_menus && (screen_open || screen_title_hit)));
  wire [6:0] selected_index=7'(page)*12+7'(selected_row);
  integer n;
  always @(posedge clk)begin
   if(reset)begin
    capture_x<=0;capture_y<=0;previous_h<=0;previous_v<=0;
-   top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;finder_bad<=0;right_ink<=0;seen_frames<=0;absent_frames<=0;menu_present<=0;
+   top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;finder_bad<=0;right_ink<=0;seen_frames<=0;absent_frames<=0;finder_seen<=0;finder_absent<=0;menu_present<=0;finder_menus<=0;
    page<=0;help_page<=0;load_row<=0;mouse_toggle<=0;last_button<=0;owned<=0;help_open<=0;menu_open<=0;screen_open<=0;screen_wide<=0;
    filtered_mouse<=0;media_cmd<=0;media_drive<=0;media_index<=0;media_boot<=0;waiting_ack<=0;message<=0;
    pair_check<=0;pending_boot<=0;pair_index<=0;boot_index<=0;
@@ -120,8 +122,12 @@ module mac_disk_menu #(parameter bit RAM512=0)(
     if(right_title && !over_cursor && !raw_pixel && right_ink<255)right_ink<=right_ink+1'b1;
    end
    if(!vactive && previous_v)begin
-    if(finder_bar)begin absent_frames<=0;if(seen_frames<2)seen_frames<=seen_frames+1'b1;if(seen_frames>=1)menu_present<=1;end
+    // Any Macintosh menu bar gets Disks in the last position.
+    if(valid_bar)begin absent_frames<=0;if(seen_frames<2)seen_frames<=seen_frames+1'b1;if(seen_frames>=1)menu_present<=1;end
     else begin seen_frames<=0;if(absent_frames<3)absent_frames<=absent_frames+1'b1;if(absent_frames>=2)menu_present<=0;end
+    // Screen is the second title, and only Finder has room for it.
+    if(finder_bar)begin finder_absent<=0;if(finder_seen<2)finder_seen<=finder_seen+1'b1;if(finder_seen>=1)finder_menus<=1;end
+    else begin finder_seen<=0;if(finder_absent<3)finder_absent<=finder_absent+1'b1;if(finder_absent>=2)finder_menus<=0;end
    end
    // Hold the visible page while catalog_index reads the next file.
    if(!pair_check)begin
@@ -132,6 +138,7 @@ module mac_disk_menu #(parameter bit RAM512=0)(
     load_row<=load_row==11 ? 0 : load_row+1'b1;
    end
    if(!menu_present)begin menu_open<=0;help_open<=0;screen_open<=0;end
+   if(!finder_menus)screen_open<=0;
    if(media_cmd!=0 && media_ready)begin media_cmd<=0;media_boot<=0;waiting_ack<=1;end
    if(media_done && waiting_ack)begin
     waiting_ack<=0;
@@ -155,7 +162,7 @@ module mac_disk_menu #(parameter bit RAM512=0)(
       else if(cursor_x>=408 && cursor_x<465 && help_page<4)help_page<=help_page+1'b1;
      end
     end
-    else if(screen_title_hit)begin screen_open<=!screen_open;menu_open<=0;end
+    else if(finder_menus && screen_title_hit)begin screen_open<=!screen_open;menu_open<=0;end
     else if(title_hit)begin menu_open<=!menu_open;screen_open<=0;message<=0;end
     else if(screen_open)begin if(!screen_panel_hit)screen_open<=0;end
     else if(!panel_hit)menu_open<=0;
@@ -402,12 +409,12 @@ module mac_disk_menu #(parameter bit RAM512=0)(
  always @*begin
   pixel=raw_pixel;overlay=0;selected=0;arrow_data=0;arrow_mask=0;ax=0;ay=0;row=0;
   if(sample && menu_present)begin
-   if(about_visible && px>=161 && px<351 && py>=91 && py<186)begin
+   if(finder_menus && about_visible && px>=161 && px<351 && py>=91 && py<186)begin
     overlay=1;pixel=!logo_bits[189-(px-161)];
    end
-   if(px>=388 && px<448 && py<19)begin overlay=1;selected=screen_open;pixel=!selected;end
+   if(finder_menus && px>=388 && px<448 && py<19)begin overlay=1;selected=screen_open;pixel=!selected;end
    if(px>=448 && px<506 && py<19)begin overlay=1;selected=menu_open;pixel=!selected;end
-   if(screen_open && px>=324 && px<448 && py>=20 && py<64)begin
+   if(finder_menus && screen_open && px>=324 && px<448 && py>=20 && py<64)begin
     overlay=1;pixel=1;
     if(px==324 || px==447 || py==20 || py==63)pixel=0;
     if(py>=22 && py<42)selected=screen_panel_hit && cursor_y>=22 && cursor_y<42;

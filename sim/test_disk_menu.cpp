@@ -55,8 +55,9 @@ int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::
  click(470,9);
  click(470,9);d.media_inserted=0;click(300,312);assert(d.media_cmd==1);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
  frame(false);frame(false);frame(false);assert(!d.menu_present);mouse(410,9,true);assert(d.filtered_mouse&1);mouse(410,9,false);mouse(470,9,true);assert(d.filtered_mouse&1);mouse(470,9,false);
- // An application menu in the Screen/Disks area is not Finder, so the titles go away.
- {std::vector<unsigned char> saved=guest;for(int y=7;y<=12;y++)for(int x=420;x<450;x++)guest[y*512+x]=0;frame();frame();frame();assert(!d.menu_present);guest.swap(saved);frame();frame();assert(d.menu_present);}
+ // Ink where Screen would sit is an application menu. Disks stays in the last
+ // position. Screen is not drawn, and its click is left for the game.
+ {std::vector<unsigned char> saved=guest;for(int y=7;y<=12;y++)for(int x=420;x<450;x++)guest[y*512+x]=0;frame();frame();frame();assert(d.menu_present);for(int y=7;y<=12;y++)for(int x=420;x<448;x++)assert(screen[y*512+x]==0);mouse(410,9,true);assert(d.filtered_mouse&1);assert(!d.screen_open);mouse(410,9,false);guest.swap(saved);frame();frame();assert(d.menu_present);}
  // Recognize both genuine text regions and render only the shared190x95 logo.
  std::ifstream af(argv[2],std::ios::binary);af.read((char*)guest.data(),guest.size());
  std::vector<unsigned char> logo(190*95);std::ifstream lf(argv[3],std::ios::binary);lf.read((char*)logo.data(),logo.size());

@@ -54,7 +54,7 @@ int main(int argc,char**argv){Verilated::commandArgs(argc,argv);if(argc<2){std::
  }
  std::cout<<"OK\n";}
  else if(cmd=="STATUS"){
- if(trace){FILE*f=fopen("debug-ram.bin","wb");for(unsigned i=0;i<65536;i++){unsigned w=t->rootp->mac128_top__DOT__ram[i];fputc(w>>8,f);fputc(w&255,f);}fclose(f);}
+ if(trace){FILE*f=fopen("debug-ram.bin","wb");for(unsigned i=0;i<65536;i++){unsigned w=t->rootp->mac128_top__DOT__ram128__DOT__ram[i];fputc(w>>8,f);fputc(w&255,f);}fclose(f);}
 std::cout<<"STATUS cycles="<<cycles<<" frames="<<frames<<" addr="<<std::hex<<t->cpuAddr<<std::dec<<" pc="<<std::hex<<t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcH<<":"<<t->rootp->mac128_top__DOT__fx68k__DOT__excUnit__DOT__PcL<<std::dec<<" halted_n="<<unsigned(t->cpu_halted)<<" track="<<unsigned(t->cache_track)<<" ready="<<unsigned(t->cache_ready)<<" sd="<<unsigned(t->storage_status)<<" reads="<<sd.reads<<" writes="<<sd.writes<<" fills="<<t->cache_fills<<" core_menu="<<unsigned(t->core_menu)<<" motor="<<unsigned(t->diskMotor);
 #ifdef MAC_FAT32_CARD
 std::cout<<" drive0="<<(t->media_inserted&1 ? unsigned(t->rootp->mac128_top__DOT__cache__DOT__fat_card__DOT__sd__DOT__drive_index[0]) : 255)
@@ -62,7 +62,7 @@ std::cout<<" drive0="<<(t->media_inserted&1 ? unsigned(t->rootp->mac128_top__DOT
  <<" cursor_x="<<unsigned(t->rootp->mac128_top__DOT__cursor_x)<<" cursor_y="<<unsigned(t->rootp->mac128_top__DOT__cursor_y);
 #endif
 std::cout<<"\n";}
- else if(cmd=="PEEK"){unsigned a,n;in>>std::hex>>a>>n;std::cout<<"DATA ";for(unsigned i=0;i<n;i++){unsigned addr=(a+i)&131071;unsigned w=t->rootp->mac128_top__DOT__ram[addr>>1];std::cout<<std::hex<<((w>>((addr&1)?0:8))&255)<<" ";}std::cout<<std::dec<<"\n";}
+ else if(cmd=="PEEK"){unsigned a,n;in>>std::hex>>a>>n;std::cout<<"DATA ";for(unsigned i=0;i<n;i++){unsigned addr=(a+i)&131071;unsigned w=t->rootp->mac128_top__DOT__ram128__DOT__ram[addr>>1];std::cout<<std::hex<<((w>>((addr&1)?0:8))&255)<<" ";}std::cout<<std::dec<<"\n";}
  else if(cmd=="FRAME"){std::string p;in>>p;save(p);std::cout<<"OK\n";}
  else if(cmd=="MOUSE"){int dx,dy,b;in>>dx>>dy>>b;dy=-dy;unsigned flags=8|(b?1:0)|(dx<0?16:0)|(dy<0?32:0);t->ps2_mouse=((t->ps2_mouse^(1<<24))&(1<<24))|flags|((dx&255)<<8)|((dy&255)<<16);std::cout<<"OK\n";}
  else if(cmd=="KEY"){unsigned code,down;in>>code>>down;t->ps2_key=((t->ps2_key^(1<<10))&(1<<10))|((down&1)<<9)|(code&511);std::cout<<"OK\n";}
