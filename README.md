@@ -58,7 +58,35 @@ The chip is an **XC7A100T-1CSG324**. It has **135 block-RAM tiles**. A 512K Maci
 
 This image keeps block RAM for those two memories only. The 512K RAM is 128 separate tiles. Each tile stands alone, because pairing them into a cascade made the address pins disagree and the chip would not place. The screen buffer is the other 6 tiles. One half-tile is still used by a small block RAM. That is 134.5 of 135.
 
-The memories that use one clock move into the lookup tables. That is the 64K ROM, the Disks menu plane, the 8 KB floppy-track cache, and the FAT card map. The 128K file is a different build and still keeps those in block RAM.
+The memories that use one clock move into the lookup tables. That is the 64K ROM, the Disks menu plane, the 8 KB floppy-track cache, and the FAT card map. The 128K file is a different build and still keeps those in block RAM. Registers stay near 16,400. The extra memory is lookup-table RAM in the slices.
+
+```mermaid
+flowchart TB
+  subgraph needed ["RAM plus ROM plus the screen would need 150 tiles"]
+    direction LR
+    needRam["Macintosh RAM\n128 tiles"]
+    needRom["ROM\n16 tiles"]
+    needScreen["VGA screen\n6 tiles"]
+    needRam --- needRom --- needScreen
+  end
+  limit["The chip has 135 tiles. That limit cuts through the ROM."]
+  needed --> limit
+  subgraph built ["What was built"]
+    direction LR
+    subgraph bram ["Block RAM, 134.5 of 135"]
+      ram["Macintosh RAM\n128 separate tiles\n512K"]
+      screen["VGA screen\n6 tiles, two clocks"]
+      half["Small block RAM\n0.5 tile"]
+    end
+    subgraph lut ["Lookup-table RAM, 10,342 of 19,000"]
+      rom["Macintosh ROM\n64K"]
+      menu["Disks menu plane\n512 by 342 bits"]
+      cache["Track cache\n8K by 8"]
+      fat["FAT card map\n1,824 by 32"]
+    end
+  end
+  limit --> built
+```
 
 | Memory | Clock | Where it sits | Size in the 512K image | Block RAM |
 | --- | --- | --- | --- | --- |
