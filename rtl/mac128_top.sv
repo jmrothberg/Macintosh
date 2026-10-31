@@ -24,6 +24,8 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  wire [1:0] menu_command;
  wire menu_drive,menu_boot;
  wire [5:0] menu_index,menu_catalog_index;
+ // BOOT.DSK's catalog index, from the card reader to Disks > Restart with Write & Paint.
+ wire [5:0] startup_index;
  wire [1:0] selected_command=media_cmd!=0 ? media_cmd : menu_command;
  wire selected_media_drive=media_cmd!=0 ? media_drive : menu_drive;
  wire [5:0] selected_media_index=media_cmd!=0 ? media_index : menu_index;
@@ -31,7 +33,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
   mac_disk_menu #(.RAM512(RAM512)) menu(.clk(clk_sys),.reset(reset),.raw_pixel(guest_pixel),.hactive(_hblank),.vactive(_vblank),
    .mouse_in(ps2_mouse),.cursor_x(cursor_x),.cursor_y(cursor_y),
    .catalog_count(catalog_count),.catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),
-   .media_ready(media_ready && media_cmd==0),.media_done(media_done),.media_inserted(media_inserted),.storage_error(storage_status[2]),
+   .media_ready(media_ready && media_cmd==0),.media_done(media_done),.media_inserted(media_inserted),.storage_error(storage_status[2]),.startup_index(startup_index),
    .pixel(pixelOut),.filtered_mouse(guest_mouse),.catalog_index(menu_catalog_index),
    .media_cmd(menu_command),.media_drive(menu_drive),.media_index(menu_index),.media_boot(menu_boot),.menu_present(),.menu_open(),.screen_open(),.screen_wide(screen_wide));
  end else begin : host_menu
@@ -205,7 +207,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  .wr_req(cache_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
  .media_cmd(unmap_request ? 2'd3 : media_ready ? selected_command : 2'b0),.media_drive(unmap_request ? unmap_drive : selected_media_drive),.media_index(selected_media_index),
  .media_ready(cache_media_ready),.media_done(cache_media_done),.image_readonly(image_readonly),
- .catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),.catalog_index(catalog_index),.catalog_label_index(FPGA_MENU ? menu_catalog_index : catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),
+ .catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),.catalog_index(catalog_index),.catalog_label_index(FPGA_MENU ? menu_catalog_index : catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.startup_index(startup_index),
  .data(disk_byte),.ready(cache_ready),.status(storage_status),.fills(cache_fills),
  .sd_sck(sd_sck),.sd_mosi(sd_mosi),.sd_miso(sd_miso),.sd_cs_n(sd_cs_n));
 fx68k fx68k (

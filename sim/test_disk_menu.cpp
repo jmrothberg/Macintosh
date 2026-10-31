@@ -52,8 +52,12 @@ int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::
  // A one-page catalog has no misleading Previous/Next row.
  d.catalog_count=8;click(470,9);tick(700000);mouse(200,320,false);frame();
  for(int y=262;y<280;y++)for(int x=278;x<500;x++)assert(screen[y*512+x]==255);
+ // The Restart row is white until the cursor is over it, then it highlights.
+ assert(screen[310*512+500]==255);mouse(400,312,false);frame();assert(screen[310*512+500]==0);
  click(470,9);
- click(470,9);d.media_inserted=0;click(300,312);assert(d.media_cmd==1);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
+ // Restart with Write & Paint is a - Boot pick of BOOT.DSK, wherever it is in the list.
+ d.startup_index=5;click(470,9);d.media_inserted=1;click(300,312);
+ assert(d.media_cmd==2 && d.media_boot && d.media_drive==0 && d.media_index==5);ack();
  frame(false);frame(false);frame(false);assert(!d.menu_present);mouse(410,9,true);assert(d.filtered_mouse&1);mouse(410,9,false);mouse(470,9,true);assert(d.filtered_mouse&1);mouse(470,9,false);
  // Ink where Screen would sit is an application menu. Disks stays in the last
  // position. Screen is not drawn, and its click is left for the game.
@@ -72,4 +76,4 @@ int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::
  // More than the permitted signature mismatches removes the overlay.
  mouse(10,250,false);for(int x=171;x<191;x++)guest[70*512+x]^=255;
  frame();frame();for(int y=91;y<186;y++)for(int x=161;x<351;x++)assert(screen[y*512+x]==guest[y*512+x]);
- puts("PASS genuine raster detection, exact-font rendering, input isolation/motion, pagination, occupied refusal, ready/done handshake, help/rescan, fullscreen hiding");}
+ puts("PASS genuine raster detection, exact-font rendering, input isolation/motion, pagination, occupied refusal, ready/done handshake, help, restart highlight and BOOT.DSK pick, fullscreen hiding");}

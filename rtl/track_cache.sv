@@ -8,6 +8,8 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0, RAM512=0)(input cl
  input [1:0] media_cmd,input media_drive,input [5:0] media_index,
  output media_ready,output reg media_done,output [1:0] image_readonly,
  input [5:0] catalog_index,input [5:0] catalog_label_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,output catalog_boot,
+ // BOOT.DSK's catalog index, passed up for Disks > Restart with Write & Paint.
+ output [5:0] startup_index,
  output reg [31:0] fills, output sd_sck,sd_mosi,sd_cs_n,input sd_miso);
  // 512K build keeps block RAM for the Mac memory and the VGA screen, so the track buffer uses lookup tables.
  (* ram_style=RAM512 ? "distributed" : "block" *) reg [7:0] bytes[0:8191];
@@ -69,9 +71,9 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0, RAM512=0)(input cl
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
  .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we),
  .abort_map(collecting || pending || wr_req),.map_retry(map_retry),
- .catalog_mounted(catalog_mounted),.catalog_label_index(catalog_label_index),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),.catalog_index(catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.image_mounted(image_mounted),.image_readonly(image_readonly));
+ .catalog_mounted(catalog_mounted),.catalog_label_index(catalog_label_index),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),.catalog_index(catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.image_mounted(image_mounted),.image_readonly(image_readonly),.startup_index(startup_index));
  end else begin : raw_card
- assign map_retry=0;
+ assign map_retry=0;assign startup_index=0;
  assign image_mounted=2'b01;assign image_readonly=0;assign catalog_mounted=0;assign catalog_label=0;assign catalog_label_length=0;assign catalog_boot=0;assign catalog_name=0;assign catalog_count=0;assign catalog_overflow=0;
  sd_spi_master #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),

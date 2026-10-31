@@ -46,11 +46,11 @@ These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) an
 Everything to program the current hardware is in **[fpga/](fpga/README.md)**:
 
 - **[Macintosh.bit](fpga/Macintosh.bit)** — the working 128K Artix computer, including trackball input, two disk slots and five-page instructions/credits. A copy is saved at [archive/previous-working/Macintosh-128k.bit](archive/previous-working/Macintosh-128k.bit).
-- **[Macintosh-512k-2.bit](fpga/Macintosh-512k-2.bit)** — the working 512K machine. Screen and Disks appear only in Finder. A two-disk boot clears both drives and mounts the next card file.
+- **[Macintosh-512k-3.bit](fpga/Macintosh-512k-3.bit)** — the working 512K machine. Disks is the last menu on any menu bar, so Save Games can be chosen inside a game. Screen appears only in Finder. A two-disk boot clears both drives and mounts the next card file. **Disks → Restart with Write & Paint** leaves a game. [Macintosh-512k-2.bit](fpga/Macintosh-512k-2.bit) is the same without Restart.
 - **[Macintosh-512k.bit](fpga/Macintosh-512k.bit)** — an earlier 512K machine that boots, but does not run two-disk games: it never inserts the second disk. Screen and Disks also cover an application's last menu. The same file is saved as [archive/previous-working/Macintosh-512k-no-two-disk.bit](archive/previous-working/Macintosh-512k-no-two-disk.bit). The memory layout below applies to both 512K images.
 - **[keyboard-trackball.bit](fpga/keyboard-trackball.bit)** — the motherboard’s Lattice U3 USB-report forwarder. If your keyboard and trackball already work, leave U3 alone.
 
-The owner has confirmed boot, MacPaint, keyboard/trackball, the five-page help menu, `- Boot` game disks and disk-list paging on the custom FPGA (2026-10-23). These images are for the custom board, not Nexys. `fpga/Macintosh.bit` is the working 128K file. `fpga/Macintosh-512k-2.bit` is the working 512K file. `fpga/Macintosh-512k.bit` is the earlier 512K file and does not run two-disk games.
+The owner has confirmed boot, MacPaint, keyboard/trackball, the five-page help menu, `- Boot` game disks and disk-list paging on the custom FPGA (2026-10-23). These images are for the custom board, not Nexys. `fpga/Macintosh.bit` is the working 128K file. `fpga/Macintosh-512k-3.bit` is the working 512K file. `fpga/Macintosh-512k.bit` is the earlier 512K file and does not run two-disk games.
 
 ### 512K architecture
 
@@ -158,7 +158,7 @@ python3 scripts/copy_disks.py
 
 Follow its prompts, safely eject the card, insert it into the board, then boot. See [microSD instructions](docs/MICROSD.md) for card layout and saved files.
 
-Ordinary games go in the second slot: keep **Write & Paint** mounted, choose the game from **Disks**, and eject only that game in Finder before choosing another. `scripts/copy_disks.py` writes the game’s name into the floppy, and the menu adds **- Boot** when that game has to start the Mac. Choosing it restarts onto that disk. The browser menu uses those same words. `BOOT.DSK` on the card stays Write & Paint, so **power off and on** to leave a booted game. On the working 512K image, **Disks** stays in the last menu position while a game shows its menu bar, so **Save Games** can be chosen from inside a two-disk game. The Disks list shows twelve names per page; **Next** and **Previous** change pages and highlight when the cursor is over them.
+Ordinary games go in the second slot: keep **Write & Paint** mounted, choose the game from **Disks**, and eject only that game in Finder before choosing another. `scripts/copy_disks.py` writes the game’s name into the floppy, and the menu adds **- Boot** when that game has to start the Mac. Choosing it restarts onto that disk. The browser menu uses those same words. `BOOT.DSK` on the card stays Write & Paint. On the working 512K image, **Disks → Restart with Write & Paint** leaves a booted game; on the 128K image, power off and on. On the working 512K image, **Disks** stays in the last menu position while a game shows its menu bar, so **Save Games** can be chosen from inside a two-disk game. The Disks list shows twelve names per page; **Next** and **Previous** change pages and highlight when the cursor is over them.
 
 Games that refuse to save onto their own disk need **Save Games** in the second drive *before* the `- Boot` pick. Run `python3 scripts/copy_disks.py` once so that blank disk is on the card. Drive 2 stays mounted across the restart. Short hexadecimal `.DSK` filenames on the card are intentional; the menu displays the Macintosh volume names.
 

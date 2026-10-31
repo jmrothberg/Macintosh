@@ -7,6 +7,8 @@ module mac_disk_menu #(parameter bit RAM512=0)(
  input wire [6:0] catalog_count,input wire [1:0] catalog_mounted,
  input wire [215:0] catalog_label,input wire [4:0] catalog_label_length,input wire catalog_boot,
  input wire media_ready,media_done,input wire [1:0] media_inserted,input wire storage_error,
+ // BOOT.DSK's catalog index. The bottom row restarts the Mac on it.
+ input wire [5:0] startup_index,
  output reg pixel,output reg [24:0] filtered_mouse,
  output wire [5:0] catalog_index,
  output reg [1:0] media_cmd,output reg media_drive,output reg [5:0] media_index,output reg media_boot,
@@ -194,7 +196,9 @@ module mac_disk_menu #(parameter bit RAM512=0)(
       if(cursor_x<345 && page!=0)page<=page-1'b1;
       else if(cursor_x>=345 && (7'(page)+1)*12<catalog_count)page<=page+1'b1;
      end else if(cursor_y>=282 && cursor_y<302)begin menu_open<=0;help_open<=1;help_page<=0;end
-     else if(cursor_y>=302 && media_inserted==0)begin media_cmd<=1;media_drive<=0;media_index<=0;message<=2;end
+     // Restart with Write & Paint replaces Rescan. It is a - Boot pick of
+     // BOOT.DSK, not of the disk in drive 0, so a booted game is left behind.
+     else if(cursor_y>=302 && message==0)begin media_index<=startup_index;media_drive<=0;media_cmd<=2;media_boot<=1;message<=2;end
     end
    end
    if(pair_check && media_cmd==0 && !waiting_ack)begin
@@ -246,7 +250,7 @@ module mac_disk_menu #(parameter bit RAM512=0)(
     2:line_text="Opening disk...                                        ";
     3:line_text="Disk operation failed                                  ";
     4:line_text="Already inserted                                       ";
-    default:line_text="Rescan (eject both disks)                              ";
+    default:line_text="Restart with Write & Paint                             ";
    endcase
    16:line_text="Instructions / Credits                                 ";
    26:line_text="Previous                                               ";
@@ -438,6 +442,8 @@ module mac_disk_menu #(parameter bit RAM512=0)(
       ((cursor_x<345 && page!=0 && px<345) ||
        (cursor_x>=345 && (7'(page)+1)*12<catalog_count && px>=345));
     end
+    // Restart row highlights while it shows Restart, not a status message.
+    if(py>=302 && py<322)selected=panel_hit && cursor_y>=302 && cursor_y<322 && message==0;
     if(selected && px>268 && px<507)pixel=0;
     if(py>=22 && py<262 && mounted[row]!=0 &&
        ((px==271 && (py-22)%20==8) || (px==272 && (py-22)%20==9) ||

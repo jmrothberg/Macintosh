@@ -18,7 +18,9 @@ module fat32_image #(
  output logic [6:0] catalog_count,
  output logic catalog_overflow,output wire [1:0] image_mounted,output wire [1:0] image_readonly,
  output wire [1:0] catalog_mounted,output wire [215:0] catalog_label,output wire [4:0] catalog_label_length,
- output wire catalog_boot);
+ output wire catalog_boot,
+ // BOOT.DSK's place in the catalog. Disks > Restart with Write & Paint mounts it.
+ output logic [5:0] startup_index);
  typedef enum logic [4:0] {IDLE,INIT_WAIT,READ_START,READ_WAIT,MBR,BPB,GEOMETRY,
  ROOT_READ,ROOT_SCAN,FAT_READ,FAT_PARSE,FILE_CHECK,FILE_MAP,FILE_NEXT,
  MAP_LOOKUP,IO_START,IO_WAIT,FINISH,FAIL,REJECT,LABEL_START,LABEL_SEEK,LABEL_PARSE,LABEL_BAD,CANCEL} state_t;
@@ -104,7 +106,7 @@ module fat32_image #(
   if(!rst_n) begin
    map_retry<=0;state<=IDLE;label_index<=0;label_skip<=0;map_drive<=0;drive_mounted<=0;drive_readonly<=0;drive_index[0]<=0;drive_index[1]<=0;catalog_count<=0;catalog_overflow<=0;physical_cmd<=0;physical_lba<=0;ack_done<=0;
    mounted<=0;failed<=0;found<=0;directory_end<=0;file_readonly<=0;first_cluster<=0;cmd_prev<=0;request<=0;roots<=0;file_clusters<=0;map_index<=0;
-   check_index<=0;cluster_sector<=0;directory_offset<=0;
+   check_index<=0;cluster_sector<=0;directory_offset<=0;startup_index<=0;
    partition_start<=0;partition_size<=0;total_sectors<=0;fat_size<=0;fat_start<=0;data_start<=0;
    cluster_count<=0;reserved_count<=0;sectors_per_cluster<=0;cluster_shift<=0;fat_count<=0;cluster<=0;next_cluster<=0;
    after_read<=MBR;after_fat<=ROOT_READ;
@@ -185,7 +187,7 @@ module fat32_image #(
      if(found || le32(directory_offset+28)!=409600 || catalog_count>=64) state<=FAIL;
      else begin
       first_cluster<={le16(directory_offset+20),le16(directory_offset+26)};
-      found<=1;drive_index[0]<=catalog_count[5:0];file_readonly<=sector[directory_offset+11][0];
+      found<=1;drive_index[0]<=catalog_count[5:0];startup_index<=catalog_count[5:0];file_readonly<=sector[directory_offset+11][0];
       directory_offset<=directory_offset+32;
       if(directory_offset==480) begin
        if(cluster_sector+1<sectors_per_cluster) begin cluster_sector<=cluster_sector+1;state<=ROOT_READ;end
