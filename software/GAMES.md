@@ -1,6 +1,6 @@
 # Game library sources and assembly
 
-The current collection, controls and compatibility evidence are in [the play guide](../docs/play-guide.md). The disk files, including Write & Paint, are in `disks/`, named for the game. The browser, the simulator and `scripts/copy_disks.py` all use that folder. `DISK_512K/` is browser-only.
+The current collection, controls and compatibility evidence are in [the play guide](../docs/play-guide.md). The disk files, including Write & Paint, are in `disks/`, named for the game. The browser, the simulator and `scripts/copy_disks.py` all use that folder. `scripts/copy_disks.py` also copies `DISK_512K/`.
 
 ## Source records
 

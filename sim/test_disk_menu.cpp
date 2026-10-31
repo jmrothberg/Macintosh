@@ -7,8 +7,27 @@
 #include <cstdio>
 Vmac_disk_menu d;std::vector<unsigned char> guest(512*342,255),screen(512*342);
 bool boot_names=false;
-void label(){d.catalog_mounted=d.catalog_index==0?1:0;d.catalog_boot=boot_names && d.catalog_index==3;std::string text=d.catalog_index==0?"Write & Paint":"Game "+std::to_string(d.catalog_index);for(int w=0;w<7;w++)d.catalog_label[w]=0;for(unsigned i=0;i<text.size();i++){unsigned bit=208-i*8;d.catalog_label[bit/32]|=unsigned((unsigned char)text[i])<<(bit%32);}d.catalog_label_length=text.size();}
+int name_mode=0;
+void label(){
+ int index=d.catalog_index;
+ d.catalog_mounted=index==0?1:0;
+ d.catalog_boot=name_mode ? (index==3||index==7||index==9||index==10) : (boot_names && index==3);
+ std::string text;
+ if(!name_mode) text=index==0?"Write & Paint":"Game "+std::to_string(index);
+ else if(index==3) text=name_mode==2?"Shadowgate":"Shadowgate 1";
+ else if(index==5) text="Shadowgate 2";
+ else if(index==7) text="Dark Castle";
+ else if(index==8) text="Dark Castle 2";
+ else if(index==9) text="Fokker Triplane";
+ else if(index==10) text="Save Games";
+ else text="Game "+std::to_string(index);
+ for(int w=0;w<7;w++)d.catalog_label[w]=0;
+ for(unsigned i=0;i<text.size();i++){unsigned bit=208-i*8;d.catalog_label[bit/32]|=unsigned((unsigned char)text[i])<<(bit%32);}
+ d.catalog_label_length=text.size();
+}
 void tick(int n=1){while(n--){label();d.clk=0;d.eval();d.clk=1;d.eval();}}
+void wait_cmd(){for(int i=0;i<90 && !d.media_cmd;i++) tick(); assert(d.media_cmd);}
+void ack(){d.media_ready=1;tick();assert(!d.media_cmd);d.media_ready=0;d.media_done=1;tick();d.media_done=0;}
 void frame(bool real=true){d.vactive=1;for(int y=0;y<684;y++){d.hactive=1;for(int x=0;x<520;x++){d.raw_pixel=real && x>=4&&x<516 ? guest[(y/2)*512+x-4]>127 : 0;d.clk=0;d.eval();if(x>=4&&x<516)screen[(y/2)*512+x-4]=d.pixel?255:0;tick();}d.hactive=0;tick(4);}d.vactive=0;tick(4);}
 void mouse(int x,int y,bool down,int dx=0,int dy=0){d.cursor_x=x;d.cursor_y=y;d.mouse_in=((d.mouse_in^(1<<24))&(1<<24))|((dy&255)<<16)|((dx&255)<<8)|8|(down?1:0);tick(3);}
 void click(int x,int y){mouse(x,y,true);assert(!(d.filtered_mouse&1));mouse(x,y,false);}
@@ -16,8 +35,11 @@ void save(const char*path){std::ofstream f(path,std::ios::binary);f<<"P5\n512 34
 int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::binary);f.read((char*)guest.data(),guest.size());assert(f.gcount()==(int)guest.size());d.reset=1;tick(5);d.reset=0;d.catalog_count=14;d.media_inserted=1;tick(20);frame();frame();assert(d.menu_present);click(410,9);assert(d.screen_open&&!d.menu_open);click(400,50);assert(d.screen_wide&&!d.screen_open);click(410,9);click(400,30);assert(!d.screen_wide&&!d.screen_open);click(470,9);assert(d.menu_open);mouse(300,30,false,7,2);assert(((d.filtered_mouse>>8)&65535)==0x0207);tick(700000);frame();save("/tmp/mac-native-disk-menu.pgm");
  for(int y=0;y<342;y++)for(int x=0;x<512;x++)if(!(x>=388&&x<506&&y<19)&&!(x>=268&&x<508&&y>=20&&y<324))assert(screen[y*512+x]==guest[y*512+x]);
  click(300,30);assert(!d.media_cmd);click(300,50);assert(d.media_cmd==2 && d.media_index==1 && d.media_drive==1 && !d.media_boot);tick(20);assert(d.media_cmd==2);d.media_ready=1;tick();assert(!d.media_cmd);d.media_ready=0;d.media_done=1;tick();d.media_done=0;assert(!d.menu_open);
- // A boot-only row restarts on drive 0 even while the startup disk is inserted.
- boot_names=true;click(470,9);tick(30);click(300,90);assert(d.media_cmd==2 && d.media_index==3 && d.media_drive==0 && d.media_boot);d.media_ready=1;tick();assert(!d.media_cmd && !d.media_boot);d.media_ready=0;d.media_done=1;tick();d.media_done=0;boot_names=false;
+ // The file after a boot disk is mounted on drive 1, then the boot disk restarts drive 0.
+ boot_names=true;click(470,9);tick(30);click(300,90);wait_cmd();assert(d.media_cmd==2 && d.media_index==4 && d.media_drive==1 && !d.media_boot);ack();wait_cmd();assert(d.media_cmd==2 && d.media_index==3 && d.media_drive==0 && d.media_boot);ack();boot_names=false;
+ // The next startup disk is not a partner, so this boot leaves drive 1 alone.
+ name_mode=1;click(470,9);tick(40);click(300,210);wait_cmd();assert(d.media_cmd==2 && d.media_index==9 && d.media_drive==0 && d.media_boot);ack();
+ name_mode=0;
  click(470,9);d.media_inserted=3;click(300,30);assert(!d.media_cmd && d.menu_open);d.media_inserted=1;click(450,272);tick(20);click(300,30);assert(d.media_cmd==2 && d.media_index==12);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
  click(470,9);click(300,290);assert(!d.menu_open);tick(700000);frame();save("/tmp/mac-native-menu-help.pgm");
  std::vector<std::vector<unsigned char>> pages;
@@ -33,6 +55,8 @@ int main(int argc,char**argv){assert(argc>=2);std::ifstream f(argv[1],std::ios::
  click(470,9);
  click(470,9);d.media_inserted=0;click(300,312);assert(d.media_cmd==1);d.media_ready=1;tick();d.media_ready=0;d.media_done=1;tick();d.media_done=0;
  frame(false);frame(false);frame(false);assert(!d.menu_present);mouse(410,9,true);assert(d.filtered_mouse&1);mouse(410,9,false);mouse(470,9,true);assert(d.filtered_mouse&1);mouse(470,9,false);
+ // An application menu in the Screen/Disks area is not Finder, so the titles go away.
+ {std::vector<unsigned char> saved=guest;for(int y=7;y<=12;y++)for(int x=420;x<450;x++)guest[y*512+x]=0;frame();frame();frame();assert(!d.menu_present);guest.swap(saved);frame();frame();assert(d.menu_present);}
  // Recognize both genuine text regions and render only the shared190x95 logo.
  std::ifstream af(argv[2],std::ios::binary);af.read((char*)guest.data(),guest.size());
  std::vector<unsigned char> logo(190*95);std::ifstream lf(argv[3],std::ios::binary);lf.read((char*)logo.data(),logo.size());

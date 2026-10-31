@@ -1,6 +1,6 @@
 // Native monochrome Disks overlay. Observes real guest pixels and CPU cursor;
 // never modifies guest RAM or draws a replacement desktop/startup screen.
-module mac_disk_menu(
+module mac_disk_menu #(parameter bit RAM512=0)(
  input wire clk,reset,raw_pixel,hactive,vactive,
  input wire [24:0] mouse_in,
  input wire [15:0] cursor_x,cursor_y,
@@ -22,6 +22,29 @@ module mac_disk_menu(
  reg [9:0] top_white,bottom_white,rule_black,ink;
  reg [1:0] seen_frames,absent_frames;
  wire valid_bar=top_white>340 && bottom_white>340 && rule_black>475 && ink>5 && ink<170;
+ // Finder's menu bar ends at Special (x=162..205). The right side is blank,
+ // which is where Screen and Disks are drawn. An application such as Balance
+ // of Power puts its own last menu there, so those titles stay off.
+ reg [8:0] finder_bad; reg [7:0] right_ink;
+ wire special_hit=px>=162 && px<206 && py>=5 && py<=13;
+ wire [5:0] special_col=special_hit ? 6'(px-162) : 6'd0;
+ wire [43:0] special_bits=finder_special_row(4'(py-5));
+ wire right_title=px>=220 && px<506 && py>=5 && py<=14;
+ wire finder_bar=valid_bar && finder_bad<8 && right_ink<6;
+ function automatic [43:0] finder_special_row(input [3:0] row);
+  case(row)
+   4'd0:finder_special_row=44'h70000003003;
+   4'd1:finder_special_row=44'hc8000000003;
+   4'd2:finder_special_row=44'hc1f0f0e31e3;
+   4'd3:finder_special_row=44'he1999993233;
+   4'd4:finder_special_row=44'h719999831f3;
+   4'd5:finder_special_row=44'h3999f983333;
+   4'd6:finder_special_row=44'h19998183333;
+   4'd7:finder_special_row=44'h99998993333;
+   4'd8:finder_special_row=44'h71f0f0e31f3;
+   default:finder_special_row=0;
+  endcase
+ endfunction
  // Recognize only the real patched Finder About text, excluding its cursor.
  // One row ROM is reused as the raster scans; no guest-memory modification.
  reg [5:0] about_bad0,about_bad1;
@@ -51,7 +74,12 @@ module mac_disk_menu(
  reg [3:0] load_row;
  reg [215:0] labels[0:11];reg [4:0] lengths[0:11];reg [1:0] mounted[0:11];reg boot_row[0:11];
  wire [6:0] scan_index=7'(page)*12+{3'b0,load_row};
- assign catalog_index=scan_index[5:0];
+ // A boot click looks at the next card file. copy_disks.py writes that file
+ // immediately after the Z disk, with a Y and the same seven letters.
+ reg pair_check,pending_boot;
+ reg [7:0] pair_index;
+ reg [5:0] boot_index;
+ assign catalog_index=pair_check ? pair_index[5:0] : scan_index[5:0];
  reg mouse_toggle,last_button,owned,help_open,waiting_ack;
  reg [2:0] message;
  wire title_hit=cursor_x>=448 && cursor_x<506 && cursor_y<19;
@@ -69,13 +97,14 @@ module mac_disk_menu(
  always @(posedge clk)begin
   if(reset)begin
    capture_x<=0;capture_y<=0;previous_h<=0;previous_v<=0;
-   top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;seen_frames<=0;absent_frames<=0;menu_present<=0;
+   top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;finder_bad<=0;right_ink<=0;seen_frames<=0;absent_frames<=0;menu_present<=0;
    page<=0;help_page<=0;load_row<=0;mouse_toggle<=0;last_button<=0;owned<=0;help_open<=0;menu_open<=0;screen_open<=0;screen_wide<=0;
    filtered_mouse<=0;media_cmd<=0;media_drive<=0;media_index<=0;media_boot<=0;waiting_ack<=0;message<=0;
+   pair_check<=0;pending_boot<=0;pair_index<=0;boot_index<=0;
    for(n=0;n<12;n=n+1)begin labels[n]<=0;lengths[n]<=0;mounted[n]<=0;boot_row[n]<=0;end
   end else begin
    previous_h<=hactive;previous_v<=vactive;
-   if(vactive && !previous_v)begin capture_y<=0;top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;end
+   if(vactive && !previous_v)begin capture_y<=0;top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;finder_bad<=0;right_ink<=0;end
    else if(!hactive && previous_h && vactive)capture_y<=capture_y+1'b1;
    if(hactive && !previous_h)capture_x<=1;
    else if(hactive && vactive)capture_x<=capture_x+1'b1;
@@ -86,19 +115,32 @@ module mac_disk_menu(
      if(py==19 && !raw_pixel)rule_black<=rule_black+1'b1;
     end
     if(py==9 && px>=16 && px<220 && !raw_pixel)ink<=ink+1'b1;
+    // Bit 1 is black. raw_pixel 1 is white, so equality is a mismatch.
+    if(special_hit && !over_cursor && raw_pixel==special_bits[6'd43-special_col] && finder_bad<400)finder_bad<=finder_bad+1'b1;
+    if(right_title && !over_cursor && !raw_pixel && right_ink<255)right_ink<=right_ink+1'b1;
    end
    if(!vactive && previous_v)begin
-    if(valid_bar)begin absent_frames<=0;if(seen_frames<2)seen_frames<=seen_frames+1'b1;if(seen_frames>=1)menu_present<=1;end
+    if(finder_bar)begin absent_frames<=0;if(seen_frames<2)seen_frames<=seen_frames+1'b1;if(seen_frames>=1)menu_present<=1;end
     else begin seen_frames<=0;if(absent_frames<3)absent_frames<=absent_frames+1'b1;if(absent_frames>=2)menu_present<=0;end
    end
-   mounted[load_row]<=scan_index<catalog_count ? catalog_mounted : 2'b0;
-   labels[load_row]<=scan_index<catalog_count ? catalog_label : 216'd0;
-   lengths[load_row]<=scan_index<catalog_count ? catalog_label_length : 5'd0;
-   boot_row[load_row]<=scan_index<catalog_count && catalog_boot;
-   load_row<=load_row==11 ? 0 : load_row+1'b1;
+   // Hold the visible page while catalog_index reads the next file.
+   if(!pair_check)begin
+    mounted[load_row]<=scan_index<catalog_count ? catalog_mounted : 2'b0;
+    labels[load_row]<=scan_index<catalog_count ? catalog_label : 216'd0;
+    lengths[load_row]<=scan_index<catalog_count ? catalog_label_length : 5'd0;
+    boot_row[load_row]<=scan_index<catalog_count && catalog_boot;
+    load_row<=load_row==11 ? 0 : load_row+1'b1;
+   end
    if(!menu_present)begin menu_open<=0;help_open<=0;screen_open<=0;end
    if(media_cmd!=0 && media_ready)begin media_cmd<=0;media_boot<=0;waiting_ack<=1;end
-   if(media_done && waiting_ack)begin waiting_ack<=0;message<=storage_error ? 3 : 0;if(!storage_error)menu_open<=0;end
+   if(media_done && waiting_ack)begin
+    waiting_ack<=0;
+    // Disk 2 is in. Now mount the startup disk and restart. A failed disk 2
+    // mount stays on the error line and does not boot without it.
+    if(pending_boot && !storage_error)begin
+     pending_boot<=0;media_index<=boot_index;media_drive<=0;media_cmd<=2;media_boot<=1;message<=2;
+    end else begin pending_boot<=0;message<=storage_error ? 3 : 0;if(!storage_error)menu_open<=0;end
+   end
    if(event_now)begin
     mouse_toggle<=mouse_in[24];last_button<=mouse_in[0];
     // Relative motion stays unmodified, preserving actual ROM cursor tracking.
@@ -125,13 +167,15 @@ module mac_disk_menu(
      if(cursor_y>=22 && cursor_y<42)screen_wide<=0;
      else if(cursor_y>=42 && cursor_y<62)screen_wide<=1;
      screen_open<=0;
-    end else if(menu_open && panel_hit && media_cmd==0 && !waiting_ack)begin
+    end else if(menu_open && panel_hit && media_cmd==0 && !waiting_ack && !pair_check && !pending_boot)begin
      if(cursor_y>=22 && cursor_y<262 && selected_index<catalog_count)begin
       // A Z-named disk only runs as the startup disk. Mount it on drive 0 and
       // let mac128_top restart the Mac. Write & Paint stays BOOT.DSK on the card.
+      // The next file is disk 2. A following Z file, or the end of the list,
+      // means this startup disk has no partner. Fokker is one of those.
       if(boot_row[selected_row[3:0]])begin
        if(mounted[selected_row[3:0]][0])message<=4;
-       else begin media_index<=selected_index[5:0];media_drive<=0;media_cmd<=2;media_boot<=1;message<=2;end
+       else begin boot_index<=selected_index[5:0];pair_index<={1'b0,selected_index}+8'd1;pair_check<=1;end
       end
       else if(mounted[selected_row[3:0]]!=0)message<=4;
       else if(media_inserted==3)message<=1;
@@ -146,11 +190,19 @@ module mac_disk_menu(
      else if(cursor_y>=302 && media_inserted==0)begin media_cmd<=1;media_drive<=0;media_index<=0;message<=2;end
     end
    end
+   if(pair_check && media_cmd==0 && !waiting_ack)begin
+    pair_check<=0;
+    // Next file is present and is not another startup disk: put it in drive 1.
+    if(pair_index<catalog_count && !catalog_boot)begin
+     media_index<=pair_index[5:0];media_drive<=1;media_cmd<=2;media_boot<=0;message<=2;pending_boot<=1;
+    end else begin media_index<=boot_index;media_drive<=0;media_cmd<=2;media_boot<=1;message<=2;end
+   end
   end
  end
  // Build one text bitmap sequentially. One font/advance lookup, not27 parallel
  // glyph ROMs. The synchronous next-pixel read keeps the original raster phase.
- (* ram_style="block" *) reg text_plane[0:175103];
+ // 512K build keeps block RAM for the Mac memory and the VGA screen, so this plane uses lookup tables.
+ (* ram_style=RAM512 ? "distributed" : "block" *) reg text_plane[0:175103];
  reg text_pixel,text_read_valid,text_ready,dirty;
  reg [2:0] render_state;
  reg [17:0] clear_address;
@@ -223,6 +275,7 @@ module mac_disk_menu(
       22:line_text="To change games, quit the application first.           ";
       23:line_text="Select its disk in Finder and choose File > Eject.     ";
       24:line_text="A name ending in - Boot restarts the Mac on that disk. ";
+      25:line_text="The next disk goes in the other drive.                 ";
       default:;
      endcase
      2:case(line_number)
@@ -340,7 +393,7 @@ module mac_disk_menu(
     default:render_state<=0;
    endcase
    if(last_help_page!=help_page || last_open!=menu_open || last_help!=help_open || last_screen!=screen_open || last_page!=page || last_message!=message || last_count!=catalog_count ||
-      (scan_index<catalog_count && (labels[load_row]!=catalog_label || boot_row[load_row]!=catalog_boot)))dirty<=1;
+      (scan_index<catalog_count && !pair_check && (labels[load_row]!=catalog_label || boot_row[load_row]!=catalog_boot)))dirty<=1;
   end
  end
  reg overlay,selected;

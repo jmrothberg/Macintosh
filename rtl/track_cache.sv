@@ -1,6 +1,6 @@
 // One 8 KiB track buffer. SDHC SPI; raw image at LBA 0 or FAT32 BOOT.DSK.
 // No CPU memory or host file callbacks. Out-of-range tracks never become ready.
-module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,input [6:0] track,input [21:0] addr,
+module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0, RAM512=0)(input clk,reset,input [6:0] track,input [21:0] addr,
  output reg [7:0] data, output ready, output [7:0] status,
  input [21:0] wr_addr,input [15:0] wr_data,input wr_req,output reg wr_ack,
  output reg [31:0] writes,output reg write_error,
@@ -9,7 +9,8 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
  output media_ready,output reg media_done,output [1:0] image_readonly,
  input [5:0] catalog_index,input [5:0] catalog_label_index,output [87:0] catalog_name,output [6:0] catalog_count,output catalog_overflow,output [1:0] catalog_mounted,output [215:0] catalog_label,output [4:0] catalog_label_length,output catalog_boot,
  output reg [31:0] fills, output sd_sck,sd_mosi,sd_cs_n,input sd_miso);
- (* ram_style="block" *) reg [7:0] bytes[0:8191];
+ // 512K build keeps block RAM for the Mac memory and the VGA screen, so the track buffer uses lookup tables.
+ (* ram_style=RAM512 ? "distributed" : "block" *) reg [7:0] bytes[0:8191];
  reg [15:0] write_buffer[0:255];
  reg write_seen,collecting,pending;
  reg [9:0] write_sector;
@@ -63,7 +64,7 @@ module track_cache #(parameter bit FAT32_CARD=0, MULTIDISK=0)(input clk,reset,in
   else track_base=672+(t-64)*8;
  endfunction
  generate if(FAT32_CARD) begin : fat_card
- fat32_image #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3)) sd(
+ fat32_image #(.CLK_HZ(32500000),.INIT_DIV(31),.RUN_DIV(3),.RAM512(RAM512)) sd(
  .clk(clk),.rst_n(!reset),.cmd(cmd),.lba(lba),.status(sd_status),.ack_done(done),
  .spi_sck(sd_sck),.spi_mosi(sd_mosi),.spi_cs_n(sd_cs_n),.spi_miso(sd_miso),
  .buf_addr(ba),.buf_wdata(bd),.buf_rdata(sd_write_byte),.buf_we(we),

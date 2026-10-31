@@ -7,6 +7,7 @@ ROOT=HERE.parents[2]
 def main():
  p=argparse.ArgumentParser();p.add_argument('--board',choices=['jmr'],default='jmr',help='Select physical board; outputs remain separate');p.add_argument('--implement',action='store_true',help='Run place/route and timing checks after synthesis')
  p.add_argument('--bitstream',action='store_true',help='Also generate a local experimental bitstream if implementation gates pass')
+ p.add_argument('--ram512',action='store_true',help='Build the separate 512K image. Does not replace fpga/Macintosh.bit')
  a=p.parse_args()
  vivado=shutil.which('vivado') or '/tools/Xilinx/2026.1/Vivado/bin/vivado'
  if not Path(vivado).exists():p.error('Vivado is required')
@@ -19,7 +20,7 @@ def main():
  if len(rom)!=65536:p.error('Expected original 64 KiB ROM')
  (out/'mac-rom.hex').write_text(''.join(rom[i:i+2].hex()+'\n' for i in range(0,len(rom),2)))
  for name in ['microrom.mem','nanorom.mem']:shutil.copy(src/'fx68k'/name,out/name)
- env={**os.environ,'TRACKBALL_DIR':str(HERE),'MAC_ROOT':str(ROOT),'MAC_BOARD':a.board,'MAC_IMPLEMENT':str(int(a.implement or a.bitstream)),'MAC_BITSTREAM':str(int(a.bitstream))}
+ env={**os.environ,'TRACKBALL_DIR':str(HERE),'MAC_ROOT':str(ROOT),'MAC_BOARD':a.board,'MAC_IMPLEMENT':str(int(a.implement or a.bitstream)),'MAC_BITSTREAM':str(int(a.bitstream)),'MAC_RAM512':str(int(a.ram512))}
  compat=Path(vivado).resolve().parents[1]/'lib/lnx64.o/Ubuntu/24'
  if compat.exists():env['LD_LIBRARY_PATH']=str(compat)+os.pathsep+env.get('LD_LIBRARY_PATH','')
  def hashes():
@@ -37,8 +38,14 @@ def main():
   code=1
  if code==0:
   bit=out/'Macintosh-JMR-A100T-D3-Trackball.bit'
-  record={'input_variant':'keybaord_w_trackball','board':a.board,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'part':'xc7a100tcsg324-1','implemented':a.implement or a.bitstream,'bitstream':a.bitstream,'hardware_tested':False,'sources':before,'rom_sha256':hashlib.sha256(rom).hexdigest()}
+  record={'input_variant':'keybaord_w_trackball','board':a.board,'utc':datetime.datetime.now(datetime.timezone.utc).isoformat(),'part':'xc7a100tcsg324-1','implemented':a.implement or a.bitstream,'bitstream':a.bitstream,'ram512':a.ram512,'hardware_tested':False,'sources':before,'rom_sha256':hashlib.sha256(rom).hexdigest()}
   if bit.exists():record['bitstream_sha256']=hashlib.sha256(bit.read_bytes()).hexdigest()
+  # The 512K file is a second image. The load command still reads Macintosh.bit.
+  # Macintosh-512k.bit stays as the earlier image. This build writes a new file.
+  if a.ram512 and a.bitstream and bit.exists():
+   dest=ROOT/'fpga'/'Macintosh-512k-2.bit'
+   shutil.copyfile(bit,dest)
+   print('512K bitstream:',dest)
   (out/'manifest.json').write_text(json.dumps(record,indent=2)+'\n')
  else:marker.unlink(missing_ok=True)
  raise SystemExit(code)

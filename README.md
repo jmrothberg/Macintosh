@@ -45,10 +45,44 @@ These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) an
 
 Everything to program the current hardware is in **[fpga/](fpga/README.md)**:
 
-- **[Macintosh.bit](fpga/Macintosh.bit)** — the Artix FPGA computer, including trackball input, two disk slots and five-page instructions/credits.
+- **[Macintosh.bit](fpga/Macintosh.bit)** — the working 128K Artix computer, including trackball input, two disk slots and five-page instructions/credits. A copy is saved at [archive/previous-working/Macintosh-128k.bit](archive/previous-working/Macintosh-128k.bit).
+- **[Macintosh-512k-2.bit](fpga/Macintosh-512k-2.bit)** — the working 512K machine. Screen and Disks appear only in Finder. A two-disk boot clears both drives and mounts the next card file.
+- **[Macintosh-512k.bit](fpga/Macintosh-512k.bit)** — an earlier 512K machine that boots, but does not run two-disk games: it never inserts the second disk. Screen and Disks also cover an application's last menu. The same file is saved as [archive/previous-working/Macintosh-512k-no-two-disk.bit](archive/previous-working/Macintosh-512k-no-two-disk.bit). The memory layout below applies to both 512K images.
 - **[keyboard-trackball.bit](fpga/keyboard-trackball.bit)** — the motherboard’s Lattice U3 USB-report forwarder. If your keyboard and trackball already work, leave U3 alone.
 
-The owner has confirmed boot, MacPaint, keyboard/trackball, the five-page help menu, `- Boot` game disks and disk-list paging on the custom FPGA (2026-10-23). These images are for the custom board, not Nexys. `fpga/Macintosh.bit` is the image now stored in the board's flash.
+The owner has confirmed boot, MacPaint, keyboard/trackball, the five-page help menu, `- Boot` game disks and disk-list paging on the custom FPGA (2026-10-23). These images are for the custom board, not Nexys. `fpga/Macintosh.bit` is the working 128K file. `fpga/Macintosh-512k-2.bit` is the working 512K file. `fpga/Macintosh-512k.bit` is the earlier 512K file and does not run two-disk games.
+
+### 512K architecture
+
+The chip is an **XC7A100T-1CSG324**. It has **135 block-RAM tiles**. A 512K Macintosh memory, stored 16 bits wide, is **128 of those tiles**. The 64K ROM would be 16 more, and 128 + 16 does not fit. The picture also has to stay in block RAM: the Mac clock writes it and the VGA clock reads it, and lookup-table memory cannot have two clocks.
+
+This image keeps block RAM for those two memories only. The 512K RAM is 128 separate tiles. Each tile stands alone, because pairing them into a cascade made the address pins disagree and the chip would not place. The screen buffer is the other 6 tiles. One half-tile is still used by a small block RAM. That is 134.5 of 135.
+
+The memories that use one clock move into the lookup tables. That is the 64K ROM, the Disks menu plane, the 8 KB floppy-track cache, and the FAT card map. The 128K file is a different build and still keeps those in block RAM.
+
+| Memory | Clock | Where it sits | Size in the 512K image | Block RAM |
+| --- | --- | --- | --- | --- |
+| Macintosh RAM | Mac | Block RAM | 512K, 256K×16 | 128 tiles |
+| VGA screen buffer | Mac write, VGA read | Block RAM | 512×342 pixels | 6 tiles |
+| Small block RAM | Mac | Block RAM | one RAMB18 | 0.5 tile |
+| Macintosh ROM | Mac | Lookup tables | 64K, 32K×16 | 0 |
+| Disks menu plane | Mac | Lookup tables | 512×342 bits | 0 |
+| Floppy track cache | Mac | Lookup tables | 8K×8 | 0 |
+| FAT card map | Mac | Lookup tables | 1,824×32 | 0 |
+
+Counts are from the routed 512K design, 30 October 2026. Setup slack was 0.750 ns and hold slack was 0.022 ns.
+
+| Resource | On the chip | 128K image | 512K image |
+| --- | --- | --- | --- |
+| Block RAM tiles | 135 | 64.5 (47.8%) | 134.5 (99.6%) |
+| Lookup-table RAM | 19,000 LUTs | 2,058 (10.8%) | 10,342 (54.4%) |
+| All lookup tables | 63,400 | 23,411 (36.9%) | 45,149 (71.2%) |
+| Slices | 15,850 | 8,645 (54.5%) | 14,624 (92.3%) |
+| Registers | 126,800 | 16,334 (12.9%) | 16,437 (13.0%) |
+| DSP blocks | 240 | 7 (2.9%) | 7 (2.9%) |
+| Bonded pins | 210 | 37 (17.6%) | 37 (17.6%) |
+| Clock buffers | 32 | 3 (9.4%) | 3 (9.4%) |
+| Clock managers | 6 | 1 (16.7%) | 1 (16.7%) |
 
 ### Load the Macintosh
 
@@ -144,11 +178,11 @@ The small U3 keyboard image is a different chip. Rebuild it, before the Artix fi
 
 ## Where things belong
 
-- **`fpga/`** — the two chip files you can load now.
+- **`fpga/`** — the chip files you can load now, including the 128K image and the 512K image.
 - **`web-emulator/`** — the fast play page, and `rtl.html`, the page that shows the circuit’s screen.
 - **`rtl/`** and **`sim/`** — the circuit, and the PC program that sends that screen to the browser while `./run_gui.sh` stays open.
 - **`scripts/`** and **`tests/`** — the copy-to-SD tool and the checks. Each folder has a README that says what the files are.
-- **`disks/`** — the floppy images shared by the FPGA and the browser. A file is the game’s name, plus `BOOT` when that game must start the Mac, or `2` for the second disk of a set. **`DISK_512K/`** — extra images for the browser only. The FPGA card does not get that folder. **`roms/`** — the Macintosh ROM. **`downloads/`** — the original archives those were built from.
+- **`disks/`** — the floppy images shared by the FPGA and the browser. A file is the game’s name, plus `BOOT` when that game must start the Mac, or `2` for the second disk of a set. **`DISK_512K/`** — the 512K games. `scripts/copy_disks.py` copies both folders onto the card. **`roms/`** — the Macintosh ROM. **`downloads/`** — the original archives those were built from.
 - **`docs/`** — the longer guides. **`hardware/`** — keyboard, trackball, programming steps, and the second FPGA card: [A200T + 64 MB HyperRAM, D2-A1](hardware/a200t_m2_hyperram_d2a1/README.md). D2-A1 is the current manufacturing release; first-board testing remains pending.
 - **`constraints/`** — which pin is which wire.
 - **`build/`** — leftover output from compiles and tests. Ignore it.

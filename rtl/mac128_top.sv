@@ -1,5 +1,5 @@
 // Standalone 128K simulation integration. No MiSTer HPS or SDRAM.
-module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CARD)(input clk_sys, input reset, input [24:0] ps2_mouse,
+module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CARD, RAM512=0)(input clk_sys, input reset, input [24:0] ps2_mouse,
  input [10:0] ps2_key, input key_valid,output key_ready, input write_protect, input sd_miso, output sd_sck,sd_mosi,sd_cs_n,
  input [1:0] media_cmd,input media_drive,input [5:0] media_index,
  output media_ready,media_done,output [1:0] media_inserted,
@@ -12,7 +12,9 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  assign debug_as=_cpuAS; assign debug_lds=_cpuLDS; assign debug_rw=_cpuRW; assign debug_din=dataControllerDataOut;
  localparam SCSI_DEVS=2, SCSI_CD_DEV=2;
  wire status_turbo=0, machineType=0, scsiPresent=0;
- wire [1:0] configROMSize=0,configRAMSize=0;
+ wire [1:0] configROMSize=0;
+ // 0 is the 128K machine. 1 is the separate 512K build; the address decoder already treats that as 512K.
+ wire [1:0] configRAMSize=RAM512 ? 2'b01 : 2'b00;
  // boot_hold restarts the guest onto a chosen disk without resetting the SD card.
  reg boot_hold;
  assign core_menu=FPGA_MENU;
@@ -26,7 +28,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  wire selected_media_drive=media_cmd!=0 ? media_drive : menu_drive;
  wire [5:0] selected_media_index=media_cmd!=0 ? media_index : menu_index;
  generate if(FPGA_MENU) begin : native_menu
-  mac_disk_menu menu(.clk(clk_sys),.reset(reset),.raw_pixel(guest_pixel),.hactive(_hblank),.vactive(_vblank),
+  mac_disk_menu #(.RAM512(RAM512)) menu(.clk(clk_sys),.reset(reset),.raw_pixel(guest_pixel),.hactive(_hblank),.vactive(_vblank),
    .mouse_in(ps2_mouse),.cursor_x(cursor_x),.cursor_y(cursor_y),
    .catalog_count(catalog_count),.catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),
    .media_ready(media_ready && media_cmd==0),.media_done(media_done),.media_inserted(media_inserted),.storage_error(storage_status[2]),
@@ -97,9 +99,13 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
    // BOOT.DSK on the card is unchanged, so the next power-on is Write & Paint.
    // Save-disk support: only drive 0 is replaced. Drive 1 keeps its inserted
    // flag and cached mapping, so a data disk mounted before the boot pick is
-   // still present for games that save to a second disk. The boot pick itself
-   // is always a Z-named disk, which the menu never mounts on drive 1, so the
-   // two drives can never hold the same image.
+   // still present for games that save to a second disk. The menu mounts the
+   // paired "Name 2" volume on drive 1 before this boot command. The boot
+   // pick itself is always a Z-named disk, which the menu never mounts on
+   // drive 1, so the two drives can never hold the same image.
+   // A two-disk boot clears drive 1 here, then drive 0 below, so both drives
+   // are free for the pair even when something was already inserted.
+   if(FPGA_MENU && menu_command==2 && !menu_boot && menu_drive) disk_inserted[1]<=0;
    if(FPGA_MENU && menu_command==2 && menu_boot && !boot_arm) begin
     boot_arm<=1;boot_hold<=1;boot_wait<=0;disk_inserted[0]<=0;
    end
@@ -109,33 +115,65 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
    if(boot_wait!=0) begin boot_wait<=boot_wait-1;if(boot_wait==1) boot_hold<=0;end
   end
  end
- (* ram_style="block" *) reg [15:0] ram[0:65535];
- (* rom_style="block" *) reg [15:0] rom[0:32767];
- initial $readmemh("mac-rom.hex",rom);
  // Separate registered memory ports preserve the previous one-clock read
  // latency while allowing both memories to infer Xilinx block RAM.
  reg [15:0] rom_q,ram_q;reg select_rom_q;
  wire [15:0] mem_q=select_rom_q ? rom_q : ram_q;
- always @(posedge clk_sys) begin
-   rom_q<=rom[memoryAddr[15:1]];
-   ram_q<=ram[memoryAddr[16:1]];
-   select_rom_q<=!_romOE;
-   if(reset) begin cursor_x<=0;cursor_y<=0;end
-   else if(!_ramWE) begin
-    if(memoryAddr[16:1]==16'h0418) begin
-     if(!_memoryUDS)cursor_y[15:8]<=memoryDataOut[15:8];
-     if(!_memoryLDS)cursor_y[7:0]<=memoryDataOut[7:0];
+ // Cursor lives in low memory. Compare those bits on both machine sizes.
+ wire cursor_word=memoryAddr[18:17]==2'b00;
+ // The two sizes are separate so the 128K memories and attributes stay as they are.
+ // cascade_height=1 keeps each 512K tile independent; a cascaded pair fails ADDR15.
+ generate
+  if(!RAM512) begin : ram128
+   (* ram_style="block" *) reg [15:0] ram[0:65535];
+   (* rom_style="block" *) reg [15:0] rom[0:32767];
+   initial $readmemh("mac-rom.hex",rom);
+   always @(posedge clk_sys) begin
+    rom_q<=rom[memoryAddr[15:1]];
+    ram_q<=ram[memoryAddr[16:1]];
+    select_rom_q<=!_romOE;
+    if(reset) begin cursor_x<=0;cursor_y<=0;end
+    else if(!_ramWE) begin
+     if(memoryAddr[16:1]==16'h0418) begin
+      if(!_memoryUDS)cursor_y[15:8]<=memoryDataOut[15:8];
+      if(!_memoryLDS)cursor_y[7:0]<=memoryDataOut[7:0];
+     end
+     if(memoryAddr[16:1]==16'h0419) begin
+      if(!_memoryUDS)cursor_x[15:8]<=memoryDataOut[15:8];
+      if(!_memoryLDS)cursor_x[7:0]<=memoryDataOut[7:0];
+     end
     end
-    if(memoryAddr[16:1]==16'h0419) begin
-     if(!_memoryUDS)cursor_x[15:8]<=memoryDataOut[15:8];
-     if(!_memoryLDS)cursor_x[7:0]<=memoryDataOut[7:0];
+    if(!_ramWE) begin
+     if(!_memoryUDS) ram[memoryAddr[16:1]][15:8]<=memoryDataOut[15:8];
+     if(!_memoryLDS) ram[memoryAddr[16:1]][7:0]<=memoryDataOut[7:0];
     end
    end
-   if(!_ramWE) begin
-    if(!_memoryUDS) ram[memoryAddr[16:1]][15:8]<=memoryDataOut[15:8];
-    if(!_memoryLDS) ram[memoryAddr[16:1]][7:0]<=memoryDataOut[7:0];
+  end else begin : ram512
+   (* ram_style="block", cascade_height=1 *) reg [15:0] ram[0:262143];
+   (* rom_style="distributed" *) reg [15:0] rom[0:32767];
+   initial $readmemh("mac-rom.hex",rom);
+   always @(posedge clk_sys) begin
+    rom_q<=rom[memoryAddr[15:1]];
+    ram_q<=ram[memoryAddr[18:1]];
+    select_rom_q<=!_romOE;
+    if(reset) begin cursor_x<=0;cursor_y<=0;end
+    else if(!_ramWE && cursor_word) begin
+     if(memoryAddr[16:1]==16'h0418) begin
+      if(!_memoryUDS)cursor_y[15:8]<=memoryDataOut[15:8];
+      if(!_memoryLDS)cursor_y[7:0]<=memoryDataOut[7:0];
+     end
+     if(memoryAddr[16:1]==16'h0419) begin
+      if(!_memoryUDS)cursor_x[15:8]<=memoryDataOut[15:8];
+      if(!_memoryLDS)cursor_x[7:0]<=memoryDataOut[7:0];
+     end
+    end
+    if(!_ramWE) begin
+     if(!_memoryUDS) ram[memoryAddr[18:1]][15:8]<=memoryDataOut[15:8];
+     if(!_memoryLDS) ram[memoryAddr[18:1]][7:0]<=memoryDataOut[7:0];
+    end
    end
- end
+  end
+ endgenerate
  wire [7:0] disk_byte;
  wire [21:0] disk_wr_addr,disk_wr_addr_ext;wire [15:0] disk_wr_data,disk_wr_data_ext;
  wire disk_wr_req,disk_wr_req_ext,disk_wr_ack;
@@ -159,7 +197,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  .req1(FAT32_CARD && disk_wr_req_ext),.addr1(disk_wr_addr_ext),.data1(disk_wr_data_ext),.ack1(disk_wr_ack_ext),
  .cache_req(cache_wr_req),.cache_addr(cache_wr_addr),.cache_data(cache_wr_data),
  .cache_drive(cache_wr_drive),.cache_ack(disk_wr_ack));
- track_cache #(.FAT32_CARD(FAT32_CARD),.MULTIDISK(FAT32_CARD)) cache(
+ track_cache #(.FAT32_CARD(FAT32_CARD),.MULTIDISK(FAT32_CARD),.RAM512(RAM512)) cache(
  .clk(clk_sys),.reset(reset),.track(cache_track),.drive(active_drive),
  .addr(active_drive ? dskReadAddrExt : dskReadAddrInt),
  .wr_drive(cache_wr_drive),.wr_addr(cache_wr_addr),

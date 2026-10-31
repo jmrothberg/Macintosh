@@ -62,7 +62,7 @@ def installed_disks():
     return [entry for entry in library()[1] if (ROOT / entry['image']).is_file()]
 
 def _disk_512k_dir():
-    # Browser-only. The FPGA and microSD copy stay on disks/.
+    # Shared with disks/. copy_disks.py puts both folders on the FPGA card.
     for path in ROOT.iterdir():
         if path.is_dir() and path.name.lower() == 'disk_512k':
             return path

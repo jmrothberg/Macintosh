@@ -29,7 +29,12 @@ if {$::env(MAC_BOARD) eq "nexys"} {
 read_mac_verilog $::env(TRACKBALL_DIR)/mac_keyboard_trackball.sv
 read_mac_verilog $::env(TRACKBALL_DIR)/top_macintosh_a100t.sv
 read_xdc $root/constraints/macintosh_${target}.xdc
-synth_design -top top_macintosh_${target} -part xc7a100tcsg324-1
+# Default build stays 128K. --ram512 sets the top generic for the separate image.
+if {$::env(MAC_RAM512) eq "1"} {
+ synth_design -top top_macintosh_${target} -part xc7a100tcsg324-1 -generic RAM512=1
+} else {
+ synth_design -top top_macintosh_${target} -part xc7a100tcsg324-1
+}
 report_utilization -file utilization-synth.rpt
 report_drc -file drc-synth.rpt
 write_checkpoint -force synthesized.dcp

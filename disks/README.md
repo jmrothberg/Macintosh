@@ -1,6 +1,6 @@
 # disks
 
-The Macintosh floppy images. The browser, the slow circuit simulator, and `python3 scripts/copy_disks.py` all read this folder. `DISK_512K/` is a separate folder and is not copied to the FPGA card.
+The Macintosh floppy images. The browser, the slow circuit simulator, and `python3 scripts/copy_disks.py` all read this folder. `scripts/copy_disks.py` also copies `DISK_512K/` onto the FPGA card.
 
 A `.dsk` file is named for the game. `BOOT` at the end means that game has to be the startup disk. `2` is the second disk of a set. Both the browser menu and the FPGA menu show that startup disk as `Name - Boot`. `scripts/copy_disks.py` writes the game name into the floppy so the FPGA is not left with an older title such as PENGUIN or $$$$.
 

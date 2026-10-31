@@ -139,6 +139,36 @@ class CopyDisksTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             m.boot_choice(entries, 'missing')
 
+    def test_partner_is_the_next_file_after_its_boot_disk(self):
+        entries = [
+            {'id': 'sys', 'label': 'System'},
+            {'id': 'shadow', 'label': 'Shadowgate BOOT', 'boot': True, 'companion': 'shadow2'},
+            {'id': 'shadow2', 'label': 'Shadowgate 2'},
+            {'id': 'fokker', 'label': 'Fokker Triplane BOOT', 'boot': True},
+        ]
+        self.assertEqual([entry['id'] for entry in m.menu_file_order(entries)],
+                         ['sys', 'shadow', 'shadow2', 'fokker'])
+        boot = m.card_filename(entries[1], 'sys', entries)
+        partner = m.card_filename(entries[2], 'sys', entries)
+        self.assertEqual(boot[0], 'Z')
+        self.assertEqual(partner[0], 'Y')
+        self.assertEqual(partner[1:8], boot[1:8])
+        self.assertEqual(m.card_filename(entries[3], 'sys', entries)[0], 'Z')
+
+    def test_numbered_pair_keeps_the_name_the_game_asks_for(self):
+        with tempfile.TemporaryDirectory() as temp:
+            root = Path(temp); card = root / 'card'; card.mkdir()
+            source = root / 'source.dsk'
+            data = bytearray(409600); data[1024:1026] = b'\xd2\xd7'
+            raw = 'Shadowgate 1'.encode('mac_roman')
+            data[1060] = len(raw); data[1061:1061 + len(raw)] = raw
+            source.write_bytes(data)
+            with patch.object(m, 'disk_path', return_value=source):
+                m.copy_disks(card, [{'id': 'sys', 'label': 'System'},
+                                    {'id': 'shadow', 'label': 'Shadowgate BOOT', 'boot': True}])
+            name = 'Z' + m.hashlib.sha256(b'shadow').hexdigest()[:7].upper() + '.DSK'
+            self.assertEqual(m.volume_text((card / name).read_bytes()), 'Shadowgate 1')
+
     def test_boot_only_game_keeps_system_as_boot_dsk(self):
         with tempfile.TemporaryDirectory() as temp:
             root = Path(temp); card = root / 'card'; card.mkdir()

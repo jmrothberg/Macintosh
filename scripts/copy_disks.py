@@ -1,11 +1,13 @@
 #!/usr/bin/env python3
 """Copy installed Mac disks onto the FPGA microSD.
 
-With no folder, a mounted FAT32 card is used. An empty card is formatted
-as MBR FAT32. A card that already has files is left alone. Write & Paint
-stays BOOT.DSK, the disk the FPGA boots at power-on. A disk that only runs
-as the startup disk is copied under a Z name so the Disks menu can show
-"- Boot" and restart the Mac onto it.
+The source is disks/ and DISK_512K/. With no folder, a mounted FAT32 card
+is used. An empty card is formatted as MBR FAT32. A card that already has
+files is left alone. Write & Paint stays BOOT.DSK, the disk the FPGA boots
+at power-on. A disk that only runs as the startup disk is copied under a Z
+name so the Disks menu can show "- Boot" and restart the Mac onto it.
+Ordinary disks come first. Each startup disk is followed immediately
+by its partner, whose name starts with Y and the same seven letters.
 """
 import argparse
 import hashlib
@@ -16,7 +18,7 @@ from pathlib import Path
 import sys
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
-from mac_software import installed_disks, disk_path, library
+from mac_software import disk_path, library, browser_disks
 from software.personalize_finder import personalize_disk
 
 # Desktop mounts only. Never choose an internal or boot filesystem.
@@ -32,6 +34,26 @@ def menu_volume(label):
     """
     name = label[:-5] if label.endswith(' BOOT') else label
     return name[:27]
+
+
+def volume_text(data):
+    """MFS volume name. This is the name the game asks for and the menu shows."""
+    length = data[1060]
+    if not 0 < length <= 27:
+        return ''
+    return data[1061:1061 + length].decode('mac_roman')
+
+
+def card_volume_name(data, label):
+    """Menu name, except a numbered pair keeps the name the game asks for.
+
+    Shadowgate looks for the disk named Shadowgate 1. Dropping the number
+    makes that dialog appear even when the right disk is in the drive.
+    """
+    original = volume_text(data)
+    if len(original) >= 3 and original[-2:] in (' 1', ' 2'):
+        return original
+    return menu_volume(label)
 
 
 def _u16(data, offset):
@@ -167,9 +189,17 @@ def reorder_menu_directory(device):
                 continue
             short = blob[-1]
             volume = _volume_name(dev, geo, short)
-            disks.append((short[0] == ord('Z'), volume.casefold(), short[:11], volume, blob))
-        ordered_items = sorted(disks, key=lambda item: (item[0], item[1], item[2]))
-        ordered = [item[4] for item in ordered_items]
+            # Y shares the seven letters of its Z disk and is written right after it.
+            lead = short[0]
+            if lead == ord('Z'):
+                rank = (1, short[1:8], 0)
+            elif lead == ord('Y'):
+                rank = (1, short[1:8], 1)
+            else:
+                rank = (0, volume.casefold().encode('ascii', 'replace'), short[:11])
+            disks.append((lead == ord('Z'), rank, volume, blob))
+        ordered_items = sorted(disks, key=lambda item: item[1])
+        ordered = [item[3] for item in ordered_items]
         if [blob for _kind, blob in atoms if _kind == 'dsk'] == ordered:
             print('Disks menu is already in order.')
             return
@@ -195,7 +225,7 @@ def reorder_menu_directory(device):
             data[:len(previous)] = previous
             write_root()
             raise
-        for boot, _folded, _short, volume, _blob in ordered_items:
+        for boot, _rank, volume, _blob in ordered_items:
             print(('boot  ' if boot else 'disk  ') + volume)
     finally:
         os.close(dev)
@@ -248,14 +278,42 @@ def _stamp_volume(path, name):
         os.fsync(output.fileno())
 
 
-def card_filename(entry, boot_id):
+def menu_file_order(entries):
+    """Ordinary disks, then each startup disk with its partner right after it.
+
+    The FPGA mounts that next file when a - Boot disk is chosen. A startup
+    disk with no partner, such as Fokker, is followed by another startup disk
+    or by the end of the list, so the other drive is left alone.
+    """
+    by_id = {entry['id']: entry for entry in entries}
+    companion_ids = {entry['companion'] for entry in entries if entry.get('companion') in by_id}
+    def vol(entry):
+        return (menu_volume(entry['label']).casefold(), entry['id'])
+    ordinary = [entry for entry in entries if not entry.get('boot') and entry['id'] not in companion_ids]
+    pairs = [entry for entry in entries if entry.get('companion') in by_id]
+    solos = [entry for entry in entries if entry.get('boot') and entry.get('companion') not in by_id]
+    ordered = sorted(ordinary, key=vol)
+    for boot in sorted(pairs, key=vol):
+        ordered.append(boot)
+        ordered.append(by_id[boot['companion']])
+    ordered.extend(sorted(solos, key=vol))
+    return ordered
+
+
+def card_filename(entry, boot_id, entries=None):
     """8.3 name on the card. BOOT.DSK is the power-on disk.
 
-    A boot-only game starts with Z. That letter is not hex, so it cannot
-    collide with a normal hash name, and the FPGA menu reads it as "- Boot".
+    A boot-only game starts with Z. Its partner starts with Y and the same
+    seven letters, and the directory places that file next. Neither letter is
+    hex, so neither collides with a normal hash name. The FPGA reads Z as
+    "- Boot" and mounts the following file.
     """
     if entry['id'] == boot_id:
         return 'BOOT.DSK'
+    partner_of = next((other for other in entries or []
+                       if other.get('companion') == entry['id'] and other['id'] != boot_id), None)
+    if partner_of is not None:
+        return 'Y' + hashlib.sha256(partner_of['id'].encode()).hexdigest()[:7].upper() + '.DSK'
     stem = hashlib.sha256(entry['id'].encode()).hexdigest()[:8].upper()
     if entry.get('boot'):
         return 'Z' + stem[:7] + '.DSK'
@@ -290,23 +348,26 @@ def copy_disks(destination, entries=None, default=None):
         raise ValueError("Destination must be an existing mounted card or staging directory")
     if destination.is_symlink():
         raise ValueError("Use the actual card directory, not a symbolic link")
-    entries = installed_disks() if entries is None else entries
+    entries = browser_disks() if entries is None else entries
     default = boot_choice(entries, default)[0]
     prepared = []
     names = set()
     known = set()  # Bytes this library can stage; tells our BOOT.DSK from a user's own disk.
     for entry in entries:
-        data = disk_path(entry['id']).read_bytes()
+        # Catalogue disks live in disks/. DISK_512K images carry their own path.
+        image = entry.get('image')
+        data = (ROOT / image).read_bytes() if image else disk_path(entry['id']).read_bytes()
         if len(data) != 409600 or data[1024:1026] != b'\xd2\xd7':
             raise ValueError('Not a raw 400K MFS disk: ' + entry['id'])
         known.add(data)  # prepare_microsd.py stages raw bytes.
         data = personalize_disk(data)
         # Same words as the browser menu. Boot disks are the game name; the
         # FPGA adds " - Boot" because the file name starts with Z.
-        data = set_volume_name(data, menu_volume(entry['label']))
+        # A pair keeps "Name 1" / "Name 2" so the game recognizes its disk.
+        data = set_volume_name(data, card_volume_name(data, entry['label']))
         known.add(data)  # copy_disks stages personalized bytes.
         # Stable 8.3 names work without a long-filename parser in hardware.
-        name = card_filename(entry, default)
+        name = card_filename(entry, default, entries)
         if name in names:
             raise ValueError('Duplicate target filename: ' + name)
         names.add(name)
@@ -321,23 +382,25 @@ def copy_disks(destination, entries=None, default=None):
         label = entry['label']
         # Case-insensitive check also protects saves on a Linux staging folder.
         legacy = legacy_filename(entry['id'])
-        # A boot-only game copied earlier has the old hash name. Rename that
-        # file in place when the bytes are still the library image.
-        if entry.get('boot') and name != 'BOOT.DSK' and name not in existing and legacy in existing:
+        # An earlier copy used the plain hash name. Rename a Z or Y file onto
+        # that image. A Y partner keeps its saves; a Z file renames only when
+        # the bytes are still the library image.
+        if name != 'BOOT.DSK' and name not in existing and legacy in existing and (entry.get('boot') or name.startswith('Y')):
             current = existing[legacy].read_bytes()
-            if current == data or current in known:
+            saved_partner = name.startswith('Y') and len(current) == 409600
+            if current == data or current in known or saved_partner:
                 target = destination / name
                 existing[legacy].rename(target)
                 existing[name] = target
                 del existing[legacy]
-                _stamp_volume(target, menu_volume(label))
+                _stamp_volume(target, volume_text(data))
                 result.append((name, 'renamed', label))
                 continue
         if name in existing:
             if name != 'BOOT.DSK':
                 # A game already on the card keeps its saves. The volume name
                 # still changes, so an old PENGUIN or $$$$$ label matches the menu.
-                _stamp_volume(existing[name], menu_volume(label))
+                _stamp_volume(existing[name], volume_text(data))
                 result.append((name, 'kept existing', label))
                 continue
             current = existing[name].read_bytes()
@@ -530,8 +593,9 @@ def format_empty_card(card):
             raise ValueError(f'Could not unmount {device} before formatting: {detail}')
     if card.get('kind') == 'disk':
         # 1 MiB offset, size 0 means the rest of the disk. Type 0x0c is FAT32 LBA.
+        # MBR has no partition name. The FAT volume label is MACINTOSH.
         created = _udisks(device, 'org.freedesktop.UDisks2.PartitionTable', 'CreatePartitionAndFormat',
-                          'ttssa{sv}sa{sv}', 1048576, 0, '0x0c', 'MACINTOSH', 0,
+                          'ttssa{sv}sa{sv}', 1048576, 0, '0x0c', '', 0,
                           'vfat', 2, 'label', 's', 'MACINTOSH', 'no-discard', 'b', 'true')
         device = '/dev/' + created.strip().split('/')[-1].strip('"')
     else:
@@ -562,6 +626,80 @@ def select_destination(pick=None):
         raise ValueError('More than one empty card is inserted. Run this in a terminal to choose one:\n' + lines)
     # pick is the FAT32 chooser. Empty cards are not mounted yet, so ask here.
     return format_empty_card(prompt_blank(blanks))
+
+def order_card_files(destination):
+    """Rewrite the card directory as ordinary disks, then each pair.
+
+    The FPGA menu lists files in directory order. A Z file is a startup disk.
+    The Y file with the same seven letters is its partner and comes next.
+    """
+    destination = Path(destination)
+    current = [destination / name for name in os.listdir(destination)
+               if name.upper().endswith('.DSK') and (destination / name).is_file()]
+    def key(path):
+        stem = path.name.upper().split('.')[0]
+        if stem.startswith('Z'):
+            return (1, stem[1:], 0, path.name.upper())
+        if stem.startswith('Y'):
+            return (1, stem[1:], 1, path.name.upper())
+        return (0, volume_text(path.read_bytes()).casefold(), 0, path.name.upper())
+    ordered = sorted(current, key=key)
+    if [path.name.upper() for path in current] == [path.name.upper() for path in ordered]:
+        print('Disks menu is already in order.')
+        return
+    written = []
+    removed = False
+    try:
+        for index, path in enumerate(ordered):
+            temp = destination / f'T{index:07d}.DSK'
+            if temp.exists():
+                raise ValueError('Temporary name already on the card: ' + temp.name)
+            data = path.read_bytes()
+            with temp.open('wb') as output:
+                output.write(data)
+                output.flush()
+                os.fsync(output.fileno())
+            written.append((temp, path.name))
+        for path in ordered:
+            path.unlink()
+            removed = True
+        for temp, name in written:
+            temp.rename(destination / name)
+        dirfd = os.open(destination, os.O_RDONLY)
+        try:
+            os.fsync(dirfd)
+        finally:
+            os.close(dirfd)
+    except BaseException:
+        # A failed rewrite puts the original file back under its own name.
+        for temp, name in written:
+            target = destination / name
+            if temp.exists() and not target.exists():
+                temp.rename(target)
+            elif temp.exists():
+                temp.unlink()
+        if removed:
+            raise
+        raise
+    for path in ordered:
+        print(('boot  ' if path.name.upper().startswith('Z') else 'disk  ') + volume_text(path.read_bytes()))
+    print('Disks menu order updated.')
+
+
+def order_mounted_card(destination):
+    """Group the menu, then unmount a real card so it can be removed."""
+    order_card_files(destination)
+    result = subprocess.run(
+        ['findmnt', '-n', '-o', 'SOURCE', '--target', str(destination)],
+        text=True, capture_output=True)
+    device = (result.stdout or '').strip()
+    if result.returncode != 0 or not device.startswith('/dev/'):
+        return
+    unmount = subprocess.run(['udisksctl', 'unmount', '-b', device], text=True, capture_output=True)
+    if unmount.returncode != 0:
+        detail = ((unmount.stderr or '') + (unmount.stdout or '')).strip()
+        raise ValueError(f'Could not unmount {device}: {detail}')
+
 
 def prompt_blank(cards):
     print('Empty cards that can be formatted as FAT32:')
@@ -619,9 +757,11 @@ def main():
         destination = args.destination
         if destination is None:
             destination = select_destination(prompt_card if sys.stdin.isatty() else None)
-        entries = installed_disks()
+        # Ordinary disks, then each startup disk with its partner next.
+        entries = menu_file_order(browser_disks())
         default, deferred = boot_choice(entries, args.boot)
         results = copy_disks(destination, entries, default)
+        order_mounted_card(destination)
         ordered = report_order(results)
         started = False
         previous_boot = False

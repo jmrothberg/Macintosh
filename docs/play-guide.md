@@ -2,7 +2,7 @@
 
 **[Play in your browser](https://jmr-macintosh-128k.berry-panda-0208.chatgpt.site)** · **[Back to the project](../README.md)**
 
-The disk files are in `disks/`, together with the Write & Paint startup disk. They are 400K MFS disks for the original 64K ROM. The FPGA has **128K RAM**. The browser starts with **512K RAM** and can also open the extra images in `DISK_512K/`. The browser, the RTL simulator and the microSD copy all use `disks/`. `scripts/copy_disks.py` does not put `DISK_512K/` on the FPGA card.
+The disk files are in `disks/`, together with the Write & Paint startup disk. They are 400K MFS disks for the original 64K ROM. The browser starts with **512K RAM** and also opens the images in `DISK_512K/`. `scripts/copy_disks.py` copies both folders onto the FPGA card. Ordinary disks are listed first. Each startup disk is followed by its partner, the `Y` file with the same seven letters. The working 512K image mounts that next file when the startup disk is chosen.
 
 A file is named for the game. **BOOT** means that game has to start the Macintosh. **2** is the second disk of a set. Both Disks menus show a startup disk as **Name - Boot**, in alphabetical order. `scripts/copy_disks.py` writes that game name into the floppy. The FPGA then adds **- Boot**. Balance of Power’s floppy says BOP, so its browser name is BOP - Boot. Shanghai’s floppy says Shanghai 1.0, and that is its browser name too.
 
@@ -68,7 +68,7 @@ The rest of `disks/`, in menu order: Adventure, Airborne BOOT, Cap'n Magneto, Ch
 
 ## Browser-only disks
 
-`DISK_512K/` is added to the browser menu and is not copied to the FPGA card. Pairs are the BOOT disk plus the disk named 2: Dark Castle, Déjà Vu, Shadowgate, and Uninvited. Balance of Power BOOT, Chessmaster 2000, and Shanghai are single disks. Chessmaster is inserted like any other game. It is not a startup disk.
+`DISK_512K/` is copied to the FPGA card with the other disks. A pair keeps its numbered volume name, such as Shadowgate 1, because the game asks for that name. Pairs are the BOOT disk plus the disk named 2: Dark Castle, Déjà Vu, Shadowgate, and Uninvited. Balance of Power BOOT, Chessmaster 2000, and Shanghai are single disks. Chessmaster is inserted like any other game. It is not a startup disk.
 
 Ancient Art of War 1985 BOOT and Ancient Art of War v101 BOOT are separate startup disks. `ancient-art-of-war.dsk` and `ancient-art-of-war-own-system.dsk` still use the old file names. Both of those crash with system error 3 and are not marked BOOT.
 

@@ -1,5 +1,5 @@
 // Repaired A100T D3/C3, CSG324; port names preserve tested BASIC constraints.
-module top_macintosh_a100t (
+module top_macintosh_a100t #(parameter bit RAM512=0) (
     input  logic SYS_CLK,
     input  logic RESET_N,
     input  logic DIV_SEL0,
@@ -72,7 +72,7 @@ module top_macintosh_a100t (
  // Trackball is the sole pointer source; leave joystick bus released.
  assign I2C_SCL=1'bz;assign I2C_SDA=1'bz;
  wire pixel,ha,va,hs,vs,ready,halted,screen_wide;wire [10:0] sound;wire [7:0] storage;
- mac128_top #(.FAT32_CARD(1),.KEY_STREAM(1)) mac(
+ mac128_top #(.FAT32_CARD(1),.KEY_STREAM(1),.RAM512(RAM512)) mac(
  .media_cmd(2'b0),.media_drive(1'b0),.media_index(6'd0),.catalog_index(6'd0),
  .clk_sys(core_clk),.reset(reset),.ps2_mouse(mouse),.ps2_key({1'b0,key_event}),
  .key_valid(key_valid),.key_ready(key_ready),.write_protect(1'b0),

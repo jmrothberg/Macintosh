@@ -30,14 +30,14 @@ The additional **Disks** and **Downloads** menus appear only in Finder. They are
 
 - **Disks → a game disk** inserts it into the second drive without restarting. Keep the startup disk inserted. The menu is alphabetical and shows the game’s name only.
 - A name ending in **- Boot** restarts the Macintosh onto that disk and the game starts. The file on disk ends in `BOOT`; the menu shows the same **- Boot** words as the FPGA. Leaving the game, or choosing **Disks → Finder**, restarts again onto Write & Paint. The browser does not ask you to leave the page. A System folder on the disk is not enough to mark it boot. Brickles and Chipwits run from the second drive.
-- A two-disk game mounts the disk named **2** in the other drive. Any other boot game mounts **Save Games** there. A disk that was already in that drive is ejected by the restart. Saved games stay in this browser tab. On the FPGA, mount Save Games yourself before the boot pick.
+- A two-disk game mounts the disk named **2** in the other drive. Any other boot game mounts **Save Games** there. A disk that was already in that drive is ejected by the restart. Saved games stay in this browser tab. On the working 512K FPGA image, a **- Boot** pick mounts the next card file in the other drive. On the 128K image, mount disk 2 or Save Games yourself before that pick.
 - To replace an ordinary game disk, quit its application, select its icon in Finder and choose **File → Eject**, then choose another disk from Disks. The browser never forces an eject. An ejected disk from this tab remains available for reinsertion.
 - **Disks → Load disk file…** inserts a raw 400K `.dsk` or `.img` from your computer. Files are read locally, not uploaded.
 - Save and quit inside the Mac application before downloading. **Downloads** exports the selected working disk or all working disks in one ZIP. Load the downloaded disk next time to recover your documents.
 
 Working disks exist in browser memory only. Closing or refreshing the page without downloading loses changes; downloading cannot save an unsaved application document. Original files remain unchanged. There is no automatic local-storage persistence.
 
-Add valid 400K MFS disk images to `disks/` to extend the local library; Disks refreshes it when opened. The RTL simulator and microSD copy use that same folder. Images placed in `DISK_512K/` are added to the browser Disks menu only and are not copied to the FPGA card. An HFS image is skipped, because this ROM cannot mount it. See [the play guide](../docs/play-guide.md). The hosted edition's library changes when its static package is rebuilt.
+Add valid 400K MFS disk images to `disks/` to extend the local library; Disks refreshes it when opened. The RTL simulator and microSD copy use that same folder. Images placed in `DISK_512K/` are added to the browser Disks menu. `scripts/copy_disks.py` copies them to the FPGA card as well. An HFS image is skipped, because this ROM cannot mount it. See [the play guide](../docs/play-guide.md). The hosted edition's library changes when its static package is rebuilt.
 
 ## Help and display
 

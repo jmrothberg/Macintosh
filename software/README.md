@@ -1,6 +1,6 @@
 # Software library tools
 
-The playable 128K disks are in `disks/`. [The play guide](../docs/play-guide.md) describes them. A file there is the game’s name, plus `BOOT` when the game must start the Mac. `library.json` and `mac_software.py` select the default startup disk and the shared catalogue. The browser, `./run_gui.sh` and the microSD copy all use that folder. Images in `DISK_512K/` are added to the browser menu only.
+The playable 128K disks are in `disks/`. [The play guide](../docs/play-guide.md) describes them. A file there is the game’s name, plus `BOOT` when the game must start the Mac. `library.json` and `mac_software.py` select the default startup disk and the shared catalogue. The browser, `./run_gui.sh` and the microSD copy all use that folder. Images in `DISK_512K/` are on the browser menu and are copied to the FPGA card by `scripts/copy_disks.py`.
 
 Copy those images onto a mounted FAT32 card with:
 

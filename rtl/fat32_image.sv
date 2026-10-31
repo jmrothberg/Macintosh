@@ -6,7 +6,7 @@
 // BASIC text-file engine. Metadata is read-only; fragmented files are supported.
 // One MBR partition (entry 0, FAT32 0B/0C), 512-byte sectors, root 8.3 name.
 module fat32_image #(
- parameter int CLK_HZ=32500000, INIT_DIV=31, RUN_DIV=3
+ parameter int CLK_HZ=32500000, INIT_DIV=31, RUN_DIV=3, bit RAM512=0
 )(input logic clk,rst_n,input logic [7:0] cmd,input logic [31:0] lba,
  output logic [7:0] status,output logic ack_done,
  output wire spi_sck,spi_mosi,spi_cs_n,input wire spi_miso,
@@ -29,7 +29,8 @@ module fat32_image #(
  wire [8:0] physical_addr;
  wire [7:0] physical_data;
  logic [7:0] sector[0:511];
- (* ram_style="block" *) logic [31:0] mapping[0:1823];
+ // 512K build keeps block RAM for the Mac memory and the VGA screen, so the card map uses lookup tables.
+ (* ram_style=RAM512 ? "distributed" : "block" *) logic [31:0] mapping[0:1823];
  logic [31:0] mapped_lba;
  logic map_drive;
  logic [1:0] drive_mounted;
