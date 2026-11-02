@@ -14,9 +14,50 @@
 
 The page is [http://127.0.0.1:8089/rtl.html](http://127.0.0.1:8089/rtl.html).
 
-**On the board.** Load `fpga/Macintosh.bit`. The picture comes out of the VGA jack. The steps are under [Current FPGA setup](#current-fpga-setup).
+**On the board.** The picture comes out of the VGA jack. Program the motherboard first, then flash the FPGA. The steps are under [Initial setup](#initial-setup).
 
-The current image is `fpga/Macintosh.bit`. The last image confirmed on the board, from before the Screen menu, is `archive/previous-working/Macintosh.bit`.
+The current 128K image is `fpga/Macintosh.bit`. The working 512K image is `fpga/Macintosh-512k-3.bit`. The last 128K image confirmed on the board, from before the Screen menu, is `archive/previous-working/Macintosh.bit`.
+
+## Initial setup
+
+A new motherboard has an unprogrammed keyboard chip. Do that from the motherboard micro-USB, then flash the FPGA from the JTAG adapter. The two images go into different chips.
+
+### 1. Keyboard and trackball on the motherboard
+
+Skip this if the keyboard and trackball already work. Otherwise power off and remove the FPGA card. Plug USB-C power into the motherboard and a data cable into **CONSOLE + PROGRAM**. Unplug the external JTAG adapter. The picture shows which cables to use. The commands in the black box of the picture are old. Use the commands under the picture.
+
+![Program U3 from the motherboard micro-USB](docs/program-usb-controller.png)
+
+```bash
+cd /home/jonathan/Macintosh
+python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --check
+python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --detect-only
+python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --flash
+```
+
+`--check` verifies files without accessing USB. `--detect-only` checks that the motherboard USB sees the Lattice chip and writes nothing. `--flash` writes `fpga/keyboard-trackball.bit` and must not be unplugged while it runs. After it finishes, put the FPGA card back and leave JP1 on pins **1–2**.
+
+### 2. Flash the FPGA with JTAG
+
+Leave the FPGA card in the motherboard. USB-C power stays on. Unplug the motherboard micro-USB while the external JTAG adapter is connected. JP1 stays on pins **1–2** for the keyboard and trackball. The picture shows the JTAG wire colors. The bitstream name in the black box of the picture is old. Use `fpga/Macintosh.bit` for 128K, or `fpga/Macintosh-512k-3.bit` for the working 512K machine.
+
+![JTAG wires from the FT2232 adapter to card J3](docs/program-fpga-jtag.png)
+
+The [programming guide](hardware/programming/README.md) has the same pictures, the J2 power wires, and the keyboard console check.
+
+```bash
+cd /home/jonathan/Macintosh
+openFPGALoader -c ft2232 --ftdi-channel 1 --detect
+openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 fpga/Macintosh-512k-3.bit
+```
+
+The second command is a temporary load. After testing, store the same image in boot flash:
+
+```bash
+openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 -f fpga/Macintosh-512k-3.bit
+```
+
+Do not interrupt a flash write. For the 128K machine, use `fpga/Macintosh.bit` in those two commands. No project build or test command programs hardware automatically.
 
 ## Rebuild the printed boards
 
@@ -39,7 +80,7 @@ Copy this whole directory to the other computer. The board files are already in 
 - **Start here:** [A200T card README](hardware/a200t_m2_hyperram_d2a1/README.md), including renders, KiCad source package, manufacturing files, power details and bring-up limits.
 - **Current assembly release:** D2-A1, ordered at JLCPCB for **five fully assembled cards** (paid and awaiting review when checked October 28, 2026), with the impedance workbook and standard manual production-file/placement confirmation. Hardware bring-up remains pending; this is not yet a tested replacement for the working A100T card.
 
-These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) and the programming commands below target the **A100T**. The A200T requires its own bitstream and HyperRAM controller integration; its 64 MB is not automatically available to the existing Macintosh image.
+These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) and the programming commands in [Initial setup](#initial-setup) target the **A100T**. The A200T requires its own bitstream and HyperRAM controller integration; its 64 MB is not automatically available to the existing Macintosh image.
 
 ## Current FPGA setup
 
@@ -112,41 +153,7 @@ Counts are from the routed 512K design, 30 October 2026. Setup slack was 0.750 n
 | Clock buffers | 32 | 3 (9.4%) | 3 (9.4%) |
 | Clock managers | 6 | 1 (16.7%) | 1 (16.7%) |
 
-### Load the Macintosh
-
-Leave the FPGA card in the motherboard. USB-C power stays on. Unplug the motherboard micro-USB while the external JTAG adapter is connected. JP1 stays on pins **1–2** for the keyboard and trackball. The picture shows the JTAG wire colors. The bitstream name in the black box of the picture is old. Use `fpga/Macintosh.bit`.
-
-![JTAG wires from the FT2232 adapter to card J3](docs/program-fpga-jtag.png)
-
-The [programming guide](hardware/programming/README.md) has the same pictures, the J2 power wires, and the keyboard console check.
-
-```bash
-cd /home/jonathan/Macintosh
-openFPGALoader -c ft2232 --ftdi-channel 1 --detect
-openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 fpga/Macintosh.bit
-```
-
-The second command is a temporary load. After testing, store the same image in boot flash:
-
-```bash
-openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 -f fpga/Macintosh.bit
-```
-
-Do not interrupt a flash write. No project build or test command programs hardware automatically.
-
-### Set up U3 only if needed
-
-Skip this if the keyboard and trackball already work. Otherwise power off and remove the FPGA card. The picture shows which cables to use. The commands in the black box of the picture are old. Use the commands under the picture.
-
-![Program U3 from the motherboard micro-USB](docs/program-usb-controller.png)
-
-```bash
-python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --check
-python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --detect-only
-python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware trackball --flash
-```
-
-`--check` verifies files without accessing USB. The other two commands require the U3 wiring described in the guide. The U3 and Artix images target different chips; never interchange them.
+Programming commands are in [Initial setup](#initial-setup): the motherboard keyboard first, then the FPGA over JTAG.
 
 ## Prepare and use the microSD
 
