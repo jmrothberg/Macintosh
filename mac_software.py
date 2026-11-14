@@ -7,7 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 
 # Build input for Missile & Orion. Same games, so it is not mounted again.
-_SKIP = {'games-128k.dsk'}
+# Quarry BOOT.dsk in disks/ is a leftover copy. The game needs 512K and
+# lives in DISK_512K, which copy_disks and the browser both read.
+_SKIP = {'games-128k.dsk', 'Quarry BOOT.dsk'}
 
 def _library_dir():
     # The one disk folder for the browser, the RTL simulator and the microSD copy.

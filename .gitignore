@@ -95,3 +95,7 @@ __pycache__/
 # Ordered A200T D2-A1 packages. The *.zip rule above would drop this backup.
 !/hardware/a200t_m2_hyperram_d2a1/*.zip
 !/hardware/a200t_m2_hyperram_d2a1/**/*.zip
+
+# Quarry build outputs
+/software/quarry/quarry.elf
+/software/quarry/hostmain
