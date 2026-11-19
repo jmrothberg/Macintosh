@@ -21,6 +21,8 @@ async def main():
    await page.route('**/acceptance.dsk',lambda r:r.fulfill(body=disk.read_bytes(),content_type='application/octet-stream'))
    await page.goto(URL);await page.wait_for_function('running && !document.querySelector("#host-menus").hidden',timeout=30000);await page.wait_for_timeout(2000)
    assert await page.locator("#touch-keyboard-input").evaluate("e=>document.activeElement!==e"), "Keyboard focused automatically"
+   assert await page.locator("#mac-keyboard-keys").is_visible(), "On-screen keyboard must be visible by default"
+   assert await page.locator("#mac-keyboard-toggle").get_attribute("aria-expanded") == "true"
    return browser,page
   async def point(page,x,y):
    box=await page.locator('#canvas').bounding_box();return(box['x']+x*box['width']/512,box['y']+y*box['height']/342)

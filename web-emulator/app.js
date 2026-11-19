@@ -583,7 +583,8 @@ autoBoot();
 function fitMacDisplay() {
   const ratio=window.devicePixelRatio || 1;
   const availableWidth=Math.floor(window.innerWidth*ratio);
-  const availableHeight=Math.floor(window.innerHeight*ratio);
+  const keyboardHeight=document.getElementById('mac-keyboard')?.getBoundingClientRect().height || 0;
+  const availableHeight=Math.floor(Math.max(1,window.innerHeight-keyboardHeight)*ratio);
   const scale=Math.max(1,Math.floor(Math.min(availableWidth/512,availableHeight/342)));
   const screen=document.querySelector('.screen');
   screen.style.width=(512*scale/ratio)+'px';
@@ -613,7 +614,7 @@ document.title=browserTitle;
 // A host help window styled like the original Mac; it never sends its input
 // to the running guest. Paging keeps text legible at native display size.
 const helpPages=[
- ['Using your Macintosh', '<p>Click the screen to use mouse and keyboard. Double-click a disk or application to open it. File → Quit returns to Finder.</p><p>iPhone/iPad: tap a Mac text field, then Downloads → Show keyboard… . Dismiss the keyboard to resume pointing. Attached keyboards work normally.</p><p>Alt is Command; Windows/Meta is Option. Control opens emulator controls.</p>'],
+ ['Using your Macintosh', '<p>Click the screen to use mouse and keyboard. Double-click a disk or application to open it. File → Quit returns to Finder.</p><p>The on-screen keyboard is visible below the Macintosh by default. Tap inside a Mac document, then use its keys. Hide keyboard gives the screen more room. Device keyboard opens the iPhone/iPad keyboard after a tap. Attached keyboards work normally.</p><p>Alt is Command; Windows/Meta is Option. Control opens emulator controls.</p>'],
  ['Changing disks', '<p>Choose a game from Disks. An ordinary disk opens in the second drive without restarting.</p><p>A name ending in - Boot restarts the Macintosh and the game starts. Dark Castle puts disk 2 in the other drive. Other boot games get the save disk there. Quit the game, or choose Disks → Finder, and the Macintosh returns to the Write & Paint Finder.</p><p>If a disk was not marked - Boot, choose it and then choose BOOT. The Macintosh restarts onto that disk. This works for a file from Load disk file as well.</p><p>If a game asks for a disk, that disk is put back. If it asks again, disk 2 or Save Games is put in the empty drive. Disks stays available while a drive is empty.</p><p>To replace an ordinary game disk, quit its application, select its disk icon in Finder and choose File → Eject, then choose another disk.</p>'],
  ['Saving your work', '<p>Save your document and quit its application inside the Mac first.</p><p>Downloads saves the selected working disk, or all working disks as a ZIP, to your computer.</p><p>Use Disks → Load disk file… to reopen a downloaded disk. Changes stay in browser memory until downloaded: save before closing or refreshing this page.</p>'],
  ["JMR’s Macintosh in your Browser", '<p>JMR integration: software library, disk selection, downloads, menus, display fitting and personalized About text.</p><p>Original ROM, System, Finder, applications and Chicago font: Apple and their respective authors.</p><p>This software emulator does not validate the FPGA circuit.</p>'],

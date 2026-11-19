@@ -20,7 +20,7 @@ The page contains only the Macintosh screen. Both genuine startup screens—**Ha
 
 Click the display to use the mouse and keyboard. Hold the left mouse button to draw or drag. Alt maps to Command, Windows/Meta to Option, and Control opens Mini vMac's control menu. Browser and operating-system shortcuts may intercept some combinations.
 
-**On iPhone/iPad:** tap the text field inside the Mac (for example, the filename in Save), then choose **Downloads → Show keyboard…**. Type normally; dismiss the device keyboard to resume pointing. The command is available on touch-capable devices and never opens automatically. Attached keyboards keep their normal behavior. The touch bridge supports English letters, numbers, punctuation, Return and deletion; other scripts are not yet supported. This feature is not loaded by the RTL frontend.
+**Keyboard:** the on-screen keyboard is visible below the Macintosh by default, including on iPhone and iPad. Tap inside a Mac document, then tap the keys to type. **Hide keyboard** gives the screen more room; **Show keyboard** brings it back. Shift applies to the next key; Command, Option and Control stay active until tapped again. **Device keyboard** opens the iPhone/iPad system keyboard after your tap. Attached keyboards work normally. Text entry supports English letters, numbers, punctuation, Return and deletion; other scripts are not yet supported. This keyboard is not loaded by the RTL frontend.
 
 In Finder, open **Write & Paint**, then MacPaint or MacWrite. MacPaint's Close command closes a document while retaining its tools; **File → Quit** returns to Finder.
 
