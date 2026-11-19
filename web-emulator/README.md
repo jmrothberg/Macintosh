@@ -85,3 +85,18 @@ and opening the game disk to show its application icons, with the startup disk
 retained and no reset. That exchange used a previously interrupted disposable
 card repaired by Finder; it is not a clean-card or power-loss guarantee.
 These results are independent of the software-emulator tests. The owner has since run the same disk library on the custom FPGA microSD. Browser success is still not a substitute for a new circuit change.
+
+## Hosted release check
+
+The hosted static package must retain its bundled `local-default.rom`, every
+disk URL in `local-library.json`, both WebAssembly cores, and its icon. A clean
+source checkout alone may omit these release assets. Preserve the complete
+working release when changing page metadata. Before publishing, run:
+
+```sh
+python3 scripts/verify_browser_release.py hosting/macintosh/dist
+```
+
+This check rejects missing or empty startup files and a default ROM of the
+wrong size. After publishing, verify automatic Finder startup in a fresh browser
+page; checking the page and icon URLs alone does not verify the emulator boots.
