@@ -29,3 +29,4 @@ EXPORTPROC Sony_EjectAllDisks(void);
 EXPORTPROC Sony_Reset(void);
 
 EXPORTPROC Sony_Update(void);
+EXPORTPROC Sony_ReofferUnreadDisk(tDrive drive);

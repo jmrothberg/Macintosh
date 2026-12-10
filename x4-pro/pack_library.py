@@ -56,7 +56,7 @@ def generate(out):
         rows=[int(('0'*max(0,g['offset'])+bits).ljust(16,'0')[:16],2) for bits in g['rows']]
         font.append('{%d,{%s}}'%(g['advance'],','.join(map(str,rows))))
     header = ('static const Disk disks[]={'+',\n'.join(records)+'};\n'
-        +'static constexpr int homeDisk=%d, totalSectors=%d;\n'%(home,len(mapping))
+        +'static constexpr int homeDisk=%d, saveDisk=%d, totalSectors=%d;\n'%(home,save,len(mapping))
         +'static const int menuOrder[]={'+','.join(map(str,order))+'};\n'
         +'static const unsigned offsets[]={'+','.join(map(str,offsets))+'};\n'
         +'static const Glyph font[]={'+',\n'.join(font)+'};\n')

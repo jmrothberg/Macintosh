@@ -362,8 +362,22 @@ void board_tick() {
             if (pairing_view().visible) bluetooth_next(); else menu_page(1);
         }
     }
-    if (input.wasPressed(InputManager::BTN_LEFT)) {
-        if (pairing_view().visible) bluetooth_select(); else menu_page(-1);
+    static uint32_t leftSince;
+    static bool heldLeft, handledLeft;
+    if (input.isPressed(InputManager::BTN_LEFT)) {
+        if (!heldLeft) {
+            heldLeft=true;
+            leftSince=millis();
+            handledLeft=pairing_view().visible;
+            if (handledLeft) bluetooth_select();
+        }
+        if (!handledLeft && millis()-leftSince>=1500) {
+            handledLeft=true;
+            menu_return_to_finder();
+        }
+    } else if (heldLeft) {
+        heldLeft=false;
+        if (!handledLeft) menu_page(-1);
     }
     float nx, ny;
     if (input.isTouchHeldAt(nx, ny)) {

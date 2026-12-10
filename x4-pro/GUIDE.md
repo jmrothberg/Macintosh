@@ -19,6 +19,10 @@ Tap **Disks** at the top right. The two page buttons also open and page through 
 
 A name ending in **- Boot** restarts the Mac from that disk. Its partner disk or Save Games is mounted when the catalog calls for one. **Finder** in the picker returns to Write & Paint. To start from an ordinary disk instead, tap **Boot: Off** to turn the override on and then tap the disk.
 
+Hold **Previous Page** for 1½ seconds to leave a stuck game or disk prompt and restart the emulated Mac in Write & Paint Finder. This discards unsaved progress. In the Bluetooth pairing panel, Previous Page selects a device. Close that panel with a long press on **Next Page** first.
+
+For a paired game, select its **- Boot** entry. The reader keeps both volumes available throughout the game and restores ejected disks to their own drives. If a prompt persists, tap a page button, leave **Boot: Off**, and select the requested disk. Either member of the active pair can be reinserted this way, including its **- Boot** entry. To deliberately restart the same game, switch **Boot: On** first.
+
 ## Copy disks over USB-C
 
 Save and close your current Mac document before connecting. Opening the USB serial port can restart the reader. Leave the microSD inserted, wake the reader, and connect a USB-C data cable. From the repository root, run the following command to choose one or more disk images in a file picker.

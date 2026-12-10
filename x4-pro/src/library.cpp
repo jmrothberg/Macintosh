@@ -401,10 +401,37 @@ void menu_page(int delta) {
     notice=nullptr;
     refresh_overlay();
 }
+void disk_mount_failed(int slot) {
+    screenMenu=false;
+    opened=true;
+    notice=slot==0 ? "Cannot open startup disk. Check card." : "Cannot open disk 2. Check card.";
+    refresh_overlay();
+}
+void menu_return_to_finder() {
+    opened=screenMenu=captured=guestPress=forceBoot=false;
+    notice=nullptr;
+    mac_boot(homeDisk,-1,0);
+    refresh_overlay();
+}
 static void choose(int disk) {
+    if (disk==homeDisk) {
+        menu_return_to_finder();
+        return;
+    }
+    // Either member of the current pair can be requested during gameplay,
+    // including the disk whose catalog entry is marked "- Boot".
+    int pairSlot=mac_pair_slot(disk);
+    if (pairSlot>=0 && !forceBoot) {
+        if (!mac_offer_disk(pairSlot,disk)) {
+            disk_mount_failed(pairSlot);
+            return;
+        }
+        menu_toggle();
+        return;
+    }
     bool importedBoot=disk>=count && imported[disk-count].path.startsWith("/Z");
-    if(disk==homeDisk || (disk<count && disks[disk].boot) || importedBoot || forceBoot) {
-        int partner=(disk==homeDisk || disk>=count)?-1:disks[disk].companion;
+    if((disk<count && disks[disk].boot) || importedBoot || forceBoot) {
+        int partner=disk<count ? disks[disk].companion : -1;
         if (importedBoot) {
             String path=imported[disk-count].path;
             path.setCharAt(1,'Y');
@@ -413,10 +440,11 @@ static void choose(int disk) {
                 if(imported[i].path.equalsIgnoreCase(path)) {partner=count+i;break;}
             }
         }
-        mac_boot(disk,partner);
-    } else if(mac_drive(0)!=disk && mac_drive(1)!=disk) {
-        int slot=mac_drive(1)<0?1:0;
-        if(!mac_insert(slot,disk)) {
+        mac_boot(disk,partner,partner>=0 && partner!=saveDisk);
+    } else {
+        int slot=1;
+        if (mac_drive(0)==disk || (mac_drive(1)>=0 && mac_drive(1)!=disk)) slot=0;
+        if(!mac_offer_disk(slot,disk)) {
             notice="Eject a disk in Finder first.";
             refresh_overlay();
             return;

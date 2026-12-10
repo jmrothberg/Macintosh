@@ -5,9 +5,12 @@ extern "C" {
 #endif
 void mac_run(const uint8_t *rom);
 int mac_insert(int slot, int disk);
-void mac_boot(int disk, int second);
+void mac_boot(int disk, int second, int paired);
+int mac_pair_slot(int disk);
+int mac_offer_disk(int slot, int disk);
 int mac_drive(int slot);
 int disk_mount(int disk);
+void disk_mount_failed(int slot);
 int disk_writable(void);
 int disk_close(int disk);
 unsigned disk_size(int disk);

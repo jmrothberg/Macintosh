@@ -6,6 +6,9 @@
 #include "ENDIANAC.h"
 #include "MYOSGLUE.h"
 #include "PROGMAIN.h"
+#include "EMCONFIG.h"
+#include "GLOBGLUE.h"
+#include "SONYEMDV.h"
 
 #define WantInitSpeedValue 0
 #define WantInitNotAutoSlow 0
@@ -22,7 +25,45 @@ int mac_insert(int slot, int disk) {
     DiskInsertNotify(slot, !disk_writable());
     return 1;
 }
-void mac_boot(int disk, int second) {
+// Only a matched game pair participates in automatic disk swaps.
+static int gamePair[2] = {-1, -1};
+static int offerSlot = -1;
+// Some applications request an offline volume without ejecting the other drive.
+enum { pairRetryTicks = 120 }; // two seconds of guest time
+static unsigned ticksSinceOffer;
+static int mountFailed[2];
+
+int mac_pair_slot(int disk) {
+    if (disk >= 0) {
+        for (int slot = 0; slot < 2; ++slot)
+            if (gamePair[slot] == disk) return slot;
+    }
+    return -1;
+}
+int mac_offer_disk(int slot, int disk) {
+    if (disk < 0) return 0;
+    if (drives[slot] == disk) {
+        Sony_ReofferUnreadDisk(slot);
+    } else if (!mac_insert(slot, disk)) {
+        return 0;
+    }
+    mountFailed[slot] = 0;
+    return 1;
+}
+static void offer_pair_member(int slot) {
+    if (mountFailed[slot]) return;
+    if (drives[slot] >= 0 && drives[slot] != gamePair[slot]) return;
+    if (!mac_offer_disk(slot, gamePair[slot])) {
+        mountFailed[slot] = 1;
+        disk_mount_failed(slot);
+    }
+}
+void mac_boot(int disk, int second, int paired) {
+    mountFailed[0] = mountFailed[1] = 0;
+    gamePair[0] = paired ? disk : -1;
+    gamePair[1] = paired ? second : -1;
+    offerSlot = -1;
+    ticksSinceOffer = 0;
     restart[0] = disk;
     restart[1] = second;
     WantMacReset = trueblnr;
@@ -54,6 +95,12 @@ tMacErr vSonyGetSize(tDrive drive, ui5r *size) {
 tMacErr vSonyEject(tDrive drive) {
     if (drive >= 2 || drives[drive] < 0) return mnvm_offLinErr;
     if (!disk_close(drives[drive])) return mnvm_miscErr;
+    // A guest disk-change dialog ejects the old volume before it waits
+    // for a new insertion event. Finish that trap before offering its mate.
+    if (restart[0] < 0 && drives[drive] == gamePair[drive]) {
+        offerSlot = 1 - drive;
+        ticksSinceOffer = 0;
+    }
     drives[drive] = -1;
     DiskEjectedNotify(drive);
     return mnvm_noErr;
@@ -65,9 +112,22 @@ void mac_mouse(unsigned x, unsigned y, int pressed) {
 void mac_key(unsigned key, int pressed) { Keyboard_UpdateKeyMap(key, pressed != 0); }
 void WaitForNextTick(void) {
     if (restart[0] >= 0 && !WantMacReset) {
-        mac_insert(0, restart[0]);
-        mac_insert(1, restart[1]);
+        if (!mac_insert(0, restart[0])) {
+            gamePair[0] = gamePair[1] = -1;
+            disk_mount_failed(0);
+        } else if (restart[1] >= 0 && !mac_insert(1, restart[1])) {
+            mountFailed[1] = 1;
+            disk_mount_failed(1);
+        }
         restart[0] = -1;
+    } else if (offerSlot >= 0) {
+        int slot = offerSlot;
+        offerSlot = -1;
+        offer_pair_member(slot);
+    } else if (gamePair[0] >= 0 && ++ticksSinceOffer >= pairRetryTicks) {
+        ticksSinceOffer = 0;
+        offer_pair_member(0);
+        offer_pair_member(1);
     }
     board_tick();
     ++OnTrueTime;

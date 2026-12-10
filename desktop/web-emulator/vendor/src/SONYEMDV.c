@@ -436,6 +436,12 @@ LOCALVAR ui4r DelayUntilNextInsert;
 
 LOCALVAR CPTR MountCallBack = 0;
 
+/* Host requests to repeat an insertion event that the guest has not used. */
+LOCALVAR ui5b UnreadEventMask;
+LOCALVAR tDrive RepeatedDrive = NumDrives;
+LOCALFUNC blnr TakeUnreadEvent(tDrive *drive);
+
+
 /* This checks to see if a disk (image) has been inserted */
 GLOBALPROC Sony_Update (void)
 {
@@ -445,8 +451,11 @@ GLOBALPROC Sony_Update (void)
 		if (MountCallBack != 0) {
 			tDrive i;
 
-			if (mnvm_noErr == vSonyNextPendingInsert(&i)) {
+			blnr pending = (mnvm_noErr == vSonyNextPendingInsert(&i));
+			if (pending || TakeUnreadEvent(&i)) {
 				ui5b data = i;
+				RepeatedDrive = pending ? NumDrives : i;
+				UnreadEventMask &= ~((ui5b)1 << i);
 
 				if (vSonyIsLocked(i)) {
 					data |= ((ui5b)0x00FF) << 16;
@@ -574,6 +583,8 @@ GLOBALPROC Sony_EjectAllDisks(void)
 
 GLOBALPROC Sony_Reset(void)
 {
+	UnreadEventMask = 0;
+	RepeatedDrive = NumDrives;
 	DelayUntilNextInsert = 0;
 	QuitOnEject = falseblnr;
 	MountCallBack = 0;
@@ -944,6 +955,39 @@ LOCALFUNC ui5b DriveVarsLocation(tDrive Drive_No)
 	}
 }
 
+/* A game may discard diskEvt before its File Manager opens the drive.
+   Repeat the event through the usual callback; keep the disk readable even
+   if the guest handles the original event between the request and callback. */
+LOCALFUNC blnr Sony_IsUnread(tDrive drive)
+{
+	return drive < NumDrives && MountCallBack != 0 && vSonyIsInserted(drive)
+		&& vSonyIsMounted(drive)
+		&& get_vm_byte(DriveVarsLocation(drive) + kDiskInPlace) == 0x01;
+}
+
+GLOBALPROC Sony_ReofferUnreadDisk(tDrive drive)
+{
+	if (Sony_IsUnread(drive)) UnreadEventMask |= (ui5b)1 << drive;
+}
+
+LOCALFUNC blnr TakeUnreadEvent(tDrive *drive)
+{
+	if (UnreadEventMask != 0) {
+		tDrive i;
+		for (i = 0; i < NumDrives; ++i) {
+			ui5b bit = (ui5b)1 << i;
+			if (UnreadEventMask & bit) {
+				UnreadEventMask &= ~bit;
+				if (Sony_IsUnread(i)) {
+					*drive = i;
+					return trueblnr;
+				}
+			}
+		}
+	}
+	return falseblnr;
+}
+
 LOCALFUNC tMacErr Sony_Mount(CPTR p)
 {
 	ui5b data = get_vm_long(p + ExtnDat_params + 0);
@@ -1023,6 +1067,10 @@ LOCALFUNC tMacErr Sony_Mount(CPTR p)
 
 		put_vm_long(p + ExtnDat_params + 4, i + 1);
 			/* PostEvent Disk Inserted eventMsg */
+		result = mnvm_noErr;
+	} else if (RepeatedDrive == i && Sony_IsUnread(i)) {
+		RepeatedDrive = NumDrives;
+		put_vm_long(p + ExtnDat_params + 4, i + 1);
 		result = mnvm_noErr;
 	} else {
 		/* disk already in place, a mistake has been made */
