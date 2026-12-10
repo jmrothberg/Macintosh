@@ -4,6 +4,7 @@ bool library_begin();
 void menu_draw(uint8_t *frame);
 bool menu_pointer(int x, int y, bool pressed);
 void menu_toggle();
+void menu_close_keyboard();
 void menu_page(int delta);
 void menu_return_to_finder();
 void refresh_overlay();

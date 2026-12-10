@@ -6,6 +6,7 @@
 #include "mac.h"
 #include "bluetooth.h"
 #include "library.h"
+#include "touch_keyboard.h"
 
 struct Disk { const char *name; unsigned start, size; bool boot; int companion; const char *filename; const char *source; };
 struct Glyph { uint8_t advance; uint16_t rows[16]; };
@@ -251,10 +252,10 @@ static void rect(uint8_t *frame,int x,int y,int w,int h,bool ink) {
 static void text(uint8_t *frame,int x,int y,const char *s,bool ink=true) {
     for (;*s;++s) {
         const Glyph &g=font[(uint8_t)*s];
-        if (x+16>512) break;
+        if (x+g.advance>512) break;
         for(int row=0;row<16;++row)
             for(int col=0;col<16;++col)
-                if(g.rows[row] & (0x8000>>col)) pixel(frame,x+col,y+row,ink);
+                if((g.rows[row] & (0x8000>>col)) && x+col<512) pixel(frame,x+col,y+row,ink);
         x+=g.advance;
     }
 }
@@ -263,7 +264,66 @@ void power_screen(uint8_t *frame,bool ready) {
     text(frame,175,149,ready?"Macintosh is asleep":"microSD flush failed");
     text(frame,124,178,ready?"Press Power to return to Finder":"Keep the card inserted. Retrying...");
 }
-static constexpr int pageSize=10;
+static void button(uint8_t *frame,int x,int y,int w,int h,const char *label,bool selected=false) {
+    rect(frame,x,y,w,h,true);
+    if (!selected) rect(frame,x+1,y+1,w-2,h-2,false);
+    int width=0;
+    for (const char *p=label;*p;++p) width+=font[(uint8_t)*p].advance;
+    text(frame,x+(w-width)/2,y+(h-16)/2,label,!selected);
+}
+
+static bool keyboardOpen, numbers, shiftKey, cmdKey, optKey;
+static int heldKey=-1;
+static void releaseTypingKey() {
+    if (heldKey<0) return;
+    mac_touch_key(heldKey,false);
+    if (shiftKey) mac_touch_key(touch_keyboard::shift,false);
+    if (cmdKey) mac_touch_key(touch_keyboard::command,false);
+    if (optKey) mac_touch_key(touch_keyboard::option,false);
+    heldKey=-1;
+    shiftKey=cmdKey=optKey=false;
+}
+void menu_close_keyboard() {
+    releaseTypingKey();
+    keyboardOpen=numbers=shiftKey=cmdKey=optKey=false;
+}
+static void drawKeyboard(uint8_t *frame) {
+    using namespace touch_keyboard;
+    for (int r=0;r<rows;++r) {
+        auto line=row(r,numbers);
+        for (int i=0;i<line.count;++i) {
+            const auto &key=line.keys[i];
+            int left=i*512/line.count, right=(i+1)*512/line.count;
+            const char *label=key.code==modeKey && numbers ? "ABC" :
+                              shiftKey && key.shifted ? key.shifted : key.normal;
+            bool selected=(key.code==shift && shiftKey) || (key.code==command && cmdKey) ||
+                          (key.code==option && optKey);
+            button(frame,left,top+r*rowHeight,right-left,rowHeight,label,selected);
+        }
+    }
+}
+static void pressTypingKey(int x,int y) {
+    using namespace touch_keyboard;
+    auto line=row((y-top)/rowHeight,numbers);
+    // Match the integer-rounded rectangle boundaries used for drawing.
+    const auto code=line.keys[((x+1)*line.count-1)/512].code;
+    switch(code) {
+        case doneKey: menu_close_keyboard(); break;
+        case modeKey: numbers=!numbers; break;
+        case shift: shiftKey=!shiftKey; break;
+        case command: cmdKey=!cmdKey; break;
+        case option: optKey=!optKey; break;
+        default:
+            if (shiftKey) mac_touch_key(shift,true);
+            if (cmdKey) mac_touch_key(command,true);
+            if (optKey) mac_touch_key(option,true);
+            mac_touch_key(code,true);
+            heldKey=code;
+            return;
+    }
+    refresh_overlay();
+}
+static constexpr int pageSize=9;
 static int pages() { return (count+importCount+pageSize-1)/pageSize; }
 static int menuDisk(int i) { return i<importCount?count+i:menuOrder[i-importCount]; }
 static bool inkAt(const uint8_t *frame,int x,int y) {
@@ -299,8 +359,10 @@ static void drawContents(uint8_t *frame) {
         text(frame,32,97,"Bluetooth keyboard and mouse");
         text(frame,32,123,pairing.status);
         text(frame,32,148,pairing.selected);
-        text(frame,32,185,"Next Page: choose       Previous Page: select");
-        text(frame,32,208,"Hold Next Page: close");
+        button(frame,32,186,108,39,"Next device");
+        button(frame,142,186,108,39,"Pair");
+        button(frame,252,186,108,39,"Scan again");
+        button(frame,362,186,118,39,"Close");
         return;
     }
     finderBar=hasFinderBar(frame);
@@ -325,6 +387,7 @@ static void drawContents(uint8_t *frame) {
     }
     rect(frame,448,0,64,18,opened);
     text(frame,456,1,"Disks",!opened);
+    if(keyboardOpen) drawKeyboard(frame);
     if(!opened) return;
     rect(frame,182,18,330,300,true);
     rect(frame,184,20,326,296,false);
@@ -333,13 +396,15 @@ static void drawContents(uint8_t *frame) {
         if(mac_drive(0)==disk || mac_drive(1)==disk) text(frame,190,y,"*");
         text(frame,210,y,disk<count?disks[disk].name:imported[disk-count].name.c_str());
     }
-    rect(frame,184,253,326,1,true);
+    button(frame,186,231,157,23,"Keyboard");
+    button(frame,346,231,162,23,"Bluetooth");
     char position[24];
     snprintf(position,sizeof(position),"%d / %d",page+1,pages());
     text(frame,191,258,"< Prev"); text(frame,320,258,position); text(frame,446,258,"Next >");
-    text(frame,191,281,"Finder"); text(frame,305,281,forceBoot?"Boot: On":"Boot: Off"); text(frame,454,281,"Close");
+    text(frame,191,281,"Finder"); text(frame,305,281,forceBoot?"Boot: Force":"Boot: Auto"); text(frame,454,281,"Close");
     if(notice) text(frame,190,300,notice);
     else if(!sdReady) text(frame,190,300,"MicroSD unavailable - read only");
+    else text(frame,190,300,forceBoot?"Restart from the next disk you tap.":"Insert a disk, or start a - Boot game.");
 }
 static int pointerX=256, pointerY=171;
 // Query either a single pixel or the complete arrow footprint against the
@@ -357,8 +422,8 @@ static bool arrowTouchesDecoration(int x,int y) {
 static uint8_t underArrow[16][3];
 static int savedX,savedY,savedBytes,savedRows;
 static void drawPointer(uint8_t *frame) {
-    if(pairing_view().visible) return;
-    const bool menuActive=opened || screenMenu;
+    const bool menuActive=opened || screenMenu || pairing_view().visible ||
+                          (keyboardOpen && pointerY+16>=touch_keyboard::top);
     if(!menuActive && !arrowTouchesDecoration(pointerX,pointerY)) return;
     savedX=std::max(0,pointerX-arrowHotX)/8;
     savedY=std::max(0,pointerY-arrowHotY);
@@ -389,6 +454,7 @@ void menu_move_arrow(uint8_t *frame) {
     drawPointer(frame);
 }
 void menu_toggle() {
+    menu_close_keyboard();
     screenMenu=false;
     opened=!opened;
     notice=nullptr;
@@ -402,12 +468,14 @@ void menu_page(int delta) {
     refresh_overlay();
 }
 void disk_mount_failed(int slot) {
+    menu_close_keyboard();
     screenMenu=false;
     opened=true;
     notice=slot==0 ? "Cannot open startup disk. Check card." : "Cannot open disk 2. Check card.";
     refresh_overlay();
 }
 void menu_return_to_finder() {
+    menu_close_keyboard();
     opened=screenMenu=captured=guestPress=forceBoot=false;
     notice=nullptr;
     mac_boot(homeDisk,-1,0);
@@ -453,20 +521,40 @@ static void choose(int disk) {
     menu_toggle();
 }
 bool menu_pointer(int x,int y,bool pressed) {
-    if(pairing_view().visible) return true;
+    const bool pairing=pairing_view().visible;
     const bool moved=x!=pointerX || y!=pointerY;
-    const bool redraw=opened || screenMenu || arrowTouchesDecoration(pointerX,pointerY) || arrowTouchesDecoration(x,y);
+    const bool redraw=opened || screenMenu || pairing || keyboardOpen || arrowTouchesDecoration(pointerX,pointerY) || arrowTouchesDecoration(x,y);
     pointerX=x;
     pointerY=y;
     if(moved && redraw) refresh_arrow();
     if(!pressed) {
-        bool consumed=captured || ((opened || screenMenu) && !guestPress);
+        bool consumed=captured || ((opened || screenMenu || pairing) && !guestPress);
+        if (heldKey>=0) {
+            bool relabel=shiftKey || cmdKey || optKey;
+            releaseTypingKey();
+            if (relabel) refresh_overlay();
+        }
         captured=false;
         guestPress=false;
         return consumed;
     }
     if(captured) return true;
     if(guestPress) return false;
+    if(pairing) {
+        captured=true;
+        if(y>=186 && y<225) {
+            if(x>=32 && x<140) bluetooth_next();
+            else if(x>=142 && x<250) bluetooth_select();
+            else if(x>=252 && x<360) bluetooth_scan();
+            else if(x>=362 && x<480) bluetooth_toggle();
+        }
+        return true;
+    }
+    if(keyboardOpen && y>=touch_keyboard::top) {
+        captured=true;
+        pressTypingKey(x,y);
+        return true;
+    }
     if(!opened && finderBar && x>=388 && x<448 && y<18) {
         captured=true; screenMenu=!screenMenu; refresh_overlay(); return true;
     }
@@ -478,9 +566,18 @@ bool menu_pointer(int x,int y,bool pressed) {
     if(!opened && !(x>=448 && y<18)) { guestPress=true; return false; }
     captured=true;
     if(y<18 || x<182 || y>=318) menu_toggle();
-    else if(y>=23 && y<253) {
+    else if(y>=23 && y<23+pageSize*23) {
         int i=page*pageSize+(y-23)/23;
         if(i<count+importCount) choose(menuDisk(i));
+    } else if(y>=231 && y<254 && x>=186 && x<508) {
+        if (x<343) {
+            opened=forceBoot=false;
+            keyboardOpen=true;
+            refresh_overlay();
+        } else if (x>=346) {
+            opened=forceBoot=false;
+            bluetooth_toggle();
+        }
     } else if(y>=254 && y<280) menu_page(x<300?-1:1);
     else if(y>=280 && y<299) {
         if(x<280) choose(homeDisk);

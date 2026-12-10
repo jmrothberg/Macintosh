@@ -17,11 +17,15 @@ The application image is `.pio/build/x4-pro/firmware.bin`. It includes the user'
 
 Tap **Disks** at the top right. The two page buttons also open and page through the picker. Tap a disk name to use it. Ordinary disks appear in the second drive in Finder. Double-tap the disk icon and then the application. Eject a mounted floppy in Finder before replacing it.
 
-A name ending in **- Boot** restarts the Mac from that disk. Its partner disk or Save Games is mounted when the catalog calls for one. **Finder** in the picker returns to Write & Paint. To start from an ordinary disk instead, tap **Boot: Off** to turn the override on and then tap the disk.
+A name ending in **- Boot** restarts the Mac from that disk. Its partner disk or Save Games is mounted when the catalog calls for one. **Finder** in the picker returns to Write & Paint. **Boot: Auto** is the default each time you open Disks. Leave it there to insert an ordinary disk or launch a new **- Boot** game. Tap it to switch to **Boot: Force** only when you want to restart from the next disk you choose. The disk needs a bootable System, and restarting discards unsaved work.
 
 Hold **Previous Page** for 1½ seconds to leave a stuck game or disk prompt and restart the emulated Mac in Write & Paint Finder. This discards unsaved progress. In the Bluetooth pairing panel, Previous Page selects a device. Close that panel with a long press on **Next Page** first.
 
-For a paired game, select its **- Boot** entry. The reader keeps both volumes available throughout the game and restores ejected disks to their own drives. If a prompt persists, tap a page button, leave **Boot: Off**, and select the requested disk. Either member of the active pair can be reinserted this way, including its **- Boot** entry. To deliberately restart the same game, switch **Boot: On** first.
+For a paired game, select its **- Boot** entry. The reader keeps both volumes available throughout the game and restores ejected disks to their own drives. If a prompt persists, tap a page button, leave **Boot: Auto**, and select the requested disk. Either member of the active pair can be reinserted this way, including its **- Boot** entry. To deliberately restart the same game, switch **Boot: Force** first.
+
+## Type on the screen
+
+Place the insertion point in your Mac app, then tap **Disks → Keyboard**. The keys send keystrokes to the active app. Tap **Shift** before a capital or a shifted symbol, or **Cmd** before a shortcut shown in the app’s menus. Modifiers apply to the next key. **123** opens numbers, punctuation and arrows, **ABC** returns to letters, and **Done** closes the keyboard.
 
 ## Copy disks over USB-C
 
@@ -63,7 +67,7 @@ The display runs on its own task. Changed guest frames coalesce while the panel 
 
 ## Pair a Bluetooth LE keyboard and mouse
 
-Put one peripheral into Bluetooth pairing mode. Hold the reader’s **Next Page** button for about 1.2 seconds to open Bluetooth and scan. Tap **Next Page** to highlight the device by name. Tap **Previous Page** to pair. If a six-digit code appears, type it on the keyboard and press Return. Hold **Next Page** to close. Open the panel again to scan for the second device. Previously bonded peripherals reconnect while the panel is closed.
+Put one peripheral into Bluetooth pairing mode. Tap **Disks → Bluetooth** to search, **Next device** to highlight its name, then **Pair**. **Scan again** starts another search and **Close** returns to the Mac. You can also use the physical buttons. Hold the reader’s **Next Page** button for about 1.2 seconds to open Bluetooth and scan. Tap **Next Page** to highlight the device by name. Tap **Previous Page** to pair. If a six-digit code appears, type it on the keyboard and press Return. Hold **Next Page** to close. Open the panel again to scan for the second device. Previously bonded peripherals reconnect while the panel is closed.
 
 This build supports BLE HID boot keyboards and mice, and HID report-mode keyboards and relative pointers. A keyboard with an integrated trackpad can expose both inputs through a single Bluetooth connection. One keyboard and one mouse can connect simultaneously. The Mac Command key maps to the keyboard’s Windows/Command key. A dongle-only or Bluetooth Classic accessory cannot pair directly to the ESP32-S3. USB diagnostics accept `bt`, `bt-next`, `bt-select` and `bt-status`. The latter reports movement and primary-button press counts.
 

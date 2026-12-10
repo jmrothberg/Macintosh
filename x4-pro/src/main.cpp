@@ -113,7 +113,7 @@ static void pointer(int x,int y,bool down) {
 void bluetooth_pointer(int dx,int dy,bool down) {
     mouseX=constrain(mouseX+dx,0,width-1);
     mouseY=constrain(mouseY+dy,0,height-1);
-    if (!pairing_view().visible) pointer(mouseX,mouseY,down);
+    pointer(mouseX,mouseY,down);
 }
 
 static void recordCompletion() {

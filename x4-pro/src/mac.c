@@ -109,7 +109,16 @@ void mac_mouse(unsigned x, unsigned y, int pressed) {
     MyMousePositionSet(x, y);
     MyMouseButtonSet(pressed != 0);
 }
-void mac_key(unsigned key, int pressed) { Keyboard_UpdateKeyMap(key, pressed != 0); }
+// A touch key and an attached keyboard can hold the same modifier.
+static uint8_t keySources[128];
+static void update_key(unsigned key, int pressed, uint8_t source) {
+    if (key >= 128) return;
+    if (pressed) keySources[key] |= source;
+    else keySources[key] &= ~source;
+    Keyboard_UpdateKeyMap(key, keySources[key] != 0);
+}
+void mac_key(unsigned key, int pressed) { update_key(key, pressed, 1); }
+void mac_touch_key(unsigned key, int pressed) { update_key(key, pressed, 2); }
 void WaitForNextTick(void) {
     if (restart[0] >= 0 && !WantMacReset) {
         if (!mac_insert(0, restart[0])) {

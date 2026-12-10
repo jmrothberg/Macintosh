@@ -255,8 +255,15 @@ void bluetooth_toggle() {
     xSemaphoreTake(mutex,portMAX_DELAY);
     bool opening=view.visible=!view.visible;
     xSemaphoreGive(mutex);
-    if (opening) request(Scan);
+    if (opening) { menu_close_keyboard(); bluetooth_scan(); }
     refresh_overlay();
+}
+void bluetooth_scan() {
+    xSemaphoreTake(mutex,portMAX_DELAY);
+    count=selected=0;
+    xSemaphoreGive(mutex);
+    message("Searching for keyboards and mice...");
+    request(Scan);
 }
 void bluetooth_next() {
     xSemaphoreTake(mutex,portMAX_DELAY);

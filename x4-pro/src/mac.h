@@ -16,6 +16,7 @@ int disk_close(int disk);
 unsigned disk_size(int disk);
 int disk_transfer(int disk, int write, uint8_t *buf, unsigned start, unsigned count);
 void mac_mouse(unsigned x, unsigned y, int pressed);
+void mac_touch_key(unsigned key, int pressed);
 void mac_key(unsigned key, int pressed);
 void *board_alloc(unsigned bytes);
 uint32_t board_mac_time(void);
