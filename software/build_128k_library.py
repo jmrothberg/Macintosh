@@ -42,7 +42,7 @@ def build(output):
         if hashlib.sha256((ROOT/name).read_bytes()).hexdigest()!=expected:
             raise ValueError('Source hash mismatch: '+name)
     output=Path(output);output.mkdir(parents=True,exist_ok=True)
-    candidates=ROOT/'downloads/games/candidates'
+    candidates=ROOT/'disks/downloads/games/candidates'
     dc42=(candidates/'MouseStampede4amMacCrack.dc42').read_bytes()
     if u32(dc42,64)!=409600 or len(dc42)!=84+u32(dc42,64)+u32(dc42,68):
         raise ValueError('Unexpected DC42 geometry')

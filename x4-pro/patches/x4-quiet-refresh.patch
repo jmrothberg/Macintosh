@@ -1,0 +1,22 @@
+diff --git a/freeink-sdk/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp b/freeink-sdk/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp
+index 3e28dc4..caa0bd8 100644
+--- a/freeink-sdk/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp
++++ b/freeink-sdk/libs/display/FreeInkDisplay/src/bus/EpdBus.cpp
+@@ -384,7 +384,7 @@ void EpdBus::waitBusy(BusyPolarity p, const char* tag) {
+   if (hookFired && _busyWaitEndHook != nullptr) _busyWaitEndHook();
+   if (p == BusyPolarity::X3TwoPhase && !x3SawLow) return;
+ 
+-  if (tag && Serial) {
++  if (!FREEINK_DEVICE_X4PRO && tag && Serial) {
+     Serial.printf("[%lu]   Wait complete: %s (%lu ms)\n", millis(), tag, millis() - start);
+   }
+ }
+@@ -469,7 +469,7 @@ void EpdBus::waitRefreshComplete(const char* tag) {
+   if (hook && _busyWaitEndHook != nullptr) _busyWaitEndHook();
+ 
+   detachInterrupt(digitalPinToInterrupt(_pins.busy));
+-  if (tag && Serial) {
++  if (!FREEINK_DEVICE_X4PRO && tag && Serial) {
+     Serial.printf("[%lu]   Wait complete: %s (%lu ms)\n", millis(), tag, millis() - start);
+   }
+ }

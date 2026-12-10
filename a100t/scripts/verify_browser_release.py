@@ -1,0 +1,1 @@
+../../desktop/verify_browser_release.py

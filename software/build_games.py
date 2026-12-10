@@ -89,7 +89,7 @@ def main():
  (ROOT/'disks').mkdir(parents=True,exist_ok=True)
  for label,remove,bins,out in [('Write & Paint',['DeskTop'],['missile-23.bin'],'Write & Paint.dsk'),('Missile & Orion',['DeskTop','MacPaint','MacWrite','Font Mover','Sample Memo'],['missile-23.bin','orion-1.82.bin'],'games-128k.dsk')]:
   v=MFS(original);v.remove(remove)
-  for f in bins:v.addbin(ROOT/'downloads/games'/f)
+  for f in bins:v.addbin(ROOT/'disks/downloads/games'/f)
   result=v.finish(label);check=MFS(result);orig=MFS(original)
   for e in orig.entries:
    n=orig.name(e)

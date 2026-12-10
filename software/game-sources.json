@@ -3,14 +3,14 @@
   "original_disk_sha256": "3e84410645da6251d2a96f1f76bc170b40015a95cbd277f84b5f62393ad400c0",
   "downloads": [
     {
-      "path": "downloads/games/missile-23.bin",
+      "path": "disks/downloads/games/missile-23.bin",
       "url": "https://www.mrob.com/pub/binary/missile-23.bin",
       "sha256": "2d62c8241d7359c8082f280637d8b3b210baa0e04cebc7c09e04b8ec8ff0d68a",
       "author_page": "https://www.mrob.com/pub/comp/missile20.html",
       "license": "GPLv2; author source page https://www.mrob.com/pub/source/missile.html"
     },
     {
-      "path": "downloads/games/orion-1.82.bin",
+      "path": "disks/downloads/games/orion-1.82.bin",
       "url": "https://www.mrob.com/pub/binary/orion-1.82.bin",
       "sha256": "07557bbc3cd798b4ccf5bd85eac67ef99563fcfcfc8d9f257c00d840694ab2a5",
       "author_page": "https://www.mrob.com/pub/comp/orion.html",

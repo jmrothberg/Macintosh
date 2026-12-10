@@ -22,6 +22,11 @@ def _allowed(path):
     return (path.suffix.lower() == '.dsk' and path.parent == _library_dir().resolve()
             and name not in _SKIP and not name.endswith('-macpaint.dsk'))
 
+def discovered_disk_id(path):
+    """Stable catalog ID shared by card preparation and USB transfer."""
+    slug = re.sub('[^a-z0-9]+', '-', path.stem.lower()).strip('-') or 'disk'
+    return 'game-' + slug + '-' + hashlib.sha256(path.name.encode()).hexdigest()[:6]
+
 def library():
     config = json.loads((ROOT / 'software/library.json').read_text())
     entries = list(config['disks'])
@@ -36,8 +41,7 @@ def library():
         data = path.read_bytes()
         if len(data) != 409600 or data[1024:1026] != bytes.fromhex('d2d7'):
             continue
-        slug = re.sub('[^a-z0-9]+', '-', path.stem.lower()).strip('-') or 'disk'
-        key = 'game-' + slug + '-' + hashlib.sha256(path.name.encode()).hexdigest()[:6]
+        key = discovered_disk_id(path)
         length = data[1060]
         label = data[1061:1061+length].decode('mac_roman') if 0 < length <= 27 else path.stem
         entries.append({'id': key, 'label': label, 'image': str(path.relative_to(ROOT)),
@@ -65,6 +69,9 @@ def installed_disks():
 
 def _disk_512k_dir():
     # Shared with disks/. copy_disks.py puts both folders on the FPGA card.
+    current = ROOT / "disks/512K"
+    if current.is_dir():
+        return current
     for path in ROOT.iterdir():
         if path.is_dir() and path.name.lower() == 'disk_512k':
             return path
@@ -94,8 +101,7 @@ def browser_disks():
         # disk" (happened with Mac Tetris 1.2, 2026-10-24). Skip it here instead.
         if len(data) not in (409600, 819200) or data[1024:1026] != bytes.fromhex('d2d7'):
             continue
-        slug = re.sub('[^a-z0-9]+', '-', path.stem.lower()).strip('-') or 'disk'
-        key = 'game-' + slug + '-' + hashlib.sha256(path.name.encode()).hexdigest()[:6]
+        key = discovered_disk_id(path)
         if key in known:
             continue
         known.add(key)

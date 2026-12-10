@@ -1,0 +1,382 @@
+[
+  {
+    "mode": "stock",
+    "completed": 16,
+    "seconds": 10.134,
+    "samples": [
+      {
+        "requested_fast": 0,
+        "ms": 20448,
+        "completed": 21,
+        "bytes": 60000,
+        "wave_us": 1356290,
+        "transfer_us": 163858
+      },
+      {
+        "requested_fast": 0,
+        "ms": 21463,
+        "completed": 22,
+        "bytes": 60000,
+        "wave_us": 485977,
+        "transfer_us": 111920
+      },
+      {
+        "requested_fast": 0,
+        "ms": 22477,
+        "completed": 24,
+        "bytes": 60000,
+        "wave_us": 486610,
+        "transfer_us": 111852
+      },
+      {
+        "requested_fast": 0,
+        "ms": 23485,
+        "completed": 25,
+        "bytes": 60000,
+        "wave_us": 486092,
+        "transfer_us": 111864
+      },
+      {
+        "requested_fast": 0,
+        "ms": 24495,
+        "completed": 27,
+        "bytes": 60000,
+        "wave_us": 486596,
+        "transfer_us": 111836
+      },
+      {
+        "requested_fast": 0,
+        "ms": 25512,
+        "completed": 28,
+        "bytes": 60000,
+        "wave_us": 486634,
+        "transfer_us": 112051
+      },
+      {
+        "requested_fast": 0,
+        "ms": 26523,
+        "completed": 30,
+        "bytes": 60000,
+        "wave_us": 486083,
+        "transfer_us": 111870
+      },
+      {
+        "requested_fast": 0,
+        "ms": 27538,
+        "completed": 32,
+        "bytes": 60000,
+        "wave_us": 486660,
+        "transfer_us": 112069
+      },
+      {
+        "requested_fast": 0,
+        "ms": 28552,
+        "completed": 33,
+        "bytes": 60000,
+        "wave_us": 486807,
+        "transfer_us": 112115
+      },
+      {
+        "requested_fast": 0,
+        "ms": 29567,
+        "completed": 35,
+        "bytes": 60000,
+        "wave_us": 486037,
+        "transfer_us": 112034
+      },
+      {
+        "requested_fast": 0,
+        "ms": 30582,
+        "completed": 37,
+        "bytes": 60000,
+        "wave_us": 485999,
+        "transfer_us": 111981
+      }
+    ]
+  },
+  {
+    "mode": "fast",
+    "completed": 21,
+    "seconds": 10.159,
+    "samples": [
+      {
+        "requested_fast": 1,
+        "ms": 34090,
+        "completed": 39,
+        "bytes": 60000,
+        "wave_us": 1356237,
+        "transfer_us": 163377
+      },
+      {
+        "requested_fast": 1,
+        "ms": 35103,
+        "completed": 40,
+        "bytes": 12,
+        "wave_us": 441168,
+        "transfer_us": 605
+      },
+      {
+        "requested_fast": 1,
+        "ms": 36115,
+        "completed": 43,
+        "bytes": 44,
+        "wave_us": 440803,
+        "transfer_us": 610
+      },
+      {
+        "requested_fast": 1,
+        "ms": 37129,
+        "completed": 45,
+        "bytes": 30,
+        "wave_us": 441000,
+        "transfer_us": 602
+      },
+      {
+        "requested_fast": 1,
+        "ms": 38141,
+        "completed": 47,
+        "bytes": 40,
+        "wave_us": 440743,
+        "transfer_us": 604
+      },
+      {
+        "requested_fast": 1,
+        "ms": 39155,
+        "completed": 49,
+        "bytes": 52,
+        "wave_us": 440929,
+        "transfer_us": 643
+      },
+      {
+        "requested_fast": 1,
+        "ms": 40171,
+        "completed": 51,
+        "bytes": 33,
+        "wave_us": 441189,
+        "transfer_us": 673
+      },
+      {
+        "requested_fast": 1,
+        "ms": 41192,
+        "completed": 53,
+        "bytes": 40,
+        "wave_us": 440652,
+        "transfer_us": 612
+      },
+      {
+        "requested_fast": 1,
+        "ms": 42209,
+        "completed": 55,
+        "bytes": 36,
+        "wave_us": 441273,
+        "transfer_us": 608
+      },
+      {
+        "requested_fast": 1,
+        "ms": 43231,
+        "completed": 58,
+        "bytes": 40,
+        "wave_us": 440713,
+        "transfer_us": 639
+      },
+      {
+        "requested_fast": 1,
+        "ms": 44249,
+        "completed": 60,
+        "bytes": 40,
+        "wave_us": 440627,
+        "transfer_us": 607
+      }
+    ]
+  },
+  {
+    "mode": "fast",
+    "completed": 21,
+    "seconds": 10.164,
+    "samples": [
+      {
+        "requested_fast": 1,
+        "ms": 47758,
+        "completed": 62,
+        "bytes": 10,
+        "wave_us": 441182,
+        "transfer_us": 569
+      },
+      {
+        "requested_fast": 1,
+        "ms": 48778,
+        "completed": 63,
+        "bytes": 2808,
+        "wave_us": 480291,
+        "transfer_us": 5499
+      },
+      {
+        "requested_fast": 1,
+        "ms": 49789,
+        "completed": 66,
+        "bytes": 48,
+        "wave_us": 440611,
+        "transfer_us": 616
+      },
+      {
+        "requested_fast": 1,
+        "ms": 50803,
+        "completed": 68,
+        "bytes": 30,
+        "wave_us": 440955,
+        "transfer_us": 600
+      },
+      {
+        "requested_fast": 1,
+        "ms": 51815,
+        "completed": 70,
+        "bytes": 40,
+        "wave_us": 440687,
+        "transfer_us": 608
+      },
+      {
+        "requested_fast": 1,
+        "ms": 52829,
+        "completed": 72,
+        "bytes": 48,
+        "wave_us": 440902,
+        "transfer_us": 631
+      },
+      {
+        "requested_fast": 1,
+        "ms": 53845,
+        "completed": 74,
+        "bytes": 33,
+        "wave_us": 441182,
+        "transfer_us": 650
+      },
+      {
+        "requested_fast": 1,
+        "ms": 54866,
+        "completed": 76,
+        "bytes": 40,
+        "wave_us": 440591,
+        "transfer_us": 605
+      },
+      {
+        "requested_fast": 1,
+        "ms": 55883,
+        "completed": 78,
+        "bytes": 32,
+        "wave_us": 441285,
+        "transfer_us": 599
+      },
+      {
+        "requested_fast": 1,
+        "ms": 56904,
+        "completed": 81,
+        "bytes": 40,
+        "wave_us": 440721,
+        "transfer_us": 640
+      },
+      {
+        "requested_fast": 1,
+        "ms": 57922,
+        "completed": 83,
+        "bytes": 40,
+        "wave_us": 440581,
+        "transfer_us": 621
+      }
+    ]
+  },
+  {
+    "mode": "stock",
+    "completed": 16,
+    "seconds": 10.137,
+    "samples": [
+      {
+        "requested_fast": 0,
+        "ms": 61431,
+        "completed": 86,
+        "bytes": 60000,
+        "wave_us": 1392655,
+        "transfer_us": 163657
+      },
+      {
+        "requested_fast": 0,
+        "ms": 62448,
+        "completed": 87,
+        "bytes": 60000,
+        "wave_us": 486903,
+        "transfer_us": 112179
+      },
+      {
+        "requested_fast": 0,
+        "ms": 63460,
+        "completed": 89,
+        "bytes": 60000,
+        "wave_us": 486827,
+        "transfer_us": 111941
+      },
+      {
+        "requested_fast": 0,
+        "ms": 64472,
+        "completed": 90,
+        "bytes": 60000,
+        "wave_us": 486068,
+        "transfer_us": 111867
+      },
+      {
+        "requested_fast": 0,
+        "ms": 65481,
+        "completed": 92,
+        "bytes": 60000,
+        "wave_us": 486555,
+        "transfer_us": 111877
+      },
+      {
+        "requested_fast": 0,
+        "ms": 66497,
+        "completed": 93,
+        "bytes": 60000,
+        "wave_us": 486608,
+        "transfer_us": 112062
+      },
+      {
+        "requested_fast": 0,
+        "ms": 67509,
+        "completed": 95,
+        "bytes": 60000,
+        "wave_us": 486045,
+        "transfer_us": 111953
+      },
+      {
+        "requested_fast": 0,
+        "ms": 68524,
+        "completed": 97,
+        "bytes": 60000,
+        "wave_us": 486830,
+        "transfer_us": 112145
+      },
+      {
+        "requested_fast": 0,
+        "ms": 69538,
+        "completed": 98,
+        "bytes": 60000,
+        "wave_us": 486088,
+        "transfer_us": 112172
+      },
+      {
+        "requested_fast": 0,
+        "ms": 70553,
+        "completed": 100,
+        "bytes": 60000,
+        "wave_us": 485946,
+        "transfer_us": 111974
+      },
+      {
+        "requested_fast": 0,
+        "ms": 71568,
+        "completed": 102,
+        "bytes": 60000,
+        "wave_us": 486018,
+        "transfer_us": 111974
+      }
+    ]
+  }
+]

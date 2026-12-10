@@ -1,0 +1,36 @@
+diff --git a/freeink-sdk/libs/display/FreeInkDisplay/src/driver/Uc8279X4Driver.cpp b/freeink-sdk/libs/display/FreeInkDisplay/src/driver/Uc8279X4Driver.cpp
+index c653429..7df2652 100644
+--- a/freeink-sdk/libs/display/FreeInkDisplay/src/driver/Uc8279X4Driver.cpp
++++ b/freeink-sdk/libs/display/FreeInkDisplay/src/driver/Uc8279X4Driver.cpp
+@@ -421,8 +421,17 @@ bool Uc8279X4Driver::displayStart(EpdBus& bus, const uint8_t* fb, const uint8_t*
+       return false;
+     }
+     const uint16_t bytes = _winByte1 - _winByte0 + 1;
++    // A fast mouse move changes two small clusters that may be far apart.
++    // Count modified bytes before replacing the OLD-image snapshot.
++    const bool pointerDrive = BoardConfig::ACTIVE.displayControllerVariant == 0x02 &&
++                              _duScalePct && _tunePll == 0x0F;
++    unsigned changedBytes = 0;
+     for (uint16_t r = _winRow0; r <= _winRow1; ++r) {
+       const uint32_t at = static_cast<uint32_t>(r) * _wb + _winByte0;
++      if (pointerDrive && changedBytes <= 256) {
++        for (uint16_t i = 0; i < bytes; ++i)
++          changedBytes += (_grayBase[at + i] != fb[at + i]);
++      }
+       memcpy(_grayBase + at, fb + at, bytes);
+     }
+     _grayBaseValid = true;
+@@ -434,7 +443,13 @@ bool Uc8279X4Driver::displayStart(EpdBus& bus, const uint8_t* fb, const uint8_t*
+     bus.cmd(CMD_PARTIAL_OUT);
+     _timings.newPlaneUs = phaseUs();
+     _timings.planeBytes = static_cast<uint32_t>(_winRow1 - _winRow0 + 1) * bytes;
++    // Give a sparse cursor transition more drive for black/white contrast.
++    if (pointerDrive) {
++      if (changedBytes <= 256) _pulseFrames = 3;
++      else if (_timings.planeBytes <= 2048) _pulseFrames = 2;
++    }
+     startBwRefresh(bus, true);
++    _pulseFrames = 0;
+     _timings.setupUs = phaseUs();
+     _pendingPartial = true;
+     _pendingTurnOff = turnOff;

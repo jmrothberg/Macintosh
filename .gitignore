@@ -2,9 +2,9 @@
 # The private repository includes the installed ROM, disks, download
 # archives and packaged bitstreams so a clone runs without collecting them.
 /previous-512k-research/
-/build/*
-!/build/bitstreams/
-/.Xil/
+/a100t/build/*
+!/a100t/build/bitstreams/
+/a100t/.Xil/
 *.bit
 *.bin
 *.rbf
@@ -25,7 +25,7 @@ __pycache__/
 /SHA256SUMS
 /INITIAL-DOWNLOAD-SHA256SUMS
 
-/.tools/
+/a100t/.tools/
 *.state
 *.lock
 
@@ -33,7 +33,7 @@ __pycache__/
 /software/microsd*/
 
 # Separate Sites deployment checkout
-/hosting/macintosh/
+/desktop/hosting/macintosh/
 
 # Extension rules above ignore these names everywhere. Re-include the
 # installed private assets, including files inside formerly ignored folders.
@@ -46,56 +46,60 @@ __pycache__/
 !/disks/**
 !/disks/**/*.dsk
 
-# 512K images are for the browser only. The FPGA copy does not use this folder.
-!/DISK_512K/
-!/DISK_512K/**
-!/DISK_512K/**/*.dsk
+# Additional shared 512K software.
+!/disks/512K/
+!/disks/512K/**
+!/disks/512K/**/*.dsk
 !/disks/**/*.img
 !/disks/**/*.image
 
-!/downloads/
-!/downloads/**
-!/downloads/**/*.bin
-!/downloads/**/*.dsk
-!/downloads/**/*.img
-!/downloads/**/*.image
-!/downloads/**/*.sit
-!/downloads/**/*.zip
-!/downloads/**/*.rom
-!/downloads/**/*.ROM
-!/downloads/**/*.dc42
+!/disks/downloads/
+!/disks/downloads/**
+!/disks/downloads/**/*.bin
+!/disks/downloads/**/*.dsk
+!/disks/downloads/**/*.img
+!/disks/downloads/**/*.image
+!/disks/downloads/**/*.sit
+!/disks/downloads/**/*.zip
+!/disks/downloads/**/*.rom
+!/disks/downloads/**/*.ROM
+!/disks/downloads/**/*.dc42
 
 !/games/*.dsk
 
-!/build/bitstreams/**
-!/build/bitstreams/*.bit
+!/a100t/build/bitstreams/**
+!/a100t/build/bitstreams/*.bit
 
-!/source/**/releases/
-!/source/**/releases/**
-!/source/**/releases/*.rom
-!/source/**/releases/*.ROM
-!/source/**/releases/*.dsk
-!/source/**/releases/*.zip
-!/source/**/releases/*.rbf
-!/source/**/releases/*.img
-!/source/**/releases/*.bin
+!/a100t/source/**/releases/
+!/a100t/source/**/releases/**
+!/a100t/source/**/releases/*.rom
+!/a100t/source/**/releases/*.ROM
+!/a100t/source/**/releases/*.dsk
+!/a100t/source/**/releases/*.zip
+!/a100t/source/**/releases/*.rbf
+!/a100t/source/**/releases/*.img
+!/a100t/source/**/releases/*.bin
 
-!/hardware/keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit
-!/hardware/programming/basic-recovery/*.bit
+!/a100t/hardware/keyboard/c3-basic-reference/usb_keyboard/keyboard_bridge.bit
+!/a100t/hardware/programming/basic-recovery/*.bit
 
 # Session lock created while a simulator has the working card open.
 /disks/**/*.lock
 
 # Current release and deliberately retained rollback packages.
-!/fpga/**
-!/fpga/*.bit
-!/archive/previous-working/*.bit
-/archive/local-builds/
+!/a100t/fpga/**
+!/a100t/fpga/*.bit
+!/a100t/archive/previous-working/*.bit
+/a100t/archive/local-builds/
 
 # Ordered A200T D2-A1 packages. The *.zip rule above would drop this backup.
-!/hardware/a200t_m2_hyperram_d2a1/*.zip
-!/hardware/a200t_m2_hyperram_d2a1/**/*.zip
+!/a100t/hardware/a200t_m2_hyperram_d2a1/*.zip
+!/a100t/hardware/a200t_m2_hyperram_d2a1/**/*.zip
 
 # Quarry build outputs
 /software/quarry/quarry.elf
 /software/quarry/hostmain
+
+# LC reference images were local-only before the library folders were grouped.
+/disks/LC/
+/disks/**/__pycache__/

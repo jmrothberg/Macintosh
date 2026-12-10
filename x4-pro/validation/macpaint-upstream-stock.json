@@ -1,0 +1,51 @@
+[
+  {
+    "pulse": 0,
+    "ms": 17496,
+    "completed": 17,
+    "bytes": 60000,
+    "wave_us": 486872
+  },
+  {
+    "pulse": 0,
+    "ms": 18723,
+    "completed": 19,
+    "bytes": 60000,
+    "wave_us": 486517
+  },
+  {
+    "pulse": 0,
+    "ms": 19951,
+    "completed": 21,
+    "bytes": 60000,
+    "wave_us": 486518
+  },
+  {
+    "pulse": 0,
+    "ms": 21175,
+    "completed": 23,
+    "bytes": 60000,
+    "wave_us": 486398
+  },
+  {
+    "pulse": 0,
+    "ms": 22404,
+    "completed": 25,
+    "bytes": 60000,
+    "wave_us": 486424
+  },
+  {
+    "pulse": 0,
+    "ms": 23633,
+    "completed": 27,
+    "bytes": 60000,
+    "wave_us": 486554
+  },
+  {
+    "pulse": 0,
+    "ms": 24859,
+    "completed": 29,
+    "bytes": 60000,
+    "wave_us": 486454
+  }
+]

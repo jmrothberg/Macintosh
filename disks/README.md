@@ -1,9 +1,9 @@
-# disks
+# Shared Macintosh disk library
 
-The Macintosh floppy images. The browser, the slow circuit simulator, and `python3 scripts/copy_disks.py` all read this folder. `scripts/copy_disks.py` also copies `DISK_512K/` onto the FPGA card.
+The A100T FPGA, Xteink X4 Pro and desktop emulator use this top-level library. Each raw `.dsk` is a whole Macintosh floppy with its own applications, documents and free space.
 
-A `.dsk` file is named for the game. `BOOT` at the end means that game has to be the startup disk. `2` is the second disk of a set. Both the browser menu and the FPGA menu show that startup disk as `Name - Boot`. `scripts/copy_disks.py` writes the game name into the floppy so the FPGA is not left with an older title such as PENGUIN or $$$$.
+- The `.dsk` files here include Write & Paint, games and Save Games. [512K/](512K/) holds additional disks for 512 KB machines. **BOOT** in a source filename marks a startup disk. **2** identifies a second disk.
+- `games-128k.dsk` is a build input. `Write Paint-macpaint.dsk` is a simulator startup copy. Local `.card.img` files are complete simulated SD cards and can contain saved work.
+- [downloads/](downloads/) holds original archives and source media. [conversion-tools/](conversion-tools/) contains disk conversion tools. A local `LC/` folder, when present, holds later Macintosh reference images outside the shared menu.
 
-Two files in this folder stay out of the menus. `games-128k.dsk` is the build input for Missile & Orion. `Write Paint-macpaint.dsk` is the simulator’s startup copy.
-
-`write-paint-missile.card.img` is the simulator's fake SD card, not a floppy. Leave it here. The other `.dsk` files are the floppies that get copied onto a real card. [The play guide](../docs/play-guide.md) names each game.
+On the hardware microSD, Write & Paint is `BOOT.DSK`. The card tools give other images stable short filenames at the root. Use `python3 x4-pro/copy_disks.py --library` with the card inside the reader or `python3 a100t/scripts/copy_disks.py` with the card in your computer. [Card format and saves](../a100t/docs/MICROSD.md) · [Game guide](../a100t/docs/play-guide.md)

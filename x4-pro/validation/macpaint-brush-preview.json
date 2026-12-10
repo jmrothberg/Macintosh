@@ -1,0 +1,68 @@
+{
+  "stroke": [
+    {
+      "requested_fast": 1,
+      "cleans": 2,
+      "ms": 17486,
+      "completed": 18,
+      "bytes": 125,
+      "wave_us": 441545
+    },
+    {
+      "requested_fast": 1,
+      "cleans": 2,
+      "ms": 18713,
+      "completed": 29,
+      "bytes": 10,
+      "wave_us": 94805
+    },
+    {
+      "requested_fast": 1,
+      "cleans": 2,
+      "ms": 19933,
+      "completed": 43,
+      "bytes": 14,
+      "wave_us": 72012
+    },
+    {
+      "requested_fast": 1,
+      "cleans": 2,
+      "ms": 21155,
+      "completed": 58,
+      "bytes": 16,
+      "wave_us": 94797
+    },
+    {
+      "requested_fast": 1,
+      "cleans": 2,
+      "ms": 22371,
+      "completed": 71,
+      "bytes": 9,
+      "wave_us": 94914
+    },
+    {
+      "requested_fast": 1,
+      "cleans": 2,
+      "ms": 23611,
+      "completed": 86,
+      "bytes": 20,
+      "wave_us": 94899
+    },
+    {
+      "requested_fast": 1,
+      "cleans": 2,
+      "ms": 24831,
+      "completed": 100,
+      "bytes": 14,
+      "wave_us": 94796
+    }
+  ],
+  "after_release": {
+    "requested_fast": 1,
+    "cleans": 3,
+    "ms": 28836,
+    "completed": 103,
+    "bytes": 60000,
+    "wave_us": 1356292
+  }
+}

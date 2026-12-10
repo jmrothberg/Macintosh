@@ -1,6 +1,6 @@
 # Quarry
 
-Quarry is the original first-person block game for the 512K Macintosh. The source is C, cross-compiled to 68000 code by `m68k-linux-gnu-gcc` in a Docker image. `pack.py` wraps the image as a single-segment application. `build_disk.py` writes `DISK_512K/Quarry.dsk`.
+Quarry is the original first-person block game for the 512K Macintosh. The source is C, cross-compiled to 68000 code by `m68k-linux-gnu-gcc` in a Docker image. `pack.py` wraps the image as a single-segment application. `build_disk.py` writes `disks/512K/Quarry.dsk`.
 
 ```
 make -C software/quarry disk     # cross-compile, pack, write the disk

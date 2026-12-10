@@ -35,7 +35,7 @@ def main():
         raise SystemExit('only %d bytes free; a 37K save does not fit' % free)
     # 512K only. copy_disks reads disks/ and DISK_512K. This is not a
     # startup-only disk: the running System opens the Quarry application.
-    out = ROOT / 'DISK_512K' / 'Quarry.dsk'
+    out = ROOT / 'disks/512K' / 'Quarry.dsk'
     out.write_bytes(image)
     print(out, 'free', free, 'files', names)
 

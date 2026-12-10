@@ -1,0 +1,4 @@
+A100T FPGA quick start: README.md
+Programming, cable diagrams and build details: GUIDE.md
+Released images: fpga/
+Other Macintosh platforms and the shared disk library: ../README.md
