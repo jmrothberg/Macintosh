@@ -6,7 +6,7 @@ ROOT=Path(__file__).resolve().parent
 SRC=ROOT/'source/MacPlus_MiSTer-e5e54c7f77b1502019e51690ffa9c38725a9072a'
 BUILD=ROOT/'build'
 def main():
- p=argparse.ArgumentParser();p.add_argument('--test-cache',action='store_true');p.add_argument('--fat32',action='store_true',help='Build separate FAT32 BOOT.DSK backend');p.add_argument('--test-fat32',action='store_true');p.add_argument('--test-video',action='store_true');p.add_argument('--test-mouse',action='store_true');p.add_argument('--test-audio',action='store_true');a=p.parse_args();BUILD.mkdir(exist_ok=True)
+ p=argparse.ArgumentParser();p.add_argument('--test-paired-return',action='store_true',help='Test the 512K native menu and repeated ejects through FAT32/SPI');p.add_argument('--test-cache',action='store_true');p.add_argument('--fat32',action='store_true',help='Build separate FAT32 BOOT.DSK backend');p.add_argument('--test-fat32',action='store_true');p.add_argument('--test-video',action='store_true');p.add_argument('--test-mouse',action='store_true');p.add_argument('--test-audio',action='store_true');a=p.parse_args();BUILD.mkdir(exist_ok=True)
  gh=shutil.which('ghdl');env=os.environ.copy()
  if not gh:
   tool=ROOT/'.tools/ghdl';gh=str(tool/'usr/bin/ghdl-mcode')
@@ -22,6 +22,10 @@ def main():
  local=['mac128_top.sv','mac_media_guard.sv','mac_disk_write_mux.sv','track_cache.sv','fat32_image.sv','sd_spi_master.sv','scc.v','scc_tx.sv','dataController_top.sv','iwm.v','floppy.v','ps2_kbd.sv','fx68k.sv']
  upstream=['addrController_top.v','addrDecoder.v','videoTimer.v','videoShifter.v','ps2_mouse.v','rtc.v','uart/txuart.v','uart/rxuart.v','floppy_track_encoder.v','floppy_track_decoder.v','floppy_write_committer.v','disk_pwm_duty.v','fx68k/fx68kAlu.sv','fx68k/uaddrPla.sv']
  files=[ROOT/'rtl/board/mac_disk_menu.sv']+[ROOT/'rtl'/n for n in local]+[SRC/'rtl'/n for n in upstream]+[BUILD/'via6522.v']
+ if a.test_paired_return:
+  from scripts.test_paired_return import run
+  run(files,SRC/'rtl')
+  return
  cmd=['verilator','--cc','--exe','--build','-j','4','--top-module','mac128_top','--Mdir',str(BUILD/('core-fat32' if a.fat32 else 'core')),'-GFAT32_CARD='+str(int(a.fat32)),'-Wno-fatal','-I'+str(SRC/'rtl'),'-I'+str(ROOT/'rtl/board'),'-CFLAGS','-O3'+(' -DMAC_FAT32_CARD' if a.fat32 else ''),'-MAKEFLAGS','OPT_FAST=-O3']+list(map(str,files))+[str(ROOT/'sim/main.cpp')]
  with (BUILD/('core-fat32-build.log' if a.fat32 else 'core-build.log')).open('w') as f:subprocess.run(cmd,stdout=f,stderr=subprocess.STDOUT,check=True)
  print('Built '+str(BUILD/('core-fat32' if a.fat32 else 'core')/'Vmac128_top'))

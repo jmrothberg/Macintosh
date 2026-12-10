@@ -11,7 +11,7 @@ module mac_disk_menu #(parameter bit RAM512=0)(
  input wire [5:0] startup_index,
  output reg pixel,output reg [24:0] filtered_mouse,
  output wire [5:0] catalog_index,
- output reg [1:0] media_cmd,output reg media_drive,output reg [5:0] media_index,output reg media_boot,
+ output reg [1:0] media_cmd,output reg media_drive,output reg [5:0] media_index,output reg media_boot,media_pair_boot,
  output reg menu_present,output reg menu_open,output reg screen_open,output reg screen_wide
 );
  `include "mac_menu_font.vh"
@@ -103,7 +103,7 @@ module mac_disk_menu #(parameter bit RAM512=0)(
    capture_x<=0;capture_y<=0;previous_h<=0;previous_v<=0;
    top_white<=0;bottom_white<=0;rule_black<=0;ink<=0;finder_bad<=0;right_ink<=0;seen_frames<=0;absent_frames<=0;finder_seen<=0;finder_absent<=0;menu_present<=0;finder_menus<=0;
    page<=0;help_page<=0;load_row<=0;mouse_toggle<=0;last_button<=0;owned<=0;help_open<=0;menu_open<=0;screen_open<=0;screen_wide<=0;
-   filtered_mouse<=0;media_cmd<=0;media_drive<=0;media_index<=0;media_boot<=0;waiting_ack<=0;message<=0;
+   filtered_mouse<=0;media_cmd<=0;media_drive<=0;media_index<=0;media_boot<=0;media_pair_boot<=0;waiting_ack<=0;message<=0;
    pair_check<=0;pending_boot<=0;pair_index<=0;boot_index<=0;
    for(n=0;n<12;n=n+1)begin labels[n]<=0;lengths[n]<=0;mounted[n]<=0;boot_row[n]<=0;end
   end else begin
@@ -141,13 +141,13 @@ module mac_disk_menu #(parameter bit RAM512=0)(
    end
    if(!menu_present)begin menu_open<=0;help_open<=0;screen_open<=0;end
    if(!finder_menus)screen_open<=0;
-   if(media_cmd!=0 && media_ready)begin media_cmd<=0;media_boot<=0;waiting_ack<=1;end
+   if(media_cmd!=0 && media_ready)begin media_cmd<=0;media_boot<=0;media_pair_boot<=0;waiting_ack<=1;end
    if(media_done && waiting_ack)begin
     waiting_ack<=0;
     // Disk 2 is in. Now mount the startup disk and restart. A failed disk 2
     // mount stays on the error line and does not boot without it.
     if(pending_boot && !storage_error)begin
-     pending_boot<=0;media_index<=boot_index;media_drive<=0;media_cmd<=2;media_boot<=1;message<=2;
+     pending_boot<=0;media_pair_boot<=1;media_index<=boot_index;media_drive<=0;media_cmd<=2;media_boot<=1;message<=2;
     end else begin pending_boot<=0;message<=storage_error ? 3 : 0;if(!storage_error)menu_open<=0;end
    end
    if(event_now)begin

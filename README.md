@@ -12,6 +12,8 @@ Run a classic Macintosh on the **Artix-7 A100T FPGA** or the **Xteink X4 Pro e-i
 
 [disks/](disks/README.md) is the top-level library for all three platforms. The two hardware builds share an **MBR-partitioned FAT32 microSD** with raw 400 KB Macintosh disk images at its root. Write & Paint is `BOOT.DSK`. Save and close your document, then shut down before moving the card. Browser users export their working disk from **Downloads**.
 
+Select a two-disk game’s **- Boot** entry to load both volumes. The X4 Pro handles Dark Castle’s return to disk 1 after a death. For automatic reinsertion on the A100T, use the [512K disk-return image](a100t/fpga/README.md).
+
 With the card in the X4 Pro, run `python3 x4-pro/copy_disks.py --library` to add missing games and keep existing saves. With the card in a computer, use the [A100T card preparation guide](a100t/docs/MICROSD.md).
 
 [roms/](roms/) holds the shared ROM. [software/](software/README.md) and [mac_software.py](mac_software.py) define and prepare the game catalog. For the FPGA circuit simulator, run `./run_gui.sh`. Each platform guide lists its source, tools and build outputs. [Third-party notices](THIRD_PARTY.md)

@@ -22,7 +22,7 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  wire [24:0] guest_mouse;
  reg [15:0] cursor_x,cursor_y;
  wire [1:0] menu_command;
- wire menu_drive,menu_boot;
+ wire menu_drive,menu_boot,menu_pair_boot;
  wire [5:0] menu_index,menu_catalog_index;
  // BOOT.DSK's catalog index, from the card reader to Disks > Restart with Write & Paint.
  wire [5:0] startup_index;
@@ -35,10 +35,10 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
    .catalog_count(catalog_count),.catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),
    .media_ready(media_ready && media_cmd==0),.media_done(media_done),.media_inserted(media_inserted),.storage_error(storage_status[2]),.startup_index(startup_index),
    .pixel(pixelOut),.filtered_mouse(guest_mouse),.catalog_index(menu_catalog_index),
-   .media_cmd(menu_command),.media_drive(menu_drive),.media_index(menu_index),.media_boot(menu_boot),.menu_present(),.menu_open(),.screen_open(),.screen_wide(screen_wide));
+   .media_cmd(menu_command),.media_drive(menu_drive),.media_index(menu_index),.media_boot(menu_boot),.media_pair_boot(menu_pair_boot),.menu_present(),.menu_open(),.screen_open(),.screen_wide(screen_wide));
  end else begin : host_menu
   assign pixelOut=guest_pixel;assign guest_mouse=ps2_mouse;assign screen_wide=0;
-  assign menu_command=0;assign menu_drive=0;assign menu_index=0;assign menu_boot=0;assign menu_catalog_index=0;
+  assign menu_command=0;assign menu_drive=0;assign menu_index=0;assign menu_boot=0;assign menu_pair_boot=0;assign menu_catalog_index=0;
  end endgenerate
  wire _cpuReset,_cpuReset_o,_cpuRW,_cpuAS,_cpuUDS,_cpuLDS,_cpuVMA;
  // The bomb dialog's Restart button is the 68000 RESET instruction. That
@@ -73,11 +73,43 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  wire cache_media_ready,cache_media_done;
  wire [1:0] image_readonly;
  wire media_allowed;
+ // Only a completed two-disk menu boot owns an automatic return. Eject and
+ // unmap still finish normally so the guest sees the media change and every
+ // accepted sector reaches the card before its mapping can be replaced.
+ reg pair_active,requested_pair_boot,requested_return,requested_boot;
+ wire boot_pick=FPGA_MENU && media_cmd==0 && menu_command==2 && menu_boot;
+ reg [5:0] pair_start;
+ wire [1:0] absent_drives=~(disk_inserted | diskEject | diskMotor);
+ wire return_drive=!absent_drives[0];
+ wire return_disk=RAM512 && pair_active && (|absent_drives) &&
+                  selected_command==0 && !boot_hold && !cache_media_done &&
+                  !(|unmap_pending) && !(|disk_commit_busy) && cache_media_ready;
+ wire [5:0] return_index=pair_start+{5'b0,return_drive};
+ always @(posedge clk_sys) begin
+  if(reset) begin
+   pair_active<=0;requested_pair_boot<=0;requested_return<=0;requested_boot<=0;pair_start<=0;
+  end else begin
+   if(cache_media_done) begin
+    if(requested_pair_boot) pair_active<=!storage_status[2] && disk_inserted[1];
+    if(requested_return && storage_status[2]) pair_active<=0;
+    requested_pair_boot<=0;requested_return<=0;requested_boot<=0;
+   end
+   if(return_disk) begin
+    requested_return<=1;requested_pair_boot<=0;
+   end
+   if(media_ready && selected_command!=0) begin
+    pair_active<=0;requested_return<=0;
+    requested_boot<=boot_pick;
+    requested_pair_boot<=boot_pick && menu_pair_boot;
+    if(media_cmd==0 && menu_pair_boot) pair_start<=menu_index;
+   end
+  end
+ end
  mac_media_guard media_guard(.enabled(FAT32_CARD),.command(selected_command),
   .target_drive(selected_media_drive),.motor(diskMotor),.inserted(disk_inserted),
   .ejecting(diskEject),.allowed(media_allowed));
- assign media_ready=cache_media_ready && media_allowed && !(|unmap_pending) && !(|disk_commit_busy);
- assign media_done=cache_media_done;
+ assign media_ready=cache_media_ready && !requested_return && media_allowed && !(|unmap_pending) && !(|disk_commit_busy);
+ assign media_done=cache_media_done && !requested_return;
  assign media_inserted=disk_inserted;
  always @(posedge clk_sys) begin
   if(reset) begin disk_inserted<=0;unmap_pending<=0;boot_inserted_once<=0;requested_drive<=0;requested_command<=0;boot_hold<=0;boot_arm<=0;boot_wait<=0;end
@@ -86,13 +118,13 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
    if(unmap_request && cache_media_ready) begin
     unmap_pending[unmap_drive]<=0;requested_drive<=unmap_drive;requested_command<=3;
    end
+   if(return_disk) begin requested_drive<=return_drive;requested_command<=2;end
    if(media_ready && selected_command!=0) begin requested_drive<=selected_media_drive;requested_command<=selected_command;end
    if(cache_media_done && !storage_status[2]) begin
     if(requested_command==2) disk_inserted[requested_drive]<=1;
     else if(requested_command==1) boot_inserted_once<=0;
    end
-   // Eject is sticky until an explicit successful insertion, never undone
-   // simply because the track cache remains valid. A boot pick is not an eject.
+   // An ejected drive stays empty until its next successful mount.
    if(!(FPGA_MENU && menu_command==2 && menu_boot)) begin
     if(diskEject[0] && disk_inserted[0]) begin disk_inserted[0]<=0;unmap_pending[0]<=1;end
     if(diskEject[1] && disk_inserted[1]) begin disk_inserted[1]<=0;unmap_pending[1]<=1;end
@@ -108,12 +140,12 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
    // A two-disk boot clears drive 1 here, then drive 0 below, so both drives
    // are free for the pair even when something was already inserted.
    if(FPGA_MENU && menu_command==2 && !menu_boot && menu_drive) disk_inserted[1]<=0;
-   if(FPGA_MENU && menu_command==2 && menu_boot && !boot_arm) begin
+   if(boot_pick && !boot_arm && !requested_return) begin
     boot_arm<=1;boot_hold<=1;boot_wait<=0;disk_inserted[0]<=0;
    end
    if(!(FPGA_MENU && menu_command==2 && menu_boot)) boot_arm<=0;
-   if(boot_hold && cache_media_done && storage_status[2]) begin boot_hold<=0;boot_wait<=0;end
-   else if(boot_hold && boot_wait==0 && cache_media_done && !storage_status[2] && requested_command==2) boot_wait<=16'd4000;
+   if(boot_hold && requested_boot && cache_media_done && storage_status[2]) begin boot_hold<=0;boot_wait<=0;end
+   else if(boot_hold && requested_boot && cache_media_done && !storage_status[2]) boot_wait<=16'd4000;
    if(boot_wait!=0) begin boot_wait<=boot_wait-1;if(boot_wait==1) boot_hold<=0;end
   end
  end
@@ -205,7 +237,9 @@ module mac128_top #(parameter bit FAT32_CARD=0, KEY_STREAM=0, FPGA_MENU=FAT32_CA
  .wr_drive(cache_wr_drive),.wr_addr(cache_wr_addr),
  .wr_data(cache_wr_data),
  .wr_req(cache_wr_req),.wr_ack(disk_wr_ack),.writes(disk_writes),.write_error(disk_write_error),
- .media_cmd(unmap_request ? 2'd3 : media_ready ? selected_command : 2'b0),.media_drive(unmap_request ? unmap_drive : selected_media_drive),.media_index(selected_media_index),
+ .media_cmd(unmap_request ? 2'd3 : return_disk ? 2'd2 : media_ready ? selected_command : 2'd0),
+ .media_drive(unmap_request ? unmap_drive : return_disk ? return_drive : selected_media_drive),
+ .media_index(return_disk ? return_index : selected_media_index),
  .media_ready(cache_media_ready),.media_done(cache_media_done),.image_readonly(image_readonly),
  .catalog_mounted(catalog_mounted),.catalog_label(catalog_label),.catalog_label_length(catalog_label_length),.catalog_boot(catalog_boot),.catalog_index(catalog_index),.catalog_label_index(FPGA_MENU ? menu_catalog_index : catalog_index),.catalog_name(catalog_name),.catalog_count(catalog_count),.catalog_overflow(catalog_overflow),.startup_index(startup_index),
  .data(disk_byte),.ready(cache_ready),.status(storage_status),.fills(cache_fills),

@@ -6,7 +6,7 @@ Run shell commands from the `a100t/` directory unless indicated otherwise.
 
 On the **A100T FPGA board**, the picture comes out of the VGA jack. Program the motherboard first, then flash the FPGA.
 
-The current 128K image is `fpga/Macintosh.bit`. The working 512K image is `fpga/Macintosh-512k-3.bit`. The last 128K image confirmed on the board, from before the Screen menu, is `archive/previous-working/Macintosh.bit`.
+The current 128K image is `fpga/Macintosh.bit`. The new 512K disk-return image is `fpga/Macintosh-512k-4.bit`. The last 512K image tested on hardware is `fpga/Macintosh-512k-3.bit`. The last 128K image confirmed on the board, from before the Screen menu, is `archive/previous-working/Macintosh.bit`.
 
 A new motherboard has an unprogrammed keyboard chip. Do that from the motherboard micro-USB, then flash the FPGA from the JTAG adapter. The two images go into different chips.
 
@@ -27,7 +27,7 @@ python3 hardware/keyboard/keybaord_w_trackball/program_keyboard.py --firmware tr
 
 ### 2. Flash the FPGA with JTAG
 
-Leave the FPGA card in the motherboard. USB-C power stays on. Unplug the motherboard micro-USB while the external JTAG adapter is connected. JP1 stays on pins **1–2** for the keyboard and trackball. The picture shows the JTAG wire colors. The bitstream name in the black box of the picture is old. Use `fpga/Macintosh.bit` for 128K, or `fpga/Macintosh-512k-3.bit` for the working 512K machine.
+Leave the FPGA card in the motherboard. USB-C power stays on. Unplug the motherboard micro-USB while the external JTAG adapter is connected. JP1 stays on pins **1–2** for the keyboard and trackball. The picture shows the JTAG wire colors. The bitstream name in the black box of the picture is old. Use `fpga/Macintosh.bit` for 128K, or `fpga/Macintosh-512k-4.bit` to try the 512K disk-return build.
 
 ![JTAG wires from the FT2232 adapter to card J3](docs/program-fpga-jtag.png)
 
@@ -36,13 +36,13 @@ The [programming guide](hardware/programming/README.md) has the same pictures, t
 ```bash
 cd /home/jonathan/Macintosh/a100t
 openFPGALoader -c ft2232 --ftdi-channel 1 --detect
-openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 fpga/Macintosh-512k-3.bit
+openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 fpga/Macintosh-512k-4.bit
 ```
 
-The second command is a temporary load. After testing, store the same image in boot flash:
+The second command loads the image until power-off. After verifying Finder and the game on your board, store that image in boot flash with the following command.
 
 ```bash
-openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 -f fpga/Macintosh-512k-3.bit
+openFPGALoader -c ft2232 --ftdi-channel 1 --fpga-part xc7a100tcsg324 -f fpga/Macintosh-512k-4.bit
 ```
 
 Do not interrupt a flash write. For the 128K machine, use `fpga/Macintosh.bit` in those two commands. No project build or test command programs hardware automatically.
@@ -75,6 +75,7 @@ These files make the printed boards. [fpga/Macintosh.bit](fpga/Macintosh.bit) an
 Everything to program the current hardware is in **[fpga/](fpga/README.md)**:
 
 - **[Macintosh.bit](fpga/Macintosh.bit)** — the working 128K Artix computer, including trackball input, two disk slots and five-page instructions/credits. A copy is saved at [archive/previous-working/Macintosh-128k.bit](archive/previous-working/Macintosh-128k.bit).
+- **[Macintosh-512k-4.bit](fpga/Macintosh-512k-4.bit)** restores ejected game disks to their original drives during a paired boot. Run `python3 build.py --test-paired-return` from this directory to exercise both directions in RTL simulation.
 - **[Macintosh-512k-3.bit](fpga/Macintosh-512k-3.bit)** — the working 512K machine. Disks is the last menu on any menu bar, so Save Games can be chosen inside a game. Screen appears only in Finder. A two-disk boot clears both drives and mounts the next card file. **Disks → Restart with Write & Paint** leaves a game. [Macintosh-512k-2.bit](fpga/Macintosh-512k-2.bit) is the same without Restart.
 - **[Macintosh-512k.bit](fpga/Macintosh-512k.bit)** — an earlier 512K machine that boots, but does not run two-disk games: it never inserts the second disk. Screen and Disks also cover an application's last menu. The same file is saved as [archive/previous-working/Macintosh-512k-no-two-disk.bit](archive/previous-working/Macintosh-512k-no-two-disk.bit). The memory layout below applies to both 512K images.
 - **[keyboard-trackball.bit](fpga/keyboard-trackball.bit)** — the motherboard’s Lattice U3 USB-report forwarder. If your keyboard and trackball already work, leave U3 alone.

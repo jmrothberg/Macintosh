@@ -43,7 +43,7 @@ def main():
   # The 512K file is a second image. The load command still reads Macintosh.bit.
   # Macintosh-512k.bit stays as the earlier image. This build writes a new file.
   if a.ram512 and a.bitstream and bit.exists():
-   dest=ROOT/'fpga'/'Macintosh-512k-2.bit'
+   dest=ROOT/'fpga'/'Macintosh-512k-4.bit'
    shutil.copyfile(bit,dest)
    print('512K bitstream:',dest)
   (out/'manifest.json').write_text(json.dumps(record,indent=2)+'\n')
