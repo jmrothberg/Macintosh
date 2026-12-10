@@ -10,6 +10,8 @@ void menu_return_to_finder();
 void refresh_overlay();
 void refresh_arrow();
 void menu_move_arrow(uint8_t *frame);
+bool frontlight_on();
+void toggle_frontlight();
 bool full_screen();
 void set_full_screen(bool enabled);
 

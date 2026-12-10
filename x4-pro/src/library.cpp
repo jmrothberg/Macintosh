@@ -323,6 +323,7 @@ static void pressTypingKey(int x,int y) {
     }
     refresh_overlay();
 }
+static constexpr int bluetoothLeft=346, bluetoothWidth=81, lightLeft=429, toolsRight=508;
 static constexpr int pageSize=9;
 static int pages() { return (count+importCount+pageSize-1)/pageSize; }
 static int menuDisk(int i) { return i<importCount?count+i:menuOrder[i-importCount]; }
@@ -397,7 +398,9 @@ static void drawContents(uint8_t *frame) {
         text(frame,210,y,disk<count?disks[disk].name:imported[disk-count].name.c_str());
     }
     button(frame,186,231,157,23,"Keyboard");
-    button(frame,346,231,162,23,"Bluetooth");
+    button(frame,bluetoothLeft,231,bluetoothWidth,23,"Bluetooth");
+    const bool lit=frontlight_on();
+    button(frame,lightLeft,231,toolsRight-lightLeft,23,lit?"Light: On":"Light: Off",lit);
     char position[24];
     snprintf(position,sizeof(position),"%d / %d",page+1,pages());
     text(frame,191,258,"< Prev"); text(frame,320,258,position); text(frame,446,258,"Next >");
@@ -569,14 +572,17 @@ bool menu_pointer(int x,int y,bool pressed) {
     else if(y>=23 && y<23+pageSize*23) {
         int i=page*pageSize+(y-23)/23;
         if(i<count+importCount) choose(menuDisk(i));
-    } else if(y>=231 && y<254 && x>=186 && x<508) {
+    } else if(y>=231 && y<254 && x>=186 && x<toolsRight) {
         if (x<343) {
             opened=forceBoot=false;
             keyboardOpen=true;
             refresh_overlay();
-        } else if (x>=346) {
+        } else if (x>=bluetoothLeft && x<bluetoothLeft+bluetoothWidth) {
             opened=forceBoot=false;
             bluetooth_toggle();
+        } else if (x>=lightLeft) {
+            toggle_frontlight();
+            refresh_overlay();
         }
     } else if(y>=254 && y<280) menu_page(x<300?-1:1);
     else if(y>=280 && y<299) {

@@ -23,6 +23,8 @@ Hold **Previous Page** for 1½ seconds to leave a stuck game or disk prompt and 
 
 For a paired game, select its **- Boot** entry. The reader keeps both volumes available throughout the game and restores ejected disks to their own drives. If a prompt persists, tap a page button, leave **Boot: Auto**, and select the requested disk. Either member of the active pair can be reinserted this way, including its **- Boot** entry. To deliberately restart the same game, switch **Boot: Force** first.
 
+Tap **Disks → Light: Off** to turn the frontlight on at medium brightness. Tap **Light: On** to turn it off. The light starts off when the reader boots.
+
 ## Type on the screen
 
 Place the insertion point in your Mac app, then tap **Disks → Keyboard**. The keys send keystrokes to the active app. Tap **Shift** before a capital or a shifted symbol, or **Cmd** before a shortcut shown in the app’s menus. Modifiers apply to the next key. **123** opens numbers, punctuation and arrows, **ABC** returns to letters, and **Done** closes the keyboard.

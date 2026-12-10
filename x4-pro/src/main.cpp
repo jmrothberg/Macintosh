@@ -3,6 +3,7 @@
 #include <BoardConfig.h>
 #include <EInkDisplay.h>
 #include <InputManager.h>
+#include <FrontlightManager.h>
 #include <Preferences.h>
 #include <Rtc.h>
 #include <sys/time.h>
@@ -19,6 +20,7 @@ static constexpr int width = 512, height = 342, stride = width / 8;
 static constexpr int left = (800 - width) / 2, top = (480 - height) / 2;
 static EInkDisplay display(-1, -1, -1, -1, -1, -1);
 static InputManager input;
+static FrontlightManager frontlight;
 static SemaphoreHandle_t lock;
 static TaskHandle_t renderer;
 static std::atomic<bool> stopping{false}, storageClosed{false};
@@ -49,6 +51,11 @@ static void initScaler() {
         }
     }
 }
+bool frontlight_on() { return frontlight.brightness()!=0; }
+void toggle_frontlight() {
+    if (frontlight_on()) frontlight.off(); else frontlight.on();
+}
+
 bool full_screen() { return wide.load(); }
 void set_full_screen(bool enabled) {
     if(wide.exchange(enabled)!=enabled) preferences.putBool("full",enabled);
@@ -143,6 +150,7 @@ static void render(void *) {
                 if (ready) break;
                 delay(200);
             }
+            frontlight.prepareForDeepSleep();
             display.deepSleep();
             for (int pin:{BoardConfig::ACTIVE.power.latch0,BoardConfig::ACTIVE.power.latch1}) {
                 if (pin<0 || BoardConfig::latchConflictsWithBus(pin)) continue;
@@ -324,6 +332,9 @@ static void command(const char *line) {
                       (unsigned long)phases[6],(unsigned long)phases[5],(unsigned long)phases[2],(unsigned long)phases[3],
                       (unsigned long)(phases[1]+phases[4]), requestFast ? "fixed-du" : "factory");
         xSemaphoreGive(lock);
+        const auto &pins=BoardConfig::ACTIVE.frontlight;
+        Serial.printf("Frontlight %u%% cool_pwm=%lu warm_pwm=%lu\n",frontlight.brightness(),
+                      (unsigned long)ledcRead(pins.gpio),(unsigned long)ledcRead(pins.gpioWarm));
     }
 }
 
@@ -415,6 +426,7 @@ void setup() {
     initScaler();
     display.begin();
     input.begin();
+    frontlight.begin();
     startClock();
     guest = static_cast<uint8_t *>(board_alloc(stride * height));
     latest = static_cast<uint8_t *>(board_alloc(stride * height));
